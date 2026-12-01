@@ -11,6 +11,7 @@ async function fixture() {
   const places = { count: 1, places: [{ name: '</script><img src=x onerror=alert(1)>', id: 'one' }] };
   await writeFile(join(rootDir, 'maps/japan-food-places.json'), JSON.stringify(places));
   await writeFile(join(rootDir, 'maps/japan-daily-walks.json'), JSON.stringify({ segments: [] }));
+  await writeFile(join(rootDir, 'maps/japan-day-schedule.json'), JSON.stringify({ days: [], segments: {} }));
   await writeFile(join(rootDir, 'maps/japan-food-places.csv'), 'name\none\n');
   await writeFile(join(rootDir, 'assets/app.js'), 'window.applicationReady = true;');
   await writeFile(join(rootDir, 'icons/icon-192.png'), 'fixture icon');
@@ -19,7 +20,7 @@ async function fixture() {
   await writeFile(join(rootDir, 'pwa/worker.js'), 'const VERSION = "__BUILD_VERSION__";\nconst CORE_ASSETS = /*__CORE_ASSETS__*/ [];\nconst CORE_INTEGRITY = /*__CORE_INTEGRITY__*/ {};');
   const head = '<meta name="app-build" content="development">';
   await writeFile(join(rootDir, 'index.html'), head + '<a href="japan-2027.html">Open</a>');
-  await writeFile(join(rootDir, 'japan-2027.html'), head + '<h1>Plan</h1><script id="places-data" type="application/json">{}</script><script id="walks-data" type="application/json">{}</script>');
+  await writeFile(join(rootDir, 'japan-2027.html'), head + '<h1>Plan</h1><script id="places-data" type="application/json">{}</script><script id="walks-data" type="application/json">{}</script><script id="schedule-data" type="application/json">{}</script>');
   return { rootDir, places };
 }
 
@@ -48,7 +49,7 @@ test('production package precaches every runtime asset and keeps source developm
     const worker = await readFile(join(rootDir, 'dist/sw.js'), 'utf8');
     const core = JSON.parse(worker.match(/const CORE_ASSETS = (\[[\s\S]*?\]);/)[1]);
     const integrities = JSON.parse(worker.match(/const CORE_INTEGRITY = (\{[\s\S]*?\});/)[1]);
-    for (const file of ['index.html', 'japan-2027.html', 'assets/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'maps/japan-food-places.json', 'maps/japan-daily-walks.json', 'maps/japan-food-places.csv']) {
+    for (const file of ['index.html', 'japan-2027.html', 'assets/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'maps/japan-food-places.json', 'maps/japan-daily-walks.json', 'maps/japan-day-schedule.json', 'maps/japan-food-places.csv']) {
       assert.ok(core.includes(file), 'Precache must include ' + file);
       const bytes = await readFile(join(rootDir, 'dist', file));
       assert.equal(integrities[file], 'sha256-' + createHash('sha256').update(bytes).digest('base64'));
@@ -72,6 +73,28 @@ test('offline version stays stable for unchanged files and changes with runtime 
     const worker = await readFile(join(rootDir, 'pwa/worker.js'), 'utf8');
     await writeFile(join(rootDir, 'pwa/worker.js'), worker + '\n// new lifecycle');
     assert.notEqual((await build({ rootDir })).version, second.version);
+  } finally { await rm(rootDir, { recursive: true, force: true }); }
+});
+
+test('canonical day durations exclude optional visits and stay stable across builds', async () => {
+  const { build } = await import('../scripts/build.mjs');
+  const { rootDir } = await fixture();
+  try {
+    const file = join(rootDir, 'japan-2027.html');
+    const route = '<section id="route"><table><thead><tr><th>День</th><th>План</th></tr></thead><tbody><tr><td>10 мая</td><td>Токио</td></tr></tbody></table></section>';
+    await writeFile(file, (await readFile(file, 'utf8')).replace('<h1>Plan</h1>', route));
+    await writeFile(join(rootDir, 'maps/japan-day-schedule.json'), JSON.stringify({
+      days: [{ date: '2027-05-10', variants: [{ label: 'Токио <вариант>', free_time: 'После обеда свободно', blocks: [
+        { kind: 'walking', minutes: [60, 90] }, { kind: 'visit', minutes: [120, 180], optional: true }
+      ] }] }], segments: {}
+    }));
+    const first = await build({ rootDir });
+    const source = await readFile(file, 'utf8');
+    assert.equal((source.match(/<th data-timing-column>/g) || []).length, 1);
+    assert.equal((source.match(/<td data-timing-date=/g) || []).length, 1);
+    assert.ok(source.includes('Токио &lt;вариант&gt;: ≈ 1 ч – 1 ч 30 мин'));
+    assert.equal((await build({ rootDir })).version, first.version);
+    assert.equal(await readFile(file, 'utf8'), source);
   } finally { await rm(rootDir, { recursive: true, force: true }); }
 });
 

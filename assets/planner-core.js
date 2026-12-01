@@ -3,16 +3,16 @@
   else root.PlannerCore = factory();
 }(typeof globalThis === 'object' ? globalThis : this, function () {
   'use strict';
+  const CHECKLIST_KEY = 'japan-2027-checklist-v1';
+  const LEGACY_KEY = 'japan-2027-planner-v1';
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
-  const validAmount = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 5000000;
 
   function filterPlaces(places, filters = {}) {
     const query = normalize(filters.query);
     const result = places.filter(place =>
       (!filters.city || filters.city === 'all' || place.city === filters.city) &&
       (!filters.category || filters.category === 'all' || place.category === filters.category) &&
-      (!filters.favoritesOnly || (filters.favorites || []).includes(place.id)) &&
       (!query || normalize([place.name, place.name_ja, place.city, place.searchText, place.address, place.category, place.notes, place.budget_jpy_text].join(' ')).includes(query))
     );
     if (filters.sort === 'rating') result.sort((a, b) => (Number(b.tabelog_score) || 0) - (Number(a.tabelog_score) || 0));
@@ -20,46 +20,106 @@
     return result;
   }
 
-  function calculateBudget(base, overrides = {}) {
-    const categories = Object.fromEntries(Object.entries(base).map(([key, amount]) => [key, validAmount(overrides[key]) ? Math.round(overrides[key]) : amount]));
+  function calculateBudget(base) {
+    const categories = { ...base };
     return { categories, total: Object.values(categories).reduce((sum, amount) => sum + amount, 0) };
   }
 
-  function sanitizeState(input, allowed) {
-    const source = record(input) ? input : {};
-    const result = { schemaVersion: 1, tasks: {}, favorites: [], notes: {}, budget: {} };
-    if (record(source.tasks)) for (const key of allowed.tasks) if (source.tasks[key] === true) result.tasks[key] = true;
-    if (Array.isArray(source.favorites)) result.favorites = [...new Set(source.favorites.filter(id => allowed.places.includes(id)))];
-    if (record(source.notes)) for (const key of allowed.days) if (typeof source.notes[key] === 'string') result.notes[key] = source.notes[key].slice(0, 2000);
-    if (record(source.budget)) for (const key of allowed.budget) if (validAmount(source.budget[key])) result.budget[key] = Math.round(source.budget[key]);
-    return result;
+  function sanitizeChecklist(input, ids) {
+    const tasks = {};
+    if (record(input?.tasks)) for (const id of ids) if (input.tasks[id] === true) tasks[id] = true;
+    return { schemaVersion: 2, tasks };
   }
 
-  function createStore(storage, allowed) {
-    const key = 'japan-2027-planner-v1';
+  function parseChecklistImport(input, ids) {
+    if (!record(input) || ![1, 2].includes(input.schemaVersion) || !record(input.tasks) || !Object.values(input.tasks).every(value => typeof value === 'boolean')) throw new Error('Invalid checklist file format');
+    return sanitizeChecklist(input, ids);
+  }
+
+  function createChecklistStore(storage, ids) {
+    let known = sanitizeChecklist(null, ids);
+    let pending = {};
+    const taskKey = id => CHECKLIST_KEY + ':task:' + id;
+    function stored() {
+      try {
+        let base = sanitizeChecklist(null, ids);
+        for (const key of [CHECKLIST_KEY, LEGACY_KEY]) {
+          const raw = storage.getItem(key);
+          if (raw === null) continue;
+          try {
+            const value = JSON.parse(raw);
+            if (record(value?.tasks)) { base = sanitizeChecklist(value, ids); break; }
+          } catch { /* Try the previous checklist when a record is malformed. */ }
+        }
+        for (const id of ids) {
+          const value = storage.getItem(taskKey(id));
+          if (value === 'true') base.tasks[id] = true;
+          if (value === 'false') delete base.tasks[id];
+        }
+        known = base;
+      } catch { /* Keep the last readable checklist if storage is blocked. */ }
+      return known;
+    }
+    function read() { return sanitizeChecklist({ tasks: { ...stored().tasks, ...pending } }, ids); }
+    function save() {
+      try {
+        // Separate keys make independent task changes atomic across windows.
+        // Persist false too, so unchecks override the legacy migration snapshot.
+        for (const id of Object.keys(pending)) {
+          storage.setItem(taskKey(id), JSON.stringify(pending[id]));
+          if (pending[id]) known.tasks[id] = true;
+          else delete known.tasks[id];
+          delete pending[id];
+        }
+        return true;
+      } catch { return false; }
+    }
     return {
-      read() {
-        try { return sanitizeState(JSON.parse(storage.getItem(key)), allowed); }
-        catch { return sanitizeState(null, allowed); }
+      read,
+      setTask(id, checked) {
+        if (!ids.includes(id) || typeof checked !== 'boolean') throw new Error('Invalid checklist task');
+        pending[id] = checked;
+        const saved = save();
+        return { state: read(), saved };
       },
-      write(state) {
-        try { storage.setItem(key, JSON.stringify(sanitizeState(state, allowed))); return true; }
-        catch { return false; }
-      }
+      write(value) {
+        const state = sanitizeChecklist(value, ids);
+        pending = Object.fromEntries(ids.map(id => [id, state.tasks[id] === true]));
+        return save();
+      },
+      hasPending() { return Object.keys(pending).length > 0; }
     };
   }
 
-  function parseImport(input, allowed) {
-    if (!record(input) || input.schemaVersion !== 1 || !record(input.tasks) ||
-        !Array.isArray(input.favorites) || !record(input.notes) || !record(input.budget) ||
-        !Object.values(input.tasks).every(value => typeof value === 'boolean') ||
-        !input.favorites.every(value => typeof value === 'string') ||
-        !Object.values(input.notes).every(value => typeof value === 'string') ||
-        !Object.values(input.budget).every(validAmount)) {
-      throw new Error('Invalid progress file format');
+  function summarizeTiming(variant) {
+    const result = { total: [0, 0], optional: [0, 0], categories: {} };
+    for (const block of variant.blocks) {
+      const range = block.minutes;
+      if (!Array.isArray(range) || range.length !== 2 || !range.every(value => Number.isFinite(value) && value >= 0) || range[0] > range[1]) throw new Error('Invalid duration range');
+      const target = block.optional ? result.optional : result.total;
+      for (let i = 0; i < 2; i++) target[i] += range[i];
+      if (!block.optional) {
+        result.categories[block.kind] ||= [0, 0];
+        for (let i = 0; i < 2; i++) result.categories[block.kind][i] += range[i];
+      }
     }
-    return sanitizeState(input, allowed);
+    return result;
   }
 
-  return { filterPlaces, calculateBudget, sanitizeState, createStore, parseImport };
+  function formatDuration(range, coarse = false) {
+    let [low, high] = range;
+    if (coarse) { low = Math.floor(low / 15) * 15; high = Math.ceil(high / 15) * 15; }
+    const one = value => value < 60 ? value + ' мин' : Math.floor(value / 60) + ' ч' + (value % 60 ? ' ' + value % 60 + ' мин' : '');
+    if (low === high) return one(low);
+    if (high < 60) return low + '–' + high + ' мин';
+    if (low % 60 === 0 && high % 60 === 0) return low / 60 + '–' + high / 60 + ' ч';
+    return one(low) + ' – ' + one(high);
+  }
+
+  function mapEmbedUrl(query) {
+    if (typeof query !== 'string' || !query.trim()) throw new Error('Missing map location');
+    return 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponent(query.trim());
+  }
+
+  return { CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl };
 }));

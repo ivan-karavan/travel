@@ -10,7 +10,7 @@ module.exports = defineConfig({
   workers: 1,
   reporter: 'list',
   use: {
-    viewport: { width: 1280, height: 900 },
+    viewport: { width: 390, height: 844 },
     channel: process.env.PW_BROWSER_CHANNEL,
     serviceWorkers: 'allow',
     trace: 'retain-on-failure'

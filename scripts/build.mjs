@@ -2,20 +2,44 @@ import { readFile, writeFile, mkdir, readdir, access, rm } from 'node:fs/promise
 import { createHash } from 'node:crypto';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import plannerCore from '../assets/planner-core.js';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir, 'dist') } = {}) {
   const canonicalPath = resolve(rootDir, 'japan-2027.html');
   let html = await readFile(canonicalPath, 'utf8');
-  for (const [id, file] of [['places', 'japan-food-places.json'], ['walks', 'japan-daily-walks.json']]) {
+  let schedule;
+  for (const [id, file] of [['places', 'japan-food-places.json'], ['walks', 'japan-daily-walks.json'], ['schedule', 'japan-day-schedule.json']]) {
     const data = JSON.parse(await readFile(resolve(rootDir, 'maps', file), 'utf8'));
+    if (id === 'schedule') {
+      schedule = data;
+      for (const day of data.days) for (const variant of day.variants) plannerCore.summarizeTiming(variant);
+    }
     if (id === 'places' && data.count !== data.places.length) throw new Error('Food map count differs from actual places');
     const expression = new RegExp('(<script id="' + id + '-data" type="application/json">)[\\s\\S]*?(</script>)');
     if (!expression.test(html)) throw new Error('Missing embedded dataset: ' + id);
     const serialized = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
     html = html.replace(expression, (_match, start, end) => start + '\n' + serialized + '\n' + end);
   }
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  html = html.replace(/(<section[^>]*id="route"[^>]*>[\s\S]*?<table[^>]*>)([\s\S]*?)(<\/table>)/, (_match, start, table, end) => {
+    table = table.replace(/<th data-timing-column>[\s\S]*?<\/th>/g, '').replace(/<td data-timing-date="[^"]+">[\s\S]*?<\/td>/g, '');
+    table = table.replace(/(<thead>[\s\S]*?)(<\/tr>)/, '$1<th data-timing-column>Время программы</th>$2');
+    let index = 0;
+    table = table.replace(/(<tbody>)([\s\S]*?)(<\/tbody>)/, (_body, open, rows, close) => open + rows.replace(/<tr\b[^>]*>[\s\S]*?<\/tr>/g, row => {
+      const day = schedule.days[index++];
+      if (!day) throw new Error('Route schedule has fewer days than the canonical plan');
+      const text = day.variants.map(variant => {
+        const total = plannerCore.summarizeTiming(variant);
+        const walking = total.categories.walking;
+        return '<p><strong>' + escape(variant.label) + ': ≈ ' + escape(plannerCore.formatDuration(total.total, true)) + '</strong>' + (walking ? '<br>Внешняя ходьба: ' + escape(plannerCore.formatDuration(walking)) : '') + '<br>' + escape(variant.free_time) + '</p>';
+      }).join('');
+      return row.replace('</tr>', '<td data-timing-date="' + day.date + '">' + text + '</td></tr>');
+    }) + close);
+    if (index !== schedule.days.length) throw new Error('Route schedule day count differs from the canonical plan');
+    return start + table + end;
+  });
   if (html !== await readFile(canonicalPath, 'utf8')) await writeFile(canonicalPath, html);
   const manifest = JSON.parse(await readFile(resolve(rootDir, 'manifest.webmanifest'), 'utf8'));
   for (const icon of manifest.icons || []) {

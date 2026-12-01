@@ -22,5 +22,5 @@
 @media (max-width: 1250px) { .pwa-strip { padding-left: 27px; padding-right: 27px; } }
 @media (max-width: 1050px) { .pwa-install-button span { display: none; } .pwa-install-button { width: 36px; padding: 7px; } .pwa-strip { padding-left: 23px; padding-right: 23px; } }
 @media (max-width: 800px) { .pwa-strip { padding-left: 22px; padding-right: 22px; } .pwa-install-button { width: 44px; min-height: 44px; } }
-@media (max-width: 620px) { .pwa-strip { padding: 10px 17px; gap: 8px 12px; font-size: .875rem; } .pwa-status { flex: 1; min-width: 220px; } .pwa-info { margin-left: 14px; } .pwa-update { margin-left: 14px; } .pwa-dialog { padding: 30px 24px; } .pwa-dialog h2 { font-size: 24px; } }
+@media (max-width: 800px) { .pwa-strip { padding: 8px 12px; gap: 8px 10px; font-size: .875rem; } .pwa-status { flex: 1; min-width: 200px; } .pwa-info { margin-left: auto; } .pwa-update { margin-left: 0; } .pwa-dialog { padding: 28px 16px; } .pwa-dialog h2 { font-size: 24px; } }
 @media print { .pwa-strip, .pwa-install-button, .pwa-dialog { display: none !important; } }
