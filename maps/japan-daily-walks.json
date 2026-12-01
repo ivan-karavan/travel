@@ -1,0 +1,851 @@
+{
+  "status": "route_candidates",
+  "segments": [
+    {
+      "id": "tokyo_10_a",
+      "date": "2027-05-10",
+      "title": "10 мая · Мэйдзи → Харадзюку → обед → Омотэсандо",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Станция Харадзюку",
+          "query": "Harajuku Station Tokyo",
+          "kind": "station",
+          "note": "Начало у станции Харадзюку."
+        },
+        {
+          "name": "Мэйдзи-дзингу, основной храм",
+          "query": "Meiji Jingu Tokyo",
+          "kind": "sight"
+        },
+        {
+          "name": "Такэсита-дори",
+          "query": "Takeshita Street Harajuku Tokyo",
+          "kind": "sight"
+        },
+        {
+          "name": "Sakura Tei · окономияки",
+          "query": "Sakura Tei 3-20-1 Jingumae Shibuya Tokyo Japan",
+          "kind": "food"
+        },
+        {
+          "name": "Омотэсандо",
+          "query": "Omotesando Hills Tokyo",
+          "kind": "sight"
+        }
+      ],
+      "description_ru": "Пешая часть дня после приезда к Harajuku. Обед в Sakura Tei можно заменить на Maisen поблизости; это альтернативы, не два обязательных приёма пищи.",
+      "cautions_ru": "Путь к началу из гостиницы — на метро/поезде, не пешком через весь Токио. Смотровая Shibuya Sky в эту ссылку не включена: нужен отдельный билет и подходящая погода.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CTakeshita+Street+Harajuku+Tokyo%7CSakura+Tei+3-20-1+Jingumae+Shibuya+Tokyo+Japan&dir_action=navigate"
+    },
+    {
+      "id": "tokyo_10_b",
+      "date": "2027-05-10",
+      "title": "10 мая · Омотэсандо → Сибуя",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Омотэсандо",
+          "query": "Omotesando Hills Tokyo",
+          "kind": "sight"
+        },
+        {
+          "name": "Перекрёсток Сибуя",
+          "query": "Shibuya Scramble Crossing Tokyo",
+          "kind": "sight"
+        },
+        {
+          "name": "Хатико",
+          "query": "Hachiko Memorial Statue Shibuya Tokyo",
+          "kind": "sight"
+        }
+      ],
+      "description_ru": "Продолжение прогулки после обеда и магазинов. Дорогой ужин Kaikaya — только отдельная опция из общей карты еды.",
+      "cautions_ru": "Этот короткий пеший отрезок не задаёт время ужина или брони.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Shibuya+Scramble+Crossing+Tokyo&dir_action=navigate"
+    },
+    {
+      "id": "tokyo_11_a",
+      "date": "2027-05-11",
+      "title": "11 мая · Асакуса: завтрак, храм, река и соба",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "THE KANZASHI TOKYO ASAKUSA",
+          "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo Japan",
+          "kind": "hotel"
+        },
+        {
+          "name": "MISOJYU · японский завтрак",
+          "query": "MISOJYU Asakusa 1-7-5 Asakusa Tokyo Japan",
+          "kind": "food"
+        },
+        {
+          "name": "Сэнсо-дзи",
+          "query": "Sensoji Temple Asakusa Tokyo",
+          "kind": "sight"
+        },
+        {
+          "name": "Сумида-парк на стороне Асакусы",
+          "query": "Sumida Park Asakusa Taito Tokyo",
+          "kind": "sight"
+        },
+        {
+          "name": "Namiki Yabusoba · обед",
+          "query": "Namiki Yabusoba 2-11-9 Kaminarimon Tokyo Japan",
+          "kind": "food"
+        }
+      ],
+      "description_ru": "Спокойный пеший день от отеля. Сет MISOJYU подают утром до10:00; обед у Каминаримон после прогулки по храму и набережной.",
+      "cautions_ru": "При большой очереди на завтрак берём простой завтрак рядом. Akimitsu из общей карты еды — альтернатива собе.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=MISOJYU+Asakusa+1-7-5+Asakusa+Tokyo+Japan%7CSensoji+Temple+Asakusa+Tokyo%7CSumida+Park+Asakusa+Taito+Tokyo&dir_action=navigate"
+    },
+    {
+      "id": "tokyo_11_b",
+      "date": "2027-05-11",
+      "title": "11 мая · после обеда в Каппабаси",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Namiki Yabusoba",
+          "query": "Namiki Yabusoba 2-11-9 Kaminarimon Tokyo Japan",
+          "kind": "food"
+        },
+        {
+          "name": "Каппабаси, посуда и кухонные магазины",
+          "query": "Kappabashi Dougu Street Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "THE KANZASHI TOKYO ASAKUSA",
+          "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo Japan",
+          "kind": "hotel"
+        }
+      ],
+      "description_ru": "Необязательное продолжение лёгкого дня. Каппабаси удобнее смотреть днём, когда открыты нужные лавки.",
+      "cautions_ru": "Если хочется отдохнуть, этот отрезок можно пропустить. Никаких обязательных покупок.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&travelmode=walking&waypoints=Kappabashi+Dougu+Street+Tokyo+Japan&dir_action=navigate"
+    },
+    {
+      "id": "tokyo_13",
+      "date": "2027-05-13",
+      "title": "13 мая · Синдзюку-гёэн → цукэмэн → панорама",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Синдзюку-гёэн, вход Shinjuku Gate",
+          "query": "Shinjuku Gyoen Shinjuku Gate Tokyo",
+          "kind": "sight"
+        },
+        {
+          "name": "Fuunji Shinjuku · цукэмэн",
+          "query": "Fuunji Shinjuku 2-14-3 Yoyogi Tokyo Japan",
+          "kind": "food"
+        },
+        {
+          "name": "Бесплатная смотровая мэрии",
+          "query": "Tokyo Metropolitan Government Building South Observatory Tokyo",
+          "kind": "sight"
+        }
+      ],
+      "description_ru": "Восстановительный день после Disney: сначала парк, потом еда. Панорама — опциональное окончание, если есть силы и она открыта.",
+      "cautions_ru": "В парк нужен билет. Ссылка начинает и заканчивает посещение у Shinjuku Gate, а не задаёт прогулку по всем дорожкам сада. У Fuunji бывает очередь; замена Tsunahachi в Takashimaya требует отдельного перехода к зданию и подъёма на13F. Дневная смена Fuunji заканчивается в15:00, а бульон может закончиться раньше.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Gyoen+Shinjuku+Gate+Tokyo&destination=Tokyo+Metropolitan+Government+Building+South+Observatory+Tokyo&travelmode=walking&waypoints=Fuunji+Shinjuku+2-14-3+Yoyogi+Tokyo+Japan&dir_action=navigate"
+    },
+    {
+      "id": "tokyo_14_a",
+      "date": "2027-05-14",
+      "title": "14 мая · Янака → старый квартал → Уэно",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Янака-гиндза",
+          "query": "Yanaka Ginza Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "Янака, кладбище и тихие улицы",
+          "query": "Yanaka Cemetery Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "Уэно-парк",
+          "query": "Ueno Park Tokyo Japan",
+          "kind": "sight"
+        }
+      ],
+      "description_ru": "Токийская замена поездке в Никко. Прогулка по старому кварталу без обязательного музея.",
+      "cautions_ru": "Если выбрали Никко по цветению, обе прогулки14мая в Токио пропускаются. Tokyo National Museum — отдельная опция у парка, не ещё одна обязательная остановка.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Yanaka+Ginza+Tokyo+Japan&destination=Ueno+Park+Tokyo+Japan&travelmode=walking&waypoints=Yanaka+Cemetery+Tokyo+Japan&dir_action=navigate"
+    },
+    {
+      "id": "tokyo_14_b",
+      "date": "2027-05-14",
+      "title": "14 мая · Уэно → тонкацу → Акихабара",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Уэно-парк",
+          "query": "Ueno Park Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "Yamabe Okachimachi · обед",
+          "query": "Tonkatsu Yamabe Okachimachi 6-2-6 Ueno Tokyo Japan",
+          "kind": "food"
+        },
+        {
+          "name": "Амэёко",
+          "query": "Ameyoko Shopping Street Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "Акихабара",
+          "query": "Akihabara Electric Town Tokyo Japan",
+          "kind": "sight"
+        }
+      ],
+      "description_ru": "Один основной обед в Yamabe; затем магазины по интересам. Uokusa на Амэёко — отдельная короткая остановка ради рыбы/саке, если захочется.",
+      "cautions_ru": "При усталости закончить у Okachimachi. Акихабара не обязательна, если игры/аниме/электроника не интересуют. Обеденная смена Yamabe по карточке заканчивается в14:45.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Ueno+Park+Tokyo+Japan&destination=Akihabara+Electric+Town+Tokyo+Japan&travelmode=walking&waypoints=Tonkatsu+Yamabe+Okachimachi+6-2-6+Ueno+Tokyo+Japan%7CAmeyoko+Shopping+Street+Tokyo+Japan&dir_action=navigate"
+    },
+    {
+      "id": "tokyo_15",
+      "date": "2027-05-15",
+      "title": "15 мая · Цукидзи → Гиндза → Маруноути и еда в KITTE",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Toritoh Bunten · ранний обед",
+          "query": "Toritoh Bunten 4-8-6 Tsukiji Chuo Tokyo Japan",
+          "kind": "food"
+        },
+        {
+          "name": "Перекрёсток Гиндза4-тёмэ",
+          "query": "Ginza 4 Chome Crossing Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "MUJI Ginza",
+          "query": "無印良品 銀座, 3-3-5 Ginza Chuo Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "Площадь у фасада Tokyo Station",
+          "query": "Tokyo Station Marunouchi Square Tokyo Japan",
+          "kind": "sight"
+        },
+        {
+          "name": "Dekitateya KITTE · рыбный сет",
+          "query": "Dekitateya KITTE Marunouchi 2-7-2 Marunouchi Tokyo Japan",
+          "kind": "food"
+        }
+      ],
+      "description_ru": "Свободный день покупок. Toritoh удобен в первой части дня, затем гуляем по Гиндзе и Маруноути; в KITTE выбираем рыбный сет.",
+      "cautions_ru": "Toritoh работает по короткому утреннему графику и закрывается в дни закрытия рынка; если ресторан закрыт, начните в Гиндзе. Hanamaru5F — необязательная более дорогая замена DekitateyaB1; эти два ужина не суммируем. Время на магазины/очереди не входит в оценку Google. У Toritoh обычное закрытие в13:30; прийти заранее.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Toritoh+Bunten+4-8-6+Tsukiji+Chuo+Tokyo+Japan&destination=Dekitateya+KITTE+Marunouchi+2-7-2+Marunouchi+Tokyo+Japan&travelmode=walking&waypoints=Ginza+4+Chome+Crossing+Tokyo+Japan%7C%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81+%E9%8A%80%E5%BA%A7%2C+3-3-5+Ginza+Chuo+Tokyo+Japan%7CTokyo+Station+Marunouchi+Square+Tokyo+Japan&dir_action=navigate"
+    },
+    {
+      "id": "kyoto-inari-walk",
+      "date": "2027-05-19",
+      "title": "Фусими-Инари утром",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "JR Inari",
+          "query": "JR Inari Station, Kyoto",
+          "kind": "station",
+          "note": "Старт около 07:00. Вход в святилище напротив станции JR."
+        },
+        {
+          "name": "Ворота Ромон",
+          "query": "Fushimi Inari Taisha Romon Gate, Kyoto",
+          "kind": "sight",
+          "note": "Пройдите через ворота к основным зданиям святилища."
+        },
+        {
+          "name": "Сэнбон-тории",
+          "query": "Senbon Torii, Fushimi Inari Taisha, Kyoto",
+          "kind": "sight",
+          "note": "Коридоры красных торий на склоне."
+        },
+        {
+          "name": "Окуся-хохайсё",
+          "query": "Okusha Hohaisho, Fushimi Inari Taisha, Kyoto",
+          "kind": "sight",
+          "note": "Точка разворота сразу после Сэнбон-тории."
+        },
+        {
+          "name": "Keihan Fushimi-inari",
+          "query": "Keihan Fushimi-inari Station, Kyoto",
+          "kind": "station",
+          "note": "Вернитесь через нижнюю часть святилища и идите к станции Keihan."
+        }
+      ],
+      "description_ru": "Короткая утренняя прогулка от станции JR через тории. От Окуся спуститесь к нижним воротам и перейдите на линию Keihan.",
+      "cautions_ru": "На тропе есть уклон и ступени. Внутри святилища ориентируйтесь по указателям и открытым проходам. Подъём к вершине в этот день не заложен. Станции JR Inari и Keihan Fushimi-inari находятся в разных местах.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=JR+Inari+Station%2C+Kyoto&destination=Keihan+Fushimi-inari+Station%2C+Kyoto&travelmode=walking&waypoints=Fushimi+Inari+Taisha+Romon+Gate%2C+Kyoto%7CSenbon+Torii%2C+Fushimi+Inari+Taisha%2C+Kyoto%7COkusha+Hohaisho%2C+Fushimi+Inari+Taisha%2C+Kyoto&dir_action=navigate"
+    },
+    {
+      "id": "kyoto-inari-kiyomizu-keihan",
+      "date": "2027-05-19",
+      "title": "Keihan от Фусими-Инари до Киёмидзу-Годзё",
+      "mode": "transit",
+      "points": [
+        {
+          "name": "Keihan Fushimi-inari",
+          "query": "Keihan Fushimi-inari Station, Kyoto",
+          "kind": "station",
+          "note": "Станция после прогулки по святилищу. Поезд в сторону Сандзё и Дэмати-Янаги."
+        },
+        {
+          "name": "Keihan Kiyomizu-gojo",
+          "query": "Keihan Kiyomizu-gojo Station, Kyoto",
+          "kind": "station",
+          "note": "От станции идите на восток, вверх по склону к Киёмидзу-дэра."
+        }
+      ],
+      "description_ru": "Отдельный переезд на поезде Keihan. Садитесь на рейс с остановкой в Киёмидзу-Годзё.",
+      "cautions_ru": "На отдельных скорых рейсах нужные станции пропускаются; ориентируйтесь на указанные остановки рейса. На отдельных скорых рейсах нужные станции пропускаются.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Keihan+Fushimi-inari+Station%2C+Kyoto&destination=Keihan+Kiyomizu-gojo+Station%2C+Kyoto&travelmode=transit"
+    },
+    {
+      "id": "kyoto-kiyomizu-higashiyama-lunch",
+      "date": "2027-05-19",
+      "title": "Киёмидзу, улицы Хигасиямы и обед в Gonbe",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Keihan Kiyomizu-gojo",
+          "query": "Keihan Kiyomizu-gojo Station, Kyoto",
+          "kind": "station",
+          "note": "Начало подъёма со стороны Годзё-дори и Годзё-дзака."
+        },
+        {
+          "name": "Киёмидзу-дэра",
+          "query": "Kiyomizu-dera Nio-mon Gate, Kyoto",
+          "kind": "sight",
+          "note": "Ворота Ниомон — подход к храму. К главному залу и знаменитой террасе нужен билет."
+        },
+        {
+          "name": "Саннэн-дзака",
+          "query": "Sannenzaka, Kyoto",
+          "kind": "sight",
+          "note": "Спуск по исторической улице с каменными ступенями."
+        },
+        {
+          "name": "Нинэн-дзака",
+          "query": "Ninenzaka, Kyoto",
+          "kind": "sight",
+          "note": "Продолжайте спуск в сторону Гиона."
+        },
+        {
+          "name": "Gion Gonbe",
+          "query": "Gion Gonbe 祇園 権兵衛, Kyoto",
+          "kind": "food",
+          "note": "Обед с удоном. Лучше прийти до 14:00, опубликованный последний заказ в 14:40. Нужны наличные."
+        }
+      ],
+      "description_ru": "От реки один подъём к Киёмидзу-дэра, затем спуск по Саннэн-дзака и Нинэн-дзака к обеду в Гионе. Прогулку по Гиону можно продолжить после обеда.",
+      "cautions_ru": "На подъёме и спуске есть крутые участки и лестницы. Маршрут ведёт к воротам храма, а путь до террасы проходит по платной территории по указателям на месте. Если задержались в храме, оставьте Гион на послеобеденный отрезок.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Keihan+Kiyomizu-gojo+Station%2C+Kyoto&destination=Gion+Gonbe+%E7%A5%87%E5%9C%92+%E6%A8%A9%E5%85%B5%E8%A1%9B%2C+Kyoto&travelmode=walking&waypoints=Kiyomizu-dera+Nio-mon+Gate%2C+Kyoto%7CSannenzaka%2C+Kyoto%7CNinenzaka%2C+Kyoto&dir_action=navigate"
+    },
+    {
+      "id": "kyoto-gion-after-lunch",
+      "date": "2027-05-19",
+      "title": "Гион после обеда и выход к Камо",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Gion Gonbe",
+          "query": "Gion Gonbe 祇園 権兵衛, Kyoto",
+          "kind": "food",
+          "note": "Старт от места обеда."
+        },
+        {
+          "name": "Ясака-дзиндзя",
+          "query": "Yasaka Shrine, Kyoto",
+          "kind": "sight",
+          "note": "Святилище в восточном конце Сидзё-дори."
+        },
+        {
+          "name": "Ханамикодзи",
+          "query": "Hanamikoji Street, Gion, Kyoto",
+          "kind": "sight",
+          "note": "Идите по открытой главной улице."
+        },
+        {
+          "name": "Мост Тацуми",
+          "query": "Gion Tatsumi Bridge, Kyoto",
+          "kind": "sight",
+          "note": "Короткая остановка у канала Сиракава."
+        },
+        {
+          "name": "Gion-shijo",
+          "query": "Keihan Gion-shijo Station, Kyoto",
+          "kind": "station",
+          "note": "Финиш у моста Сидзё через Камо. Отсюда можно вернуться к отелю."
+        }
+      ],
+      "description_ru": "От обеда до Ясака-дзиндзя и обратно к реке через открытые улицы Гиона. После насыщенного утра можно свернуть к Камо раньше.",
+      "cautions_ru": "Если карта предложит срезать через частные переулки Гиона, оставайтесь на публичных улицах. Соблюдайте знаки о проходе и съёмке, не преграждайте дорогу местным жителям.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Gion+Gonbe+%E7%A5%87%E5%9C%92+%E6%A8%A9%E5%85%B5%E8%A1%9B%2C+Kyoto&destination=Keihan+Gion-shijo+Station%2C+Kyoto&travelmode=walking&waypoints=Yasaka+Shrine%2C+Kyoto%7CHanamikoji+Street%2C+Gion%2C+Kyoto%7CGion+Tatsumi+Bridge%2C+Kyoto&dir_action=navigate"
+    },
+    {
+      "id": "arashiyama-bridge-bamboo",
+      "date": "2027-05-20",
+      "title": "Арасияма от реки до бамбуковой рощи",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Hankyu Arashiyama",
+          "query": "Hankyu Arashiyama Station, Kyoto",
+          "kind": "station",
+          "note": "Старт после поезда Hankyu через Кацура."
+        },
+        {
+          "name": "Мост Тогэцу-кё",
+          "query": "Togetsukyo Bridge, Kyoto",
+          "kind": "sight",
+          "note": "Перейдите реку Кацура с южного берега на северный."
+        },
+        {
+          "name": "Святилище Нономия",
+          "query": "Nonomiya Shrine, Kyoto",
+          "kind": "sight",
+          "note": "Ориентир на публичной тропе. Остановка у святилища по желанию."
+        },
+        {
+          "name": "Бамбуковая роща",
+          "query": "Arashiyama Bamboo Grove, Kyoto",
+          "kind": "sight",
+          "note": "Пройдите по открытой дорожке через рощу."
+        },
+        {
+          "name": "Северные ворота Тэнрю-дзи",
+          "query": "Tenryu-ji North Gate, Kyoto",
+          "kind": "sight",
+          "note": "Здесь удобно решить, заходить ли в сад перед обедом."
+        }
+      ],
+      "description_ru": "Лёгкая прогулка от станции Hankyu через реку и рощу. Северные ворота Тэнрю-дзи служат ориентиром для следующего отрезка.",
+      "cautions_ru": "Бамбуковая дорожка открыта для прогулки. Для этого отрезка входить на платную территорию Тэнрю-дзи не нужно. Если карта предлагает путь через сад, обходите его по улице через Нономию.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Hankyu+Arashiyama+Station%2C+Kyoto&destination=Tenryu-ji+North+Gate%2C+Kyoto&travelmode=walking&waypoints=Togetsukyo+Bridge%2C+Kyoto%7CNonomiya+Shrine%2C+Kyoto%7CArashiyama+Bamboo+Grove%2C+Kyoto&dir_action=navigate"
+    },
+    {
+      "id": "arashiyama-tenryuji-ine",
+      "date": "2027-05-20",
+      "title": "Обед у рощи и возвращение к Hankyu",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Северные ворота Тэнрю-дзи",
+          "query": "Tenryu-ji North Gate, Kyoto",
+          "kind": "sight",
+          "note": "По желанию купите билет в сад и погуляйте внутри по указателям. Если выходите через северные ворота, начните отсюда следующий короткий переход."
+        },
+        {
+          "name": "Saga Tofu Ine Kita-ten",
+          "query": "嵯峨とうふ稲 北店, Kyoto",
+          "kind": "food",
+          "note": "Северный филиал у входа в рощу, дом 46-2. С 11:00, без брони, наличные."
+        },
+        {
+          "name": "Мост Тогэцу-кё",
+          "query": "Togetsukyo Bridge, Kyoto",
+          "kind": "sight",
+          "note": "Возвращение к южному берегу после обеда."
+        },
+        {
+          "name": "Hankyu Arashiyama",
+          "query": "Hankyu Arashiyama Station, Kyoto",
+          "kind": "station",
+          "note": "Обратно к Karasuma через Katsura."
+        }
+      ],
+      "description_ru": "Если хочется посмотреть сад, зайдите через северные ворота и оставьте время на прогулку внутри. Затем обед с тофу и юбой у входа в рощу. После обеда день свободный.",
+      "cautions_ru": "Сад платный. По обычному графику он открыт с 08:30, касса северных ворот работает до 16:50. Внутренние дорожки и выбор выхода смотрите на месте. У ресторана обычно свободнее раньше, чем после 13:00.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Tenryu-ji+North+Gate%2C+Kyoto&destination=Hankyu+Arashiyama+Station%2C+Kyoto&travelmode=walking&waypoints=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%E7%A8%B2+%E5%8C%97%E5%BA%97%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto&dir_action=navigate"
+    },
+    {
+      "id": "nara-todaiji-nigatsudo-izasa",
+      "date": "2027-05-21",
+      "title": "Парк Нары, Тодай-дзи, Нигацудо и обед в Izasa",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Kintetsu-Nara",
+          "query": "Kintetsu-Nara Station, Nara",
+          "kind": "station",
+          "note": "Старт у станции Kintetsu, ближе к парку, чем JR Nara."
+        },
+        {
+          "name": "Ворота Нандаймон",
+          "query": "Todai-ji Nandaimon Gate, Nara",
+          "kind": "sight",
+          "note": "Вход на основную аллею Тодай-дзи через парк."
+        },
+        {
+          "name": "Зал Большого Будды",
+          "query": "Todai-ji Daibutsuden Great Buddha Hall, Nara",
+          "kind": "sight",
+          "note": "Для входа в зал и его ограду нужен билет. После осмотра возвращайтесь к выходу и следуйте указателям на Нигацудо."
+        },
+        {
+          "name": "Нигацудо",
+          "query": "Todai-ji Nigatsudo Hall, Nara",
+          "kind": "sight",
+          "note": "Терраса над храмовым комплексом. На подходе есть лестницы."
+        },
+        {
+          "name": "Izasa Chaya",
+          "query": "Izasa Chaya Yumekaze Hiroba, Nara",
+          "kind": "food",
+          "note": "Вернитесь к Нандаймон. Ресторан с тёплыми суши находится на втором этаже, заказы до 16:00 по обычному графику."
+        }
+      ],
+      "description_ru": "От станции через парк к Большому Будде, затем подъём на террасу Нигацудо. Обед у Тодай-дзи перед Касуга-тайся.",
+      "cautions_ru": "Карта может провести к стене платного двора или к лестнице. Пользуйтесь официальными входами и указателями Тодай-дзи. В парке держите еду в сумке рядом с оленями.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Kintetsu-Nara+Station%2C+Nara&destination=Izasa+Chaya+Yumekaze+Hiroba%2C+Nara&travelmode=walking&waypoints=Todai-ji+Nandaimon+Gate%2C+Nara%7CTodai-ji+Daibutsuden+Great+Buddha+Hall%2C+Nara%7CTodai-ji+Nigatsudo+Hall%2C+Nara&dir_action=navigate"
+    },
+    {
+      "id": "nara-kasuga-naramachi",
+      "date": "2027-05-21",
+      "title": "Касуга-тайся и переход в Нарамати",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Izasa Chaya",
+          "query": "Izasa Chaya Yumekaze Hiroba, Nara",
+          "kind": "food",
+          "note": "Старт после обеда у Тодай-дзи."
+        },
+        {
+          "name": "Вторые ворота Касуга",
+          "query": "Kasuga Taisha Second Torii Gate, Nara",
+          "kind": "sight",
+          "note": "Ориентир на подходе к святилищу. Продолжайте по аллее с каменными фонарями."
+        },
+        {
+          "name": "Касуга-тайся",
+          "query": "Kasuga Taisha, Nara",
+          "kind": "sight",
+          "note": "Открытые подходы и фонари. Для внутренних галерей действуют отдельный вход и часы."
+        },
+        {
+          "name": "Нарамати Косино-иэ",
+          "query": "Naramachi Koshi-no-Ie, Nara",
+          "kind": "sight",
+          "note": "Дом с деревянными решётками на фасаде. Для посещения внутри приходите до 17:00."
+        }
+      ],
+      "description_ru": "После обеда идите к Касуга-тайся через парк. Затем спуститесь к старому кварталу Нарамати, где можно заглянуть в традиционный дом.",
+      "cautions_ru": "Держитесь открытых дорожек парка. Внутренние галереи Касуга имеют отдельные часы и платный вход. Если в Нарамати окажетесь после 17:00, оставьте прогулку по улицам и сверяйте часы отдельных лавок.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Izasa+Chaya+Yumekaze+Hiroba%2C+Nara&destination=Naramachi+Koshi-no-Ie%2C+Nara&travelmode=walking&waypoints=Kasuga+Taisha+Second+Torii+Gate%2C+Nara%7CKasuga+Taisha%2C+Nara&dir_action=navigate"
+    },
+    {
+      "id": "nara-naramachi-mochi-station",
+      "date": "2027-05-21",
+      "title": "Улицы Нарамати, моти и станция",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Нарамати Косино-иэ",
+          "query": "Naramachi Koshi-no-Ie, Nara",
+          "kind": "sight",
+          "note": "Начало короткой прогулки по кварталу. После закрытия можно осмотреть фасад с улицы."
+        },
+        {
+          "name": "Ганго-дзи",
+          "query": "Gango-ji Temple 元興寺, 11 Chuincho, Nara",
+          "kind": "sight",
+          "note": "Основной храм по адресу11Chuincho, не одноимённые руины пагоды. Последний вход16:30; после закрытия это внешний ориентир по дороге, а не посещение."
+        },
+        {
+          "name": "Nakatanidou",
+          "query": "Nakatanidou 中谷堂, Nara",
+          "kind": "food",
+          "note": "Моти на вынос, наличные. Покупка по желанию и при короткой очереди."
+        },
+        {
+          "name": "Kintetsu-Nara",
+          "query": "Kintetsu-Nara Station, Nara",
+          "kind": "station",
+          "note": "Финиш у станции, откуда возвращаетесь в Киото."
+        }
+      ],
+      "description_ru": "От традиционного дома через улицы Нарамати к станции. По пути можно взять моти на Сандзё-дори.",
+      "cautions_ru": "После 17:00 часть заведений квартала уже закрыта. Nakatanidou работает до распродажи и может закрыться раньше обычного. Если моти закончились, идите сразу к станции.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Naramachi+Koshi-no-Ie%2C+Nara&destination=Kintetsu-Nara+Station%2C+Nara&travelmode=walking&waypoints=Gango-ji+Temple+%E5%85%83%E8%88%88%E5%AF%BA%2C+11+Chuincho%2C+Nara%7CNakatanidou+%E4%B8%AD%E8%B0%B7%E5%A0%82%2C+Nara&dir_action=navigate"
+    },
+    {
+      "id": "osaka-namba-yasaka-shinsaibashi",
+      "date": "2027-05-22",
+      "title": "Осака 1 · Намба, храм и Синсайбаси",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "GRIDS Premium Hotel Osaka Namba",
+          "query": "GRIDS PREMIUM HOTEL OSAKA NAMBA グリッズプレミアムホテル大阪なんば, 1-7-7 Nambanaka, Osaka",
+          "kind": "hotel",
+          "note": "Оставить вещи и выйти на прогулку."
+        },
+        {
+          "name": "Храм Намба Ясака",
+          "query": "Namba Yasaka Shrine 難波八阪神社, 2-9-19 Motomachi, Naniwa-ku, Osaka",
+          "kind": "sight",
+          "note": "Зайти первым после отеля. Ворота закрываются в 17:00."
+        },
+        {
+          "name": "Dotonbori Imai Honten",
+          "query": "Dotonbori Imai Honten 道頓堀 今井 本店, 1-7-22 Dotonbori, Chuo-ku, Osaka",
+          "kind": "food",
+          "note": "Кицунэ-удон ¥930. Остановиться на обед, только если ещё не ели."
+        },
+        {
+          "name": "Торговая улица Синсайбаси",
+          "query": "Shinsaibashi-suji Shopping Street 心斎橋筋商店街, Shinsaibashisuji 1-chome, Chuo-ku, Osaka",
+          "kind": "sight",
+          "note": "Крытая торговая улица. Для второго отрезка идти по ней на юг к каналу Дотонбори."
+        }
+      ],
+      "description_ru": "После приезда сначала зайдите к львиной сцене Намба Ясака. Дальше можно пообедать удоном у канала и подняться к Синсайбаси за покупками перед прогулкой к ужину.",
+      "cautions_ru": "Ворота Намба Ясака закрываются в 17:00. Если уже пообедали, пройдите точку Imai без остановки. При позднем приезде выберите короткий вариант.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=Shinsaibashi-suji+Shopping+Street+%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%2C+Shinsaibashisuji+1-chome%2C+Chuo-ku%2C+Osaka&travelmode=walking&waypoints=Namba+Yasaka+Shrine+%E9%9B%A3%E6%B3%A2%E5%85%AB%E9%98%AA%E7%A5%9E%E7%A4%BE%2C+2-9-19+Motomachi%2C+Naniwa-ku%2C+Osaka%7CDotonbori+Imai+Honten+%E9%81%93%E9%A0%93%E5%A0%80+%E4%BB%8A%E4%BA%95+%E6%9C%AC%E5%BA%97%2C+1-7-22+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate"
+    },
+    {
+      "id": "osaka-shinsaibashi-dotonbori-dinner",
+      "date": "2027-05-22",
+      "title": "Осака 2 · Дотонбори, Ходзэндзи и ужин",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Торговая улица Синсайбаси",
+          "query": "Shinsaibashi-suji Shopping Street 心斎橋筋商店街, Shinsaibashisuji 1-chome, Chuo-ku, Osaka",
+          "kind": "sight",
+          "note": "Крытая торговая улица. Для второго отрезка идти по ней на юг к каналу Дотонбори."
+        },
+        {
+          "name": "Мост Эбису и канал Дотонбори",
+          "query": "Ebisu Bridge 戎橋, Dotonbori, Chuo-ku, Osaka",
+          "kind": "sight",
+          "note": "Вид на канал и вывески. С моста можно спуститься к набережной."
+        },
+        {
+          "name": "Храм Ходзэндзи и переулок Ходзэндзи-ёкотё",
+          "query": "Hozenji Temple 法善寺, 1-2-16 Namba, Chuo-ku, Osaka",
+          "kind": "sight",
+          "note": "Каменный переулок и покрытая мхом статуя Мидзукакэ Фудо."
+        },
+        {
+          "name": "Такояки Wanaka Sennichimae Honten",
+          "query": "Takoyaki Doraku Wanaka Sennichimae Honten たこ焼道楽 わなか 千日前 本店, 11-19 Namba Sennichimae, Chuo-ku, Osaka",
+          "kind": "food",
+          "note": "По желанию одна коробка на двоих, около ¥700 за 8 штук по отзыву 2026 года. Взять наличные."
+        },
+        {
+          "name": "Ранний ужин в Fukutaro Honten",
+          "query": "Fukutaro Honten 福太郎 本店, 2-3-17 Sennichimae, Chuo-ku, Osaka",
+          "kind": "food",
+          "note": "Один основной ужин. Нэгияки с говяжьим сухожилием ¥1 580 или окономияки со свининой ¥1 080. Посадка в порядке очереди."
+        }
+      ],
+      "description_ru": "Спуститесь по Синсайбаси к Дотонбори и пройдите через Ходзэндзи. При желании разделите порцию такояки и идите на ужин в Fukutaro около 16:30–17:30.",
+      "cautions_ru": "В субботу у Fukutaro возможна очередь. Если время поджимает, пропустите Wanaka. На 23 мая запланирован ранний выезд.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Shinsaibashi-suji+Shopping+Street+%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%2C+Shinsaibashisuji+1-chome%2C+Chuo-ku%2C+Osaka&destination=Fukutaro+Honten+%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka&travelmode=walking&waypoints=Ebisu+Bridge+%E6%88%8E%E6%A9%8B%2C+Dotonbori%2C+Chuo-ku%2C+Osaka%7CHozenji+Temple+%E6%B3%95%E5%96%84%E5%AF%BA%2C+1-2-16+Namba%2C+Chuo-ku%2C+Osaka%7CTakoyaki+Doraku+Wanaka+Sennichimae+Honten+%E3%81%9F%E3%81%93%E7%84%BC%E9%81%93%E6%A5%BD+%E3%82%8F%E3%81%AA%E3%81%8B+%E5%8D%83%E6%97%A5%E5%89%8D+%E6%9C%AC%E5%BA%97%2C+11-19+Namba+Sennichimae%2C+Chuo-ku%2C+Osaka&dir_action=navigate"
+    },
+    {
+      "id": "osaka-late-arrival",
+      "date": "2027-05-22",
+      "title": "Осака · короткий вариант при позднем приезде",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "GRIDS Premium Hotel Osaka Namba",
+          "query": "GRIDS PREMIUM HOTEL OSAKA NAMBA グリッズプレミアムホテル大阪なんば, 1-7-7 Nambanaka, Osaka",
+          "kind": "hotel",
+          "note": "Оставить вещи и выйти на прогулку."
+        },
+        {
+          "name": "Ужин в Fukutaro Honten",
+          "query": "Fukutaro Honten 福太郎 本店, 2-3-17 Sennichimae, Chuo-ku, Osaka",
+          "kind": "food",
+          "note": "Один основной ужин. Нэгияки с говяжьим сухожилием ¥1 580 или окономияки со свининой ¥1 080. Посадка в порядке очереди."
+        },
+        {
+          "name": "Храм Ходзэндзи и переулок Ходзэндзи-ёкотё",
+          "query": "Hozenji Temple 法善寺, 1-2-16 Namba, Chuo-ku, Osaka",
+          "kind": "sight",
+          "note": "Каменный переулок и покрытая мхом статуя Мидзукакэ Фудо."
+        },
+        {
+          "name": "Мост Эбису и канал Дотонбори",
+          "query": "Ebisu Bridge 戎橋, Dotonbori, Chuo-ku, Osaka",
+          "kind": "sight",
+          "note": "Вид на канал и вывески. С моста можно спуститься к набережной."
+        },
+        {
+          "name": "GRIDS Premium Hotel Osaka Namba",
+          "query": "GRIDS PREMIUM HOTEL OSAKA NAMBA 1-7-7 Nambanaka Osaka Japan",
+          "kind": "hotel",
+          "note": "Возврат к отелю; завтрак на ранний выезд купить до сна."
+        }
+      ],
+      "description_ru": "От отеля сразу на ужин в Fukutaro. После ужина пройдите через Ходзэндзи к мосту Эбису и вернитесь в отель. Если устали после дороги, от Ходзэндзи можно идти прямо в отель.",
+      "cautions_ru": "Короткий вариант нужен, когда до закрытия ворот Намба Ясака в 17:00 уже не успеваете или хотите рано закончить вечер. Посадка в Fukutaro в порядке очереди.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=Fukutaro+Honten+%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka%7CHozenji+Temple+%E6%B3%95%E5%96%84%E5%AF%BA%2C+1-2-16+Namba%2C+Chuo-ku%2C+Osaka%7CEbisu+Bridge+%E6%88%8E%E6%A9%8B%2C+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate"
+    },
+    {
+      "id": "nikko-bus-yumoto",
+      "date": "2027-05-14",
+      "title": "Никко · автобус до Юмото-онсэн",
+      "mode": "transit",
+      "points": [
+        {
+          "name": "Станция Тобу-Никко",
+          "query": "Tobu-Nikko Station 東武日光駅, Matsubaramachi, Nikko",
+          "kind": "station",
+          "note": "После поезда перейти на автобусную площадку. Воду и обед взять заранее в Токио или в FamilyMart Nikko Matsubara у станции, если позволяет пересадка."
+        },
+        {
+          "name": "Автобусная остановка Юмото-онсэн",
+          "query": "Yumoto Onsen Bus Stop 湯元温泉 バス停, Yumoto, Nikko",
+          "kind": "station",
+          "note": "Конечная остановка горного автобуса и старт прогулки у Юноко."
+        }
+      ],
+      "description_ru": "От Тобу-Никко сядьте на автобус Tobu Bus до Юмото-онсэн. После прогулки садитесь обратно на Тобу-Никко с Юмото-онсэн или Юдаки-иригути, в зависимости от того, где закончите.",
+      "cautions_ru": "Автобусы и остановки — по официальному Tobu. Учтите пересадку в Тобу-Никко и обратный рейс от Юмото-онсэн или Юдаки-иригути. Покупки у станции планируйте с учётом пересадки.",
+      "official_transport_url": "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html/",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Tobu-Nikko+Station+%E6%9D%B1%E6%AD%A6%E6%97%A5%E5%85%89%E9%A7%85%2C+Matsubaramachi%2C+Nikko&destination=Yumoto+Onsen+Bus+Stop+%E6%B9%AF%E5%85%83%E6%B8%A9%E6%B3%89+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&travelmode=transit"
+    },
+    {
+      "id": "nikko-yumoto-yunoko-yudaki",
+      "date": "2027-05-14",
+      "title": "Никко · вариант Юмото, Юноко и Юдаки",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Автобусная остановка Юмото-онсэн",
+          "query": "Yumoto Onsen Bus Stop 湯元温泉 バス停, Yumoto, Nikko",
+          "kind": "station",
+          "note": "Конечная остановка горного автобуса и старт прогулки у Юноко."
+        },
+        {
+          "name": "Озеро Юноко, площадь у берега",
+          "query": "湯ノ湖 湖畔広場, Yumoto, Nikko, Tochigi",
+          "kind": "sight",
+          "note": "Прогулка по северному берегу и поиск цветущих деревьев."
+        },
+        {
+          "name": "Nikko Yumoto Rest House",
+          "query": "Nikko Yumoto Rest House 日光湯元レストハウス, Yumoto, Nikko",
+          "kind": "food",
+          "note": "Тёплый обед по желанию, если кафе открыто. Запас еды уже с собой."
+        },
+        {
+          "name": "Водопад Юдаки, нижняя смотровая",
+          "query": "Yudaki Falls Observation Deck 湯滝 観瀑台, Yumoto, Nikko",
+          "kind": "sight",
+          "note": "Продолжить от южного края озера и спуститься к нижней площадке по лестнице, если участок открыт и сухой."
+        },
+        {
+          "name": "Автобусная остановка Юдаки-иригути",
+          "query": "Yudaki Iriguchi Bus Stop 湯滝入口 バス停, Yumoto, Nikko",
+          "kind": "station",
+          "note": "Вариант обратной посадки после посещения нижней смотровой."
+        }
+      ],
+      "description_ru": "Первый вариант, если цветение в Юмото. Пройдите вдоль северного берега Юноко. До водопада и остановки Юдаки-иригути продолжайте по обозначенной тропе только при подходящих условиях.",
+      "cautions_ru": "Перед выходом к озеру учитывайте состояние тропы и лестницы по данным Nikko Yumoto Visitor Center. При закрытии или скользком спуске развернитесь на северном берегу и вернитесь к Юмото-онсэн. Сезонное кафе Rest House; график на май 2027 неизвестен. Для обратного автобуса выберите сторону дороги в направлении Tobu-Nikko, не дальше в Юмото.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Yumoto+Onsen+Bus+Stop+%E6%B9%AF%E5%85%83%E6%B8%A9%E6%B3%89+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&destination=Yudaki+Iriguchi+Bus+Stop+%E6%B9%AF%E6%BB%9D%E5%85%A5%E5%8F%A3+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&travelmode=walking&waypoints=%E6%B9%AF%E3%83%8E%E6%B9%96+%E6%B9%96%E7%95%94%E5%BA%83%E5%A0%B4%2C+Yumoto%2C+Nikko%2C+Tochigi%7CNikko+Yumoto+Rest+House+%E6%97%A5%E5%85%89%E6%B9%AF%E5%85%83%E3%83%AC%E3%82%B9%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%2C+Yumoto%2C+Nikko%7CYudaki+Falls+Observation+Deck+%E6%B9%AF%E6%BB%9D+%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Yumoto%2C+Nikko&dir_action=navigate"
+    },
+    {
+      "id": "nikko-bus-chuzenji",
+      "date": "2027-05-14",
+      "title": "Никко · автобус до Тюдзэндзи-онсэн",
+      "mode": "transit",
+      "points": [
+        {
+          "name": "Станция Тобу-Никко",
+          "query": "Tobu-Nikko Station 東武日光駅, Matsubaramachi, Nikko",
+          "kind": "station",
+          "note": "После поезда перейти на автобусную площадку. Воду и обед взять заранее в Токио или в FamilyMart Nikko Matsubara у станции, если позволяет пересадка."
+        },
+        {
+          "name": "Автостанция Тюдзэндзи-онсэн",
+          "query": "Chuzenji Onsen Bus Terminal 中禅寺温泉バスターミナル, Chugushi, Nikko",
+          "kind": "station",
+          "note": "Здесь выйти из горного автобуса и вернуться сюда для поездки на Тобу-Никко."
+        }
+      ],
+      "description_ru": "От Тобу-Никко подойдёт автобус до Тюдзэндзи-онсэн или до Юмото-онсэн с остановкой на автостанции Тюдзэндзи-онсэн. Обратный автобус берите с той же автостанции.",
+      "cautions_ru": "Автобусы и остановки — по официальному Tobu. Это переезд для отдельного варианта Тюдзэндзи и Кэгон; обратный автобус берите с автостанции Тюдзэндзи-онсэн.",
+      "official_transport_url": "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html/",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Tobu-Nikko+Station+%E6%9D%B1%E6%AD%A6%E6%97%A5%E5%85%89%E9%A7%85%2C+Matsubaramachi%2C+Nikko&destination=Chuzenji+Onsen+Bus+Terminal+%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%2C+Chugushi%2C+Nikko&travelmode=transit"
+    },
+    {
+      "id": "nikko-chuzenji-kegon",
+      "date": "2027-05-14",
+      "title": "Никко · вариант Тюдзэндзи и Кэгон",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Автостанция Тюдзэндзи-онсэн",
+          "query": "Chuzenji Onsen Bus Terminal 中禅寺温泉バスターミナル, Chugushi, Nikko",
+          "kind": "station",
+          "note": "Здесь выйти из горного автобуса и вернуться сюда для поездки на Тобу-Никко."
+        },
+        {
+          "name": "Водопад Кэгон, верхняя смотровая",
+          "query": "華厳滝無料観瀑台, Chugushi, Nikko, Tochigi",
+          "kind": "sight",
+          "note": "Начните с верхней открытой смотровой. Спуск на платном лифте оставьте по времени и видимости."
+        },
+        {
+          "name": "Озеро Тюдзэндзи, большие тории",
+          "query": "中禅寺湖 大鳥居, Chugushi, Nikko",
+          "kind": "sight",
+          "note": "От Кэгона вернитесь в сторону автостанции и выйдите к восточному берегу озера."
+        },
+        {
+          "name": "Причал Тюдзэндзи",
+          "query": "Chuzenjiko Cruise Terminal 船の駅中禅寺, Chugushi, Nikko",
+          "kind": "sight",
+          "note": "Продолжите вдоль берега до причала. Можно устроить перерыв с обедом, купленным заранее. Это пауза с едой, взятой заранее, а не обещанный ресторан."
+        }
+      ],
+      "description_ru": "Если цветение заметнее у Тюдзэндзи, выберите эту прогулку вместо Юмото. После Кэгона выйдите к озеру и пройдите вдоль берега до причала. Для обратного автобуса вернитесь пешком к Тюдзэндзи-онсэн.",
+      "cautions_ru": "Закладывайте время на обратный путь от причала к автостанции. Купите обед до подъёма в горы. При плохой видимости сократите остановку у водопада.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Chuzenji+Onsen+Bus+Terminal+%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%2C+Chugushi%2C+Nikko&destination=Chuzenjiko+Cruise+Terminal+%E8%88%B9%E3%81%AE%E9%A7%85%E4%B8%AD%E7%A6%85%E5%AF%BA%2C+Chugushi%2C+Nikko&travelmode=walking&waypoints=%E8%8F%AF%E5%8E%B3%E6%BB%9D%E7%84%A1%E6%96%99%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Chugushi%2C+Nikko%2C+Tochigi%7C%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96+%E5%A4%A7%E9%B3%A5%E5%B1%85%2C+Chugushi%2C+Nikko&dir_action=navigate"
+    },
+    {
+      "id": "osaka-after-dinner-hotel",
+      "date": "2027-05-22",
+      "title": "После ужина: купить завтрак и вернуться в отель",
+      "mode": "walking",
+      "points": [
+        {
+          "name": "Fukutaro Honten",
+          "query": "Fukutaro Honten 2-3-17 Sennichimae Osaka Japan",
+          "kind": "food"
+        },
+        {
+          "name": "FamilyMart Nambanaka1-chome",
+          "query": "ファミリーマート 難波中一丁目店, 大阪市浪速区難波中1-15-21",
+          "kind": "food",
+          "note": "Купить простой завтрак на ранний выезд23мая; это не ещё один ужин."
+        },
+        {
+          "name": "GRIDS Premium Hotel Osaka Namba",
+          "query": "GRIDS PREMIUM HOTEL OSAKA NAMBA 1-7-7 Nambanaka Osaka Japan",
+          "kind": "hotel"
+        }
+      ],
+      "description_ru": "После основного вечернего отрезка, без поздней ресторанной брони.",
+      "cautions_ru": "При выборе короткой прогулки от Эбису можно открыть отдельную ссылку оттуда к отелю. Утром23мая ранний Nankai.",
+      "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E9%9B%A3%E6%B3%A2%E4%B8%AD%E4%B8%80%E4%B8%81%E7%9B%AE%E5%BA%97%2C+%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-15-21&dir_action=navigate"
+    }
+  ],
+  "google_mymaps_status": "requires_google_signin"
+}
