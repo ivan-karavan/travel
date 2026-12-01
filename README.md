@@ -42,6 +42,6 @@ npm run build
 
 ## Sites
 
-Адрес приложения: <https://japan-may-2027-journey.bouncycraft5.chatgpt.site>. Доступ — только владельцу. Идентификатор проекта и каталог сборки хранятся в `.openai/hosting.json`; для следующей публикации использовать тот же проект.
+`.openai/hosting.json` связывает репозиторий с частным проектом Sites. Для публикации нужно отправить исходники в его репозиторий и развернуть `dist/`. Использовать существующий `project_id`.
 
 Фото Токио: [naoh cova / Unsplash](https://unsplash.com/photos/city-skyline-under-blue-sky-during-daytime-DhEBt1a0J2A).
