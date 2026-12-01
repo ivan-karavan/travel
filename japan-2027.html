@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
+  <meta name="app-build" content="development">
+  <meta name="theme-color" content="#28634f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="tabi">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="description" content="Локальный план поездки в Японию 8–23 мая 2027: маршрут, отели, Хаконэ, бюджет и следующие шаги.">
   <title>Япония 2027 · Моё путешествие</title>
   <style>
@@ -33,6 +42,7 @@
 <style id="map-links-styles">.map-link{display:inline-block;padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:var(--soft);font-weight:600;line-height:1.45}#google-walks>details{margin-top:12px}#google-walks td:last-child{min-width:170px}#food-maps .small{line-height:1.5}@media print{.map-link{padding:0;border:0;background:none}}</style>
   <noscript><style>#tab-content .tab-panel[hidden]{display:block!important}nav{display:none}</style></noscript>
 <link rel="stylesheet" href="assets/planner.css">
+<link rel="stylesheet" href="assets/pwa.css">
 </head>
 <body>
 
@@ -51,7 +61,8 @@
     <div class="sidebar-bottom"><div class="sidebar-tip"><span data-icon="sparkles"></span><strong>Меньше спешки.<br>Больше впечатлений.</strong><p>Ваш план всегда под рукой.</p></div><div class="travelers"><span class="traveler-avatar">2</span><div><strong>Путешествие вдвоём</strong><span>Москва · Япония</span></div><span data-icon="heart"></span></div></div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><div class="topbar-location"><button class="icon-button menu-button" type="button" data-action="toggle-menu" aria-label="Открыть меню" aria-expanded="false"><span data-icon="menu"></span></button><span class="breadcrumb">Мои путешествия <span>/</span> <strong>Япония</strong></span></div><div class="topbar-tools"><button class="global-search" type="button" data-action="search" aria-label="Поиск по поездке"><span data-icon="search"></span><span>Поиск по поездке</span><kbd>⌘ K</kbd></button><button class="icon-button" type="button" data-action="export" aria-label="Экспортировать прогресс" title="Экспортировать прогресс"><span data-icon="download"></span></button><button class="icon-button" type="button" data-action="print" aria-label="Печать полного плана" title="Печать полного плана"><span data-icon="printer"></span></button><span class="profile-mark" aria-label="Личный план">旅</span></div></header>
+    <header class="topbar"><div class="topbar-location"><button class="icon-button menu-button" type="button" data-action="toggle-menu" aria-label="Открыть меню" aria-expanded="false"><span data-icon="menu"></span></button><span class="breadcrumb">Мои путешествия <span>/</span> <strong>Япония</strong></span></div><div class="topbar-tools"><button class="global-search" type="button" data-action="search" aria-label="Поиск по поездке"><span data-icon="search"></span><span>Поиск по поездке</span><kbd>⌘ K</kbd></button><button id="install-app" class="pwa-install-button" type="button" aria-label="Добавить на главный экран" title="Добавить на главный экран"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 5h6M10 19h4m-2-10v6m-3-3 3 3 3-3"/></svg><span>Установить</span></button><button class="icon-button" type="button" data-action="export" aria-label="Экспортировать прогресс" title="Экспортировать прогресс"><span data-icon="download"></span></button><button class="icon-button" type="button" data-action="print" aria-label="Печать полного плана" title="Печать полного плана"><span data-icon="printer"></span></button><span class="profile-mark" aria-label="Личный план">旅</span></div></header>
+    <div id="pwa-strip" class="pwa-strip" aria-label="Офлайн-доступ" hidden><p id="pwa-status" class="pwa-status" role="status" aria-live="polite">Сохраняем план для работы без интернета…</p><button id="pwa-info" class="pwa-info" type="button">Как пользоваться офлайн</button><div id="pwa-update" class="pwa-update" hidden><span>Доступно обновление</span><button id="pwa-reload" type="button">Обновить приложение</button></div><p id="pwa-notice" class="pwa-notice" role="status" hidden></p></div>
     <main id="workspace" class="app-main" tabindex="-1"></main>
     <footer class="app-footer"><span>Спланировано с предвкушением.</span><span>日本 · 8–23.05.2027</span></footer>
   </div>
@@ -60,6 +71,27 @@
 <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title"><div class="search-dialog-head"><span data-icon="search"></span><label class="sr-only" id="search-title" for="global-query">Поиск по поездке</label><input id="global-query" type="search" placeholder="Место, день, отель или вопрос…" autocomplete="off"><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть поиск"><span data-icon="close"></span></button></div><div id="search-results" class="search-results"></div><div class="search-hint"><span>Ищите по всему плану поездки</span><kbd>Esc</kbd></div></dialog>
 <dialog id="place-dialog" class="place-dialog" aria-labelledby="place-dialog-title"><div id="place-dialog-content"></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Закрыть место"><span data-icon="close"></span></button></dialog>
 <input id="import-file" type="file" accept="application/json,.json" hidden>
+<dialog id="pwa-dialog" class="pwa-dialog" aria-labelledby="pwa-dialog-title">
+  <h2 id="pwa-dialog-title">План поездки в телефоне</h2>
+  <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Закрыть инструкцию"><span data-icon="close"></span></button>
+  <h3>Добавить на главный экран</h3>
+  <p><strong>iPhone и iPad:</strong> откройте сайт в Safari. Нажмите «Поделиться» → «На экран „Домой“» → «Добавить». Если есть переключатель «Открыть как веб-приложение», оставьте его включённым.</p>
+  <p><strong>Android:</strong> в меню Chrome выберите «Установить приложение» или «Добавить на главный экран».</p>
+  <p><strong>Компьютер:</strong> используйте значок установки в адресной строке Chrome или Edge.</p>
+  <h3>Первое открытие с иконки</h3>
+  <p>После установки запустите приложение с новой иконки при подключении к интернету. Дождитесь надписи «План сохранён офлайн» именно в приложении. После этого его можно закрыть и открыть снова без сети.</p>
+  <p class="pwa-help-note">На iPhone прогресс Safari и установленного приложения хранится отдельно. Для переноса экспортируйте прогресс в Safari и импортируйте JSON на экране «Подготовка» в приложении.</p>
+  <h3>Пользоваться планом без интернета</h3>
+  <p>Если открываете <a href="https://ivan-karavan.github.io/travel/">планировщик</a> в браузере без установки, дождитесь «План сохранён офлайн» в этом браузере.</p>
+  <ul>
+    <li>Весь справочник, маршрут, адреса мест, варианты жилья, смета и файлы карт доступны на устройстве.</li>
+    <li>Заметки, избранное и отметки чеклиста сохраняются в приложении. Экспорт прогресса позволяет перенести их на другое устройство.</li>
+    <li>Внешние карты, бронирования и сайты заведений требуют интернета. Фотографии сохраняются после просмотра.</li>
+  </ul>
+  <p class="pwa-help-note">В открытом приложении переход на новую версию выполняется кнопкой «Обновить приложение». После закрытия всех окон подготовленное обновление может примениться при следующем запуске. Очистка данных сайта может удалить офлайн-копию; после этого откройте план с интернетом.</p>
+  <button id="pwa-check" class="pwa-check" type="button">Проверить обновления</button>
+  <p id="pwa-check-feedback" class="pwa-help-note" role="status" aria-live="polite"></p>
+</dialog>
 <div id="source-document">
 
   <!-- Canonical travel plan. Current state only; writing rules are in AGENTS.md. -->
@@ -2983,5 +3015,6 @@
 </script>
 <script src="assets/planner-core.js" defer></script>
 <script src="assets/planner.js" defer></script>
+<script src="assets/pwa.js" defer></script>
 </body>
 </html>

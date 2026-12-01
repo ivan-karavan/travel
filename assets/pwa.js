@@ -1,0 +1,181 @@
+(function () {
+  'use strict';
+  const install = document.getElementById('install-app');
+  const dialog = document.getElementById('pwa-dialog');
+  const strip = document.getElementById('pwa-strip');
+  const status = document.getElementById('pwa-status');
+  const notice = document.getElementById('pwa-notice');
+  const updateBanner = document.getElementById('pwa-update');
+  const updateButton = document.getElementById('pwa-reload');
+  const checkButton = document.getElementById('pwa-check');
+  const checkFeedback = document.getElementById('pwa-check-feedback');
+  const build = document.querySelector('meta[name="app-build"]')?.content;
+  const base = new URL('../', document.currentScript.src);
+  const displayMode = matchMedia('(display-mode: standalone)');
+  const standalone = () => displayMode.matches || navigator.standalone === true;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let prompt;
+  let registration;
+  let offlineReady = false;
+  let reloadAvailable = false;
+  let failed = false;
+  let reloadRequested = false;
+  let statusRequest = 0;
+  let lastCheck = 0;
+
+  const updateInstallButton = () => { install.hidden = Boolean(standalone()); };
+  updateInstallButton();
+  displayMode.addEventListener('change', updateInstallButton);
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); prompt = event; });
+  window.addEventListener('appinstalled', () => { prompt = null; updateInstallButton(); install.hidden = true; });
+  install.addEventListener('click', async () => {
+    if (!prompt || isIOS) { dialog.showModal(); return; }
+    const pending = prompt;
+    prompt = null;
+    try {
+      await pending.prompt();
+      if ((await pending.userChoice).outcome === 'accepted') install.hidden = true;
+    } catch { dialog.showModal(); }
+  });
+  document.getElementById('pwa-info').addEventListener('click', () => dialog.showModal());
+
+  if (!build || build === 'development' || !('serviceWorker' in navigator) || !window.isSecureContext || location.protocol === 'file:') {
+    checkButton.hidden = true;
+    return;
+  }
+  strip.hidden = false;
+
+  function renderStatus() {
+    if (reloadAvailable) {
+      status.textContent = 'Новая версия готова к открытию';
+      strip.dataset.state = 'ready';
+    } else if (offlineReady) {
+      status.textContent = navigator.onLine ? 'План сохранён офлайн' : 'Без интернета · план доступен';
+      strip.dataset.state = 'ready';
+    } else if (failed) {
+      status.textContent = 'Не удалось сохранить план для офлайна';
+      strip.dataset.state = 'error';
+    } else {
+      status.textContent = navigator.onLine ? 'Сохраняем план для работы без интернета…' : 'Офлайн-копия ещё не готова';
+      strip.dataset.state = 'saving';
+    }
+  }
+
+  function message(worker, data) {
+    return new Promise((resolve, reject) => {
+      const channel = new MessageChannel();
+      const timeout = setTimeout(() => { channel.port1.close(); reject(new Error('Worker status timeout')); }, 5000);
+      channel.port1.onmessage = event => {
+        clearTimeout(timeout);
+        channel.port1.close();
+        resolve(event.data);
+      };
+      worker.postMessage(data, [channel.port2]);
+    });
+  }
+
+  async function checkStatus() {
+    const worker = registration?.active;
+    if (!worker || worker.state !== 'activated') return;
+    const request = ++statusRequest;
+    try {
+      const result = await message(worker, { type: 'GET_OFFLINE_STATUS' });
+      if (request !== statusRequest) return;
+      offlineReady = result.ready === true && result.version === build;
+      reloadAvailable = result.ready === true && result.version !== build;
+      if (reloadAvailable) {
+        updateBanner.hidden = false;
+        notice.hidden = true;
+      }
+      failed = !offlineReady && result.version === build;
+    } catch {
+      if (request !== statusRequest) return;
+      offlineReady = false;
+      reloadAvailable = false;
+      failed = true;
+    }
+    renderStatus();
+  }
+
+  function announceUpdate() {
+    if (registration.waiting && navigator.serviceWorker.controller) {
+      updateBanner.hidden = false;
+      notice.hidden = true;
+    }
+  }
+
+  function watch(worker, installing = false) {
+    if (!worker) return;
+    const changed = () => {
+      if (worker.state === 'installed') announceUpdate();
+      if (worker.state === 'activated') checkStatus();
+      if (worker.state === 'redundant' && installing) {
+        if (registration.active) {
+          notice.textContent = 'Не удалось скачать обновление. Сохранённый план остаётся доступен.';
+          notice.hidden = false;
+          checkStatus();
+        } else {
+          failed = true;
+          renderStatus();
+        }
+      }
+    };
+    worker.addEventListener('statechange', changed);
+    changed();
+  }
+
+  function connect(value) {
+    registration = value;
+    watch(registration.installing, true);
+    watch(registration.active);
+    announceUpdate();
+    registration.addEventListener('updatefound', () => watch(registration.installing, true));
+    checkStatus();
+  }
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloadRequested) {
+      reloadRequested = false;
+      location.reload();
+    } else checkStatus();
+  });
+
+  navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.href, updateViaCache: 'none' })
+    .then(connect)
+    .catch(async () => {
+      const existing = await navigator.serviceWorker.getRegistration(base.href).catch(() => null);
+      if (existing?.scope === base.href && existing.active) connect(existing);
+      else { failed = true; renderStatus(); }
+    });
+
+  updateButton.addEventListener('click', () => {
+    if (!registration?.waiting && !reloadAvailable) return;
+    if (!window.dispatchEvent(new Event('tabi:before-update', { cancelable: true }))) return;
+    if (!registration.waiting) { location.reload(); return; }
+    reloadRequested = true;
+    updateButton.disabled = true;
+    updateButton.textContent = 'Обновляем…';
+    registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+  });
+
+  async function checkUpdates(manual = false) {
+    if (!registration || !navigator.onLine || (!manual && Date.now() - lastCheck < 60000)) return;
+    lastCheck = Date.now();
+    try {
+      await registration.update();
+      announceUpdate();
+      if (manual) checkFeedback.textContent = registration.waiting || registration.installing ? 'Загружаем обновление. Кнопка появится рядом с индикатором офлайна.' : 'У вас актуальная версия плана.';
+    } catch {
+      if (manual) checkFeedback.textContent = 'Не удалось проверить обновления. Сохранённый план остаётся на устройстве.';
+    }
+    checkStatus();
+  }
+  checkButton.addEventListener('click', () => {
+    if (!navigator.onLine) { checkFeedback.textContent = 'Для загрузки обновлений подключитесь к интернету.'; return; }
+    checkUpdates(true);
+  });
+  window.addEventListener('online', () => { renderStatus(); checkUpdates(); });
+  window.addEventListener('offline', renderStatus);
+  window.addEventListener('focus', () => checkUpdates());
+  renderStatus();
+}());

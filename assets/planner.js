@@ -66,6 +66,7 @@
   const store = core.createStore(storage, allowed);
   let state = store.read();
   let storageWarning = false;
+  let unsavedChanges = false;
   let activeGuide = null;
   let guideSlot = null;
   let guideFocusTarget = null;
@@ -96,6 +97,7 @@
   }
   function persist() {
     const success = store.write(state);
+    unsavedChanges = !success;
     if (!success && !storageWarning) {
       storageWarning = true;
       toast('Браузер не сохраняет прогресс. Экспортируйте его перед закрытием.');
@@ -103,6 +105,12 @@
     updateProgress();
     return success;
   }
+  window.addEventListener('tabi:before-update', event => {
+    if (unsavedChanges) {
+      event.preventDefault();
+      toast('Обновление отложено: экспортируйте прогресс и откройте приложение заново.');
+    }
+  });
   function updateProgress() {
     const done = tasks.filter(task => state.tasks[task.id]).length;
     const count = $('#nav-task-count');
