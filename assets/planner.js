@@ -190,8 +190,7 @@
     const estimate = core.calculateBudget(trip.budget_rub);
     main.innerHTML = head('Смета поездки', 'Ориентиры на двоих. Это план расходов, а не оплаченные бронирования.') + `<section class="budget-card"><div class="budget-total-heading"><span>Общий ориентир</span><strong id="budget-total">${money(estimate.total)}</strong><p>Целевой диапазон: 500 000–600 000 ₽</p></div><dl class="budget-list">${Object.entries(estimate.categories).map(([key, amount]) => `<div><dt>${budgetLabels[key]}</dt><dd>${money(amount)}</dd></div>`).join('')}</dl></section><p class="view-footnote">Курс расчёта ¥100 ≈ 55 ₽. Шоппинг, Никко и резерв включены. ${link('Условия и сценарии сметы', 'guide/budget')}</p>`;
   }
-  function renderReference() {
-    const section = location.hash.split('/')[1] === 'phrases' ? 'phrases' : 'tokyo';
+  function renderReference(section = 'tokyo') {
     main.innerHTML = window.TravelGuide.render(section);
     window.TravelGuide.mount();
   }
@@ -233,12 +232,12 @@
     activeView = nav.some(item => item[0] === key) ? key : key === 'day' ? 'itinerary' : 'guide';
     if (key === 'day') { itineraryCity = 'all'; if (days.some(day => day.date === parts[1])) selectedDate = parts[1]; variantId = ''; }
     if (key === 'itinerary') { itineraryCity = ['Tokyo', 'Hakone', 'Kyoto', 'Osaka', 'Nara'].includes(parts[1]) ? parts[1] : 'all'; if (days.some(day => day.date === parts[2])) selectedDate = parts[2]; variantId = parts[3] || ''; }
-    ({ overview: renderOverview, itinerary: renderItinerary, places: renderPlaces, lodging: renderLodging, estimate: renderBudget, tasks: renderTasks, reference: renderReference, guide: () => renderGuide(key === 'guide' ? parts[1] || 'route' : key) })[activeView]();
+    ({ overview: renderOverview, itinerary: renderItinerary, places: renderPlaces, lodging: renderLodging, estimate: renderBudget, tasks: renderTasks, reference: () => renderReference(parts[1]), guide: () => renderGuide(key === 'guide' ? parts[1] || 'route' : key) })[activeView]();
     $$('[data-nav]').forEach(node => { if (node.dataset.nav === activeView) node.setAttribute('aria-current', 'page'); else node.removeAttribute('aria-current'); });
     const label = nav.find(item => item[0] === activeView)[1];
     $('#current-section').textContent = label;
     const day = days.find(item => item.date === selectedDate);
-    $('#section-detail').textContent = activeView === 'itinerary' ? dateLabel(day.date) + ' · ' + dayCity(day) : activeView === 'reference' ? (parts[1] === 'phrases' ? 'Разговорник' : 'Районы Токио') : activeView === 'guide' ? trip.navigation_tabs.find(tab => tab.id === guideKey).label : 'Япония · 8–23 мая 2027';
+    $('#section-detail').textContent = activeView === 'itinerary' ? dateLabel(day.date) + ' · ' + dayCity(day) : activeView === 'reference' ? window.TravelGuide.sectionLabel(parts[1]) : activeView === 'guide' ? trip.navigation_tabs.find(tab => tab.id === guideKey).label : 'Япония · 8–23 мая 2027';
     document.title = label + ' · Япония 2027'; closeMenu(); progress();
     if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     if (pendingFocus) { focus(document.getElementById(pendingFocus)); pendingFocus = null; }

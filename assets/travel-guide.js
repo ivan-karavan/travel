@@ -11,7 +11,8 @@
     hotel: {name: "Гостиница из плана", drawing: '<path d="M3 18V7m0 8h18v3m-14-3v-4h11a3 3 0 0 1 3 3v1"/><circle cx="7" cy="8" r="2"/>'},
     station: {name: "Вокзал", drawing: '<path d="M7 18h10a2 2 0 0 0 2-2V7a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2ZM5 11h14m-2 7 2 3m-12-3-2 3M8 15h1m6 0h1"/>'}
   };
-  const tabs = {tokyo: "Районы Токио", phrases: "Разговорник"};
+  const tabs = {tokyo: "Районы Токио", phrases: "Разговорник", food: "Еда Японии"};
+  const resolveSection = section => Object.hasOwn(tabs,section) ? section : 'tokyo';
   const escapedCharacters = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"};
   let reference;
   let mounted = false;
@@ -156,11 +157,11 @@
 
   function render(section = "tokyo") {
     const data = getReference();
-    const current = section === "phrases" ? "phrases" : "tokyo";
+    const current = resolveSection(section);
     const tabLinks = Object.entries(tabs).map(([id, label]) => `<a class="tg-tab" href="#reference/${id}"
       ${id === current ? 'aria-current="page"' : ""}>${label}</a>`).join("");
     let content = '<p class="tg-intro">Справочник недоступен.</p>';
-    if (data) content = current === "tokyo" ? renderTokyo(data.tokyo) : renderPhrases(data.phrases);
+    if (data) content = current === "tokyo" ? renderTokyo(data.tokyo) : current === "phrases" ? renderPhrases(data.phrases) : window.FoodGuide.render();
     return `<div class="tg-guide" data-tg-guide>
       <nav class="tg-tabs" aria-label="Разделы справочника">${tabLinks}</nav>
       ${content}
@@ -193,6 +194,7 @@
   }
 
   function mount() {
+    window.FoodGuide?.mount();
     if (mounted) return;
     mounted = true;
     document.addEventListener("click", event => {
@@ -204,5 +206,5 @@
     });
   }
 
-  window.TravelGuide = {render, mount, mapCategories:categories};
+  window.TravelGuide = {render, mount, mapCategories:categories, sectionLabel:section=>tabs[resolveSection(section)]};
 })();

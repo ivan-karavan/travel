@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="assets/travel-guide.css">
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/day-map.css">
+<link rel="stylesheet" href="assets/food-guide.css">
 </head>
 <body>
 
@@ -8891,6 +8892,545 @@
   }
 }
 </script>
+<script id="food-guide-data" type="application/json">
+{
+  "categories": [
+    {
+      "id": "noodles",
+      "label": "Лапша"
+    },
+    {
+      "id": "rice",
+      "label": "Рис и рыба"
+    },
+    {
+      "id": "griddle",
+      "label": "Жареные блюда"
+    },
+    {
+      "id": "sets",
+      "label": "Сеты, тофу и супы"
+    },
+    {
+      "id": "sweets",
+      "label": "Сладости"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "ramen",
+      "name": "Рамен",
+      "ja": "ラーメン",
+      "romaji": "Rāmen",
+      "category": "noodles",
+      "summary": "Пшеничная лапша в горячем бульоне. В меню встречаются сёю с соевым соусом, мисо и тонкоцу на свиных костях.",
+      "ingredients": [
+        "пшеничная лапша",
+        "бульон",
+        "ломтики свинины",
+        "зелёный лук",
+        "яйцо"
+      ],
+      "eat": "Лапшу берите палочками, бульон пробуйте ложкой.",
+      "place_ids": [
+        "benkei_asakusa_honten",
+        "yoroiya_asakusa"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/guide/a-guide-to-ramen-in-japan/"
+      ]
+    },
+    {
+      "id": "tsukemen",
+      "name": "Цукэмэн",
+      "ja": "つけ麺",
+      "romaji": "Tsukemen",
+      "category": "noodles",
+      "summary": "Лапшу и насыщенный бульон подают в двух мисках. Лапша часто прохладная, бульон тёплый.",
+      "ingredients": [
+        "пшеничная лапша",
+        "концентрированный бульон",
+        "мясо",
+        "зелёный лук"
+      ],
+      "eat": "Берите по нескольку нитей лапши и макайте их в бульон.",
+      "place_ids": [
+        "fuunji_shinjuku_honten"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/uk/inspiration/a-quick-guide-to-japanese-delicacies-noodles/",
+        "https://www.fu-unji.com/"
+      ]
+    },
+    {
+      "id": "soba",
+      "name": "Соба",
+      "ja": "そば",
+      "romaji": "Soba",
+      "category": "noodles",
+      "summary": "Лапша на гречневой муке. Какэ-собу подают в горячем бульоне, а дзару-собу — холодной, с соусом отдельно.",
+      "ingredients": [
+        "гречневая мука",
+        "часто пшеничная мука",
+        "бульон или соус",
+        "зелёный лук"
+      ],
+      "eat": "Холодную собу берите небольшими порциями и макайте в соус.",
+      "notice": "В собу часто добавляют пшеничную муку. Название дзювари-соба означает, что мука целиком гречневая.",
+      "place_ids": [
+        "namiki_yabusoba",
+        "hatsuhana_soba_honten",
+        "yamabiko_yunosato_okada"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/uk/inspiration/a-quick-guide-to-japanese-delicacies-noodles/",
+        "https://www.japan.travel/en/japan-magazine/1908_fukui_soba/"
+      ]
+    },
+    {
+      "id": "udon",
+      "name": "Удон",
+      "ja": "うどん",
+      "romaji": "Udon",
+      "category": "noodles",
+      "summary": "Толстая и упругая пшеничная лапша. Бывает горячей в бульоне или холодной с соусом.",
+      "ingredients": [
+        "пшеничная лапша",
+        "бульон даси или соус",
+        "зелёный лук",
+        "жареный тофу в кицунэ-удоне"
+      ],
+      "eat": "Горячий удон ешьте палочками. Холодную лапшу макайте в соус, если он в отдельной чашке.",
+      "place_ids": [
+        "dotonbori_imai_honten",
+        "gion_gonbe"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/uk/inspiration/a-quick-guide-to-japanese-delicacies-noodles/",
+        "https://www.d-imai.com/shops/honten/"
+      ]
+    },
+    {
+      "id": "sushi",
+      "name": "Суши",
+      "ja": "寿司",
+      "romaji": "Sushi",
+      "category": "rice",
+      "summary": "Основа суши — рис с уксусной заправкой. В нигири начинка лежит на комочке риса, а маки свёрнуты в рулет.",
+      "ingredients": [
+        "рис",
+        "рисовый уксус",
+        "рыба, морепродукты или овощи",
+        "нори для многих маки"
+      ],
+      "eat": "Нигири можно взять палочками или рукой. Если нужен соевый соус, слегка коснитесь его начинкой.",
+      "place_ids": [
+        "sushizanmai_asakusa_kaminarimon",
+        "nemuro_hanamaru_kitte_marunouchi",
+        "sushitetsu_pontocho"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/guide/sushi-in-japan/"
+      ]
+    },
+    {
+      "id": "sashimi",
+      "name": "Сашими",
+      "ja": "刺身",
+      "romaji": "Sashimi",
+      "category": "rice",
+      "summary": "Ломтики сырой рыбы или морепродуктов подают отдельно, без уксусного риса.",
+      "ingredients": [
+        "рыба или морепродукты",
+        "соевый соус",
+        "васаби",
+        "дайкон"
+      ],
+      "eat": "Возьмите ломтик палочками, добавьте немного васаби по вкусу и слегка окуните в соевый соус.",
+      "place_ids": [
+        "uokusa",
+        "kaikaya_by_the_sea"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/guide/sushi-in-japan/",
+        "https://www.japan.travel/en/gastronomy/article-a-master-class-in-kaiseki-ryori/"
+      ]
+    },
+    {
+      "id": "kakinoha",
+      "name": "Какиноха-дзуси",
+      "ja": "柿の葉寿司",
+      "romaji": "Kakinoha-zushi",
+      "category": "rice",
+      "summary": "Прессованные суши из Нары. Каждый кусочек риса с рыбой завёрнут в лист хурмы.",
+      "ingredients": [
+        "рис с уксусом",
+        "скумбрия или лосось",
+        "лист хурмы для обёртки"
+      ],
+      "eat": "Снимите лист хурмы. Рыба и рис уже приправлены, поэтому соевый соус обычно не добавляют.",
+      "place_ids": [
+        "hiraso_nara_honten",
+        "izasa_chaya_yumekaze_hiroba"
+      ],
+      "sources": [
+        "https://www.maff.go.jp/e/policies/market/dento_syoku/menu/kakinoha_zusi.html",
+        "https://www.izasa.co.jp/en/story/"
+      ]
+    },
+    {
+      "id": "donburi",
+      "name": "Донбури",
+      "ja": "丼",
+      "romaji": "Donburi",
+      "category": "rice",
+      "summary": "Большая миска риса с начинкой сверху. В оякодоне это курица с мягким яйцом, в тэндоне — темпура.",
+      "ingredients": [
+        "рис",
+        "мясо, рыба или темпура",
+        "яйцо в оякодоне",
+        "соус"
+      ],
+      "eat": "Ешьте начинку вместе с рисом прямо из миски.",
+      "place_ids": [
+        "toritoh_bunten",
+        "tempura_akimitsu_asakusa_honten",
+        "yamabiko_yunosato_okada"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/blog/real-local-food-where-to-eat-donburi-in-japan/",
+        "https://toritoh.com/contents/category/branch/"
+      ]
+    },
+    {
+      "id": "kamameshi",
+      "name": "Камамэси",
+      "ja": "釜飯",
+      "romaji": "Kamameshi",
+      "category": "rice",
+      "summary": "Рис готовят в горшочке вместе с бульоном и добавками. У дна может образоваться поджаристая корочка окогэ.",
+      "ingredients": [
+        "рис",
+        "бульон",
+        "грибы или овощи",
+        "курица или морепродукты"
+      ],
+      "eat": "Переложите немного риса лопаткой в свою чашку. Попробуйте и мягкий рис сверху, и корочку со дна.",
+      "place_ids": [
+        "kamameshi_shizuka_koen"
+      ],
+      "sources": [
+        "https://visitnara.jp/venues/D00206/",
+        "https://kamameshi-shizuka.jp/free/kamameshinomoto"
+      ]
+    },
+    {
+      "id": "tonkatsu",
+      "name": "Тонкацу",
+      "ja": "とんかつ",
+      "romaji": "Tonkatsu",
+      "category": "griddle",
+      "summary": "Свиная корейка росу или вырезка хирэ в хрустящей панировке панко. Часто подают с нашинкованной капустой.",
+      "ingredients": [
+        "свинина",
+        "панко",
+        "капуста",
+        "соус тонкацу"
+      ],
+      "eat": "Мясо обычно уже нарезано. Добавьте к ломтику соус, а если подали горчицу караси, попробуйте немного и её.",
+      "notice": "Похожее слово тонкоцу (豚骨) называет бульон из свиных костей для рамена.",
+      "place_ids": [
+        "tonkatsu_yamabe_okachimachi",
+        "maisen_aoyama_honten",
+        "marugo",
+        "katsukura_sanjo_honten"
+      ],
+      "sources": [
+        "https://mai-sen.com/delica/category/friedfood/tonkatsu/",
+        "https://www.japan.travel/en/story/dining-out-in-japan/",
+        "https://www.japan.travel/en/guide/a-guide-to-ramen-in-japan/"
+      ]
+    },
+    {
+      "id": "tempura",
+      "name": "Темпура",
+      "ja": "天ぷら",
+      "romaji": "Tenpura",
+      "category": "griddle",
+      "summary": "Морепродукты и овощи жарят в тонком кляре, который остаётся хрустящим.",
+      "ingredients": [
+        "креветки или рыба",
+        "овощи",
+        "пшеничная мука",
+        "вода",
+        "яйцо"
+      ],
+      "eat": "Попробуйте кусочек с солью или окуните в соус тэнцую. Если подали тёртый дайкон, его можно добавить в соус.",
+      "place_ids": [
+        "tempura_akimitsu_asakusa_honten",
+        "tsunahachi_shinjuku_takashimaya",
+        "yamabiko_yunosato_okada"
+      ],
+      "sources": [
+        "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/2438/index.html"
+      ]
+    },
+    {
+      "id": "okonomiyaki",
+      "name": "Окономияки",
+      "ja": "お好み焼き",
+      "romaji": "Okonomiyaki",
+      "category": "griddle",
+      "summary": "В осакском варианте капусту смешивают с тестом и жарят толстой лепёшкой на плите тэппан.",
+      "ingredients": [
+        "капуста",
+        "тесто с яйцом",
+        "свинина или морепродукты",
+        "соус окономияки",
+        "майонез"
+      ],
+      "eat": "На горячей плите лепёшку удобно делить маленькой лопаткой. Если в заведении готовят за столом, попросите помочь с первым переворотом.",
+      "place_ids": [
+        "harajuku_sakura_tei",
+        "fukutaro_honten",
+        "ajinoya_honten"
+      ],
+      "sources": [
+        "https://osaka-info.jp/en/gourmet/gastronomy-okonomiyaki/",
+        "https://www.sakuratei.co.jp/grandmenu"
+      ]
+    },
+    {
+      "id": "takoyaki",
+      "name": "Такояки",
+      "ja": "たこ焼き",
+      "romaji": "Takoyaki",
+      "category": "griddle",
+      "summary": "Осакские шарики из теста с кусочком осьминога внутри. Снаружи они поджаристые, внутри мягкие.",
+      "ingredients": [
+        "тесто с даси",
+        "осьминог",
+        "соус такояки",
+        "майонез",
+        "стружка кацуобуси"
+      ],
+      "eat": "Возьмите шарик шпажкой и дайте ему немного остыть. Внутри он остаётся горячим дольше.",
+      "place_ids": [
+        "wanaka_sennichimae_honten"
+      ],
+      "sources": [
+        "https://osaka-info.jp/en/gourmet/gastronomy-takoyaki/index.html",
+        "https://takoyaki-wanaka.com/"
+      ]
+    },
+    {
+      "id": "kushikatsu",
+      "name": "Кусикацу",
+      "ja": "串カツ",
+      "romaji": "Kushikatsu",
+      "category": "griddle",
+      "summary": "Мясо, овощи или морепродукты на шпажках быстро жарят в кляре и панировке. Это осакская классика.",
+      "ingredients": [
+        "мясо",
+        "овощи или морепродукты",
+        "кляр",
+        "панировка",
+        "соус"
+      ],
+      "eat": "Шпажку держат рукой. Если соус подали в общей ёмкости, окунайте каждый кусочек один раз, до первого укуса.",
+      "place_ids": [
+        "daruma_hozenji_ten"
+      ],
+      "sources": [
+        "https://discover.osaka-info.jp/en/articles/osaka-konamon-guide"
+      ],
+      "aliases": [
+        "кушикацу"
+      ]
+    },
+    {
+      "id": "tofu",
+      "name": "Тофу и юба",
+      "ja": "豆腐・湯葉",
+      "romaji": "Tōfu / Yuba",
+      "category": "sets",
+      "summary": "Тофу делают из свёрнутого соевого молока. Юба — тонкая плёнка, которую снимают с его поверхности при нагревании. В Киото встречаются сеты с обоими.",
+      "ingredients": [
+        "соевое молоко",
+        "нигари для тофу",
+        "бульон или соус для подачи"
+      ],
+      "eat": "Горячий тофу юдофу берите из горшочка порциями. Если подали соус отдельно, слегка обмакните кусочек.",
+      "notice": "В соусе или бульоне к тофу и юбе может быть рыбный даси.",
+      "place_ids": [
+        "saga_tofu_ine_kita_ten"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/ca/cuisine/kansai/kyoto/",
+        "https://kyoto.travel/en/food-and-drink/",
+        "https://www.kyo-ine.com/tofu/menu.html"
+      ]
+    },
+    {
+      "id": "kaiseki",
+      "name": "Кайсэки",
+      "ja": "会席料理",
+      "romaji": "Kaiseki ryōri",
+      "category": "sets",
+      "summary": "Трапеза из небольших сезонных блюд. Состав и подача зависят от ресторана и времени года.",
+      "ingredients": [
+        "сезонная рыба или мясо",
+        "овощи",
+        "даси",
+        "рис",
+        "соленья"
+      ],
+      "eat": "Пробуйте блюда по мере подачи. Рис, суп и соленья часто появляются ближе к концу.",
+      "place_ids": [
+        "matsukume"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/guide/japanese-kaiseki-cuisine/",
+        "https://www.japan.travel/en/gastronomy/article-a-master-class-in-kaiseki-ryori/"
+      ]
+    },
+    {
+      "id": "teishoku",
+      "name": "Тэйсёку",
+      "ja": "定食",
+      "romaji": "Teishoku",
+      "category": "sets",
+      "summary": "На одном подносе обычно приносят основное блюдо, рис, суп и небольшие закуски.",
+      "ingredients": [
+        "рыба или мясо",
+        "рис",
+        "мисо-суп",
+        "соленья",
+        "овощные закуски"
+      ],
+      "eat": "Чередуйте рис, основное и гарниры. Суп можно пить из чашки.",
+      "place_ids": [
+        "meshi_sando",
+        "kyosaimi_nomura_karasuma_honten",
+        "tonkatsu_yamabe_okachimachi"
+      ],
+      "sources": [
+        "https://www.japan.travel/en/story/dining-out-in-japan/"
+      ]
+    },
+    {
+      "id": "mochi",
+      "name": "Моти",
+      "ja": "餅",
+      "romaji": "Mochi",
+      "category": "sweets",
+      "summary": "Мягкая тягучая лепёшка из клейкого риса. В Наре ёмоги-моти делают с японской полынью и сладкой бобовой начинкой.",
+      "ingredients": [
+        "клейкий рис",
+        "паста из красной фасоли адзуки",
+        "полынь ёмоги",
+        "соевая пудра кинако"
+      ],
+      "eat": "Откусывайте понемногу. Рисовая оболочка тянется, внутри мягкая начинка.",
+      "place_ids": [
+        "nakatanidou"
+      ],
+      "sources": [
+        "https://www.visitnara.jp/venues/S01048/",
+        "https://nakatanidou.jp/item/"
+      ],
+      "aliases": [
+        "мочи"
+      ]
+    },
+    {
+      "id": "manju",
+      "name": "Мандзю",
+      "ja": "饅頭",
+      "romaji": "Manjū",
+      "category": "sweets",
+      "summary": "Манжу, или мандзю, — небольшая булочка с начинкой из сладких бобов. В Хаконэ есть паровой вариант с тёмным сахаром.",
+      "ingredients": [
+        "мука",
+        "сахар",
+        "паста из бобов адзуки"
+      ],
+      "eat": "Разломите булочку пополам, чтобы увидеть начинку, или возьмите одну к чаю.",
+      "place_ids": [
+        "manjuya_nanohana"
+      ],
+      "sources": [
+        "https://www.hakonenavi.jp/feature/11355",
+        "https://www.maff.go.jp/e/policies/market/k_ryouri/search_menu/2535/index.html"
+      ],
+      "aliases": [
+        "манжу",
+        "манджу",
+        "манжю"
+      ]
+    },
+    {
+      "id": "miso",
+      "name": "Мисо-суп",
+      "ja": "味噌汁",
+      "romaji": "Misoshiru",
+      "category": "sets",
+      "summary": "В бульоне даси растворяют пасту мисо из ферментированных соевых бобов. Суп часто входит в набор с рисом.",
+      "ingredients": [
+        "паста мисо",
+        "даси",
+        "тофу",
+        "водоросли вакамэ",
+        "зелёный лук"
+      ],
+      "eat": "Пейте бульон из чашки, а тофу и водоросли берите палочками.",
+      "place_ids": [
+        "misojyu_asakusa_honten",
+        "kyosaimi_nomura_karasuma_honten"
+      ],
+      "sources": [
+        "https://www.maff.go.jp/j/yusyutu_kokusai/kokuchi/middle_east/japan-cuisine/ja/japan/8/index.html",
+        "https://www.japan.travel/en/story/dining-out-in-japan/"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "JNTO · Виды японской лапши",
+      "url": "https://www.japan.travel/en/uk/inspiration/a-quick-guide-to-japanese-delicacies-noodles/"
+    },
+    {
+      "name": "JNTO · Суши и сашими",
+      "url": "https://www.japan.travel/en/guide/sushi-in-japan/"
+    },
+    {
+      "name": "JNTO · Японские обеденные сеты",
+      "url": "https://www.japan.travel/en/story/dining-out-in-japan/"
+    },
+    {
+      "name": "JNTO · Кайсэки",
+      "url": "https://www.japan.travel/en/guide/japanese-kaiseki-cuisine/"
+    },
+    {
+      "name": "Discover Osaka · Окономияки, такояки и кусикацу",
+      "url": "https://discover.osaka-info.jp/en/articles/osaka-konamon-guide"
+    },
+    {
+      "name": "MAFF · Суши в листьях хурмы",
+      "url": "https://www.maff.go.jp/e/policies/market/dento_syoku/menu/kakinoha_zusi.html"
+    },
+    {
+      "name": "JNTO · Кухня Киото",
+      "url": "https://www.japan.travel/en/ca/cuisine/kansai/kyoto/"
+    },
+    {
+      "name": "Hakone Navi · Онсэн-манжу",
+      "url": "https://www.hakonenavi.jp/feature/11355"
+    }
+  ]
+}
+</script>
+<script src="assets/food-guide.js" defer></script>
 <script src="assets/travel-guide.js" defer></script>
 <script id="city-atlas-data" type="application/json">
 {

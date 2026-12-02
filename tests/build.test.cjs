@@ -14,6 +14,7 @@ async function fixture() {
   await writeFile(join(rootDir, 'maps/japan-day-schedule.json'), JSON.stringify({ days: [], segments: {} }));
   await writeFile(join(rootDir, 'maps/japan-reference.json'), '{}');
   await writeFile(join(rootDir, 'maps/japan-city-atlas.json'), JSON.stringify({cities:[]}));
+  await writeFile(join(rootDir, 'maps/japan-food-guide.json'), JSON.stringify({categories:[],dishes:[],sources:[]}));
   await writeFile(join(rootDir, 'maps/japan-food-places.csv'), 'name\none\n');
   await writeFile(join(rootDir, 'assets/app.js'), 'window.applicationReady = true;');
   await writeFile(join(rootDir, 'icons/icon-192.png'), 'fixture icon');
@@ -22,7 +23,7 @@ async function fixture() {
   await writeFile(join(rootDir, 'pwa/worker.js'), 'const VERSION = "__BUILD_VERSION__";\nconst CORE_ASSETS = /*__CORE_ASSETS__*/ [];\nconst CORE_INTEGRITY = /*__CORE_INTEGRITY__*/ {};');
   const head = '<meta name="app-build" content="development">';
   await writeFile(join(rootDir, 'index.html'), head + '<a href="japan-2027.html">Open</a>');
-  await writeFile(join(rootDir, 'japan-2027.html'), head + '<h1>Plan</h1><script id="places-data" type="application/json">{}</script><script id="walks-data" type="application/json">{}</script><script id="schedule-data" type="application/json">{}</script><script id="reference-data" type="application/json">{}</script><script id="city-atlas-data" type="application/json">{}</script>');
+  await writeFile(join(rootDir, 'japan-2027.html'), head + '<h1>Plan</h1><script id="places-data" type="application/json">{}</script><script id="walks-data" type="application/json">{}</script><script id="schedule-data" type="application/json">{}</script><script id="reference-data" type="application/json">{}</script><script id="city-atlas-data" type="application/json">{}</script><script id="food-guide-data" type="application/json">{}</script>');
   return { rootDir, places };
 }
 
