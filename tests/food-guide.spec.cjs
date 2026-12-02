@@ -1,3 +1,4 @@
+const {nav,toggleTheme,checked}=require('./helpers/navigation.cjs');
 const {test:base,expect}=require('@playwright/test');
 const {resolve}=require('node:path');
 const {startPwaServer}=require('./helpers/pwa-server.cjs');
@@ -17,7 +18,7 @@ test('encoded reference links resolve to the same food section',async({page,site
 for(const width of [360,390,430])test('food categories fit both themes at '+width,async({page,site})=>{
   await page.setViewportSize({width,height:844});await open(page,site);
   for(const dark of [false,true]){
-    if((await page.locator('html').getAttribute('data-theme')==='dark')!==dark)await page.locator('#theme-toggle').click();
+    if((await page.locator('html').getAttribute('data-theme')==='dark')!==dark)await toggleTheme(page);
     for(const category of [{id:'all',label:'Все блюда'},...data.categories]){
       await page.getByRole('button',{name:category.label,exact:true}).click();
       await expect(page.locator('.fg-card:visible')).toHaveCount(category.id==='all'?20:data.dishes.filter(d=>d.category===category.id).length);
@@ -30,7 +31,7 @@ test('dish search and route place details work offline without losing filters',a
   await page.getByRole('button',{name:'Лапша',exact:true}).click();
   await page.getByRole('searchbox',{name:'Найти блюдо',exact:true}).fill('ramen');
   await expect(page.locator('.fg-card:visible')).toHaveCount(1);
-  await page.locator('.fg-card:visible [data-place]').first().click();
+  await page.locator('.fg-card:visible .fg-full>summary').click();await page.locator('.fg-card:visible [data-place]').first().click();
   await expect(page.getByRole('dialog')).toBeVisible();await expect(page.locator('#place-dialog-title')).toContainText('Benkei');
   await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
   await expect(page.getByRole('searchbox',{name:'Найти блюдо',exact:true})).toHaveValue('ramen');

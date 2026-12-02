@@ -1,3 +1,4 @@
+const {nav,toggleTheme,checked}=require('./helpers/navigation.cjs');
 const { test: base, expect } = require('@playwright/test');
 const { resolve } = require('node:path');
 const { startPwaServer } = require('./helpers/pwa-server.cjs');
@@ -12,11 +13,6 @@ const test = base.extend({
 async function open(page, site) {
   await page.goto(site.url, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');
-}
-async function nav(page, key) {
-  const menu = page.getByRole('button', { name: 'Открыть меню', exact: true });
-  await menu.click();
-  await page.locator('[data-nav="' + key + '"]').click();
 }
 async function noOverflow(page) {
   const result = await page.evaluate(() => {
@@ -49,7 +45,7 @@ for (const width of [360, 390, 430]) {
 
     test('every screen labels its section and fits the phone', async ({ page, site }) => {
       await open(page, site);
-      for (const [key, name] of [['overview', 'Обзор'], ['itinerary', 'Маршрут'], ['places', 'Места и еда'], ['lodging', 'Жильё'], ['estimate', 'Бюджет'], ['tasks', 'Чеклист'], ['reference', 'Справочник'], ['guide', 'Подробный план']]) {
+      for (const [key, name] of [['overview', 'Поездка'], ['itinerary', 'Маршрут'], ['places', 'Места'], ['lodging', 'Жильё'], ['estimate', 'Бюджет'], ['tasks', 'Подготовка'], ['reference', 'Гид'], ['guide', 'Подробный план']]) {
         await nav(page, key);
         await expect(page.locator('#current-section')).toHaveText(name);
         await noOverflow(page);

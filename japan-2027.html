@@ -48,38 +48,23 @@
 <link rel="stylesheet" href="assets/theme.css">
 <link rel="stylesheet" href="assets/day-map.css">
 <link rel="stylesheet" href="assets/food-guide.css">
+<link rel="stylesheet" href="assets/minimalist.css">
 </head>
 <body>
 
 <div id="app">
   <a class="skip-link" href="#workspace">К содержимому</a>
-  <div class="menu-scrim" data-action="close-menu"></div>
   <aside class="sidebar" aria-label="Планировщик поездки">
-    <a class="brand" href="#overview" aria-label="Япония 2027 — обзор">
-      <span class="brand-mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M7 10c8 2 18 2 26 0M9 17h22M13 13v20M27 13v20M9 32h8M23 32h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="6" r="3" fill="#df825d"/></svg></span>
-      <span>tabi<span class="brand-sub">旅 · ПУТЕШЕСТВУЙТЕ</span></span>
-    </a>
-    <button class="icon-button sidebar-close" type="button" data-action="close-menu" aria-label="Закрыть меню"><span data-icon="close"></span></button>
-    <div class="trip-switch"><span class="flag-japan" aria-hidden="true"></span><div><strong>Япония 2027</strong><span>8–23 мая · 2 человека</span></div><span class="trip-switch-symbol" aria-hidden="true">日本</span></div>
-    <p class="sidebar-label">МОЁ ПУТЕШЕСТВИЕ</p>
+    <a class="brand" href="#overview">tabi</a>
     <nav id="primary-nav" class="app-nav" aria-label="Основная навигация"></nav>
-    <div class="sidebar-bottom"><div class="sidebar-tip"><span data-icon="sparkles"></span><strong>Меньше спешки.<br>Больше впечатлений.</strong><p>Ваш план всегда под рукой.</p></div><div class="travelers"><span class="traveler-avatar">2</span><div><strong>Путешествие вдвоём</strong><span>Москва · Япония</span></div><span data-icon="heart"></span></div></div>
   </aside>
   <div class="workspace">
-    <header class="topbar">
-      <button class="icon-button menu-button" type="button" data-action="toggle-menu" aria-label="Открыть меню" aria-expanded="false"><span data-icon="menu"></span></button>
-      <div class="section-context"><h1 id="current-section">Обзор</h1><p id="section-detail">Япония · 8–23 мая 2027</p></div>
-      <div class="topbar-tools">
-        <button id="theme-toggle" class="icon-button" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему">☾</button>
-        <button class="icon-button global-search" type="button" data-action="search" aria-label="Поиск по поездке"><span data-icon="search"></span></button>
-        <button id="install-app" class="pwa-install-button" type="button" aria-label="Добавить на главный экран" title="Добавить на главный экран"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 5h6M10 19h4m-2-10v6m-3-3 3 3 3-3"/></svg><span>Установить</span></button>
-      </div>
-    </header>
+    <header class="topbar"><div class="section-context"><h1 id="current-section">Маршрут</h1><p id="section-detail">Япония · 8–23 мая 2027</p></div><div class="topbar-tools"><button class="icon-button global-search" type="button" data-action="search" aria-label="Поиск по поездке"><span data-icon="search"></span></button></div></header>
     <div id="pwa-strip" class="pwa-strip" aria-label="Офлайн-доступ" hidden><p id="pwa-status" class="pwa-status" role="status" aria-live="polite">Сохраняем план для работы без интернета…</p><button id="pwa-info" class="pwa-info" type="button">Об офлайне</button><div id="pwa-update" class="pwa-update" hidden><span>Доступно обновление</span><button id="pwa-reload" type="button">Обновить приложение</button></div><p id="pwa-notice" class="pwa-notice" role="status" hidden></p></div>
     <main id="workspace" class="app-main" tabindex="-1"></main>
-    <footer class="app-footer"><span>Спланировано с предвкушением.</span><span>日本 · 8–23.05.2027</span></footer>
   </div>
 </div>
+<div id="utility-parking" hidden><div id="settings-tools"><button id="theme-toggle" class="button" type="button" aria-label="Включить тёмную тему">☾</button>        <button id="install-app" class="pwa-install-button" type="button" aria-label="Добавить на главный экран" title="Добавить на главный экран"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 5h6M10 19h4m-2-10v6m-3-3 3 3 3-3"/></svg><span>Установить</span></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title"><div class="search-dialog-head"><span data-icon="search"></span><label class="sr-only" id="search-title" for="global-query">Поиск по поездке</label><input id="global-query" type="search" placeholder="Место, день, отель или вопрос…" autocomplete="off"><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть поиск"><span data-icon="close"></span></button></div><div id="search-results" class="search-results"></div><div class="search-hint"><span>Ищите по всему плану поездки</span><kbd>Esc</kbd></div></dialog>
 <dialog id="place-dialog" class="place-dialog" aria-labelledby="place-dialog-title"><h2 id="place-dialog-title"></h2><div id="place-dialog-content"></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Закрыть подробности"><span data-icon="close"></span></button></dialog>

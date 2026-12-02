@@ -1,12 +1,12 @@
+const {nav,toggleTheme,checked,openDayMap}=require('./helpers/navigation.cjs');
 const {test:base,expect}=require('@playwright/test');
 const {resolve}=require('node:path');
 const {startPwaServer}=require('./helpers/pwa-server.cjs');
 const test=base.extend({site:async({},use)=>{const s=await startPwaServer(resolve(__dirname,'../dist'));try{await use(s);}finally{await s.close();}}});
 async function open(page,site){await page.goto(site.url,{waitUntil:'domcontentloaded'});await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');}
-async function nav(page,key){await page.getByRole('button',{name:'Открыть меню',exact:true}).click();await page.locator('[data-nav="'+key+'"]').click();}
 test('theme persists offline and routine offline strip takes no space',async({page,context,site})=>{
   await open(page,site); await expect(page.locator('#pwa-strip')).toBeHidden();
-  await page.locator('#theme-toggle').click();
+  await toggleTheme(page);
   const theme=await page.locator('html').getAttribute('data-theme');
   await context.setOffline(true);await page.reload({waitUntil:'domcontentloaded'});
   await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
@@ -15,31 +15,31 @@ test('theme persists offline and routine offline strip takes no space',async({pa
 test('whole day Google map includes every ordered stop rather than selected point',async({page,context,site})=>{
   await context.route('https://maps.google.com/**',r=>r.fulfill({contentType:'text/html',body:'<p>route</p>'}));
   await open(page,site);await nav(page,'itinerary');
-  await page.getByRole('button',{name:'Карта всего дня',exact:true}).click();
+  await openDayMap(page);
   await page.getByRole('button',{name:'Карта города',exact:true}).click();
-  await expect(page.locator('.day-route-map')).toBeVisible();
+  await expect(page.locator('#place-dialog .day-route-map')).toBeVisible();
   const count=await page.locator('.day-map-stops li').count();expect(count).toBeGreaterThan(5);
   await page.getByRole('button',{name:'Маршрут Google',exact:true}).click();
   const url=new URL(await page.locator('#map-frame').getAttribute('src'));
   expect(url.searchParams.get('daddr').split(' to:')).toHaveLength(count-1);
   await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
   await context.setOffline(true);
-  await page.getByRole('button',{name:'Карта всего дня',exact:true}).click();
-  await expect(page.locator('.day-route-map')).toBeVisible();
+  await openDayMap(page);
+  await expect(page.locator('#place-dialog .day-route-map')).toBeVisible();
 });
 test('reference area map and pronunciation cards work offline in both themes',async({page,context,site})=>{
   await open(page,site);await context.setOffline(true);
-  await nav(page,'reference');await expect(page.locator('#current-section')).toHaveText('Справочник');
+  await nav(page,'reference');await expect(page.locator('#current-section')).toHaveText('Гид');
   await expect(page.locator('.tg-map')).toBeVisible();
   for(const name of ['Асакуса','Сибуя','Синдзюку'])await expect(page.locator('#workspace')).toContainText(name);
   await page.getByRole('link',{name:'Разговорник',exact:true}).click();
   await expect(page.locator('#workspace')).toContainText('すみません');
   await expect(page.locator('#workspace')).toContainText('сумимасэн');
-  await page.locator('#theme-toggle').click();
+  await toggleTheme(page);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 test('dark reference tabs keep readable contrast',async({page,site})=>{
-  await open(page,site);if(await page.locator('html').getAttribute('data-theme')!=='dark')await page.locator('#theme-toggle').click();
+  await open(page,site);if(await page.locator('html').getAttribute('data-theme')!=='dark')await toggleTheme(page);
   await nav(page,'reference');
   const colors=await page.locator('.tg-tab[aria-current="page"]').evaluate(node=>({text:getComputedStyle(node).color,bg:getComputedStyle(node.parentElement).backgroundColor}));
   const light=s=>s.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
@@ -69,12 +69,12 @@ test('Hakone offers a full museum day and a separate rest alternative',async({pa
 for(const width of [360,390,430])test('reference and daily map fit both themes at '+width,async({page,site})=>{
   await page.setViewportSize({width,height:844});await open(page,site);
   for(const dark of [false,true]){
-    if((await page.locator('html').getAttribute('data-theme')==='dark')!==dark)await page.locator('#theme-toggle').click();
+    if((await page.locator('html').getAttribute('data-theme')==='dark')!==dark)await toggleTheme(page);
     for(const view of ['reference','lodging','places','guide']){
       await nav(page,view);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
-    await nav(page,'itinerary');await page.getByRole('button',{name:'Карта всего дня',exact:true}).click();
+    await nav(page,'itinerary');await openDayMap(page);
     await page.getByRole('button',{name:'Карта города',exact:true}).click();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();

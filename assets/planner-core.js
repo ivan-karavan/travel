@@ -154,5 +154,30 @@
     return placed;
   }
 
-  return { CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels };
+  function matchPlace(point, places) {
+    if (point?.kind !== 'food' || typeof point.name !== 'string') return undefined;
+    const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const name = normalize(point.name);
+    if (name.length < 3) return undefined;
+    const query = normalize(point.query);
+    if (query) {
+      const words = new Set(query.split(' '));
+      const byQuery = places.filter(place => [place.name, place.name_ja].some(alias => {
+        const full = normalize(alias);
+        if (!full) return false;
+        if ((' ' + query + ' ').includes(' ' + full + ' ')) return true;
+        // A branch suffix may be written as Honten or Main Store in map queries.
+        const identity = full.split(' ').filter(word => !['honten','main','store'].includes(word));
+        return identity.length >= 2 && identity.every(word => words.has(word));
+      }));
+      if (byQuery.length) return byQuery.length === 1 ? byQuery[0] : undefined;
+    }
+    const matches = places.filter(place => {
+      const full = normalize(place.name);
+      return full === name || (' ' + full + ' ').includes(' ' + name + ' ');
+    });
+    return matches.length === 1 ? matches[0] : undefined;
+  }
+
+  return { CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels, matchPlace };
 }));

@@ -1,3 +1,4 @@
+const {nav,toggleTheme,checked}=require('./helpers/navigation.cjs');
 const { test: base, expect, chromium } = require('@playwright/test');
 const { mkdtemp, rm, readFile } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
@@ -7,7 +8,6 @@ const test = base.extend({ site: async ({}, use) => { const server = await start
 const visa = 'Подать визовые документы во второй половине февраля.';
 const flight = 'Оформить единый авиабилет с защищёнными пересадками и сквозным багажом.';
 async function ready(page, site) { await page.goto(site.url, { waitUntil: 'domcontentloaded' }); await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн'); await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true); }
-async function nav(page, key) { await page.getByRole('button', { name: 'Открыть меню', exact: true }).click(); await page.locator('[data-nav="' + key + '"]').click(); }
 async function changeVersion(page, site, value) { site.setVariant(value); await page.evaluate(async () => { const registration = await navigator.serviceWorker.ready; await registration.update(); }); }
 
 test('installs under the travel subpath with its own identity and valid icons', async ({ site }) => {
@@ -30,9 +30,9 @@ test('cold offline start retains checklist and all read-only plan views', async 
   await ready(page, site); await nav(page, 'tasks');
   await page.getByRole('checkbox', { name: visa, exact: true }).check();
   await context.setOffline(true); await page.goto(site.url, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'Япония ждёт.', exact: true })).toBeVisible();
+  await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
   await expect(page.locator('#pwa-status')).toHaveText('Без интернета · план доступен');
-  await expect(page.locator('.preparation-preview')).toContainText('1 из 8');
+  await nav(page,'overview'); await expect(page.locator('#workspace a[href="#tasks"]')).toContainText('1 из 8');
   await nav(page, 'itinerary'); await page.getByLabel('День поездки', { exact: true }).selectOption('2027-05-23');
   await expect(page.locator('.day-detail')).toContainText('Москва');
   await nav(page, 'lodging'); await expect(page.locator('.lodging-card')).toHaveCount(4);
@@ -42,7 +42,7 @@ test('cold offline start retains checklist and all read-only plan views', async 
   await expect(page.locator('.place-card')).toHaveCount(1);
   const downloadWait = page.waitForEvent('download'); await page.getByRole('link', { name: 'CSV для My Maps', exact: true }).click();
   expect(await readFile(await (await downloadWait).path(), 'utf8')).toContain('MISOJYU');
-  await page.locator('[data-place-map]').click();
+  await page.locator('.place-title').click(); await page.getByRole('button',{name:'Показать карту Google',exact:true}).click();
   await expect(page.locator('.offline-map-message')).toContainText('нет интернета');
   await expect(page.locator('#map-frame')).toHaveCount(0);
   await page.getByRole('button', { name: 'Закрыть подробности', exact: true }).click();
@@ -54,7 +54,7 @@ test('legacy checklist is preserved while legacy notes and budget edits stay out
   const legacy = { schemaVersion: 1, tasks: { 'task-x1hnq0': true }, favorites: ['misojyu_asakusa_honten'], notes: { '2027-05-10': 'Старая заметка' }, budget: { food: 55000 } };
   await page.addInitScript(value => localStorage.setItem('japan-2027-planner-v1', JSON.stringify(value)), legacy);
   await ready(page, site); await nav(page, 'tasks');
-  await expect(page.getByRole('checkbox', { name: visa, exact: true })).toBeChecked();
+  await checked(page,visa);
   await page.getByRole('checkbox', { name: flight, exact: true }).check();
   await nav(page, 'estimate'); await expect(page.locator('#budget-total')).toHaveText('594 000 ₽');
   await nav(page, 'itinerary'); await expect(page.locator('textarea')).toHaveCount(0);
@@ -67,13 +67,13 @@ test('explicit update keeps checklist and foreign application caches', async ({ 
   await changeVersion(page, site, 'updated');
   const navigation = page.waitForEvent('framenavigated', frame => frame === page.mainFrame());
   await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await navigation;
-  await expect(page.getByRole('checkbox', { name: visa, exact: true })).toBeChecked();
+  await checked(page,visa);
   await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');
   const names = await page.evaluate(() => caches.keys());
   for (const name of ['beauty-app:/beauty_app/:core-sentinel', 'gym-test-cache', 'travel-app:/another/:core-sentinel']) expect(names).toContain(name);
   expect(names).not.toContain('travel-app:/travel/:core-obsolete');
   await context.setOffline(true); await page.goto(site.url, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'Япония — план обновлён.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
 });
 
 test('failed update leaves the last complete offline plan usable', async ({ page, context, site }) => {
@@ -81,7 +81,7 @@ test('failed update leaves the last complete offline plan usable', async ({ page
   await expect(page.locator('#pwa-notice')).toContainText('обновление');
   await expect(page.getByRole('button', { name: 'Обновить приложение', exact: true })).toBeHidden();
   await context.setOffline(true); await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'Япония ждёт.', exact: true })).toBeVisible();
+  await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
   await expect(page.locator('#pwa-status')).toHaveText('Без интернета · план доступен');
 });
 test('incomplete first install never claims the plan is saved', async ({ page, site }) => {
@@ -95,11 +95,12 @@ test('update is deferred when checklist cannot be saved', async ({ page, site })
   await ready(page, site); await nav(page, 'tasks'); await page.getByRole('checkbox', { name: visa, exact: true }).check();
   await changeVersion(page, site, 'updated'); await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click();
   await expect(page.locator('#toast')).toContainText('скачайте чеклист');
-  await expect(page.getByRole('checkbox', { name: visa, exact: true })).toBeChecked();
+  await checked(page,visa);
   await expect(page.getByRole('button', { name: 'Обновить приложение', exact: true })).toBeVisible();
 });
 test('source-only development never registers an offline worker', async ({ page, site }) => {
   site.setVariant('development'); await page.goto(site.url, { waitUntil: 'domcontentloaded' });
+  await nav(page,'settings'); await expect(page.locator('#settings-offline-status')).not.toContainText('Сохраняем');
   await page.getByRole('button', { name: 'Добавить на главный экран', exact: true }).click(); await expect(page.getByRole('dialog')).toBeVisible();
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
 });
@@ -108,13 +109,13 @@ test('mixed successful responses never replace the complete offline snapshot', a
   await expect(page.locator('#pwa-notice')).toContainText('обновление');
   await expect(page.getByRole('button', { name: 'Обновить приложение', exact: true })).toBeHidden();
   await context.setOffline(true); await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'Япония ждёт.', exact: true })).toBeVisible();
+  await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
 });
 test('failed rollback does not delete the active versions offline cache', async ({ page, context, site }) => {
   await ready(page, site); await changeVersion(page, site, 'updated'); await expect(page.getByRole('button', { name: 'Обновить приложение', exact: true })).toBeVisible();
   await changeVersion(page, site, 'rollback'); await expect(page.locator('#pwa-notice')).toContainText('обновление');
   await context.setOffline(true); await page.reload({ waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'Япония ждёт.', exact: true })).toBeVisible();
+  await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
 });
 test('recovered storage does not let an unsaved old window overwrite a newer checklist', async ({ page, context, site }) => {
   await page.addInitScript(() => { const original = Storage.prototype.setItem; window.blockedWrites = true; Storage.prototype.setItem = function (...args) { if (window.blockedWrites) throw new DOMException('Quota', 'QuotaExceededError'); return original.apply(this, args); }; });
@@ -123,20 +124,20 @@ test('recovered storage does not let an unsaved old window overwrite a newer che
   const second = await context.newPage(); await ready(second, site); await nav(second, 'tasks'); await second.getByRole('checkbox', { name: flight, exact: true }).check();
   await changeVersion(page, site, 'updated'); await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click();
   await expect(page.locator('#toast')).toContainText('скачайте чеклист');
-  await second.reload({ waitUntil: 'domcontentloaded' }); await expect(second.getByRole('checkbox', { name: flight, exact: true })).toBeChecked();
+  await second.reload({ waitUntil: 'domcontentloaded' }); await checked(second,flight);
 });
 test('stalled optional image cannot block an app update', async ({ page, site }) => {
   await ready(page, site); await page.evaluate(() => { const image = new Image(); image.src = 'slow-image.png'; document.body.append(image); });
   await expect.poll(() => site.slowImageRequested).toBe(true); await changeVersion(page, site, 'updated');
   await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Япония — план обновлён.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
 });
 test('two windows retain independent checklist marks through update', async ({ page, context, site }) => {
   await ready(page, site); await nav(page, 'tasks'); await page.getByRole('checkbox', { name: visa, exact: true }).check();
   const second = await context.newPage(); await ready(second, site); await nav(second, 'tasks'); await second.getByRole('checkbox', { name: flight, exact: true }).check();
   await changeVersion(page, site, 'updated'); const navigation = page.waitForEvent('framenavigated', frame => frame === page.mainFrame());
   await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await navigation;
-  await expect(page.getByRole('checkbox', { name: visa, exact: true })).toBeChecked(); await expect(page.getByRole('checkbox', { name: flight, exact: true })).toBeChecked();
+  await checked(page,visa); await checked(page,flight);
 });
 test('checklist sync preserves expanded routes and focused place search in another window', async ({ page, context, site }) => {
   await ready(page, site); await nav(page, 'itinerary');
@@ -144,24 +145,24 @@ test('checklist sync preserves expanded routes and focused place search in anoth
   await walk.locator('summary').click();
   const second = await context.newPage(); await ready(second, site); await nav(second, 'tasks');
   await second.getByRole('checkbox', { name: visa, exact: true }).check();
-  await expect(page.locator('#nav-task-count')).toHaveText('7');
+  await nav(page,'overview'); await expect(page.locator('#workspace a[href="#tasks"]')).toContainText('1 из 8'); await nav(page,'itinerary');
   await expect(walk).toHaveAttribute('open', '');
   await nav(page, 'places');
   const query = page.getByLabel('Найти место', { exact: true });
   await query.fill('MISOJYU');
   await second.getByRole('checkbox', { name: flight, exact: true }).check();
-  await expect(page.locator('#nav-task-count')).toHaveText('6');
+
   await expect(query).toBeFocused();
-  await expect(query).toHaveValue('MISOJYU');
+  await expect(query).toHaveValue('MISOJYU'); await nav(page,'overview'); await expect(page.locator('#workspace a[href="#tasks"]')).toContainText('2 из 8');
 });
 test('another open window can apply an update already activated elsewhere', async ({ page, context, site }) => {
   await ready(page, site); const second = await context.newPage(); await ready(second, site); await changeVersion(page, site, 'updated');
-  await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Япония — план обновлён.', exact: true })).toBeVisible();
-  await second.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(second.getByRole('heading', { name: 'Япония — план обновлён.', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
+  await second.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(second.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
   await expect(second.locator('#pwa-notice')).toBeHidden();
 });
 test('installation help works on a phone and explains the first launch from its icon', async ({ page, site }) => {
-  await ready(page, site); await page.getByRole('button', { name: 'Добавить на главный экран', exact: true }).click();
+  await ready(page, site); await nav(page,'settings'); await page.getByRole('button', { name: 'Добавить на главный экран', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Safari'); await expect(page.getByRole('dialog')).toContainText('иконки');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

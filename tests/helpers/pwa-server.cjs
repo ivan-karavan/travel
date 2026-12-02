@@ -17,7 +17,7 @@ async function startPwaServer(root) {
     if (variant !== 'base') {
       const version = variant === 'development' ? 'development' : 'test-' + variant;
       if (file.endsWith('.html') && !(variant === 'mixed' && file === 'japan-2027.html' && !expected)) data = Buffer.from(data.toString().replace(/(<meta name="app-build" content=")[^"]+("\s*\/?>)/, '$1' + version + '$2'));
-      if (file === 'assets/planner.js') data = Buffer.from(data.toString().replace('Япония ждёт.', 'Япония — план обновлён.'));
+      if (file === 'assets/planner.js') data = Buffer.from(data.toString().replace("itinerary:'Маршрут'", "itinerary:'Маршрут — новая версия'"));
     }
     return data;
   }

@@ -45,11 +45,20 @@
   let guideKey = 'route';
   let activePanel = null;
   let panelSlot = null;
-  let taskFilter = 'all';
+  let taskFilter = 'remaining';
   let placeFilters = { city: 'all', category: 'all', query: '', sort: 'default' };
+  let itineraryMode = 'map';
+  let placeCityChosen = false;
+  let filtersOpen = false;
+  const mapSelections = new Map();
+  const viewSnapshots = new Map();
+  let renderedKey = '';
+  const utilityParking = $('#utility-parking');
+  const settingsTools = $('#settings-tools');
   let currentMap = null;
   let pendingFocus = null;
-  const nav = [['overview', 'Обзор', 'overview'], ['itinerary', 'Маршрут', 'route'], ['places', 'Места и еда', 'bowl'], ['lodging', 'Жильё', 'bed'], ['estimate', 'Бюджет', 'wallet'], ['tasks', 'Чеклист', 'checklist'], ['reference', 'Справочник', 'book'], ['guide', 'Подробный план', 'book']];
+  const nav = [['itinerary', 'Маршрут', 'route'], ['places', 'Места', 'bowl'], ['reference', 'Гид', 'book'], ['overview', 'Поездка', 'overview']];
+  const viewLabels = {overview:'Поездка', itinerary:'Маршрут', places:'Места', lodging:'Жильё', estimate:'Бюджет', tasks:'Подготовка', reference:'Гид', guide:'Подробный план', settings:'Офлайн и настройки', days:'Все дни'};
   const budgetLabels = { housing: 'Жильё и купальни', flights: 'Международные перелёты', home_airport_transport: 'Москва ↔ Шереметьево', food: 'Еда', transport: 'Транспорт в Японии', activities: 'Disneyland и посещения', visa_insurance_connectivity: 'Виза, страховки и связь', shopping: 'Шоппинг', reserve: 'Резерв' };
   const kindLabels = { walking: 'Пешком', transport: 'Переезд', visit: 'На месте', meal: 'Еда', buffer: 'Запас времени', rest: 'Отдых' };
 
@@ -104,7 +113,7 @@
   }
   adaptTables();
   const guideIndex = panels.map(panel => ({ key: panel.id.slice(6), label: trip.navigation_tabs.find(tab => panel.id === 'panel-' + tab.id).label, text: panel.textContent.replace(/\s+/g, ' ').trim() }));
-  $('#primary-nav').innerHTML = nav.map(([key, title, symbol]) => `<a href="#${key}" data-nav="${key}">${icon(symbol)}<span>${title}</span>${key === 'tasks' ? '<span id="nav-task-count" class="nav-count"></span>' : ''}</a>`).join('') + '<button type="button" class="button" data-action="offline-help">Установка и офлайн</button>';
+  $('#primary-nav').innerHTML = nav.map(([key, title, symbol]) => `<a href="#${key}" data-nav="${key}">${icon(symbol)}<span>${title}</span></a>`).join('');
   $$('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
 
   function toast(message) {
@@ -114,7 +123,6 @@
   function progress() {
     const done = tasks.filter(task => state.tasks[task.id]).length;
     tasks.forEach(task => { task.node.classList.toggle('done', !!state.tasks[task.id]); $('[data-task]', task.node).checked = !!state.tasks[task.id]; });
-    $('#nav-task-count').textContent = tasks.length - done || '✓';
     return { done, total: tasks.length, percent: Math.round(done / tasks.length * 100) };
   }
   function head(title, description = '') { return `<div class="page-heading"><h2>${title}</h2>${description ? `<p>${description}</p>` : ''}</div>`; }
@@ -132,15 +140,43 @@
     return day.walks;
   }
 
+  function menuRow(title, description, hash, symbol = 'chevron') {
+    return `<a class="menu-row" href="#${hash}">${icon(symbol)}<span><strong>${title}</strong><small>${description}</small></span>${icon('chevron')}</a>`;
+  }
   function renderOverview() {
-    const p = progress(); const remaining = tasks.filter(task => !state.tasks[task.id]);
-    main.innerHTML = head('Япония ждёт.', '8–23 мая 2027 · первая поездка вдвоём') + `
-      <section class="trip-hero"><span>日本 · JAPAN 2027</span><h2>В своём ритме.</h2><p>Токио, Хаконэ, Киото и Осака.</p><a class="button button-white" href="#itinerary">${icon('route')}Маршрут по дням</a></section>
-      <div class="stat-grid"><div class="metric-card"><strong>16 дней</strong><span>14 ночей в Японии</span></div><div class="metric-card"><strong>${money(core.calculateBudget(trip.budget_rub).total)}</strong><span>Ориентир на двоих</span></div></div>
-      <section class="overview-route">${sectionHead('Четыре города', 'itinerary', 'Все дни')}<div class="city-stages">${trip.lodgings.map(hotel => `<a href="#itinerary/${hotel.city}"><strong>${cityName(hotel.city)}</strong><span>${Number(hotel.checkin.slice(-2))}–${Number(hotel.checkout.slice(-2))} мая · ${hotel.nights} ${hotel.nights === 1 ? 'ночь' : hotel.nights < 5 ? 'ночи' : 'ночей'}</span>${icon('chevron')}</a>`).join('')}</div></section>
-      <section class="preparation-preview">${sectionHead('Подготовка', 'tasks', 'Чеклист')}<p class="progress-copy">Выполнено ${p.done} из ${p.total}</p><div class="progress-track"><span style="width:${p.percent}%"></span></div>${remaining.slice(0, 2).map(taskRow).join('') || '<p>Все задачи выполнены.</p>'}</section>
-      <section>${sectionHead('Впечатления', 'itinerary', 'Открыть маршрут')}<div class="day-preview-grid">${days.slice(2, 6).map(day => `<a class="day-preview" href="#day/${day.date}"><span>${dateLabel(day.date)}</span><strong>${day.title}</strong></a>`).join('')}</div></section>
-      <p class="view-footnote">Жильё и билеты — плановые варианты. Цены указаны как ориентиры сметы.</p>`;
+    const p = progress();
+    main.innerHTML = head('Япония', '8–23 мая 2027 · двое') + `<p class="trip-cities">Токио → Хаконэ → Киото → Осака</p><div class="menu-list">
+      ${menuRow('Все дни', '16 дней · 14 ночей', 'days', 'route')}
+      ${menuRow('Жильё', '4 плановых варианта', 'lodging', 'bed')}
+      ${menuRow('Бюджет', money(core.calculateBudget(trip.budget_rub).total) + ' · ориентир на двоих', 'estimate', 'wallet')}
+      ${menuRow('Подготовка', 'Выполнено ' + p.done + ' из ' + p.total, 'tasks', 'checklist')}
+      ${menuRow('Офлайн и настройки', 'Тема, установка, перенос отметок', 'settings', 'download')}
+      </div><p class="view-footnote">Жильё и билеты — плановые варианты. Цены указаны как ориентиры сметы.</p>`;
+  }
+  function renderDays() {
+    main.innerHTML = `<p class="view-intro">8–23 мая 2027 · 16 дней</p><div class="days-list">${days.map(day => menuRow(dateLabel(day.date), esc(day.title) + (day.variants.length > 1 ? ' · есть варианты' : ''), 'day/' + day.date, 'route')).join('')}</div>`;
+  }
+  function offlineStatus() {
+    const build = $('meta[name="app-build"]')?.content;
+    if (!build || build === 'development' || !('serviceWorker' in navigator) || !window.isSecureContext || location.protocol === 'file:') return 'Офлайн-копия здесь недоступна. Для работы без сети установите опубликованное приложение.';
+    return $('#pwa-status').textContent;
+  }
+  function renderSettings() {
+    main.innerHTML = `<section class="settings-section"><h2>План на устройстве</h2><p id="settings-offline-status">${esc(offlineStatus())}</p>${button('Установка и офлайн', 'data-action="offline-help"', 'download')}<p class="view-footnote">Карта города, адреса и справочник доступны без сети. Для Google Maps и сайтов бронирования нужен интернет.</p></section><section class="settings-section"><h2>Внешний вид и установка</h2><div id="settings-controls"></div></section><div class="menu-list">${menuRow('Перенести чеклист', 'Скачать или загрузить отметки', 'tasks', 'checklist')}</div>`;
+    $('#settings-controls').append(settingsTools);
+  }
+  function renderReferenceHub() {
+    main.innerHTML = `<div class="menu-list">
+      ${menuRow('Разговорник', 'Фразы и произношение', 'reference/phrases', 'people')}
+      ${menuRow('Районы и карты', 'Ориентация в Токио', 'reference/tokyo', 'pin')}
+      ${menuRow('Еда Японии', '20 блюд · названия, состав и иллюстрации', 'reference/food', 'bowl')}
+      </div><h2 class="group-title">Практическое</h2><div class="menu-list">
+      ${menuRow('Транспорт и аэропорты', 'Перелёты, поезда и метро', 'guide/transport')}
+      ${menuRow('Покупки и tax-free', 'Магазины, багаж и ввоз', 'guide/shopping')}
+      ${menuRow('Документы, деньги и связь', 'Въезд, страховка и интернет', 'guide/preparation')}
+      ${menuRow('Помощь и контакты', 'Полезные номера и страховка', 'guide/money-insurance')}
+      ${menuRow('Весь подробный план', 'Все главы, условия и источники', 'guide/route')}
+      </div>`;
   }
 
   function timePlan(variant) {
@@ -148,56 +184,89 @@
     const total = core.summarizeTiming(variant);
     const parts = [['walking', 'Внешняя ходьба'], ['transport', 'Переезды'], ['visit', 'На месте'], ['meal', 'Еда']].filter(([key]) => total.categories[key]?.[1]);
     const references = [...new Set([...(variant.sources || []), ...variant.blocks.flatMap(block => block.sources || [])])];
-    return `<section class="time-plan"><div class="time-total"><span>Основная программа</span><strong>≈ ${duration(total.total, true)}</strong></div><div class="time-breakdown">${parts.map(([key, label]) => `<div><span>${label}</span><strong>${duration(total.categories[key])}</strong></div>`).join('')}</div><p class="free-time">${icon('sun')}${esc(variant.free_time)}</p></section>
+    return `<details class="time-plan"><summary>Основная программа · ≈ ${duration(total.total, true)}</summary><div class="time-breakdown">${parts.map(([key, label]) => `<div><span>${label}</span><strong>${duration(total.categories[key])}</strong></div>`).join('')}</div></details><p class="free-time">${esc(variant.free_time)}</p>
       <ol class="program-blocks">${variant.blocks.map(block => `<li class="program-block ${block.optional ? 'optional' : ''}"><div><span class="block-kind">${kindLabels[block.kind] || 'Программа'}${block.optional ? ' · по желанию' : block.skippable ? ' · можно пропустить' : ''}</span><strong>${esc(block.title)}</strong>${bookingTag(block.booking)}</div><span class="block-duration">${duration(block.minutes)}</span>${block.note ? `<p>${esc(block.note)}</p>` : ''}</li>`).join('')}</ol>
       <details class="timing-method"><summary>Как посчитано время</summary><p>${esc(schedule.timing_note)}</p><ul>${references.map(url => `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./, ''))}${url.includes('google.com/maps') ? ' · маршрут' : ''}</a></li>`).join('')}</ul></details>`;
   }
+
+  function mapCard(marker) {
+    const point = marker.point;
+    const place = core.matchPlace(point, places);
+    const url = place?.google_maps_url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(point.query);
+    if (!place && marker.type !== 'hotel') return undefined;
+    return `<div class="map-card-heading"><strong>${esc(point.name)}</strong>${place?.tabelog_score ? `<a class="rating" href="${esc(place.tabelog_url)}" target="_blank" rel="noopener noreferrer">Tabelog ${esc(place.tabelog_score)}</a>` : ''}</div><p class="map-card-meta">${esc(place?.category || 'Отель')} · № ${marker.numbers.join(', ')}${marker.optional ? ' · по желанию' : ''}</p><p class="map-card-price">${place ? esc(place.budget_jpy_text || 'Цена не указана') : 'Ночёвка · плановый вариант'}</p>${place ? bookingTag(foodBookings[place.id]) + `<p class="map-card-note">${esc(place.notes)}</p>` : ''}<div class="map-card-actions"><a class="button primary-button" href="${esc(url)}" data-external-map target="_blank" rel="noopener noreferrer">Маршрут</a>${place ? button('Подробнее', `data-place="${place.id}"`) : link('Жильё', 'lodging')}</div>`;
+  }
+  function itineraryMapOptions() {
+    const key = selectedDate + '/' + variantId;
+    if (!mapSelections.has(key)) mapSelections.set(key, {});
+    return {idPrefix:'itinerary-', selection:mapSelections.get(key), renderDetails:mapCard, onSelect(marker, city) { mapSelections.get(key)[city] = marker.indices[0]; }};
+  }
   function renderItinerary() {
     const filtered = days.filter(day => itineraryCity === 'all' || day.city === itineraryCity || (itineraryCity === 'Nara' && day.date === '2027-05-21'));
-    if (!filtered.some(day => day.date === selectedDate)) selectedDate = filtered[0].date;
-    const day = days.find(day => day.date === selectedDate); const variant = selectedVariant(day);
+    if (!filtered.some(day => day.date === selectedDate)) { selectedDate = filtered[0].date; variantId = ''; }
+    const day = days.find(day => day.date === selectedDate), variant = selectedVariant(day);
     variantId = variant?.id || '';
     const selectedWalks = variantWalks(day, variant);
-    main.innerHTML = `<div class="itinerary-controls"><label><span>Город</span><select id="itinerary-city" aria-label="Город маршрута"><option value="all">Все города</option>${['Tokyo', 'Hakone', 'Kyoto', 'Nara', 'Osaka'].map(city => `<option value="${city}" ${itineraryCity === city ? 'selected' : ''}>${cityName(city)}</option>`).join('')}</select></label><label><span>День</span><select id="day-selector" aria-label="День поездки">${filtered.map(item => `<option value="${item.date}" ${item.date === day.date ? 'selected' : ''}>${dateLabel(item.date)} · ${item.title}</option>`).join('')}</select></label></div>
-      <section class="day-detail"><div class="day-detail-top"><span>${dateLabel(day.date, { weekday: 'long' })} · ${dayCity(day)}</span><span class="pace-tag">${esc(day.pace)}</span></div><h2>${day.title}</h2>${day.variants.length > 1 ? `<label class="variant-label">Программа дня<select id="day-variant" aria-label="Вариант дня">${day.variants.map(item => `<option value="${item.id}" ${item.id === variantId ? 'selected' : ''}>${esc(item.label)}</option>`).join('')}</select></label>` : ''}<p class="day-description">${esc(variant?.summary || day.description)}</p>
-      ${variant?.map_points?.length ? `<div class="day-map-entry">${button('Карта всего дня', 'data-action="day-map"', 'route')}<span class="map-mode-note">${window.DayMap.stopLabel(variant.map_points.length)}</span></div>` : ''}
-      ${timePlan(variant)}
-      ${day.stay ? `<div class="stay-inline">${icon('bed')}<div><span>Ночёвка · плановый вариант</span><strong>${esc(day.stay.preferred)}</strong></div>${link('Жильё', 'lodging')}</div>` : ''}
+    main.innerHTML = `<div class="day-picker"><label class="sr-only" for="day-selector">День поездки</label><select id="day-selector" aria-label="День поездки">${filtered.map(item => `<option value="${item.date}" ${item.date === day.date ? 'selected' : ''}>${dateLabel(item.date)} · ${item.date === day.date ? esc(dayCity(day)) : cityName(item.city)}</option>`).join('')}</select>${link('Все дни', 'days')}</div><h2 class="itinerary-title">${esc(day.title)}</h2>
+      ${day.variants.length > 1 ? `<label class="variant-label">Программа дня<select id="day-variant" aria-label="Вариант дня">${day.variants.map(item => `<option value="${item.id}" ${item.id === variantId ? 'selected' : ''}>${esc(item.label)}</option>`).join('')}</select></label>` : ''}
+      <div class="itinerary-tabs" aria-label="Вид маршрута">${[['map','Карта'],['program','Программа']].map(([mode,label]) => button(label, `data-itinerary-mode="${mode}" aria-pressed="${itineraryMode === mode}"`)).join('')}</div>
+      <section id="itinerary-map" class="itinerary-map" ${itineraryMode !== 'map' ? 'hidden' : ''}>${variant?.map_points?.length ? window.DayMap.render(variant.map_points, cityAtlas, itineraryMapOptions()) : '<p>Для этого дня смотрите программу и переходы.</p>'}${button('Карта всего дня', 'data-action="day-map"', 'route')}</section>
+      <section class="day-detail" ${itineraryMode !== 'program' ? 'hidden' : ''}><div class="day-detail-top"><span>${dateLabel(day.date, { weekday:'long' })} · ${dayCity(day)}</span><span class="pace-tag">${esc(day.pace)}</span></div><details class="day-summary"><summary>Описание дня</summary><p class="day-description">${esc(variant?.summary || day.description)}</p></details>${timePlan(variant)}
       ${selectedWalks.length ? `<h3 class="walks-heading">Переходы и карты</h3>${selectedWalks.map(walk => {
         const timing = schedule.segments?.[walk.id];
-        return `<details class="walk-card"><summary><strong>${esc(walk.title)}</strong>${timing ? `<span>${walk.mode === 'walking' ? 'Переходы' : 'Переезд'}: ${duration(timing.travel_minutes)}${timing.google_distance_km ? ' · ' + String(timing.google_distance_km).replace('.', ',') + ' км' : ''}</span>` : ''}</summary><p>${esc(walk.description_ru)}</p>${timing?.note ? `<p class="walk-time-note">${esc(timing.note)}</p>` : ''}<ol class="walk-stops">${walk.points.map((point, index) => `<li><button type="button" class="stop-name" data-walk-map="${walk.id}" data-point="${index}">${esc(point.name)}</button>${point.note ? `<p>${esc(point.note)}</p>` : ''}</li>`).join('')}</ol>${walk.cautions_ru ? `<p class="walk-caution">${esc(walk.cautions_ru)}</p>` : ''}<div class="walk-actions">${button('Карта остановок', `data-walk-map="${walk.id}"`, 'pin')}<a class="text-link" href="${esc(walk.google_maps_url)}" data-external-map target="_blank" rel="noopener noreferrer">Маршрут в Google Maps</a></div></details>`;
-      }).join('')}` : ''}</section>`;
+        return `<details class="walk-card"><summary><strong>${esc(walk.title)}</strong>${timing ? `<span>${walk.mode === 'walking' ? 'Переходы' : 'Переезд'}: ${duration(timing.travel_minutes)}${timing.google_distance_km ? ' · ' + String(timing.google_distance_km).replace('.', ',') + ' км' : ''}</span>` : ''}</summary><p>${esc(walk.description_ru)}</p>${timing?.note ? `<p class="walk-time-note">${esc(timing.note)}</p>` : ''}<ol class="walk-stops">${walk.points.map((point,index) => `<li><button type="button" class="stop-name" data-walk-map="${walk.id}" data-point="${index}">${esc(point.name)}</button>${point.note ? `<p>${esc(point.note)}</p>` : ''}</li>`).join('')}</ol>${walk.cautions_ru ? `<p class="walk-caution">${esc(walk.cautions_ru)}</p>` : ''}<div class="walk-actions">${button('Карта остановок', `data-walk-map="${walk.id}"`, 'pin')}<a class="text-link" href="${esc(walk.google_maps_url)}" data-external-map target="_blank" rel="noopener noreferrer">Маршрут в Google Maps</a></div></details>`;
+      }).join('')}` : ''}</section>
+      ${day.stay ? `<div class="stay-inline">${icon('bed')}<div><span>Ночёвка · плановый вариант</span><strong>${esc(day.stay.preferred)}</strong></div>${link('Жильё', 'lodging')}</div>` : ''}
+      <details class="route-filter"><summary>Город маршрута</summary><select id="itinerary-city" aria-label="Город маршрута"><option value="all">Все города</option>${['Tokyo','Hakone','Kyoto','Nara','Osaka'].map(city => `<option value="${city}" ${itineraryCity === city ? 'selected' : ''}>${cityName(city)}</option>`).join('')}</select></details>`;
+    if (variant?.map_points?.length) {
+      const map = $('#itinerary-map');
+      window.DayMap.mount(map, variant.map_points, cityAtlas, itineraryMapOptions());
+      $('.dm-hint', map)?.remove();
+      const legend = $('.dm-legend', map);
+      if (legend) { const details = document.createElement('details'); details.className='map-legend'; details.innerHTML='<summary>Обозначения карты</summary>'; legend.replaceWith(details); details.append(legend); }
+    }
   }
 
   function renderPlaces() {
-    main.innerHTML = head('Места и еда', 'Заведения по городам. Красная метка — нужна бронь.') + `<div class="places-toolbar"><div class="field-search">${icon('search')}<input id="place-query" type="search" value="${esc(placeFilters.query)}" placeholder="Блюдо, место или район" aria-label="Найти место"></div><select id="place-city" aria-label="Город еды"><option value="all">Все города</option>${[...new Set(places.map(place => place.city))].map(city => `<option value="${esc(city)}" ${placeFilters.city === city ? 'selected' : ''}>${cityName(city)}</option>`).join('')}</select><select id="place-category" aria-label="Тип места"><option value="all">Все типы</option>${[...new Set(places.map(place => place.category))].map(category => `<option ${placeFilters.category === category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select></div><div class="results-toolbar"><span id="place-results-count" role="status"></span><select id="place-sort" aria-label="Порядок мест"><option value="default">По плану</option><option value="rating">По оценке Tabelog</option><option value="name">По названию</option></select></div><div id="places-grid" class="places-grid"></div><p class="view-footnote"><a href="maps/japan-food-places.csv" download>CSV для My Maps</a> · ${link('Подробности питания', 'guide/food')}</p>`;
+    if (!placeCityChosen) {
+      const day = days.find(item => item.date === selectedDate);
+      const city = dayCity(day);
+      placeFilters.city = places.find(place => cityName(place.city) === city)?.city || 'all';
+      placeCityChosen = true;
+    }
+    main.innerHTML = `<div class="field-search">${icon('search')}<input id="place-query" type="search" value="${esc(placeFilters.query)}" placeholder="Блюдо, место или район" aria-label="Найти место"></div><details class="place-filters" ${filtersOpen ? 'open' : ''}><summary>Фильтры и сортировка</summary><div class="places-toolbar"><select id="place-city" aria-label="Город еды"><option value="all">Все города</option>${[...new Set(places.map(place => place.city))].map(city => `<option value="${esc(city)}" ${placeFilters.city === city ? 'selected' : ''}>${cityName(city)}</option>`).join('')}</select><select id="place-category" aria-label="Тип места"><option value="all">Все типы</option>${[...new Set(places.map(place => place.category))].map(category => `<option ${placeFilters.category === category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select><select id="place-sort" aria-label="Порядок мест"><option value="default">По плану</option><option value="rating">По оценке Tabelog</option><option value="name">По названию</option></select></div></details><div class="results-toolbar"><span id="place-results-count" role="status"></span>${button('Снять фильтры','data-action="clear-place-filters"')}</div><div id="places-grid" class="places-grid"></div><p class="view-footnote"><a href="maps/japan-food-places.csv" download>CSV для My Maps</a> · ${link('Подробности питания', 'guide/food')}</p>`;
     $('#place-sort').value = placeFilters.sort;
+    $('.place-filters').addEventListener('toggle', event => { filtersOpen = event.currentTarget.open; });
     updatePlaces();
   }
+
   function updatePlaces() {
     const filtered = core.filterPlaces(places, placeFilters);
-    $('#place-results-count').textContent = 'Показано ' + filtered.length + ' из ' + places.length;
-    $('#places-grid').innerHTML = filtered.map(place => `<article class="place-card"><div class="place-card-top"><span>${cityName(place.city)} · ${esc(place.category)}</span>${place.tabelog_score ? `<a class="rating" href="${esc(place.tabelog_url)}" target="_blank" rel="noopener noreferrer">Tabelog ${esc(place.tabelog_score)}</a>` : ''}</div><h3><button type="button" class="place-title" data-place="${place.id}">${esc(place.name)}</button></h3>${place.name_ja ? `<p class="place-japanese">${esc(place.name_ja)}</p>` : ''}${bookingTag(foodBookings[place.id])}<div class="place-card-bottom"><strong>${esc(place.budget_jpy_text || 'Цена не указана')}</strong>${button('Карта', `data-place-map="${place.id}"`, 'pin')}</div></article>`).join('') || `<div class="empty-state"><h3>Подходящих мест нет</h3><p>Попробуйте другой запрос или город.</p>${button('Снять фильтры', 'data-action="clear-place-filters"')}</div>`;
+    const scope = [placeFilters.city === 'all' ? 'Все города' : cityName(placeFilters.city), placeFilters.category === 'all' ? '' : placeFilters.category, placeFilters.sort === 'rating' ? 'по Tabelog' : placeFilters.sort === 'name' ? 'по названию' : 'по плану'].filter(Boolean).join(' · ');
+    $('#place-results-count').textContent = scope + ' · ' + filtered.length + ' из ' + places.length;
+    $('#places-grid').innerHTML = filtered.map(place => `<article class="place-card"><div class="place-card-top"><h3><button type="button" class="place-title" data-place="${place.id}">${esc(place.name)}</button></h3>${place.tabelog_score ? `<a class="rating" href="${esc(place.tabelog_url)}" target="_blank" rel="noopener noreferrer">Tabelog ${esc(place.tabelog_score)}</a>` : ''}</div><p class="place-meta">${cityName(place.city)} · ${esc(place.category)}</p><p class="place-list-price">${esc(place.budget_jpy_text || 'Цена не указана')}</p>${bookingTag(foodBookings[place.id])}<p class="place-conditions">${esc(place.notes)}</p></article>`).join('') || `<div class="empty-state"><h3>Подходящих мест нет</h3><p>Попробуйте другой запрос или город.</p>${button('Снять фильтры', 'data-action="clear-place-filters"')}</div>`;
   }
+
   function renderLodging() {
     main.innerHTML = head('Где остановиться', '14 ночей. Все номера — плановые варианты, условия зависят от тарифа.') + `<div class="lodging-grid">${trip.lodgings.map((hotel, index) => {
       const row = hotelRows[index]; const temp = document.createElement('div'); temp.innerHTML = row[1];
       $$('a', temp).forEach(node => node.remove()); const room = temp.textContent.replace(hotel.preferred, '').trim();
-      return `<article class="lodging-card"><div class="lodging-card-top"><strong>${cityName(hotel.city)}</strong><span>${dateLabel(hotel.checkin)} – ${dateLabel(hotel.checkout)} · ${hotel.nights} ${hotel.nights === 1 ? 'ночь' : hotel.nights < 5 ? 'ночи' : 'ночей'}</span></div><h3>${esc(hotel.preferred)}</h3>${bookingTag({label:"Нужна бронь",level:"required"})}<p class="lodging-room">${esc(room)}</p><div class="lodging-price"><span>Ориентир за проживание</span><strong>${row[2]}</strong></div><details><summary>Оплата, отмена и расположение</summary><div class="stay-terms">${row[3]}</div></details><div class="lodging-actions">${button('Карта', `data-hotel-map="${index}"`, 'pin')}${link('Подробности и альтернативы', 'guide/' + (hotel.city === 'Hakone' ? 'hakone' : 'stays'))}</div></article>`;
+      return `<article class="lodging-card"><div class="lodging-card-top"><strong>${cityName(hotel.city)}</strong><span>${dateLabel(hotel.checkin)} – ${dateLabel(hotel.checkout)} · ${hotel.nights} ${hotel.nights === 1 ? 'ночь' : hotel.nights < 5 ? 'ночи' : 'ночей'}</span></div><h3>${esc(hotel.preferred)}</h3>${bookingTag({label:"Нужна бронь",level:"required"})}<p class="lodging-room">${esc(room)}</p><div class="lodging-price"><span>Ориентир за проживание</span><strong>${row[2]}</strong></div><div class="stay-terms">${row[3]}</div><div class="lodging-actions">${button('Карта', `data-hotel-map="${index}"`, 'pin')}${link('Подробности и альтернативы', 'guide/' + (hotel.city === 'Hakone' ? 'hakone' : 'stays'))}</div></article>`;
     }).join('')}</div>`;
   }
   function renderBudget() {
     const estimate = core.calculateBudget(trip.budget_rub);
     main.innerHTML = head('Смета поездки', 'Ориентиры на двоих. Это план расходов, а не оплаченные бронирования.') + `<section class="budget-card"><div class="budget-total-heading"><span>Общий ориентир</span><strong id="budget-total">${money(estimate.total)}</strong><p>Целевой диапазон: 500 000–600 000 ₽</p></div><dl class="budget-list">${Object.entries(estimate.categories).map(([key, amount]) => `<div><dt>${budgetLabels[key]}</dt><dd>${money(amount)}</dd></div>`).join('')}</dl></section><p class="view-footnote">Курс расчёта ¥100 ≈ 55 ₽. Шоппинг, Никко и резерв включены. ${link('Условия и сценарии сметы', 'guide/budget')}</p>`;
   }
-  function renderReference(section = 'tokyo') {
+  function renderReference(section) {
+    if (!section) { renderReferenceHub(); return; }
     main.innerHTML = window.TravelGuide.render(section);
     window.TravelGuide.mount();
   }
   function renderTasks() {
     const p = progress();
     const filtered = tasks.filter(task => taskFilter === 'all' || (taskFilter === 'done' ? state.tasks[task.id] : !state.tasks[task.id]));
-    main.innerHTML = head('Подготовка к поездке', `Выполнено ${p.done} из ${p.total} задач`) + `<div class="progress-track"><span style="width:${p.percent}%"></span></div><div class="task-filters">${[['all', 'Все'], ['remaining', 'Осталось'], ['done', 'Готово']].map(([key, title]) => `<button type="button" class="filter-pill ${taskFilter === key ? 'active' : ''}" data-task-filter="${key}" aria-pressed="${taskFilter === key}">${title}</button>`).join('')}</div><section class="tasks-card">${filtered.map(taskRow).join('') || '<p>В этом списке пока нет задач.</p>'}</section><details class="checklist-transfer"><summary>Перенести чеклист</summary><p>Отметки хранятся в этом браузере. Скачайте их для переноса в установленное приложение или на другое устройство.</p><div>${button('Скачать чеклист', 'data-action="export-checklist"', 'download')}${button('Загрузить чеклист', 'data-action="import-checklist"', 'upload')}</div></details><section class="prep-calendar">${sectionHead('Когда готовиться')}<ol>${prepRows.map(row => `<li><strong>${row[0]}</strong><p>${row[1]}</p></li>`).join('')}</ol></section><div class="prep-shortcuts">${link('Виза и въезд', 'guide/visa', 'book')}${link('Приложения и карты', 'guide/apps', 'pin')}${link('Связь', 'guide/connectivity', 'people')}</div>`;
+    main.innerHTML = head('Подготовка к поездке', `Выполнено ${p.done} из ${p.total} задач`) + `<div class="progress-track"><span style="width:${p.percent}%"></span></div><div class="task-filters">${[['all', 'Все'], ['remaining', 'Осталось'], ['done', 'Готово']].map(([key, title]) => `<button type="button" class="filter-pill ${taskFilter === key ? 'active' : ''}" data-task-filter="${key}" aria-pressed="${taskFilter === key}">${title}</button>`).join('')}</div><section class="tasks-card">${filtered.map(taskRow).join('') || '<p>В этом списке пока нет задач.</p>'}</section><details class="checklist-transfer"><summary>Перенести чеклист</summary><p>Отметки хранятся в этом браузере. Скачайте их для переноса в установленное приложение или на другое устройство.</p><div>${button('Скачать чеклист', 'data-action="export-checklist"', 'download')}${button('Загрузить чеклист', 'data-action="import-checklist"', 'upload')}</div></details><details class="prep-calendar"><summary>Календарь подготовки</summary><ol>${prepRows.map(row => `<li><strong>${row[0]}</strong><p>${row[1]}</p></li>`).join('')}</ol></details><div class="prep-shortcuts">${link('Виза и въезд', 'guide/visa', 'book')}${link('Приложения и карты', 'guide/apps', 'pin')}${link('Связь', 'guide/connectivity', 'people')}</div>`;
   }
 
   function restoreGuide() { if (activePanel) { panelSlot.replaceWith(activePanel); activePanel = null; panelSlot = null; } }
@@ -209,39 +278,59 @@
     panel.hidden = false; panelSlot = document.createComment('guide-panel-slot'); panel.before(panelSlot);
     $('.guide-content').append(panel); activePanel = panel;
     if (node && node !== panel) {
-      let ancestor = node;
-      while (ancestor && ancestor !== panel) { if (ancestor.tagName === 'DETAILS') ancestor.open = true; ancestor = ancestor.parentElement; }
-      if (target !== guideKey && target !== 'panel-' + guideKey) requestAnimationFrame(() => { node.scrollIntoView({ block: 'start' }); focus(node.tagName === 'DETAILS' ? $('summary', node) : node); });
+      if (target !== guideKey && target !== 'panel-' + guideKey) requestAnimationFrame(() => {
+        if (!main.contains(node)) return;
+        focus(node.tagName === 'DETAILS' ? $('summary', node) : node);
+        node.scrollIntoView({ block: 'start' });
+      });
     }
   }
-  function syncMenu() {
-    const mobile = matchMedia('(max-width:800px)').matches;
-    if (!mobile) document.body.classList.remove('menu-open');
-    const open = mobile && document.body.classList.contains('menu-open');
-    $('.menu-button').setAttribute('aria-expanded', String(open));
-    $('.sidebar').inert = mobile && !open; $('.sidebar').setAttribute('aria-hidden', String(mobile && !open));
-    $('.workspace').inert = open;
+  function focus(node) {
+    if (!node) return;
+    for (let ancestor = node.parentElement; ancestor && ancestor !== main; ancestor = ancestor.parentElement) {
+      if (ancestor.tagName === 'DETAILS') ancestor.open = true;
+    }
+    if (!node.matches('button,a,input,select,summary,[tabindex]')) node.tabIndex = -1;
+    node.focus({ preventScroll: true });
+    if (node.matches('button,a,input,select,summary')) node.scrollIntoView({block:'nearest',behavior:'instant'});
   }
-  function closeMenu() { const open = document.body.classList.contains('menu-open'); document.body.classList.remove('menu-open'); syncMenu(); if (open) $('.menu-button').focus({ preventScroll: true }); }
-  function focus(node) { if (!node) return; if (!node.matches('button,a,input,select,summary,[tabindex]')) node.tabIndex = -1; node.focus({ preventScroll: true }); }
   function navigate(hash, id) { pendingFocus = id || null; if (location.hash === '#' + hash) render(); else location.hash = hash; }
+  function snapshotView() {
+    if (!renderedKey) return;
+    viewSnapshots.set(renderedKey, {scroll:window.scrollY, details:$$('details',main).map(node=>node.open), foodCategory:$('[data-fg-guide]',main)?.dataset.fgCategory, queries:$$('input[type="search"]',main).filter(node=>node.id).map(node=>[node.id,node.value])});
+  }
   function render(options = {}) {
+    snapshotView();
     restoreGuide();
+    if (settingsTools.parentNode !== utilityParking) utilityParking.append(settingsTools);
     let parts; try { parts = decodeURIComponent(location.hash.slice(1)).split('/'); } catch { parts = []; }
-    const key = parts[0] || 'overview';
-    activeView = nav.some(item => item[0] === key) ? key : key === 'day' ? 'itinerary' : 'guide';
-    if (key === 'day') { itineraryCity = 'all'; if (days.some(day => day.date === parts[1])) selectedDate = parts[1]; variantId = ''; }
-    if (key === 'itinerary') { itineraryCity = ['Tokyo', 'Hakone', 'Kyoto', 'Osaka', 'Nara'].includes(parts[1]) ? parts[1] : 'all'; if (days.some(day => day.date === parts[2])) selectedDate = parts[2]; variantId = parts[3] || ''; }
-    ({ overview: renderOverview, itinerary: renderItinerary, places: renderPlaces, lodging: renderLodging, estimate: renderBudget, tasks: renderTasks, reference: () => renderReference(parts[1]), guide: () => renderGuide(key === 'guide' ? parts[1] || 'route' : key) })[activeView]();
-    $$('[data-nav]').forEach(node => { if (node.dataset.nav === activeView) node.setAttribute('aria-current', 'page'); else node.removeAttribute('aria-current'); });
-    const label = nav.find(item => item[0] === activeView)[1];
-    $('#current-section').textContent = label;
-    const day = days.find(item => item.date === selectedDate);
-    $('#section-detail').textContent = activeView === 'itinerary' ? dateLabel(day.date) + ' · ' + dayCity(day) : activeView === 'reference' ? window.TravelGuide.sectionLabel(parts[1]) : activeView === 'guide' ? trip.navigation_tabs.find(tab => tab.id === guideKey).label : 'Япония · 8–23 мая 2027';
-    document.title = label + ' · Япония 2027'; closeMenu(); progress();
-    if (!options.keepScroll) window.scrollTo({ top: 0, behavior: 'instant' });
-    if (pendingFocus) { focus(document.getElementById(pendingFocus)); pendingFocus = null; }
-    else if (options.focus) focus(main);
+    const key = parts[0] || 'itinerary';
+    activeView = Object.hasOwn(viewLabels,key) ? key : key === 'day' ? 'itinerary' : 'guide';
+    if (key === 'day' && days.some(day=>day.date===parts[1])) { itineraryCity='all'; variantId=''; selectedDate=parts[1]; }
+    if (key === 'itinerary' && parts.length > 1) {
+      itineraryCity=['Tokyo','Hakone','Kyoto','Osaka','Nara'].includes(parts[1])?parts[1]:'all';
+      if(days.some(day=>day.date===parts[2])) { if(selectedDate!==parts[2])variantId=''; selectedDate=parts[2]; }
+      variantId=parts[3]||'';
+    }
+    document.body.dataset.view=activeView;
+    ({overview:renderOverview,itinerary:renderItinerary,places:renderPlaces,lodging:renderLodging,estimate:renderBudget,tasks:renderTasks,reference:()=>renderReference(parts[1]),guide:()=>renderGuide(key==='guide'?parts[1]||'route':key),settings:renderSettings,days:renderDays})[activeView]();
+    const primary=['lodging','estimate','tasks','settings'].includes(activeView)?'overview':activeView==='guide'?'reference':activeView==='days'?'itinerary':activeView;
+    $$('[data-nav]').forEach(node=>{if(node.dataset.nav===primary)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');});
+    const label=viewLabels[activeView];
+    $('#current-section').textContent=label;
+    const day=days.find(item=>item.date===selectedDate);
+    $('#section-detail').textContent=activeView==='itinerary'?dateLabel(day.date)+' · '+dayCity(day):activeView==='reference'&&parts[1]?window.TravelGuide.sectionLabel(parts[1]):activeView==='guide'?trip.navigation_tabs.find(tab=>tab.id===guideKey).label:'Япония · 8–23 мая 2027';
+    document.title=label+' · Япония 2027'; progress();
+    renderedKey=activeView==='itinerary'?[activeView,selectedDate,variantId,itineraryMode].join('/'):activeView==='reference'?[activeView,parts[1]||''].join('/'):activeView==='guide'?['guide',guideKey,key==='guide'?parts[1]||'route':key].join('/'):activeView;
+    const snapshot=viewSnapshots.get(renderedKey);
+    if(snapshot){
+      $$('details',main).forEach((node,index)=>{node.open=!!snapshot.details[index];});
+      if(snapshot.foodCategory)$('[data-fg-filter="'+snapshot.foodCategory+'"]',main)?.click();
+      snapshot.queries.forEach(([id,value])=>{const input=document.getElementById(id);if(input&&main.contains(input)){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));}});
+    }
+    if(!options.keepScroll)window.scrollTo({top:snapshot?.scroll||0,behavior:'instant'});
+    if(pendingFocus){focus(document.getElementById(pendingFocus));pendingFocus=null;}
+    else if(options.focus)focus(main);
   }
 
   function openDialog(title, html) {
@@ -340,13 +429,13 @@
     if (target.hasAttribute('data-search-link')) $('#search-dialog').close();
     if (target.dataset.searchPlace) { $('#search-dialog').close(); showPlace(target.dataset.searchPlace); }
     if (target.dataset.place) showPlace(target.dataset.place);
+    if (target.dataset.itineraryMode) { itineraryMode=target.dataset.itineraryMode; render({focus:true}); }
     if (target.dataset.placeMap) showPlace(target.dataset.placeMap, true);
     if (target.dataset.walkMap) { const walk = walks.find(item => item.id === target.dataset.walkMap); if (walk) showMap(walk.points, walk.google_maps_url, walk.title, target.dataset.point === undefined ? -1 : Number(target.dataset.point)); }
     if (target.dataset.hotelMap !== undefined) { const hotel = trip.lodgings[Number(target.dataset.hotelMap)]; showMap([{ name: hotel.preferred, query: hotel.preferred }], 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(hotel.preferred), hotel.preferred); }
     if (target.dataset.taskFilter) { taskFilter = target.dataset.taskFilter; renderTasks(); focus($$('[data-task-filter]').find(node => node.dataset.taskFilter === taskFilter)); }
     const action = target.dataset.action;
-    if (action === 'toggle-menu') { if (document.body.classList.contains('menu-open')) closeMenu(); else { document.body.classList.add('menu-open'); syncMenu(); focus($('#primary-nav [aria-current="page"]')); } }
-    if (action === 'close-menu') closeMenu();
+
     if (action === 'search') showSearch();
     if (action === 'load-map') {
       if (currentMap?.atlas && !navigator.onLine) toast('Для Google Maps нужен интернет. Городская карта доступна без сети.');
@@ -401,16 +490,11 @@
   });
   document.addEventListener('keydown', event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); if (!$('#search-dialog').open) showSearch(); }
-    if (event.key === 'Escape') closeMenu();
-    if (event.key === 'Tab' && document.body.classList.contains('menu-open')) {
-      const controls = $$('a[href],button', $('.sidebar')); const first = controls[0], last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
+
   });
   $$('dialog').forEach(node => node.addEventListener('click', event => { if (event.target === node) { const box = node.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) node.close(); } }));
   window.addEventListener('offline', () => { if (dialog.open && currentMap) loadMap(); });
-  matchMedia('(max-width:800px)').addEventListener('change', syncMenu);
+  new MutationObserver(()=>{const status=$('#settings-offline-status');if(status)status.textContent=offlineStatus();}).observe($('#pwa-status'),{childList:true,subtree:true});
   window.addEventListener('hashchange', () => render({ focus: true }));
   render(); document.body.classList.add('app-ready');
 }());
