@@ -49,7 +49,7 @@ for (const width of [360, 390, 430]) {
 
     test('every screen labels its section and fits the phone', async ({ page, site }) => {
       await open(page, site);
-      for (const [key, name] of [['overview', 'Обзор'], ['itinerary', 'Маршрут'], ['places', 'Места и еда'], ['lodging', 'Жильё'], ['estimate', 'Бюджет'], ['tasks', 'Чеклист'], ['guide', 'Справочник']]) {
+      for (const [key, name] of [['overview', 'Обзор'], ['itinerary', 'Маршрут'], ['places', 'Места и еда'], ['lodging', 'Жильё'], ['estimate', 'Бюджет'], ['tasks', 'Чеклист'], ['reference', 'Справочник'], ['guide', 'Подробный план']]) {
         await nav(page, key);
         await expect(page.locator('#current-section')).toHaveText(name);
         await noOverflow(page);

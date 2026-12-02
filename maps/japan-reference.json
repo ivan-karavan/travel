@@ -1,0 +1,208 @@
+{
+  "tokyo": {
+    "intro": "На западе Токио — Синдзюку, Харадзюку и Сибуя. На северо-востоке — Уэно и Асакуса, где находится гостиница из плана. Вокзал Токио и Гиндза лежат южнее Уэно, у залива — Одайба.",
+    "defaultPoint": "kanzashi",
+    "regions": [
+      {
+        "title": "Запад",
+        "districts": [
+          {"name": "Синдзюку", "points": ["shinjuku-gyoen"]},
+          {"name": "Харадзюку", "points": ["meiji-jingu"]},
+          {"name": "Омотэсандо", "points": ["omotesando-hills"]},
+          {"name": "Сибуя", "points": ["shibuya-sky"]}
+        ]
+      },
+      {
+        "title": "Северо-восток",
+        "districts": [
+          {"name": "Янака", "points": ["yanaka-ginza"]},
+          {"name": "Уэно", "points": ["tokyo-national-museum"]},
+          {"name": "Асакуса", "points": ["kanzashi", "sensoji"]},
+          {"name": "Осиагэ", "points": ["tokyo-skytree"]},
+          {"name": "Акихабара", "points": ["akihabara"]}
+        ]
+      },
+      {
+        "title": "Центр и залив",
+        "districts": [
+          {"name": "Маруноути", "points": ["tokyo-station"]},
+          {"name": "Гиндза", "points": ["ginza"]},
+          {"name": "Одайба", "points": ["odaiba"]}
+        ]
+      }
+    ],
+    "labels": [
+      {"text": "Янака", "x": 171, "y": 17, "align": "middle"},
+      {"text": "Уэно", "x": 171, "y": 85, "align": "end"},
+      {"text": "Асакуса", "x": 244, "y": 53, "align": "start"},
+      {"text": "Skytree", "x": 302, "y": 146, "align": "middle"},
+      {"text": "Акихабара", "x": 178, "y": 144, "align": "end"},
+      {"text": "Синдзюку", "x": 60, "y": 120, "align": "middle"},
+      {"text": "Вокзал Токио", "x": 205, "y": 166, "align": "middle"},
+      {"text": "Харадзюку", "x": 58, "y": 222, "align": "middle"},
+      {"text": "Омотэсандо", "x": 143, "y": 218, "align": "start"},
+      {"text": "Гиндза", "x": 183, "y": 241, "align": "end"},
+      {"text": "Сибуя", "x": 75, "y": 273, "align": "middle"},
+      {"text": "Одайба", "x": 275, "y": 345, "align": "middle"}
+    ],
+    "points": [
+      {
+        "id": "shinjuku-gyoen", "type": "garden", "x": 66, "y": 144,
+        "name": "Синдзюку-гёэн",
+        "where": "Синдзюку · к юго-востоку от станции Shinjuku",
+        "note": "Сад из плана на 13 мая. Вход Shinjuku Gate удобен со стороны станции Shinjuku-sanchome.",
+        "query": "Shinjuku Gyoen Shinjuku Gate, Tokyo"
+      },
+      {
+        "id": "meiji-jingu", "type": "shrine", "x": 60, "y": 192,
+        "name": "Мэйдзи-дзингу",
+        "where": "Харадзюку · к западу от станции Harajuku",
+        "note": "Синтоистское святилище среди деревьев. От станции к главному двору идут через большие ворота тории.",
+        "query": "Meiji Jingu, Tokyo"
+      },
+      {
+        "id": "omotesando-hills", "type": "shopping", "x": 117, "y": 213,
+        "name": "Omotesando Hills",
+        "where": "Омотэсандо · на проспекте восточнее Харадзюку",
+        "note": "Торговый комплекс на отрезке прогулки с магазинами и современной архитектурой.",
+        "query": "Omotesando Hills, Tokyo"
+      },
+      {
+        "id": "shibuya-sky", "type": "view", "x": 75, "y": 246,
+        "name": "Shibuya Sky",
+        "where": "Сибуя · Shibuya Scramble Square у станции Shibuya",
+        "note": "Смотровая рядом с перекрёстком и Хатико. Можно добавить к прогулке по Сибуе, оформив отдельный билет.",
+        "query": "Shibuya Sky, Tokyo"
+      },
+      {
+        "id": "yanaka-ginza", "type": "shopping", "x": 171, "y": 41,
+        "name": "Янака-гиндза",
+        "where": "Янака · к западу от станции Nippori",
+        "note": "Торговая улица старого квартала. Отсюда можно пройти через Янаку к парку Уэно.",
+        "query": "Yanaka Ginza, Tokyo"
+      },
+      {
+        "id": "tokyo-national-museum", "type": "museum", "x": 195, "y": 79,
+        "name": "Токийский национальный музей",
+        "where": "Уэно · в северной части парка Уэно",
+        "note": "Японское и азиатское искусство. Музей можно включить в городской вариант дня вместо Никко.",
+        "query": "Tokyo National Museum, Tokyo"
+      },
+      {
+        "id": "kanzashi", "type": "hotel", "x": 222, "y": 43,
+        "name": "THE KANZASHI TOKYO ASAKUSA",
+        "where": "Асакуса · северо-западнее Сэнсо-дзи",
+        "note": "Гостиница из плана на 9–16 мая. Станции Asakusa Tsukuba Express и Asakusa линий Ginza и Toei находятся в разных местах.",
+        "query": "THE KANZASHI TOKYO ASAKUSA, Tokyo"
+      },
+      {
+        "id": "sensoji", "type": "temple", "x": 247, "y": 83,
+        "name": "Сэнсо-дзи",
+        "where": "Асакуса · западный берег Сумиды",
+        "note": "Буддийский храм. С юга к нему ведёт торговая улица Накамисэ от ворот Каминаримон.",
+        "query": "Senso-ji, Tokyo"
+      },
+      {
+        "id": "tokyo-skytree", "type": "view", "x": 302, "y": 119,
+        "name": "Tokyo Skytree",
+        "where": "Осиагэ · через Сумиду к востоку от Асакусы",
+        "note": "Башня со смотровыми площадками у станции Oshiage. Хороший ориентир с берега Сумиды.",
+        "query": "Tokyo Skytree, Tokyo"
+      },
+      {
+        "id": "akihabara", "type": "shopping", "x": 202, "y": 135,
+        "name": "Магазины Акихабары",
+        "where": "Акихабара · южнее Уэно, вокруг станции Akihabara",
+        "note": "Магазины электроники, игр и аниме. Сюда можно продолжить прогулку из Уэно через Окатимати.",
+        "query": "Akihabara Electric Town, Tokyo"
+      },
+      {
+        "id": "tokyo-station", "type": "station", "x": 205, "y": 190,
+        "name": "Вокзал Токио",
+        "where": "Маруноути · западный выход Tokyo Station",
+        "note": "Краснокирпичный фасад и KITTE находятся со стороны Маруноути. Отсюда удобно продолжить прогулку к императорскому дворцу.",
+        "query": "Tokyo Station Marunouchi Central Exit, Tokyo"
+      },
+      {
+        "id": "ginza", "type": "shopping", "x": 207, "y": 236,
+        "name": "Перекрёсток Гиндза 4-тёмэ",
+        "where": "Гиндза · южнее вокзала Токио",
+        "note": "У перекрёстка находятся универмаги Wako и Mitsukoshi. Отсюда можно пройти через Юракутё к Маруноути.",
+        "query": "Ginza 4-Chome Crossing, Tokyo"
+      },
+      {
+        "id": "odaiba", "type": "view", "x": 275, "y": 317,
+        "name": "Приморский парк Одайба",
+        "where": "Одайба · на берегу Токийского залива",
+        "note": "Отдельный вариант прогулки по набережной с видом на Rainbow Bridge.",
+        "query": "Odaiba Seaside Park, Tokyo"
+      }
+    ],
+    "sources": [
+      {"name": "Карта GO TOKYO", "url": "https://www.gotokyo.org/book/wp-content/uploads/2025/11/2511_mapoftokyo_EN_2_low.pdf#page=13"},
+      {"name": "Путеводитель GO TOKYO по районам", "url": "https://www.gotokyo.org/book/en/list/1116/"},
+      {"name": "Как добраться до Kanzashi", "url": "https://kanzashi-tokyoasakusa.com/en/access/"}
+    ]
+  },
+  "phrases": {
+    "intro": "Можно показать японский текст собеседнику. Произношение по-русски приблизительное. Черта над гласной в латинице отмечает долгий звук. В русской записи тяните сдвоенные гласные.",
+    "groups": [
+      {
+        "id": "greetings", "title": "Общение",
+        "items": [
+          {"ja": "おはようございます。", "romaji": "Ohayō gozaimasu.", "ru": "Охаёо годзаимас", "meaning": "Доброе утро", "use": "Вежливое утреннее приветствие."},
+          {"ja": "こんにちは。", "romaji": "Konnichiwa.", "ru": "Конничива", "meaning": "Здравствуйте", "use": "Дневное приветствие, подойдёт и при входе в небольшой магазин."},
+          {"ja": "こんばんは。", "romaji": "Konbanwa.", "ru": "Комбанва", "meaning": "Добрый вечер", "use": "Приветствие вечером."},
+          {"ja": "ありがとうございます。", "romaji": "Arigatō gozaimasu.", "ru": "Аригатоо годзаимас", "meaning": "Спасибо", "use": "Вежливая благодарность, в том числе за подсказку на улице."},
+          {"ja": "すみません。", "romaji": "Sumimasen.", "ru": "сумимасэн", "meaning": "Извините", "use": "Привлечь внимание, обратиться к прохожему или извиниться за мелкое неудобство."},
+          {"ja": "お願いします。", "romaji": "Onegai shimasu.", "ru": "Онэгаисимас", "meaning": "Пожалуйста", "use": "Сказать после просьбы или согласиться на предложенную услугу."},
+          {"ja": "大丈夫です。", "romaji": "Daijōbu desu.", "ru": "Дайдзёобу дэс", "meaning": "Всё в порядке", "use": "В ответ на предложение пакета или помощи может означать «спасибо, не нужно»."}
+        ]
+      },
+      {
+        "id": "cafe", "title": "В кафе",
+        "items": [
+          {"ja": "二人です。", "romaji": "Futari desu.", "ru": "Футари дэс", "meaning": "Нас двое", "use": "У входа в ресторан, когда спрашивают число гостей."},
+          {"ja": "予約しています。", "romaji": "Yoyaku shite imasu.", "ru": "Ёяку ситэ имас", "meaning": "У меня есть бронь", "use": "На входе. После фразы назовите имя из брони."},
+          {"ja": "メニューをお願いします。", "romaji": "Menyū o onegai shimasu.", "ru": "Мэнюу о онэгаисимас", "meaning": "Меню, пожалуйста", "use": "Попросить меню у сотрудника."},
+          {"ja": "おすすめは何ですか。", "romaji": "Osusume wa nan desu ka.", "ru": "Осусумэ ва нан дэс ка", "meaning": "Что вы посоветуете?", "use": "Спросить про фирменное блюдо или рекомендацию."},
+          {"ja": "これをください。", "romaji": "Kore o kudasai.", "ru": "Корэ о кудасай", "meaning": "Вот это, пожалуйста", "use": "Покажите на блюдо в меню или на товар."},
+          {"ja": "お水をお願いします。", "romaji": "Omizu o onegai shimasu.", "ru": "Омидзу о онэгаисимас", "meaning": "Воды, пожалуйста", "use": "Вежливая просьба принести питьевую воду."},
+          {"ja": "お会計をお願いします。", "romaji": "Okaikei o onegai shimasu.", "ru": "Окайкээ о онэгаисимас", "meaning": "Счёт, пожалуйста", "use": "В конце еды. В некоторых заведениях расчёт у кассы."},
+          {"ja": "カードは使えますか。", "romaji": "Kādo wa tsukaemasu ka.", "ru": "Каадо ва цукаэмас ка", "meaning": "Можно оплатить картой?", "use": "Подходит для кафе и магазина. Можно показать свою карту."},
+          {"ja": "いくらですか。", "romaji": "Ikura desu ka.", "ru": "Икура дэс ка", "meaning": "Сколько стоит?", "use": "Покажите на интересующий товар или блюдо."}
+        ]
+      },
+      {
+        "id": "transport", "title": "Транспорт",
+        "items": [
+          {"ja": "駅はどこですか。", "romaji": "Eki wa doko desu ka.", "ru": "Эки ва доко дэс ка", "meaning": "Где станция?", "use": "Для конкретной станции добавьте название перед eki или покажите его."},
+          {"ja": "この電車は浅草に行きますか。", "romaji": "Kono densha wa Asakusa ni ikimasu ka.", "ru": "Коно дэнся ва Асакуса ни икимас ка", "meaning": "Этот поезд едет в Асакусу?", "use": "Спросите на платформе. Вместо Asakusa можно назвать нужную станцию."},
+          {"ja": "何番線ですか。", "romaji": "Nanbansen desu ka.", "ru": "Намбансэн дэс ка", "meaning": "Какой номер пути?", "use": "Уточнить, к какому пути идти после того, как назвали поезд или направление."},
+          {"ja": "どこで乗り換えますか。", "romaji": "Doko de norikaemasu ka.", "ru": "Доко дэ норикаэмас ка", "meaning": "Где пересесть?", "use": "Спросите сотрудника, показав конечную станцию или маршрут."},
+          {"ja": "片道切符を一枚お願いします。", "romaji": "Katamichi kippu o ichimai onegai shimasu.", "ru": "Катамичи киппу о ичимай онэгаисимас", "meaning": "Один билет в одну сторону, пожалуйста", "use": "В кассе. Уточните, до какой станции нужен билет."},
+          {"ja": "どこで降りればいいですか。", "romaji": "Doko de orireba ii desu ka.", "ru": "Доко дэ орирэба ии дэс ка", "meaning": "Где мне выйти?", "use": "В автобусе или поезде. Покажите, куда хотите попасть."},
+          {"ja": "東京駅までお願いします。", "romaji": "Tōkyō-eki made onegai shimasu.", "ru": "Тоокёо-эки мадэ онэгаисимас", "meaning": "До вокзала Токио, пожалуйста", "use": "В такси. Вместо названия вокзала можно показать адрес или гостиницу."}
+        ]
+      },
+      {
+        "id": "help", "title": "Помощь",
+        "items": [
+          {"ja": "トイレはどこですか。", "romaji": "Toire wa doko desu ka.", "ru": "Тоирэ ва доко дэс ка", "meaning": "Где туалет?", "use": "На вокзале, в магазине или в кафе."},
+          {"ja": "英語は話せますか。", "romaji": "Eigo wa hanasemasu ka.", "ru": "Ээго ва ханасэмас ка", "meaning": "Вы говорите по-английски?", "use": "Подойдёт после вежливого обращения sumimasen."},
+          {"ja": "日本語がわかりません。", "romaji": "Nihongo ga wakarimasen.", "ru": "Нихонго га вакаримасэн", "meaning": "Я не понимаю по-японски", "use": "Если собеседник обращается к вам по-японски."},
+          {"ja": "もう一度お願いします。", "romaji": "Mō ichido onegai shimasu.", "ru": "Моо ичидо онэгаисимас", "meaning": "Ещё раз, пожалуйста", "use": "Вежливо попросить повторить."},
+          {"ja": "ゆっくり話してください。", "romaji": "Yukkuri hanashite kudasai.", "ru": "Юккури ханаситэ кудасай", "meaning": "Говорите медленнее, пожалуйста", "use": "Если не успеваете разобрать слова."},
+          {"ja": "ここに書いてください。", "romaji": "Koko ni kaite kudasai.", "ru": "Коко ни каитэ кудасай", "meaning": "Напишите здесь, пожалуйста", "use": "Покажите, где записать название, время или номер."},
+          {"ja": "助けてください。", "romaji": "Tasukete kudasai.", "ru": "Тасукэтэ кудасай", "meaning": "Помогите, пожалуйста", "use": "Просьба о помощи в опасной или срочной ситуации."},
+          {"ja": "救急車を呼んでください。", "romaji": "Kyūkyūsha o yonde kudasai.", "ru": "Кюукюуся о ёндэ кудасай", "meaning": "Вызовите скорую, пожалуйста", "use": "Можно показать эту строку человеку рядом."}
+        ]
+      }
+    ],
+    "sources": [
+      {"name": "JNTO · базовые фразы", "url": "https://www.japan.travel/en/plan/japanese-language/"},
+      {"name": "JNTO · разговорник путешественника", "url": "https://partners-pamph.jnto.go.jp/simg/pamph/274.pdf"},
+      {"name": "Japan Foundation · Irodori с аудио", "url": "https://www.irodori.jpf.go.jp/en/starter/pdf.html"}
+    ]
+  }
+}

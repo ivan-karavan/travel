@@ -38,6 +38,10 @@
     } catch { dialog.showModal(); }
   });
   document.getElementById('pwa-info').addEventListener('click', () => dialog.showModal());
+  document.addEventListener('click', event => { if (event.target.closest('[data-action="offline-help"]')) dialog.showModal(); });
+  const detailStatus = document.createElement('p');
+  detailStatus.id = 'pwa-dialog-status'; detailStatus.setAttribute('role', 'status');
+  dialog.append(detailStatus);
 
   if (!build || build === 'development' || !('serviceWorker' in navigator) || !window.isSecureContext || location.protocol === 'file:') {
     checkButton.hidden = true;
@@ -59,6 +63,7 @@
       status.textContent = navigator.onLine ? 'Сохраняем план для работы без интернета…' : 'Офлайн-копия ещё не готова';
       strip.dataset.state = 'saving';
     }
+    detailStatus.textContent = status.textContent;
   }
 
   function message(worker, data) {
@@ -164,7 +169,7 @@
     try {
       await registration.update();
       announceUpdate();
-      if (manual) checkFeedback.textContent = registration.waiting || registration.installing ? 'Загружаем обновление. Кнопка появится рядом с индикатором офлайна.' : 'У вас актуальная версия плана.';
+      if (manual) checkFeedback.textContent = registration.waiting || registration.installing ? 'Загружаем обновление. Кнопка появится в верхней части экрана.' : 'У вас актуальная версия плана.';
     } catch {
       if (manual) checkFeedback.textContent = 'Не удалось проверить обновления. Сохранённый план остаётся на устройстве.';
     }

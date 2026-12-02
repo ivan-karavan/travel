@@ -10,7 +10,7 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
   const canonicalPath = resolve(rootDir, 'japan-2027.html');
   let html = await readFile(canonicalPath, 'utf8');
   let schedule;
-  for (const [id, file] of [['places', 'japan-food-places.json'], ['walks', 'japan-daily-walks.json'], ['schedule', 'japan-day-schedule.json']]) {
+  for (const [id, file] of [['places', 'japan-food-places.json'], ['walks', 'japan-daily-walks.json'], ['schedule', 'japan-day-schedule.json'], ['reference', 'japan-reference.json']]) {
     const data = JSON.parse(await readFile(resolve(rootDir, 'maps', file), 'utf8'));
     if (id === 'schedule') {
       schedule = data;
@@ -35,6 +35,8 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
         const walking = total.categories.walking;
         return '<p><strong>' + escape(variant.label) + ': ≈ ' + escape(plannerCore.formatDuration(total.total, true)) + '</strong>' + (walking ? '<br>Внешняя ходьба: ' + escape(plannerCore.formatDuration(walking)) : '') + '<br>' + escape(variant.free_time) + '</p>';
       }).join('');
+      let column = 0;
+      row = row.replace(/<td\b([^>]*)>[\s\S]*?<\/td>/g, (cell, attrs) => ++column === 3 ? '<td' + attrs + '>' + day.variants.map(variant => '<p><strong>' + escape(variant.label) + '.</strong> ' + escape(variant.summary) + '</p>').join('') + '</td>' : cell);
       return row.replace('</tr>', '<td data-timing-date="' + day.date + '">' + text + '</td></tr>');
     }) + close);
     if (index !== schedule.days.length) throw new Error('Route schedule day count differs from the canonical plan');

@@ -121,5 +121,38 @@
     return 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponent(query.trim());
   }
 
-  return { CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl };
+  function routeEmbedUrl(points) {
+    if (!Array.isArray(points) || points.length < 2 || points.some(point => typeof point.query !== 'string' || !point.query.trim())) throw new Error('Missing route stops');
+    const url = new URL('https://maps.google.com/maps');
+    url.searchParams.set('output', 'embed');
+    url.searchParams.set('saddr', points[0].query);
+    url.searchParams.set('daddr', points.slice(1).map(point => point.query).join(' to:'));
+    url.searchParams.set('dirflg', 'w');
+    return url.href;
+  }
+
+  function projectRoute(points) {
+    if (!points.length || points.some(point => !Number.isFinite(point.lat) || !Number.isFinite(point.lng))) throw new Error('Missing route coordinates');
+    const latitude = points.reduce((sum, point) => sum + point.lat, 0) / points.length;
+    const scale = Math.cos(latitude * Math.PI / 180);
+    const xs = points.map(point => point.lng * scale), ys = points.map(point => -point.lat);
+    const left = Math.min(...xs), top = Math.min(...ys);
+    const width = Math.max(...xs) - left, height = Math.max(...ys) - top;
+    const factor = 280 / Math.max(width, height, .005);
+    return points.map((point, index) => ({x: 40 + (280 - width * factor) / 2 + (xs[index] - left) * factor, y: 40 + (280 - height * factor) / 2 + (ys[index] - top) * factor}));
+  }
+  function layoutRouteLabels(points) {
+    const placed = [];
+    for (const point of points) {
+      const candidates = [{x: Math.max(20, Math.min(340, point.x)), y: Math.max(20, Math.min(340, point.y))}];
+      for (let x = 24; x <= 336; x += 32) for (let y = 24; y <= 336; y += 32) candidates.push({x,y});
+      candidates.sort((a,b) => Math.hypot(a.x-point.x,a.y-point.y) - Math.hypot(b.x-point.x,b.y-point.y));
+      const label = candidates.find(candidate => placed.every(other => Math.hypot(candidate.x-other.x,candidate.y-other.y) >= 32));
+      if (!label) throw new Error('Too many route labels');
+      placed.push(label);
+    }
+    return placed;
+  }
+
+  return { CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels };
 }));
