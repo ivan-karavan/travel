@@ -2115,21 +2115,21 @@
               "name": "Тюдзэндзи-онсэн",
               "query": "Chuzenji Onsen Bus Terminal Nikko Tochigi",
               "lat": 36.7397,
-              "lng": 139.59906,
+              "lng": 139.49906,
               "kind": "station"
             },
             {
               "name": "Верхняя смотровая Кэгон",
               "query": "Kegon Falls Upper Viewing Platform Nikko Tochigi",
               "lat": 36.73916,
-              "lng": 139.60173,
+              "lng": 139.50173,
               "kind": "view"
             },
             {
               "name": "Нижняя смотровая Кэгон",
               "query": "Kegon Falls Lower Observation Deck Nikko Tochigi",
               "lat": 36.73878,
-              "lng": 139.60295,
+              "lng": 139.50295,
               "kind": "view",
               "optional": true
             },
@@ -2137,21 +2137,21 @@
               "name": "Тории у Тюдзэндзи",
               "query": "Lake Chuzenji Otorii Gate Nikko Tochigi",
               "lat": 36.73909,
-              "lng": 139.59502,
+              "lng": 139.49502,
               "kind": "view"
             },
             {
               "name": "Причал Тюдзэндзи",
               "query": "Fune no Eki Chuzenji Pier Nikko Tochigi",
               "lat": 36.73546,
-              "lng": 139.59464,
+              "lng": 139.49464,
               "kind": "view"
             },
             {
               "name": "Тюдзэндзи-онсэн",
               "query": "Chuzenji Onsen Bus Terminal Nikko Tochigi",
               "lat": 36.7397,
-              "lng": 139.59906,
+              "lng": 139.49906,
               "kind": "station"
             },
             {
@@ -3022,8 +3022,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             },
             {
@@ -3064,8 +3064,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             }
           ]
@@ -3324,8 +3324,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             },
             {
@@ -3457,8 +3457,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             }
           ]
@@ -3653,8 +3653,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             },
             {
@@ -3773,8 +3773,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             }
           ]
@@ -3995,8 +3995,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             },
             {
@@ -4108,8 +4108,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             }
           ]
@@ -4345,8 +4345,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             },
             {
@@ -4573,8 +4573,8 @@
             {
               "name": "Comfort Inn Сидзё-Карасума",
               "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.00455,
-              "lng": 135.75921,
+              "lat": 35.004777,
+              "lng": 135.7575143,
               "kind": "hotel"
             },
             {

@@ -9,6 +9,7 @@
   const places = json('places-data').places;
   const walks = json('walks-data').segments;
   const schedule = json('schedule-data');
+  const cityAtlas = json('city-atlas-data');
   const source = $('#source-document');
   const sourceMain = $('#tab-content', source);
   const panels = $$('.tab-panel', source);
@@ -159,7 +160,7 @@
     const selectedWalks = variantWalks(day, variant);
     main.innerHTML = `<div class="itinerary-controls"><label><span>Город</span><select id="itinerary-city" aria-label="Город маршрута"><option value="all">Все города</option>${['Tokyo', 'Hakone', 'Kyoto', 'Nara', 'Osaka'].map(city => `<option value="${city}" ${itineraryCity === city ? 'selected' : ''}>${cityName(city)}</option>`).join('')}</select></label><label><span>День</span><select id="day-selector" aria-label="День поездки">${filtered.map(item => `<option value="${item.date}" ${item.date === day.date ? 'selected' : ''}>${dateLabel(item.date)} · ${item.title}</option>`).join('')}</select></label></div>
       <section class="day-detail"><div class="day-detail-top"><span>${dateLabel(day.date, { weekday: 'long' })} · ${dayCity(day)}</span><span class="pace-tag">${esc(day.pace)}</span></div><h2>${day.title}</h2>${day.variants.length > 1 ? `<label class="variant-label">Программа дня<select id="day-variant" aria-label="Вариант дня">${day.variants.map(item => `<option value="${item.id}" ${item.id === variantId ? 'selected' : ''}>${esc(item.label)}</option>`).join('')}</select></label>` : ''}<p class="day-description">${esc(variant?.summary || day.description)}</p>
-      ${variant?.map_points?.length ? `<div class="day-map-entry">${button('Карта всего дня', 'data-action="day-map"', 'route')}<span class="map-mode-note">${variant.map_points.length} остановок</span></div>` : ''}
+      ${variant?.map_points?.length ? `<div class="day-map-entry">${button('Карта всего дня', 'data-action="day-map"', 'route')}<span class="map-mode-note">${window.DayMap.stopLabel(variant.map_points.length)}</span></div>` : ''}
       ${timePlan(variant)}
       ${day.stay ? `<div class="stay-inline">${icon('bed')}<div><span>Ночёвка · плановый вариант</span><strong>${esc(day.stay.preferred)}</strong></div>${link('Жильё', 'lodging')}</div>` : ''}
       ${selectedWalks.length ? `<h3 class="walks-heading">Переходы и карты</h3>${selectedWalks.map(walk => {
@@ -258,8 +259,15 @@
   }
   function loadMap() {
     const canvas = $('#map-canvas'); if (!canvas || !currentMap) return;
-    if (!navigator.onLine) { canvas.innerHTML = currentMap.overview || '<p class="offline-map-message">Сейчас нет интернета. Используйте адреса и список остановок в плане.</p>'; return; }
+    if (!navigator.onLine) {
+      if (currentMap.overview) {
+        if (!canvas.querySelector('.dm-atlas')) showDayOverview();
+        else setDayMapView('city');
+      } else canvas.innerHTML = '<p class="offline-map-message">Сейчас нет интернета. Используйте адреса и список остановок в плане.</p>';
+      return;
+    }
     if (currentMap.fullDay) {
+      setDayMapView('google');
       canvas.innerHTML = `<iframe id="map-frame" title="Google Maps · маршрут дня" src="${esc(core.routeEmbedUrl(currentMap.points))}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
       return;
     }
@@ -272,24 +280,26 @@
     if ($('#map-point')) $('#map-point').value = currentMap.fullDay ? 'route' : String(currentMap.index);
     loadMap();
   }
+  function setDayMapView(view) {
+    if (!currentMap?.atlas) return;
+    $('#day-map-description').textContent = view === 'google' ? 'Google показывает пешую линию. Участки на поезде и метро проходите по программе дня.' : 'Отель, посещаемые места и ключевые станции на схеме города.';
+    $$('[data-day-view]', dialog).forEach(button => button.setAttribute('aria-pressed', String(button.dataset.dayView === view)));
+  }
+  function showDayOverview() {
+    const canvas = $('#map-canvas');
+    if (!canvas || !currentMap?.overview) return;
+    canvas.innerHTML = currentMap.overview;
+    if (currentMap.atlas) { window.DayMap.mount(canvas,currentMap.points,cityAtlas); setDayMapView('city'); }
+  }
   function showDayMap() {
     const day = days.find(item => item.date === selectedDate), variant = selectedVariant(day);
     const points = variant?.map_points;
     if (!points?.length) return;
-    const locations = core.projectRoute(points);
-    const groups = new Map();
-    locations.forEach((point, index) => {
-      const key = point.x.toFixed(2) + ',' + point.y.toFixed(2);
-      if (!groups.has(key)) groups.set(key, {...point, numbers:[]});
-      groups.get(key).numbers.push(index + 1);
-    });
-    const anchors = [...groups.values()];
-    const labels = core.layoutRouteLabels(anchors);
-    const svg = `<svg class="day-route-map" viewBox="0 0 360 360" role="img" aria-label="Все остановки дня на схеме"><polyline class="route-line" points="${locations.map(point => point.x + ',' + point.y).join(' ')}"/>${anchors.map((point,i) => `<g><line class="route-leader" x1="${point.x}" y1="${point.y}" x2="${labels[i].x}" y2="${labels[i].y}"/><circle class="route-anchor" cx="${point.x}" cy="${point.y}" r="3"/><circle cx="${labels[i].x}" cy="${labels[i].y}" r="14"/><text x="${labels[i].x}" y="${labels[i].y}">${point.numbers.join('/')}</text></g>`).join('')}<text x="335" y="18">С ↑</text></svg>`;
+    const overview = window.DayMap.render(points,cityAtlas);
     const far = Math.max(...points.map(point => point.lat)) - Math.min(...points.map(point => point.lat)) > .7 || Math.max(...points.map(point => point.lng)) - Math.min(...points.map(point => point.lng)) > .7;
-    openDialog(dateLabel(day.date) + ' · ' + variant.label, `<p class="map-mode-note">${far ? "Схема всех остановок. Пунктир показывает порядок посещения." : "Google показывает пешую линию. Участки на поезде и метро проходите по программе дня."}</p><div id="map-canvas">${svg}</div><div class="map-tabs">${button('Все остановки', 'data-action="day-map-overview"')}${points.length > 1 && !far ? button('Маршрут Google', 'data-action="load-map"') : ''}</div>${!far ? '<p class="map-mode-note">Google соединяет точки пешком. Участки на поезде и метро проходите по программе дня.</p>' : ''}${!far && points.length > 1 ? `<a class="button" data-external-map target="_blank" rel="noopener noreferrer" href="${esc(core.routeEmbedUrl(points).replace('output=embed&', ''))}">Открыть маршрут в Google Maps</a>` : ''}<ol class="day-map-stops">${points.map(point => `<li>${esc(point.name)}${point.optional ? ' · по желанию' : ''}</li>`).join('')}</ol>`);
-    currentMap = {points,fullDay:true,overview:svg};
-    if (!far && points.length > 1 && navigator.onLine) loadMap();
+    openDialog(dateLabel(day.date) + ' · ' + variant.label, `<div class="map-tabs">${button('Карта города', 'data-action="day-map-overview" data-day-view="city" aria-pressed="true"')}${points.length > 1 && !far ? button('Маршрут Google', 'data-action="load-map" data-day-view="google" aria-pressed="false"') : ''}</div><p id="day-map-description" class="map-mode-note">Отель, посещаемые места и ключевые станции на схеме города.</p><div id="map-canvas"></div>${!far && points.length > 1 ? `<a class="button" data-external-map target="_blank" rel="noopener noreferrer" href="${esc(core.routeEmbedUrl(points).replace('output=embed&', ''))}">Открыть маршрут в Google Maps</a>` : ''}<ol class="day-map-stops">${points.map(point => `<li>${esc(point.name)}${point.optional ? ' · по желанию' : ''}</li>`).join('')}</ol>`);
+    currentMap = {points,fullDay:true,overview,atlas:true};
+    showDayOverview();
   }
   function showPlace(id, show = false) {
     const place = places.find(item => item.id === id); if (!place) return;
@@ -339,9 +349,12 @@
     if (action === 'toggle-menu') { if (document.body.classList.contains('menu-open')) closeMenu(); else { document.body.classList.add('menu-open'); syncMenu(); focus($('#primary-nav [aria-current="page"]')); } }
     if (action === 'close-menu') closeMenu();
     if (action === 'search') showSearch();
-    if (action === 'load-map') loadMap();
+    if (action === 'load-map') {
+      if (currentMap?.atlas && !navigator.onLine) toast('Для Google Maps нужен интернет. Городская карта доступна без сети.');
+      loadMap();
+    }
     if (action === 'day-map') showDayMap();
-    if (action === 'day-map-overview') $('#map-canvas').innerHTML = currentMap.overview;
+    if (action === 'day-map-overview') showDayOverview();
     if (action === 'export-checklist') exportChecklist();
     if (action === 'import-checklist') $('#import-file').click();
     if (action === 'clear-place-filters') { placeFilters = { city: 'all', category: 'all', query: '', sort: 'default' }; renderPlaces(); focus($('#place-query')); }

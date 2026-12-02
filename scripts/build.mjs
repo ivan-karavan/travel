@@ -10,7 +10,7 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
   const canonicalPath = resolve(rootDir, 'japan-2027.html');
   let html = await readFile(canonicalPath, 'utf8');
   let schedule;
-  for (const [id, file] of [['places', 'japan-food-places.json'], ['walks', 'japan-daily-walks.json'], ['schedule', 'japan-day-schedule.json'], ['reference', 'japan-reference.json']]) {
+  for (const [id, file] of [['places', 'japan-food-places.json'], ['walks', 'japan-daily-walks.json'], ['schedule', 'japan-day-schedule.json'], ['reference', 'japan-reference.json'], ['city-atlas', 'japan-city-atlas.json']]) {
     const data = JSON.parse(await readFile(resolve(rootDir, 'maps', file), 'utf8'));
     if (id === 'schedule') {
       schedule = data;

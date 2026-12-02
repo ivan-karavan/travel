@@ -1,0 +1,59 @@
+.dm-atlas {--dm-water:#c9e2e8;--dm-water-line:#82b5c6;--dm-park:#dce7d4;--dm-terrain:#e7e9dd;--dm-road:#fffdf6;--dm-rail:#b6b7b0;min-width:0;color:var(--ink);}
+[data-theme=dark] .dm-atlas {--dm-water:#354f58;--dm-water-line:#6f9baa;--dm-park:#354936;--dm-terrain:#303c34;--dm-road:#4c5c50;--dm-rail:#7d8b81;}
+.dm-hint,.dm-caption {font-size:13px!important;line-height:1.55!important;color:var(--muted);margin:10px 0!important;}
+.dm-journey {display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);margin:0 0 12px;}
+.dm-journey-city {font-size:14px;font-weight:650;}
+.dm-transfer {display:flex;align-items:center;gap:3px;color:var(--muted);font-size:16px;}
+.dm-transfer small {font-size:10px;}
+.dm-transfer .dm-symbol {width:15px;height:15px;}
+.dm-city-card {margin:12px 0 18px;padding:0!important;border:1px solid var(--line)!important;border-radius:10px!important;overflow:hidden;background:var(--paper)!important;}
+.dm-city-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 13px;}
+.dm-city-heading h3 {margin:0!important;font-size:19px!important;line-height:1.3!important;}
+.dm-city-heading div>span {display:block;font-size:12px;color:var(--muted);margin-top:4px;}
+.dm-hotel-label {display:inline-flex;align-items:center;gap:4px;color:#846529;font-size:12px;}
+[data-theme=dark] .dm-hotel-label {color:#ebc987;}
+.dm-city-canvas.day-route-map {position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:360/420;max-height:none;height:auto;border:0;border-radius:0;background:var(--soft);overflow:hidden;}
+.dm-map {display:block;width:100%;height:100%;}
+.dm-map .dm-land {fill:var(--soft);}
+.dm-map pattern path {stroke:var(--line);stroke-width:.4;}
+.dm-map .dm-feature {stroke-linecap:round;stroke-linejoin:round;}
+.dm-map .dm-feature-terrain {fill:var(--dm-terrain);stroke:none;}
+.dm-map .dm-feature-water {fill:var(--dm-water);stroke:var(--dm-water-line);stroke-width:.7;}
+.dm-map .dm-feature-park {fill:var(--dm-park);stroke:var(--line);stroke-width:.6;}
+.dm-map .dm-feature-river {fill:none;stroke:var(--dm-water-line);stroke-width:6;}
+.dm-map .dm-feature-road {fill:none;stroke:var(--dm-road);stroke-width:3;}
+.dm-map .dm-feature-rail {fill:none;stroke:var(--dm-rail);stroke-width:1.8;stroke-dasharray:3 2;}
+.dm-map .dm-area-label {fill:var(--muted);font:650 12px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;paint-order:stroke;stroke:var(--soft);stroke-width:3px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:middle;}
+.dm-map .dm-water-label {fill:var(--dm-water-line);font:600 10px sans-serif;paint-order:stroke;stroke:var(--soft);stroke-width:2px;text-anchor:middle;dominant-baseline:middle;}
+.dm-map .dm-route-line {fill:none;stroke:var(--accent);stroke-width:2.6;stroke-dasharray:5 3;opacity:.85;}
+.dm-map .dm-leader {stroke:var(--accent);stroke-width:.8;opacity:.55;}
+.dm-map .dm-anchor {fill:var(--accent);stroke:var(--paper);stroke-width:.8;}
+.dm-map .dm-compass text {fill:var(--muted);font:600 10px sans-serif;text-anchor:middle;}
+.dm-map .dm-compass path {fill:var(--muted);}
+.dm-symbol {display:block;width:21px;height:21px;flex-shrink:0;}
+.dm-pin {position:absolute;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:42px;height:42px;padding:3px;border:1.5px solid currentColor;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #182b2324;color:var(--accent);font:600 10px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+.dm-pin .dm-symbol {width:21px;height:21px;}
+.dm-pin .dm-symbol circle {fill:none;stroke:currentColor;stroke-width:1.7;}
+.dm-pin>span {display:block;max-width:38px;white-space:nowrap;font-size:9px;}
+.dm-pin[aria-pressed=true] {outline:3px solid var(--accent);outline-offset:3px;z-index:3;}
+.dm-pin:focus-visible {outline:3px solid #d88a5c;outline-offset:3px;}
+.dm-pin.dm-optional {border-style:dashed;}
+.dm-type-hotel {color:#95703a;}
+.dm-type-station,.dm-type-airport {color:#4b7994;}
+.dm-type-food,.dm-type-shopping {color:#a16c49;}
+[data-theme=dark] .dm-type-hotel {color:#e2c283;}
+[data-theme=dark] .dm-type-station,[data-theme=dark] .dm-type-airport {color:#9bc6df;}
+[data-theme=dark] .dm-type-food,[data-theme=dark] .dm-type-shopping {color:#e4b38f;}
+.dm-selected {padding:12px 13px;border-top:1px solid var(--line);}
+.dm-selected-name {display:flex;align-items:flex-start;gap:9px;}
+.dm-selected-name>.dm-symbol {color:var(--accent);margin-top:3px;}
+.dm-selected-name strong {display:block;font-size:15px;line-height:1.5;overflow-wrap:anywhere;}
+.dm-selected-name span {display:block;font-size:12px;color:var(--muted);margin-top:3px;}
+.dm-google-link {display:inline-block;font-size:12px;color:var(--blue);margin:8px 0 0 30px;}
+.dm-sources {margin:0!important;padding:8px 13px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;}
+.dm-sources summary {font-size:12px;color:var(--muted);cursor:pointer;}
+.dm-sources ul {padding-left:18px;margin:8px 0;font-size:12px;overflow-wrap:anywhere;}
+.dm-legend {display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 0;border-top:1px solid var(--line);}
+.dm-legend>span {display:flex;align-items:center;gap:6px;font-size:11px;}
+.dm-legend .dm-symbol {width:17px;height:17px;}
+@media(max-width:400px){.dm-city-heading {padding:10px;}.dm-hotel-label {font-size:11px;}.dm-pin {width:40px;height:40px;}.dm-pin .dm-symbol {width:20px;height:20px;}.dm-selected {padding:11px;}}

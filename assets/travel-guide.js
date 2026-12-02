@@ -204,5 +204,5 @@
     });
   }
 
-  window.TravelGuide = {render, mount};
+  window.TravelGuide = {render, mount, mapCategories:categories};
 })();

@@ -16,7 +16,7 @@ test('whole day Google map includes every ordered stop rather than selected poin
   await context.route('https://maps.google.com/**',r=>r.fulfill({contentType:'text/html',body:'<p>route</p>'}));
   await open(page,site);await nav(page,'itinerary');
   await page.getByRole('button',{name:'Карта всего дня',exact:true}).click();
-  await page.getByRole('button',{name:'Все остановки',exact:true}).click();
+  await page.getByRole('button',{name:'Карта города',exact:true}).click();
   await expect(page.locator('.day-route-map')).toBeVisible();
   const count=await page.locator('.day-map-stops li').count();expect(count).toBeGreaterThan(5);
   await page.getByRole('button',{name:'Маршрут Google',exact:true}).click();
@@ -75,7 +75,7 @@ for(const width of [360,390,430])test('reference and daily map fit both themes a
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
     await nav(page,'itinerary');await page.getByRole('button',{name:'Карта всего дня',exact:true}).click();
-    await page.getByRole('button',{name:'Все остановки',exact:true}).click();
+    await page.getByRole('button',{name:'Карта города',exact:true}).click();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
   }
