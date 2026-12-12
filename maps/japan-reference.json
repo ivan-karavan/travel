@@ -1,7 +1,7 @@
 {
   "tokyo": {
-    "intro": "На западе Токио — Синдзюку, Харадзюку и Сибуя. На северо-востоке — Уэно и Асакуса, где находится гостиница из плана. Вокзал Токио и Гиндза лежат южнее Уэно, у залива — Одайба.",
-    "defaultPoint": "kanzashi",
+    "intro": "На западе Токио — Синдзюку, Харадзюку и Сибуя. На северо-востоке — Уэно и Асакуса. Гостиница в Киёсуми-Сиракаве, к востоку от центра за Сумидой. Вокзал Токио и Гиндза лежат южнее Уэно, у залива — Одайба.",
+    "defaultPoint": "kiyosumi-hotel",
     "regions": [
       {
         "title": "Запад",
@@ -17,7 +17,7 @@
         "districts": [
           {"name": "Янака", "points": ["yanaka-ginza"]},
           {"name": "Уэно", "points": ["tokyo-national-museum"]},
-          {"name": "Асакуса", "points": ["kanzashi", "sensoji"]},
+          {"name": "Асакуса", "points": ["sensoji"]},
           {"name": "Осиагэ", "points": ["tokyo-skytree"]},
           {"name": "Акихабара", "points": ["akihabara"]}
         ]
@@ -25,6 +25,7 @@
       {
         "title": "Центр и залив",
         "districts": [
+          {"name": "Киёсуми-Сиракава", "points": ["kiyosumi-hotel"]},
           {"name": "Маруноути", "points": ["tokyo-station"]},
           {"name": "Гиндза", "points": ["ginza"]},
           {"name": "Одайба", "points": ["odaiba"]}
@@ -32,6 +33,7 @@
       }
     ],
     "labels": [
+      {"text": "Киёсуми", "x": 286, "y": 214, "align": "middle"},
       {"text": "Янака", "x": 171, "y": 17, "align": "middle"},
       {"text": "Уэно", "x": 171, "y": 85, "align": "end"},
       {"text": "Асакуса", "x": 244, "y": 53, "align": "start"},
@@ -50,7 +52,7 @@
         "id": "shinjuku-gyoen", "type": "garden", "x": 66, "y": 144,
         "name": "Синдзюку-гёэн",
         "where": "Синдзюку · к юго-востоку от станции Shinjuku",
-        "note": "Сад из плана на 13 мая. Вход Shinjuku Gate удобен со стороны станции Shinjuku-sanchome.",
+        "note": "12 мая после Disneyland. Начать у Shinjuku Gate, от станции Shinjuku-gyoemmae.",
         "query": "Shinjuku Gyoen Shinjuku Gate, Tokyo"
       },
       {
@@ -89,11 +91,11 @@
         "query": "Tokyo National Museum, Tokyo"
       },
       {
-        "id": "kanzashi", "type": "hotel", "x": 222, "y": 43,
-        "name": "THE KANZASHI TOKYO ASAKUSA",
-        "where": "Асакуса · северо-западнее Сэнсо-дзи",
-        "note": "Гостиница из плана на 9–16 мая. Станции Asakusa Tsukuba Express и Asakusa линий Ginza и Toei находятся в разных местах.",
-        "query": "THE KANZASHI TOKYO ASAKUSA, Tokyo"
+        "id": "kiyosumi-hotel", "type": "hotel", "x": 283, "y": 186,
+        "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+        "where": "Киёсуми-Сиракава · у выхода B1",
+        "note": "Станция линий Hanzomon и Oedo. Утром 10 мая удобно пройти к саду Киёсуми.",
+        "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku"
       },
       {
         "id": "sensoji", "type": "temple", "x": 247, "y": 83,
@@ -141,7 +143,7 @@
     "sources": [
       {"name": "Карта GO TOKYO", "url": "https://www.gotokyo.org/book/wp-content/uploads/2025/11/2511_mapoftokyo_EN_2_low.pdf#page=13"},
       {"name": "Путеводитель GO TOKYO по районам", "url": "https://www.gotokyo.org/book/en/list/1116/"},
-      {"name": "Как добраться до Kanzashi", "url": "https://kanzashi-tokyoasakusa.com/en/access/"}
+      {"name": "Гостиница в Киёсуми", "url": "https://www.choice-hotels.jp/hotel/kiyosumishirakawa/access/"}
     ]
   },
   "phrases": {

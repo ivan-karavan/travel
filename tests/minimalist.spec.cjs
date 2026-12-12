@@ -17,15 +17,15 @@ test('opening the trip gives a usable map with four visible primary destinations
 
 test('food pin shows its own rating and returns from details to the same selection',async({page,site})=>{
   await open(page,site,'#day/2027-05-10');
-  const pin=page.locator('#itinerary-map [data-dm-point="5"]');
+  const pin=page.locator('#itinerary-map').getByRole('button',{name:/Namiki Yabusoba/});
   await pin.click();
-  const selected=page.locator('#itinerary-map .dm-selected').filter({hasText:'Sakura Tei'});
-  await expect(selected).toContainText('Tabelog 3.36');
-  await expect(selected).toContainText('1,500');
+  const selected=page.locator('#itinerary-map .dm-selected').filter({hasText:'Namiki Yabusoba'});
+  await expect(selected).toContainText('Tabelog 3.66');
+  await expect(selected).toContainText('1,000–2,300');
   const details=selected.getByRole('button',{name:'Подробнее',exact:true});
   await details.click();
-  await expect(page.locator('#place-dialog')).toContainText('原宿 さくら亭');
-  await expect(page.locator('#place-dialog')).toContainText('11:00–23:00');
+  await expect(page.locator('#place-dialog')).toContainText('並木藪蕎麦');
+  await expect(page.locator('#place-dialog')).toContainText('Ср и чт закрыто');
   await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
   await expect(pin).toHaveAttribute('aria-pressed','true');
   await expect(details).toBeFocused();
@@ -59,11 +59,43 @@ test('all places remain reachable and filters survive section switches',async({p
 
 test('payment and cancellation stay visible and both reference systems stay reachable',async({page,site})=>{
   await open(page,site,'#lodging');
-  await expect(page.locator('.lodging-card').first().getByText(/оплата с 6 мая/)).toBeVisible();
+  await expect(page.locator('.lodging-card').first().getByText(/Оплата в отеле, отмена до 7 мая/)).toBeVisible();
   await page.locator('[data-nav="reference"]').click();
   await page.getByRole('link',{name:/^Разговорник/}).click();
   await expect(page.locator('#workspace')).toContainText('すみません');
   await page.locator('[data-nav="reference"]').click();
   await page.getByRole('link',{name:/^Весь подробный план/}).click();
   await expect(page.getByLabel('Раздел справочника',{exact:true})).toBeVisible();
+});
+
+test('hotel links carry the exact stay dates and both guests',async({page,site})=>{
+  await open(page,site,'#lodging');
+  const offers=page.getByRole('link',{name:'Тарифы на даты'});
+  await expect(offers).toHaveCount(4);
+  const dates=['09','16','18','22','23'];
+  for(let i=0;i<4;i++){
+    const url=new URL(await offers.nth(i).getAttribute('href'));
+    expect(url.searchParams.get('checkin')).toBe('2027-05-'+dates[i]);
+    expect(url.searchParams.get('checkout')).toBe('2027-05-'+dates[i+1]);
+    expect(url.searchParams.get('group_adults')).toBe('2');
+  }
+});
+
+test('budget scenarios work offline and leave the itinerary estimate intact',async({page,context,site})=>{
+  await open(page,site,'#estimate');
+  await context.setOffline(true);
+  const openCalc=page.getByRole('button',{name:'Рассчитать свой вариант'});
+  await openCalc.click();
+  const result=page.locator('dialog output');
+  await expect(result).toContainText('595 089 ₽');
+  await page.getByLabel('Курс за ¥100').fill('57');
+  await expect(result).toContainText('606 451 ₽');
+  await page.getByLabel('Включить Никко').check();
+  await expect(result).toContainText('617 395 ₽');
+  await page.getByLabel('Перелёт за двоих').fill('');
+  await expect(result).toContainText('Заполните');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#budget-total')).toHaveText('595 089 ₽');
+  await openCalc.click();
+  await expect(result).toContainText('595 089 ₽');
 });

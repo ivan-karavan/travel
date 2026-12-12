@@ -38,6 +38,18 @@ test('all daily variants have a geographic city base and preserve every visit',(
     }
   }
 });
+
+test('the airport does not compress the Osaka walk and both variants end at the terminal hotel',()=>{
+  const dm=require('../assets/day-map.js');
+  const atlas=require('../maps/japan-city-atlas.json');
+  const day=require('../maps/japan-day-schedule.json').days.find(day=>day.date==='2027-05-22');
+  for(const variant of day.variants){
+    const model=dm.buildModel(variant.map_points,atlas);
+    assert.deepEqual(model.journey.map(leg=>leg.id),['kyoto','osaka','kix']);
+    assert.equal(model.panels[0].city.id,'osaka');
+    assert.equal(variant.map_points.at(-1).name,'Hotel Nikko Kansai Airport');
+  }
+});
 test('airport-only maps include the surrounding city rather than an empty airport crop',()=>{
   const dm=require('../assets/day-map.js');const atlas=require('../maps/japan-city-atlas.json');
   const point=require('../maps/japan-day-schedule.json').days.find(day=>day.date==='2027-05-23').variants[0].map_points.find(point=>/Пудун/.test(point.name));

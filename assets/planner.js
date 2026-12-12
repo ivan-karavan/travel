@@ -23,7 +23,7 @@
   const duration = (range, coarse = false) => core.formatDuration(range, coarse);
   places.forEach(place => { place.searchText = cityName(place.city); });
 
-  const titles = ['Полёт в Японию', 'Здравствуй, Токио', 'Мэйдзи и энергия Сибуи', 'Тихая Асакуса', 'День в Disneyland', 'Сады Синдзюку', 'Токио или горный Никко', 'Гиндза и Маруноути', 'Из Токио в Хаконэ', 'День без спешки', 'Поезд в Киото', 'Тории и старые улицы', 'Бамбук Арасиямы', 'Дневная поездка в Нару', 'Огни Осаки', 'Домой через Кансай'];
+  const titles = ['Полёт в Японию', 'Здравствуй, Токио', 'Киёсуми и Асакуса', 'День в Disneyland', 'Сады Синдзюку', 'Мэйдзи и энергия Сибуи', 'Токио или горный Никко', 'Гиндза и Маруноути', 'Из Токио в Хаконэ', 'День без спешки', 'Поезд в Киото', 'Тории и старые улицы', 'Северная Арасияма', 'Дневная поездка в Нару', 'Осака и переезд в KIX', 'Домой через Кансай'];
   const dayRows = Array.from($('#route table', source).tBodies[0].rows);
   const days = dayRows.map((row, i) => {
     const date = '2027-05-' + String(i + 8).padStart(2, '0');
@@ -250,13 +250,48 @@
   function renderLodging() {
     main.innerHTML = head('Где остановиться', '14 ночей. Все номера — плановые варианты, условия зависят от тарифа.') + `<div class="lodging-grid">${trip.lodgings.map((hotel, index) => {
       const row = hotelRows[index]; const temp = document.createElement('div'); temp.innerHTML = row[1];
-      $$('a', temp).forEach(node => node.remove()); const room = temp.textContent.replace(hotel.preferred, '').trim();
-      return `<article class="lodging-card"><div class="lodging-card-top"><strong>${cityName(hotel.city)}</strong><span>${dateLabel(hotel.checkin)} – ${dateLabel(hotel.checkout)} · ${hotel.nights} ${hotel.nights === 1 ? 'ночь' : hotel.nights < 5 ? 'ночи' : 'ночей'}</span></div><h3>${esc(hotel.preferred)}</h3>${bookingTag({label:"Нужна бронь",level:"required"})}<p class="lodging-room">${esc(room)}</p><div class="lodging-price"><span>Ориентир за проживание</span><strong>${row[2]}</strong></div><div class="stay-terms">${row[3]}</div><div class="lodging-actions">${button('Карта', `data-hotel-map="${index}"`, 'pin')}${link('Подробности и альтернативы', 'guide/' + (hotel.city === 'Hakone' ? 'hakone' : 'stays'))}</div></article>`;
+      const anchor = $('a', temp);
+      const offer = anchor?.href;
+      anchor?.remove();
+      const room = temp.textContent.replace(hotel.preferred, '').trim();
+      return `<article class="lodging-card"><div class="lodging-card-top"><strong>${cityName(hotel.city)}</strong><span>${dateLabel(hotel.checkin)} – ${dateLabel(hotel.checkout)} · ${hotel.nights} ${hotel.nights === 1 ? 'ночь' : hotel.nights < 5 ? 'ночи' : 'ночей'}</span></div><h3>${esc(hotel.preferred)}</h3>${bookingTag({label:"Нужна бронь",level:"required"})}<p class="lodging-room">${esc(room)}</p><div class="lodging-price"><span>Ориентир за проживание</span><strong>${row[2]}</strong></div><div class="stay-terms">${row[3]}</div><div class="lodging-actions">${button('Карта', `data-hotel-map="${index}"`, 'pin')}${offer ? `<a class="text-link" href="${esc(offer)}" target="_blank" rel="noopener noreferrer">Тарифы на даты</a>` : ''}${link('Подробности и альтернативы', 'guide/' + (hotel.city === 'Hakone' ? 'hakone' : 'stays'))}</div></article>`;
     }).join('')}</div>`;
   }
+  function showBudgetScenario() {
+    const yen = trip.budget_jpy, rub = trip.budget_rub;
+    const field = (name, label, value, min = 0) =>
+      `<label>${label}<input type="number" step="any" min="${min}" required name="${name}" value="${value}"></label>`;
+    openDialog('Расчёт поездки', `<form class="budget-scenario">
+      ${field('rate', 'Курс за ¥100, ₽', Math.round(trip.budget_conversion_rub_per_jpy * 10000) / 100, 0.01)}
+      ${field('air', 'Перелёт за двоих, ₽', rub.flights)}
+      ${field('stay', 'Жильё со сборами и купальнями, ¥', yen.housing)}
+      ${field('food', 'Еда на двоих, ¥', yen.food)}
+      ${field('shopping', 'Покупки, ₽', rub.shopping)}
+      <label><input name="nikko" type="checkbox"> Включить Никко (+¥19 200)</label>
+      <output aria-live="polite"></output>
+      <p>Пробный расчёт не меняет основную смету. При закрытии значения сбросятся.</p>
+    </form>`);
+    const form = $('.budget-scenario', dialog);
+    const result = $('output', form);
+    function calculate() {
+      if (!form.checkValidity()) { result.textContent = 'Заполните все поля допустимыми суммами.'; return; }
+      const fields = form.elements;
+      const japan = fields.stay.valueAsNumber + fields.food.valueAsNumber + yen.transport + yen.activities + (fields.nikko.checked ? yen.optional_nikko : 0);
+      const base = fields.air.valueAsNumber + rub.home_airport_transport + rub.visa_insurance_connectivity + rub.reserve + japan * fields.rate.valueAsNumber / 100;
+      const total = base + fields.shopping.valueAsNumber;
+      const maxShopping = Math.floor(600000 - base);
+      result.textContent = 'Итого ' + money(Math.round(total)) + '. ' + (maxShopping >= 0
+        ? 'Лимит покупок при бюджете 600 000 ₽ — ' + money(maxShopping) + '.'
+        : 'Даже без покупок сверх лимита ' + money(-maxShopping) + '.');
+    }
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', calculate);
+    calculate();
+  }
+
   function renderBudget() {
     const estimate = core.calculateBudget(trip.budget_rub);
-    main.innerHTML = head('Смета поездки', 'Ориентиры на двоих. Это план расходов, а не оплаченные бронирования.') + `<section class="budget-card"><div class="budget-total-heading"><span>Общий ориентир</span><strong id="budget-total">${money(estimate.total)}</strong><p>Целевой диапазон: 500 000–600 000 ₽</p></div><dl class="budget-list">${Object.entries(estimate.categories).map(([key, amount]) => `<div><dt>${budgetLabels[key]}</dt><dd>${money(amount)}</dd></div>`).join('')}</dl></section><p class="view-footnote">Курс расчёта ¥100 ≈ 55 ₽. Шоппинг, Никко и резерв включены. ${link('Условия и сценарии сметы', 'guide/budget')}</p>`;
+    main.innerHTML = head('Смета поездки', 'Ориентиры на двоих. Это план расходов, а не оплаченные бронирования.') + `<section class="budget-card"><div class="budget-total-heading"><span>Общий ориентир</span><strong id="budget-total">${money(estimate.total)}</strong><p>Целевой диапазон 500 000–600 000 ₽</p>${button('Рассчитать свой вариант', 'data-action="budget-scenario"')}</div><dl class="budget-list">${Object.entries(estimate.categories).map(([key, amount]) => `<div><dt>${budgetLabels[key]}</dt><dd>${money(amount)}</dd></div>`).join('')}</dl></section><p class="view-footnote">Курс расчёта ¥100 ≈ 55 ₽. Покупки и резерв включены. Никко — за отдельную плату. ${link('Условия и сценарии сметы', 'guide/budget')}</p>`;
   }
   function renderReference(section) {
     if (!section) { renderReferenceHub(); return; }
@@ -413,7 +448,7 @@
       ...days.filter(day => (day.title + ' ' + day.description + ' ' + dateLabel(day.date)).toLocaleLowerCase('ru').replace(/ё/g, 'е').includes(value)).slice(0, 4).map(day => ({ hash: 'day/' + day.date, title: dateLabel(day.date) + ' · ' + day.title, label: cityName(day.city) })),
       ...core.filterPlaces(places, { query }).slice(0, 4).map(place => ({ place: place.id, title: place.name, label: cityName(place.city) })),
       ...guideIndex.filter(item => item.text.toLocaleLowerCase('ru').replace(/ё/g, 'е').includes(value)).slice(0, 4).map(item => ({ hash: 'guide/' + item.key, title: item.label, label: 'Справочник' }))
-    ] : [{ hash: 'guide/visa', title: 'Виза и документы', label: 'Подготовка' }, { hash: 'day/2027-05-12', title: '12 мая · Disneyland', label: 'Маршрут' }, { hash: 'guide/transport-intercity', title: 'Поезда между городами', label: 'Транспорт' }];
+    ] : [{ hash: 'guide/visa', title: 'Виза и документы', label: 'Подготовка' }, { hash: 'day/' + trip.disneyland_date, title: dateLabel(trip.disneyland_date) + ' · Disneyland', label: 'Маршрут' }, { hash: 'guide/transport-intercity', title: 'Поезда между городами', label: 'Транспорт' }];
     $('#search-results').innerHTML = results.map(result => result.place ? `<button type="button" class="search-result" data-search-place="${result.place}"><strong>${esc(result.title)}</strong><span>${esc(result.label)}</span></button>` : `<a class="search-result" data-search-link href="#${result.hash}"><strong>${esc(result.title)}</strong><span>${esc(result.label)}</span></a>`).join('') || '<p class="empty-state">Ничего не нашлось. Попробуйте другое название.</p>';
   }
   function exportChecklist() {
@@ -441,6 +476,7 @@
       if (currentMap?.atlas && !navigator.onLine) toast('Для Google Maps нужен интернет. Городская карта доступна без сети.');
       loadMap();
     }
+    if (action === 'budget-scenario') showBudgetScenario();
     if (action === 'day-map') showDayMap();
     if (action === 'day-map-overview') showDayOverview();
     if (action === 'export-checklist') exportChecklist();

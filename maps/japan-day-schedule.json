@@ -1,6 +1,6 @@
 {
   "timezone": "Asia/Tokyo",
-  "timing_note": "Длительности — ориентиры для планирования. Google Maps показывает ходьбу по точкам ссылки. В дневных оценках учтены заметные подъёмы и ступени, а прогулки внутри садов и храмов учтены в длительности посещения. Переезды по городу могут включать подход к станции и обычную пересадку. Даты перелётов относятся к местному календарю аэропортов. Сумма за день соответствует основной программе. Остальные блоки можно выбирать по желанию.",
+  "timing_note": "Длительности — ориентиры для планирования. Замеры Google Maps обозначены отдельно. Для других отрезков указана оценка ходьбы между точками. В дневных оценках учтены заметные подъёмы и ступени, а прогулки внутри садов и храмов учтены в длительности посещения. Переезды по городу могут включать подход к станции и обычную пересадку. Даты перелётов относятся к местному календарю аэропортов. Сумма за день соответствует основной программе. Остальные блоки можно выбирать по желанию.",
   "days": [
     {
       "date": "2027-05-08",
@@ -82,8 +82,8 @@
         {
           "id": "base",
           "label": "Пекин → Токио",
-          "summary": "Плановый рейс PKX 11:20 → HND 16:00. После прилёта — въезд, багаж, поезд до Асакусы и заселение. Время местное.",
-          "free_time": "Вечер около отеля свободный. После ужина можно сразу отдыхать.",
+          "summary": "Плановый рейс PKX 11:20 → HND 16:00. Въезд, получение багажа, заселение в Киёсуми и ужин у выхода B1.",
+          "free_time": "Вечер без дальних поездок.",
           "blocks": [
             {
               "title": "Пересадка в Пекине",
@@ -119,17 +119,16 @@
               "sources": []
             },
             {
-              "title": "Ханэда → Kanzashi в Асакусе",
+              "title": "Ханэда → Киёсуми-Сиракава",
               "kind": "transport",
               "minutes": [
-                60,
+                55,
                 80
               ],
               "optional": false,
-              "note": "Keikyu/Toei и подход от Asakusa. Сам отель даёт около 70 минут от аэропорта, от выхода A4 — около 12 минут пешком.",
+              "note": "Keikyu с продолжением на Asakusa Line до Daimon → Oedo. До отеля от выхода B1 несколько шагов.",
               "sources": [
-                "https://tokyo-haneda.com/en/access/train/index.html",
-                "https://kanzashi-tokyoasakusa.com/en/access/"
+                "https://www.choice-hotels.jp/hotel/kiyosumishirakawa/access/"
               ]
             },
             {
@@ -144,34 +143,19 @@
               "sources": []
             },
             {
-              "title": "Ужин рядом с отелем",
+              "title": "Ужин у гостиницы",
               "kind": "meal",
               "minutes": [
-                35,
-                55
+                30,
+                50
               ],
               "optional": false,
-              "note": "Подойдёт Benkei или другое открытое заведение рядом.",
+              "note": "Выбрать кафе у станции или готовую еду в конбини.",
               "sources": []
-            },
-            {
-              "title": "Короткий круг по Асакусе",
-              "kind": "walking",
-              "minutes": [
-                10,
-                25
-              ],
-              "optional": true,
-              "note": "Прогуляться рядом с отелем, если после дороги есть силы.",
-              "sources": [
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
-              ]
             }
           ],
           "sources": [
-            "https://tokyo-haneda.com/en/access/train/index.html",
-            "https://kanzashi-tokyoasakusa.com/en/access/",
-            "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
+            "https://www.choice-hotels.jp/hotel/kiyosumishirakawa/access/"
           ],
           "map_points": [
             {
@@ -189,31 +173,17 @@
               "kind": "station"
             },
             {
-              "name": "Асакуса",
-              "query": "Asakusa Station Toei Asakusa Line Tokyo",
-              "lat": 35.7107,
-              "lng": 139.7972,
+              "name": "Киёсуми-Сиракава",
+              "query": "Kiyosumi-shirakawa Station Tokyo",
+              "lat": 35.682,
+              "lng": 139.7989,
               "kind": "station"
             },
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
-              "kind": "hotel"
-            },
-            {
-              "name": "Benkei в Асакусе",
-              "query": "Ramen Benkei Asakusa Honten Asakusa Tokyo",
-              "lat": 35.7177,
-              "lng": 139.8001,
-              "kind": "food"
-            },
-            {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -225,356 +195,47 @@
       "variants": [
         {
           "id": "base",
-          "label": "Мэйдзи-дзингу, Харадзюку и Сибуя",
-          "summary": "Начать с Мэйдзи-дзингу и парка Ёёги. После обеда пройти по Омотэсандо к перекрёстку Сибуя, затем к Miyashita Park и PARCO.",
-          "free_time": "Прогулку можно закончить у Хатико. Shibuya Sky — отдельная опция с билетом.",
+          "label": "Сад Киёсуми и Асакуса",
+          "summary": "После завтрака в отеле зайти в сад с 09:00. Затем Сэнсо-дзи, берег Сумиды и соба у Каминаримон.",
+          "free_time": "В дождь пропустить сад. После обеда выбрать Каппабаси или River Walk до Solamachi. Вернуться пораньше перед Disney.",
           "blocks": [
             {
-              "title": "Асакуса → Харадзюку",
+              "title": "Сад Киёсуми",
+              "kind": "visit",
+              "minutes": [
+                45,
+                65
+              ],
+              "optional": false,
+              "note": "Несколько минут от гостиницы. Вход ¥150 за взрослого.",
+              "sources": [
+                "https://www.tokyo-park.or.jp/park/kiyosumi/"
+              ]
+            },
+            {
+              "title": "Киёсуми → Асакуса",
               "kind": "transport",
-              "minutes": [
-                40,
-                55
-              ],
-              "optional": false,
-              "note": "Поезд/метро и подход от отеля. Ориентир с пересадкой.",
-              "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php",
-                "https://kanzashi-tokyoasakusa.com/en/access/"
-              ]
-            },
-            {
-              "title": "Харадзюку → вход Мэйдзи → Омотэсандо",
-              "kind": "walking",
-              "minutes": [
-                19,
-                25
-              ],
-              "optional": false,
-              "note": "Google Maps показывает 19 мин / 1,4 км. Линия подходит к южному входу, откуда до основных зданий ведёт лесная аллея.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CTakeshita+Street+Harajuku+Tokyo%7CSakura+Tei+3-20-1+Jingumae+Shibuya+Tokyo+Japan&dir_action=navigate",
-                "https://www.meijijingu.or.jp/en/access/"
-              ]
-            },
-            {
-              "title": "Лесная аллея Мэйдзи-дзингу",
-              "kind": "visit",
-              "minutes": [
-                20,
-                30
-              ],
-              "optional": false,
-              "note": "От южного входа к основным зданиям и обратно. По данным храма, от входа идти не меньше 10 минут в одну сторону.",
-              "sources": [
-                "https://www.meijijingu.or.jp/en/access/"
-              ]
-            },
-            {
-              "title": "Парк Ёёги",
-              "kind": "visit",
-              "minutes": [
-                40,
-                55
-              ],
-              "optional": false,
-              "note": "От южного входа Мэйдзи-дзингу пройти к центральным аллеям и прудам парка. Вернуться к Харадзюку.",
-              "sources": [
-                "https://www.gotokyo.org/en/spot/21/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Храм, Такэсита-дори и Омотэсандо",
-              "kind": "visit",
-              "minutes": [
-                45,
-                70
-              ],
-              "optional": false,
-              "note": "Двор Мэйдзи-дзингу, короткие остановки на Такэсита-дори и у фасадов Омотэсандо.",
-              "sources": [
-                "https://www.meijijingu.or.jp/en/visit/",
-                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html"
-              ]
-            },
-            {
-              "title": "Обед в Sakura Tei или Maisen",
-              "kind": "meal",
-              "minutes": [
-                50,
-                70
-              ],
-              "optional": false,
-              "note": "Один основной обед. В Sakura Tei окономияки готовят за столом.",
-              "sources": [
-                "https://www.sakuratei.co.jp/grandmenu"
-              ]
-            },
-            {
-              "title": "Омотэсандо → Сибуя",
-              "kind": "walking",
-              "minutes": [
-                23,
-                30
-              ],
-              "optional": false,
-              "note": "Google Maps показывает 23 мин / 1,6 км от Омотэсандо до перекрёстка и Хатико.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Shibuya+Scramble+Crossing+Tokyo&dir_action=navigate",
-                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html"
-              ]
-            },
-            {
-              "title": "Перекрёсток и Хатико",
-              "kind": "visit",
-              "minutes": [
-                10,
-                15
-              ],
-              "optional": false,
-              "note": "Остановиться у перекрёстка и памятника.",
-              "sources": [
-                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html"
-              ]
-            },
-            {
-              "title": "От Хатико через Miyashita Park к PARCO",
-              "kind": "walking",
-              "minutes": [
-                15,
-                20
-              ],
-              "optional": false,
-              "note": "Переходы между перекрёстком, парком и торговым центром.",
-              "sources": [
-                "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Крыша Miyashita Park",
-              "kind": "visit",
-              "minutes": [
-                35,
-                50
-              ],
-              "optional": false,
-              "note": "Подняться в открытый парк над магазинами и отдохнуть на крыше.",
-              "sources": [
-                "https://www.gotokyo.org/en/spot/1844/"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Магазины Shibuya PARCO",
-              "kind": "visit",
-              "minutes": [
-                45,
-                70
-              ],
-              "optional": false,
-              "note": "На шестом этаже собраны магазины игр и манги. Выбрать несколько по интересу.",
-              "sources": [
-                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
-                "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Shibuya Sky",
-              "kind": "visit",
-              "minutes": [
-                45,
-                75
-              ],
-              "optional": true,
-              "note": "Нужен билет на время входа. Удобнее купить заранее. Доступ на крышу зависит от погоды.",
-              "sources": [
-                "https://www.gotokyo.org/en/spot/1749/index.html",
-                "https://www.shibuya-scramble-square.com/sky/ticket/"
-              ],
-              "booking": {
-                "label": "Билет на время входа",
-                "level": "required",
-                "url": "https://www.shibuya-scramble-square.com/sky/ticket/"
-              }
-            },
-            {
-              "title": "Сибуя → Асакуса",
-              "kind": "transport",
-              "minutes": [
-                40,
-                50
-              ],
-              "optional": false,
-              "note": "Ginza Line с подходом до отеля.",
-              "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php",
-                "https://kanzashi-tokyoasakusa.com/en/access/"
-              ]
-            }
-          ],
-          "sources": [
-            "https://www.meijijingu.or.jp/en/visit/",
-            "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
-            "https://www.tokyometro.jp/lang_en/transit/index.php",
-            "https://kanzashi-tokyoasakusa.com/en/access/",
-            "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CTakeshita+Street+Harajuku+Tokyo%7CSakura+Tei+3-20-1+Jingumae+Shibuya+Tokyo+Japan&dir_action=navigate",
-            "https://www.meijijingu.or.jp/en/access/",
-            "https://www.gotokyo.org/en/spot/21/index.html",
-            "https://www.sakuratei.co.jp/grandmenu",
-            "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Shibuya+Scramble+Crossing+Tokyo&dir_action=navigate",
-            "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html",
-            "https://www.gotokyo.org/en/spot/1844/",
-            "https://www.gotokyo.org/en/spot/1749/index.html",
-            "https://www.shibuya-scramble-square.com/sky/ticket/"
-          ],
-          "map_points": [
-            {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
-              "kind": "hotel"
-            },
-            {
-              "name": "Харадзюку",
-              "query": "Harajuku Station Tokyo",
-              "lat": 35.67018,
-              "lng": 139.7027,
-              "kind": "station"
-            },
-            {
-              "name": "Мэйдзи-дзингу",
-              "query": "Meiji Jingu Tokyo",
-              "lat": 35.67634,
-              "lng": 139.69932,
-              "kind": "shrine"
-            },
-            {
-              "name": "Парк Ёёги",
-              "query": "Yoyogi Park Central Field Tokyo",
-              "lat": 35.67156,
-              "lng": 139.69495,
-              "kind": "garden"
-            },
-            {
-              "name": "Такэсита-дори",
-              "query": "Takeshita Street Harajuku Tokyo",
-              "lat": 35.671,
-              "lng": 139.70461,
-              "kind": "shopping"
-            },
-            {
-              "name": "Sakura Tei",
-              "query": "Sakura Tei 3-20-1 Jingumae Shibuya Tokyo Japan",
-              "lat": 35.67096,
-              "lng": 139.70683,
-              "kind": "food"
-            },
-            {
-              "name": "Омотэсандо",
-              "query": "Omotesando Hills Tokyo",
-              "lat": 35.6671,
-              "lng": 139.7089,
-              "kind": "shopping"
-            },
-            {
-              "name": "Перекрёсток Сибуя",
-              "query": "Shibuya Scramble Crossing Tokyo",
-              "lat": 35.65949,
-              "lng": 139.70057,
-              "kind": "view"
-            },
-            {
-              "name": "Памятник Хатико",
-              "query": "Hachiko Memorial Statue Shibuya Tokyo",
-              "lat": 35.65906,
-              "lng": 139.70063,
-              "kind": "view"
-            },
-            {
-              "name": "Miyashita Park",
-              "query": "Miyashita Park Rooftop Garden Shibuya Tokyo",
-              "lat": 35.66288,
-              "lng": 139.70185,
-              "kind": "garden"
-            },
-            {
-              "name": "Shibuya PARCO",
-              "query": "Shibuya PARCO Tokyo",
-              "lat": 35.6621,
-              "lng": 139.69865,
-              "kind": "shopping"
-            },
-            {
-              "name": "Shibuya Sky",
-              "query": "SHIBUYA SKY Shibuya Scramble Square Tokyo",
-              "lat": 35.65847,
-              "lng": 139.70211,
-              "kind": "view",
-              "optional": true
-            },
-            {
-              "name": "Станция Сибуя",
-              "query": "Shibuya Station Tokyo Metro Ginza Line",
-              "lat": 35.65884,
-              "lng": 139.70114,
-              "kind": "station"
-            },
-            {
-              "name": "Асакуса",
-              "query": "Asakusa Station Toei Asakusa Line Tokyo",
-              "lat": 35.7107,
-              "lng": 139.7972,
-              "kind": "station"
-            },
-            {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
-              "kind": "hotel"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-05-11",
-      "variants": [
-        {
-          "id": "base",
-          "label": "Асакуса и река Сумида",
-          "summary": "Завтрак, Сэнсо-дзи, берег Сумиды и соба. После Каппабаси перейти Сумиду по River Walk и пройти через Mizumachi к Skytree Town.",
-          "free_time": "Можно закончить у отеля после Каппабаси. На восточном берегу прогулка обходится без билета на башню.",
-          "blocks": [
-            {
-              "title": "Отель → завтрак → храм → река → обед",
-              "kind": "walking",
-              "minutes": [
-                22,
-                30
-              ],
-              "optional": false,
-              "note": "Google Maps показывает 22 мин / 1,5 км по точкам внутри Асакусы, включая подход к набережной.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=MISOJYU+Asakusa+1-7-5+Asakusa+Tokyo+Japan%7CSensoji+Temple+Asakusa+Tokyo%7CSumida+Park+Asakusa+Taito+Tokyo&dir_action=navigate",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
-              ]
-            },
-            {
-              "title": "Завтрак в MISOJYU или рядом",
-              "kind": "meal",
               "minutes": [
                 25,
                 40
               ],
               "optional": false,
-              "note": "Утренний сет MISOJYU подают до 10:00. При длинной очереди выбрать завтрак рядом.",
+              "note": "Oedo до Kuramae, по улице к Asakusa Line, затем одна остановка до Asakusa.",
               "sources": [
-                "https://misojyu.jp/1282/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
+              ]
+            },
+            {
+              "title": "Каминаримон → Сэнсо-дзи → Сумида → обед",
+              "kind": "walking",
+              "minutes": [
+                20,
+                30
+              ],
+              "optional": false,
+              "note": "Оценка ходьбы без осмотра и обеда.",
+              "sources": [
+                "https://www.google.com/maps/dir/?api=1&origin=Kaminarimon+Gate+Asakusa+Tokyo&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=Senso-ji+Temple+Asakusa+Tokyo%7CSumida+Park+Taito+Asakusa+Tokyo&dir_action=navigate"
               ]
             },
             {
@@ -603,33 +264,17 @@
               "sources": []
             },
             {
-              "title": "От обеда к отелю",
+              "title": "К магазинам Каппабаси",
               "kind": "walking",
               "minutes": [
-                10,
-                15
-              ],
-              "optional": false,
-              "note": "Базовые 10–15 минут от Каминаримон в отель. Дополнительная ходьба через Каппабаси указана в следующем блоке.",
-              "sources": [
-                "https://kanzashi-tokyoasakusa.com/en/access/",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
-              ]
-            },
-            {
-              "title": "Каппабаси по пути в отель",
-              "kind": "walking",
-              "minutes": [
-                21,
+                15,
                 25
               ],
-              "optional": false,
-              "note": "Дополнительная ходьба поверх прямого возвращения. Полный путь от обеда через Каппабаси занимает 31 мин / 2,2 км по Google Maps.",
+              "optional": true,
+              "note": "Оценка ходьбы без осмотра и обеда.",
               "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&travelmode=walking&waypoints=Kappabashi+Dougu+Street+Tokyo+Japan&dir_action=navigate",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
-              ],
-              "skippable": true
+                "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=Kappabashi+Dougu+Street+Asakusa+Tokyo&travelmode=walking&dir_action=navigate"
+              ]
             },
             {
               "title": "Магазины Каппабаси",
@@ -638,7 +283,7 @@
                 40,
                 60
               ],
-              "optional": false,
+              "optional": true,
               "note": "Зайти в несколько лавок с посудой днём.",
               "sources": [
                 "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
@@ -646,101 +291,41 @@
               "skippable": true
             },
             {
-              "title": "От отеля к Sumida River Walk",
-              "kind": "walking",
-              "minutes": [
-                15,
-                20
-              ],
-              "optional": false,
-              "note": "Выйти к пешеходному мосту у северного выхода станции Tobu Asakusa.",
-              "sources": [
-                "https://www.gotokyo.org/en/spot/1795/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Sumida River Walk, Mizumachi и парк Сумида",
-              "kind": "visit",
-              "minutes": [
-                45,
-                65
-              ],
-              "optional": false,
-              "note": "Перейти мост, пройти через магазины под железной дорогой и прогуляться по парку на восточном берегу.",
-              "sources": [
-                "https://www.gotokyo.org/en/spot/1795/index.html",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/skytree-and-around/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Tokyo Solamachi у Skytree",
-              "kind": "visit",
-              "minutes": [
-                55,
-                75
-              ],
-              "optional": false,
-              "note": "От Mizumachi пройти к башне. Посмотреть площадь и этажи торгового центра Solamachi.",
-              "sources": [
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/skytree-and-around/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Ужин в Solamachi",
-              "kind": "meal",
-              "minutes": [
-                45,
-                65
-              ],
-              "optional": false,
-              "note": "Выбрать одно открытое заведение у Skytree или поужинать рядом с отелем.",
-              "sources": [
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/skytree-and-around/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Skytree Town → отель",
-              "kind": "walking",
+              "title": "Обратно в Киёсуми",
+              "kind": "transport",
               "minutes": [
                 25,
-                35
+                45
               ],
               "optional": false,
-              "note": "Вернуться через Sumida River Walk и Асакусу. Мост обычно открыт до 22:00.",
+              "note": "Из Асакусы через Kuramae. Если пошли к Skytree, от Oshiage есть прямая линия Hanzomon.",
               "sources": [
-                "https://www.gotokyo.org/en/spot/1795/index.html"
-              ],
-              "skippable": true
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
+              ]
             }
           ],
           "sources": [
+            "https://www.tokyo-park.or.jp/park/kiyosumi/",
+            "https://www.tokyometro.jp/en/subwaymap/index.html",
+            "https://www.google.com/maps/dir/?api=1&origin=Kaminarimon+Gate+Asakusa+Tokyo&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=Senso-ji+Temple+Asakusa+Tokyo%7CSumida+Park+Taito+Asakusa+Tokyo&dir_action=navigate",
             "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
-            "https://misojyu.jp/1282/",
-            "https://www.google.com/maps/dir/?api=1&origin=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=MISOJYU+Asakusa+1-7-5+Asakusa+Tokyo+Japan%7CSensoji+Temple+Asakusa+Tokyo%7CSumida+Park+Asakusa+Taito+Tokyo&dir_action=navigate",
             "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/index.html",
-            "https://kanzashi-tokyoasakusa.com/en/access/",
-            "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&travelmode=walking&waypoints=Kappabashi+Dougu+Street+Tokyo+Japan&dir_action=navigate",
-            "https://www.gotokyo.org/en/spot/1795/index.html",
-            "https://www.gotokyo.org/en/destinations/eastern-tokyo/skytree-and-around/index.html"
+            "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=Kappabashi+Dougu+Street+Asakusa+Tokyo&travelmode=walking&dir_action=navigate"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
-              "name": "MISOJYU",
-              "query": "MISOJYU 1-7-5 Asakusa Tokyo",
-              "lat": 35.71194,
-              "lng": 139.79512,
-              "kind": "food"
+              "name": "Сад Киёсуми",
+              "query": "Kiyosumi Gardens Tokyo",
+              "lat": 35.67986,
+              "lng": 139.79772,
+              "kind": "garden"
             },
             {
               "name": "Ворота Каминаримон",
@@ -775,55 +360,14 @@
               "query": "Kappabashi Dougu Street Asakusa Tokyo",
               "lat": 35.71405,
               "lng": 139.78896,
-              "kind": "shopping"
+              "kind": "shopping",
+              "optional": true
             },
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
-              "kind": "hotel"
-            },
-            {
-              "name": "Sumida River Walk",
-              "query": "SUMIDA RIVER WALK Tokyo",
-              "lat": 35.71162,
-              "lng": 139.80028,
-              "kind": "view"
-            },
-            {
-              "name": "Tokyo Mizumachi",
-              "query": "Tokyo Mizumachi Mukojima Tokyo",
-              "lat": 35.71093,
-              "lng": 139.80256,
-              "kind": "shopping"
-            },
-            {
-              "name": "Парк Сумида на восточном берегу",
-              "query": "Sumida Park Sumida City Mukojima Tokyo",
-              "lat": 35.71402,
-              "lng": 139.80327,
-              "kind": "garden"
-            },
-            {
-              "name": "Tokyo Solamachi",
-              "query": "Tokyo Solamachi Tokyo Skytree Town Tokyo",
-              "lat": 35.71012,
-              "lng": 139.811,
-              "kind": "shopping"
-            },
-            {
-              "name": "Sumida River Walk",
-              "query": "SUMIDA RIVER WALK Tokyo",
-              "lat": 35.71162,
-              "lng": 139.80028,
-              "kind": "view"
-            },
-            {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -831,43 +375,41 @@
       ]
     },
     {
-      "date": "2027-05-12",
+      "date": "2027-05-11",
       "variants": [
         {
           "id": "base",
           "label": "Tokyo Disneyland",
-          "summary": "Единственный полный день в парке. Выбрать приоритетные аттракционы и купить билет Tokyo Disneyland на дату.",
-          "free_time": "Перерывы оставляем внутри дня. Уехать можно после основных аттракционов, без вечерней программы.",
+          "summary": "Tokyo Disneyland с 09:00 до 21:00. Выйти в 06:35–06:45. После входа выбрать слоты на Sugar Rush и Beauty and the Beast для обоих гостей.",
+          "free_time": "После основных аттракционов сделать длинный перерыв. Вечернее шоу по желанию.",
           "blocks": [
             {
-              "title": "Асакуса → Maihama → вход",
+              "title": "Киёсуми → Maihama → вход",
               "kind": "transport",
               "minutes": [
-                60,
-                75
+                45,
+                60
               ],
               "optional": false,
-              "note": "Toei/Metro и JR Keiyō или Musashino, с пересадками и подходом от станции.",
+              "note": "Oedo до Tsukishima → Yurakucho до Shin-kiba → JR Keiyo до Maihama. При очереди на завтрак взять еду с вечера.",
               "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php",
-                "https://www.tokyodisneyresort.jp/en/tdr/access.html"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
-              "title": "Контроль на входе",
+              "title": "Контроль и ожидание открытия",
               "kind": "buffer",
               "minutes": [
-                15,
-                35
+                75,
+                100
               ],
               "optional": false,
-              "note": "Ориентир ожидания у входа.",
+              "note": "Цель — быть у входа к 07:30–07:45.",
               "sources": [
-                "https://www.tokyodisneyresort.jp/en/tdl/daily/calendar.html",
-                "https://www.tokyodisneyresort.jp/en/tdl/ticket/purchase"
+                "https://www.tokyodisneyresort.jp/en/tdl/monthly/calendar/202705/"
               ],
               "booking": {
-                "label": "Билет на дату",
+                "label": "Билет на 11 мая",
                 "level": "required",
                 "url": "https://www.tokyodisneyresort.jp/en/tdl/ticket/purchase"
               }
@@ -913,40 +455,38 @@
               ]
             },
             {
-              "title": "Maihama → Асакуса",
+              "title": "Maihama → Киёсуми",
               "kind": "transport",
               "minutes": [
-                60,
-                75
+                45,
+                60
               ],
               "optional": false,
-              "note": "Обратный городской маршрут с пересадками.",
+              "note": "Обратно через Shin-kiba и Tsukishima.",
               "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php",
-                "https://www.tokyodisneyresort.jp/en/tdr/access.html"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             }
           ],
           "sources": [
-            "https://www.tokyodisneyresort.jp/en/tdr/access.html",
+            "https://www.tokyometro.jp/en/subwaymap/index.html",
+            "https://www.tokyodisneyresort.jp/en/tdl/monthly/calendar/202705/",
             "https://www.tokyodisneyresort.jp/en/tdl/daily/calendar.html",
-            "https://www.tokyodisneyresort.jp/en/ticket/index.html",
-            "https://www.tokyometro.jp/lang_en/transit/index.php",
-            "https://www.tokyodisneyresort.jp/en/tdl/ticket/purchase"
+            "https://www.tokyodisneyresort.jp/en/ticket/index.html"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
-              "name": "Асакуса",
-              "query": "Asakusa Station Toei Asakusa Line Tokyo",
-              "lat": 35.7107,
-              "lng": 139.7972,
+              "name": "Киёсуми-Сиракава",
+              "query": "Kiyosumi-shirakawa Station Tokyo",
+              "lat": 35.682,
+              "lng": 139.7989,
               "kind": "station"
             },
             {
@@ -978,17 +518,17 @@
               "kind": "station"
             },
             {
-              "name": "Асакуса",
-              "query": "Asakusa Station Toei Asakusa Line Tokyo",
-              "lat": 35.7107,
-              "lng": 139.7972,
+              "name": "Киёсуми-Сиракава",
+              "query": "Kiyosumi-shirakawa Station Tokyo",
+              "lat": 35.682,
+              "lng": 139.7989,
               "kind": "station"
             },
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -996,26 +536,25 @@
       ]
     },
     {
-      "date": "2027-05-13",
+      "date": "2027-05-12",
       "variants": [
         {
           "id": "base",
           "label": "Синдзюку-гёэн",
-          "summary": "Сад Синдзюку-гёэн и оранжерея, обед у станции, панорама с мэрии и круг через западный парк к Кабукитё и Ханадзоно.",
-          "free_time": "После обеда можно вернуться в Асакусу. Кабукитё и Ханадзоно можно пропустить после смотровой.",
+          "summary": "Поздний старт после парка. Сад Синдзюку-гёэн и оранжерея, затем обед в Fuunji.",
+          "free_time": "При желании подняться на смотровую мэрии. В сильный дождь выбрать магазины у станции.",
           "blocks": [
             {
-              "title": "Асакуса → Shinjuku Gate",
+              "title": "Киёсуми → Shinjuku Gate",
               "kind": "transport",
               "minutes": [
-                40,
-                55
+                35,
+                50
               ],
               "optional": false,
-              "note": "Метро и подход к входу. GO TOKYO даёт 35 минут между станциями Асакусы и Синдзюку.",
+              "note": "Hanzomon до Otemachi, затем Marunouchi до Shinjuku-gyoemmae.",
               "sources": [
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
-                "https://www.tokyometro.jp/lang_en/transit/index.php"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
@@ -1098,7 +637,7 @@
                 14,
                 19
               ],
-              "optional": false,
+              "optional": true,
               "note": "Подход к мэрии при выборе смотровой. Вместе с первой частью — 26–35 мин пешком между точками.",
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Gyoen+Shinjuku+Gate+Tokyo&destination=Tokyo+Metropolitan+Government+Building+South+Observatory+Tokyo&travelmode=walking&waypoints=Fuunji+Shinjuku+2-14-3+Yoyogi+Tokyo+Japan&dir_action=navigate",
@@ -1113,7 +652,7 @@
                 30,
                 50
               ],
-              "optional": false,
+              "optional": true,
               "note": "Заложить время на лифт. Если площадка закрыта, начать прогулку с Синдзюку-тюо.",
               "sources": [
                 "https://www.english.metro.tokyo.lg.jp/w/000-101-000542",
@@ -1122,93 +661,34 @@
               "skippable": true
             },
             {
-              "title": "Парк Синдзюку-тюо",
-              "kind": "visit",
-              "minutes": [
-                30,
-                45
-              ],
-              "optional": false,
-              "note": "Пройти по аллеям парка рядом с мэрией.",
-              "sources": [
-                "https://www.gotokyo.org/en/destinations/western-tokyo/shinjuku/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Из западного Синдзюку в Кабукитё",
-              "kind": "walking",
-              "minutes": [
-                20,
-                28
-              ],
-              "optional": false,
-              "note": "Пройти через западную часть станции к Омоидэ-ёкотё и улице Кабукитё Итибангай.",
-              "sources": [
-                "https://www.gotokyo.org/en/destinations/western-tokyo/shinjuku/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Омоидэ-ёкотё и Кабукитё",
-              "kind": "visit",
-              "minutes": [
-                35,
-                50
-              ],
-              "optional": false,
-              "note": "Пройти по переулку и посмотреть на голову Годзиллы с улицы у Shinjuku Toho Building.",
-              "sources": [
-                "https://www.gotokyo.org/en/destinations/western-tokyo/shinjuku/index.html"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Святилище Ханадзоно",
-              "kind": "visit",
-              "minutes": [
-                25,
-                40
-              ],
-              "optional": false,
-              "note": "От Кабукитё пройти до двора Ханадзоно. Отсюда удобно вернуться через Синдзюку-Сантёмэ.",
-              "sources": [
-                "https://visitshinjuku.com/tdcpt_tourism/hanazono-shrine-shinjuku-tokyo/"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Синдзюку → Асакуса",
+              "title": "Синдзюку → Киёсуми",
               "kind": "transport",
               "minutes": [
-                40,
+                35,
                 55
               ],
               "optional": false,
-              "note": "Поезд/метро и подход к отелю.",
+              "note": "От Shinjuku по Oedo через Daimon или с пересадкой в Morishita.",
               "sources": [
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
-                "https://www.tokyometro.jp/lang_en/transit/index.php"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             }
           ],
           "sources": [
+            "https://www.tokyometro.jp/en/subwaymap/index.html",
             "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/",
-            "https://www.fu-unji.com/",
-            "https://www.english.metro.tokyo.lg.jp/w/000-101-000542",
-            "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
-            "https://www.tokyometro.jp/lang_en/transit/index.php",
             "https://policies.env.go.jp/national-garden/shinjukugyoen/english/highlights/greenhouse/",
             "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Gyoen+Shinjuku+Gate+Tokyo&destination=Tokyo+Metropolitan+Government+Building+South+Observatory+Tokyo&travelmode=walking&waypoints=Fuunji+Shinjuku+2-14-3+Yoyogi+Tokyo+Japan&dir_action=navigate",
-            "https://www.gotokyo.org/en/destinations/western-tokyo/shinjuku/index.html",
-            "https://visitshinjuku.com/tdcpt_tourism/hanazono-shrine-shinjuku-tokyo/"
+            "https://www.fu-unji.com/",
+            "https://www.english.metro.tokyo.lg.jp/w/000-101-000542",
+            "https://www.gotokyo.org/en/destinations/western-tokyo/shinjuku/index.html"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
@@ -1251,48 +731,323 @@
               "query": "Tokyo Metropolitan Government Building South Observatory Tokyo",
               "lat": 35.68964,
               "lng": 139.69169,
-              "kind": "view"
+              "kind": "view",
+              "optional": true
             },
             {
-              "name": "Парк Синдзюку-тюо",
-              "query": "Shinjuku Chuo Park Tokyo",
-              "lat": 35.68997,
-              "lng": 139.6897,
-              "kind": "garden"
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
+              "kind": "hotel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-05-13",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Мэйдзи-дзингу, Харадзюку и Сибуя",
+          "summary": "Мэйдзи-дзингу, Такэсита-дори и обед в Maisen. Пройти по Омотэсандо к Сибуе, Хатико и PARCO.",
+          "free_time": "В дождь пропустить Ёёги. Miyashita Park и Shibuya Sky по желанию, для смотровой нужен билет сверх основной сметы.",
+          "blocks": [
+            {
+              "title": "Киёсуми → Харадзюку",
+              "kind": "transport",
+              "minutes": [
+                35,
+                50
+              ],
+              "optional": false,
+              "note": "Hanzomon до Omote-sando, затем Chiyoda до Meiji-jingumae.",
+              "sources": [
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
+              ]
             },
             {
-              "name": "Омоидэ-ёкотё",
-              "query": "Omoide Yokocho Shinjuku Tokyo",
-              "lat": 35.69274,
-              "lng": 139.69973,
-              "kind": "shopping"
+              "title": "Харадзюку → Мэйдзи → Maisen → Омотэсандо",
+              "kind": "walking",
+              "minutes": [
+                35,
+                50
+              ],
+              "optional": false,
+              "note": "Оценка ходьбы без осмотра и обеда.",
+              "sources": [
+                "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CTakeshita+Street+Harajuku+Tokyo%7C%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%BE%E3%81%84%E6%B3%89+%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97%2C+Jingumae+4-8-5%2C+Shibuya-ku%2C+Tokyo%2C+Japan&dir_action=navigate",
+                "https://www.meijijingu.or.jp/en/access/"
+              ]
             },
             {
-              "name": "Годзилла в Кабукитё",
-              "query": "Godzilla Head Shinjuku Toho Building Tokyo",
-              "lat": 35.69513,
-              "lng": 139.70121,
-              "kind": "view"
+              "title": "Лесная аллея Мэйдзи-дзингу",
+              "kind": "visit",
+              "minutes": [
+                20,
+                30
+              ],
+              "optional": false,
+              "note": "От южного входа к основным зданиям и обратно. По данным храма, от входа идти не меньше 10 минут в одну сторону.",
+              "sources": [
+                "https://www.meijijingu.or.jp/en/access/"
+              ]
             },
             {
-              "name": "Ханадзоно",
-              "query": "Hanazono Shrine Shinjuku Tokyo",
-              "lat": 35.69396,
-              "lng": 139.70557,
-              "kind": "shrine"
+              "title": "Парк Ёёги",
+              "kind": "visit",
+              "minutes": [
+                40,
+                55
+              ],
+              "optional": true,
+              "note": "От южного входа Мэйдзи-дзингу пройти к центральным аллеям и прудам парка. Вернуться к Харадзюку.",
+              "sources": [
+                "https://www.gotokyo.org/en/spot/21/index.html"
+              ],
+              "skippable": true
             },
             {
-              "name": "Синдзюку-Сантёмэ",
-              "query": "Shinjuku Sanchome Station Tokyo",
-              "lat": 35.69068,
-              "lng": 139.70484,
+              "title": "Храм, Такэсита-дори и Омотэсандо",
+              "kind": "visit",
+              "minutes": [
+                45,
+                70
+              ],
+              "optional": false,
+              "note": "Двор Мэйдзи-дзингу, короткие остановки на Такэсита-дори и у фасадов Омотэсандо.",
+              "sources": [
+                "https://www.meijijingu.or.jp/en/visit/",
+                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html"
+              ]
+            },
+            {
+              "title": "Обед в Maisen",
+              "kind": "meal",
+              "minutes": [
+                45,
+                70
+              ],
+              "optional": false,
+              "note": "Тонкацу на Аояма. Альтернатива — окономияки в Sakura Tei.",
+              "sources": []
+            },
+            {
+              "title": "Омотэсандо → Сибуя",
+              "kind": "walking",
+              "minutes": [
+                23,
+                30
+              ],
+              "optional": false,
+              "note": "Google Maps показывает 23 мин / 1,6 км от Омотэсандо до перекрёстка и Хатико.",
+              "sources": [
+                "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Shibuya+Scramble+Crossing+Tokyo&dir_action=navigate",
+                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html"
+              ]
+            },
+            {
+              "title": "Перекрёсток и Хатико",
+              "kind": "visit",
+              "minutes": [
+                10,
+                15
+              ],
+              "optional": false,
+              "note": "Остановиться у перекрёстка и памятника.",
+              "sources": [
+                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html"
+              ]
+            },
+            {
+              "title": "От Хатико через Miyashita Park к PARCO",
+              "kind": "walking",
+              "minutes": [
+                15,
+                20
+              ],
+              "optional": false,
+              "note": "Переходы между перекрёстком, парком и торговым центром.",
+              "sources": [
+                "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html"
+              ],
+              "skippable": true
+            },
+            {
+              "title": "Крыша Miyashita Park",
+              "kind": "visit",
+              "minutes": [
+                35,
+                50
+              ],
+              "optional": true,
+              "note": "Подняться в открытый парк над магазинами и отдохнуть на крыше.",
+              "sources": [
+                "https://www.gotokyo.org/en/spot/1844/"
+              ],
+              "skippable": true
+            },
+            {
+              "title": "Магазины Shibuya PARCO",
+              "kind": "visit",
+              "minutes": [
+                45,
+                70
+              ],
+              "optional": false,
+              "note": "На шестом этаже собраны магазины игр и манги. Выбрать несколько по интересу.",
+              "sources": [
+                "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
+                "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html"
+              ],
+              "skippable": true
+            },
+            {
+              "title": "Shibuya Sky",
+              "kind": "visit",
+              "minutes": [
+                45,
+                75
+              ],
+              "optional": true,
+              "note": "Нужен билет на время входа. Удобнее купить заранее. Доступ на крышу зависит от погоды.",
+              "sources": [
+                "https://www.gotokyo.org/en/spot/1749/index.html",
+                "https://www.shibuya-scramble-square.com/sky/ticket/"
+              ],
+              "booking": {
+                "label": "Билет на время входа",
+                "level": "required",
+                "url": "https://www.shibuya-scramble-square.com/sky/ticket/"
+              }
+            },
+            {
+              "title": "Сибуя → Киёсуми",
+              "kind": "transport",
+              "minutes": [
+                30,
+                45
+              ],
+              "optional": false,
+              "note": "Прямой поезд Hanzomon.",
+              "sources": [
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
+              ]
+            }
+          ],
+          "sources": [
+            "https://www.tokyometro.jp/en/subwaymap/index.html",
+            "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CTakeshita+Street+Harajuku+Tokyo%7C%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%BE%E3%81%84%E6%B3%89+%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97%2C+Jingumae+4-8-5%2C+Shibuya-ku%2C+Tokyo%2C+Japan&dir_action=navigate",
+            "https://www.meijijingu.or.jp/en/access/",
+            "https://www.gotokyo.org/en/spot/21/index.html",
+            "https://www.meijijingu.or.jp/en/visit/",
+            "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
+            "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Shibuya+Scramble+Crossing+Tokyo&dir_action=navigate",
+            "https://www.gotokyo.org/en/destinations/western-tokyo/shibuya/index.html",
+            "https://www.gotokyo.org/en/spot/1844/",
+            "https://www.gotokyo.org/en/spot/1749/index.html",
+            "https://www.shibuya-scramble-square.com/sky/ticket/"
+          ],
+          "map_points": [
+            {
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
+              "kind": "hotel"
+            },
+            {
+              "name": "Харадзюку",
+              "query": "Harajuku Station Tokyo",
+              "lat": 35.67018,
+              "lng": 139.7027,
               "kind": "station"
             },
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Мэйдзи-дзингу",
+              "query": "Meiji Jingu Tokyo",
+              "lat": 35.67634,
+              "lng": 139.69932,
+              "kind": "shrine"
+            },
+            {
+              "name": "Парк Ёёги",
+              "query": "Yoyogi Park Central Field Tokyo",
+              "lat": 35.67156,
+              "lng": 139.69495,
+              "kind": "garden",
+              "optional": true
+            },
+            {
+              "name": "Такэсита-дори",
+              "query": "Takeshita Street Harajuku Tokyo",
+              "lat": 35.671,
+              "lng": 139.70461,
+              "kind": "shopping"
+            },
+            {
+              "name": "Maisen Aoyama Honten",
+              "query": "とんかつ まい泉 青山本店, Jingumae 4-8-5, Shibuya-ku, Tokyo, Japan",
+              "lat": 35.66798,
+              "lng": 139.71153,
+              "kind": "food"
+            },
+            {
+              "name": "Омотэсандо",
+              "query": "Omotesando Hills Tokyo",
+              "lat": 35.6671,
+              "lng": 139.7089,
+              "kind": "shopping"
+            },
+            {
+              "name": "Перекрёсток Сибуя",
+              "query": "Shibuya Scramble Crossing Tokyo",
+              "lat": 35.65949,
+              "lng": 139.70057,
+              "kind": "view"
+            },
+            {
+              "name": "Памятник Хатико",
+              "query": "Hachiko Memorial Statue Shibuya Tokyo",
+              "lat": 35.65906,
+              "lng": 139.70063,
+              "kind": "view"
+            },
+            {
+              "name": "Miyashita Park",
+              "query": "Miyashita Park Rooftop Garden Shibuya Tokyo",
+              "lat": 35.66288,
+              "lng": 139.70185,
+              "kind": "garden"
+            },
+            {
+              "name": "Shibuya PARCO",
+              "query": "Shibuya PARCO Tokyo",
+              "lat": 35.6621,
+              "lng": 139.69865,
+              "kind": "shopping"
+            },
+            {
+              "name": "Shibuya Sky",
+              "query": "SHIBUYA SKY Shibuya Scramble Square Tokyo",
+              "lat": 35.65847,
+              "lng": 139.70211,
+              "kind": "view",
+              "optional": true
+            },
+            {
+              "name": "Станция Сибуя",
+              "query": "Shibuya Station Tokyo Metro Ginza Line",
+              "lat": 35.65884,
+              "lng": 139.70114,
+              "kind": "station"
+            },
+            {
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -1305,20 +1060,20 @@
         {
           "id": "tokyo",
           "label": "Токио · Янака и Уэно",
-          "summary": "Городской вариант вместо Никко. Пройти через Янаку до Уэно, пообедать в Окатимати и через Амэёко дойти до Акихабары и Канда-мёдзин.",
-          "free_time": "Можно вернуться в отель из Уэно или Окатимати. Национальный музей подойдёт вместо части прогулки.",
+          "summary": "От Nippori через Янаку до Уэно, после обеда в Окатимати заглянуть на Амэёко.",
+          "free_time": "В дождь вместо Янаки выбрать Национальный музей. При желании закончить день в Акихабаре или съездить на фестиваль в Асакусу.",
           "blocks": [
             {
-              "title": "Асакуса → Янака",
+              "title": "Киёсуми → Янака",
               "kind": "transport",
               "minutes": [
-                25,
-                40
+                30,
+                45
               ],
               "optional": false,
-              "note": "Городской поезд/метро с подходом к Янака-гиндза.",
+              "note": "Oedo до Ueno-okachimachi, JR от Okachimachi до Nippori.",
               "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
@@ -1441,7 +1196,7 @@
                 17,
                 22
               ],
-              "optional": false,
+              "optional": true,
               "note": "Оставшаяся часть полного пешего пути. Продолжить, если есть интерес к району.",
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Ueno+Park+Tokyo+Japan&destination=Akihabara+Electric+Town+Tokyo+Japan&travelmode=walking&waypoints=Tonkatsu+Yamabe+Okachimachi+6-2-6+Ueno+Tokyo+Japan%7CAmeyoko+Shopping+Street+Tokyo+Japan&dir_action=navigate",
@@ -1456,7 +1211,7 @@
                 45,
                 65
               ],
-              "optional": false,
+              "optional": true,
               "note": "Выбрать несколько магазинов электроники, игр или манги у Тюо-дори.",
               "sources": [
                 "https://www.gotokyo.org/en/destinations/central-tokyo/akihabara/index.html"
@@ -1470,7 +1225,7 @@
                 45,
                 60
               ],
-              "optional": false,
+              "optional": true,
               "note": "От Акихабары подняться к святилищу. После прогулки вернуться через Suehirocho или Akihabara.",
               "sources": [
                 "https://www.gotokyo.org/en/spot/1771/index.html"
@@ -1478,41 +1233,39 @@
               "skippable": true
             },
             {
-              "title": "Уэно, Окатимати или Акихабара → отель",
+              "title": "Окатимати → Киёсуми",
               "kind": "transport",
               "minutes": [
                 20,
-                35
+                40
               ],
               "optional": false,
-              "note": "Короткий городской проезд с подходом до отеля.",
+              "note": "От Ueno-okachimachi по Oedo. Из Акихабары можно доехать через Morishita от Iwamotocho.",
               "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php",
-                "https://kanzashi-tokyoasakusa.com/en/access/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             }
           ],
           "sources": [
-            "https://www.gotokyo.org/en/story/guide/old-school-tokyo-a-guide-to-the-citys-traditional-side/index.html",
-            "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
-            "https://www.tokyometro.jp/lang_en/transit/index.php",
+            "https://www.tokyometro.jp/en/subwaymap/index.html",
             "https://www.google.com/maps/dir/?api=1&origin=Yanaka+Ginza+Tokyo+Japan&destination=Ueno+Park+Tokyo+Japan&travelmode=walking&waypoints=Yanaka+Cemetery+Tokyo+Japan&dir_action=navigate",
+            "https://www.gotokyo.org/en/story/guide/old-school-tokyo-a-guide-to-the-citys-traditional-side/index.html",
             "https://www.gotokyo.org/en/destinations/northern-tokyo/yanaka-and-nezu/index.html",
             "https://www.gotokyo.org/en/spot/399/index.html",
             "https://www.gotokyo.org/en/destinations/northern-tokyo/ueno/index.html",
             "https://www.tnm.jp/modules/r_free_page/index.php?id=113l&lang=en",
             "https://www.tnm.jp/modules/r_free_page/index.php?id=113&lang=en",
             "https://www.google.com/maps/dir/?api=1&origin=Ueno+Park+Tokyo+Japan&destination=Akihabara+Electric+Town+Tokyo+Japan&travelmode=walking&waypoints=Tonkatsu+Yamabe+Okachimachi+6-2-6+Ueno+Tokyo+Japan%7CAmeyoko+Shopping+Street+Tokyo+Japan&dir_action=navigate",
+            "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
             "https://www.gotokyo.org/en/destinations/central-tokyo/akihabara/index.html",
-            "https://www.gotokyo.org/en/spot/1771/index.html",
-            "https://kanzashi-tokyoasakusa.com/en/access/"
+            "https://www.gotokyo.org/en/spot/1771/index.html"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
@@ -1591,27 +1344,30 @@
               "query": "Akihabara Electric Town Tokyo",
               "lat": 35.69932,
               "lng": 139.77142,
-              "kind": "shopping"
+              "kind": "shopping",
+              "optional": true
             },
             {
               "name": "Канда-мёдзин",
               "query": "Kanda Myojin Shrine Tokyo",
               "lat": 35.70202,
               "lng": 139.76796,
-              "kind": "shrine"
+              "kind": "shrine",
+              "optional": true
             },
             {
               "name": "Суэхиротё",
               "query": "Suehirocho Station Chiyoda Tokyo",
               "lat": 35.70296,
               "lng": 139.77185,
-              "kind": "station"
+              "kind": "station",
+              "optional": true
             },
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -1623,17 +1379,16 @@
           "free_time": "Свободное время у озера до обратного автобуса. Плановый выезд из Юмото около 15:00–15:30.",
           "blocks": [
             {
-              "title": "Отель → станция Tobu Asakusa",
-              "kind": "walking",
+              "title": "Киёсуми → Tobu Asakusa",
+              "kind": "transport",
               "minutes": [
-                10,
-                15
+                35,
+                50
               ],
               "optional": false,
-              "note": "Утренний подход к железнодорожной станции Tobu через Асакусу.",
+              "note": "Через Kuramae, заложить время на выход из метро и переход к Tobu. Завтрак взять с вечера.",
               "sources": [
-                "https://kanzashi-tokyoasakusa.com/en/access/",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
@@ -1790,17 +1545,16 @@
               ]
             },
             {
-              "title": "Станция Tobu Asakusa → отель",
-              "kind": "walking",
+              "title": "Tobu Asakusa → Киёсуми",
+              "kind": "transport",
               "minutes": [
-                10,
-                15
+                35,
+                50
               ],
               "optional": false,
-              "note": "От станции до отеля в Асакусе.",
+              "note": "Через Kuramae. При толпе у станции использовать Oshiage и Hanzomon.",
               "sources": [
-                "https://kanzashi-tokyoasakusa.com/en/access/",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             }
           ],
@@ -1808,21 +1562,21 @@
             "https://www.visitnikko.jp/en/stories/nikkos-cherry-blossom-highlights/",
             "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en",
             "https://www.nikkoyumoto-vc.com/road/index.html",
-            "https://kanzashi-tokyoasakusa.com/en/access/",
             "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
             "https://www.tobu.co.jp/en/sightseeing/nikko_kinugawa/course/course1.html?version=en",
             "https://www.tobu.co.jp/en/express_info/purchase/?version=en",
             "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
             "https://www.nikkoyumoto-vc.com/hiking/",
             "https://www.google.com/maps/dir/?api=1&origin=Yumoto+Onsen+Bus+Stop+%E6%B9%AF%E5%85%83%E6%B8%A9%E6%B3%89+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&destination=Yudaki+Iriguchi+Bus+Stop+%E6%B9%AF%E6%BB%9D%E5%85%A5%E5%8F%A3+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&travelmode=walking&waypoints=%E6%B9%AF%E3%83%8E%E6%B9%96+%E6%B9%96%E7%95%94%E5%BA%83%E5%A0%B4%2C+Yumoto%2C+Nikko%2C+Tochigi%7CNikko+Yumoto+Rest+House+%E6%97%A5%E5%85%89%E6%B9%AF%E5%85%83%E3%83%AC%E3%82%B9%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%2C+Yumoto%2C+Nikko%7CYudaki+Falls+Observation+Deck+%E6%B9%AF%E6%BB%9D+%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Yumoto%2C+Nikko&dir_action=navigate",
-            "https://www.visitnikko.jp/en/itineraries/forest-and-marshes-nature-walk-yudaki-falls-to-senjogahara-marshland/"
+            "https://www.visitnikko.jp/en/itineraries/forest-and-marshes-nature-walk-yudaki-falls-to-senjogahara-marshland/",
+            "https://www.tokyometro.jp/en/subwaymap/index.html"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
@@ -1884,10 +1638,10 @@
               "kind": "station"
             },
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -1899,17 +1653,16 @@
           "free_time": "Остаток времени у берега. Видимость определяет, сколько провести у водопада.",
           "blocks": [
             {
-              "title": "Отель → станция Tobu Asakusa",
-              "kind": "walking",
+              "title": "Киёсуми → Tobu Asakusa",
+              "kind": "transport",
               "minutes": [
-                10,
-                15
+                35,
+                50
               ],
               "optional": false,
-              "note": "Утренний подход к железнодорожной станции Tobu через Асакусу.",
+              "note": "Через Kuramae, заложить время на выход из метро и переход к Tobu. Завтрак взять с вечера.",
               "sources": [
-                "https://kanzashi-tokyoasakusa.com/en/access/",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
@@ -2064,17 +1817,16 @@
               ]
             },
             {
-              "title": "Станция Tobu Asakusa → отель",
-              "kind": "walking",
+              "title": "Tobu Asakusa → Киёсуми",
+              "kind": "transport",
               "minutes": [
-                10,
-                15
+                35,
+                50
               ],
               "optional": false,
-              "note": "От станции до отеля в Асакусе.",
+              "note": "Через Kuramae. При толпе у станции использовать Oshiage и Hanzomon.",
               "sources": [
-                "https://kanzashi-tokyoasakusa.com/en/access/",
-                "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             }
           ],
@@ -2082,19 +1834,19 @@
             "https://www.visitnikko.jp/en/stories/nikkos-cherry-blossom-highlights/",
             "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en",
             "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
-            "https://kanzashi-tokyoasakusa.com/en/access/",
             "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
             "https://www.tobu.co.jp/en/sightseeing/nikko_kinugawa/course/course1.html?version=en",
             "https://www.tobu.co.jp/en/express_info/purchase/?version=en",
             "https://www.google.com/maps/dir/?api=1&origin=Chuzenji+Onsen+Bus+Terminal+%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%2C+Chugushi%2C+Nikko&destination=Chuzenjiko+Cruise+Terminal+%E8%88%B9%E3%81%AE%E9%A7%85%E4%B8%AD%E7%A6%85%E5%AF%BA%2C+Chugushi%2C+Nikko&travelmode=walking&waypoints=%E8%8F%AF%E5%8E%B3%E6%BB%9D%E7%84%A1%E6%96%99%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Chugushi%2C+Nikko%2C+Tochigi%7C%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96+%E5%A4%A7%E9%B3%A5%E5%B1%85%2C+Chugushi%2C+Nikko&dir_action=navigate",
-            "https://www.kegon.jp/info/"
+            "https://www.kegon.jp/info/",
+            "https://www.tokyometro.jp/en/subwaymap/index.html"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
@@ -2169,10 +1921,10 @@
               "kind": "station"
             },
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -2185,21 +1937,33 @@
         {
           "id": "base",
           "label": "Гиндза и Маруноути",
-          "summary": "Ранний обед в Цукидзи, Гиндза, парк Хибия и Маруноути. Если хватит времени, зайти в Восточные сады Императорского дворца до закрытия.",
-          "free_time": "Можно сократить покупки или прогулку у дворца. Вечером собрать вещи к выезду 16 мая.",
+          "summary": "Утром отправить чемоданы в Киото. Ранний обед в Цукидзи, покупки в Гиндзе, Маруноути и терраса KITTE.",
+          "free_time": "Если важны Восточные сады, поставить их до магазинов. В дождь оставить Гиндзу и KITTE. Вечером собрать вещи.",
           "blocks": [
             {
-              "title": "Асакуса → Цукидзи или Гиндза",
-              "kind": "transport",
+              "title": "Передать чемоданы на доставку",
+              "kind": "buffer",
               "minutes": [
-                25,
-                40
+                15,
+                30
               ],
               "optional": false,
-              "note": "Метро с подходом к первому месту.",
+              "note": "Указать дату получения 18 мая в Daiwa и имя из брони.",
               "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php",
-                "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html"
+                "https://www.global-yamato.com/en/hands-free-travel/pricing-guide/"
+              ]
+            },
+            {
+              "title": "Киёсуми → Цукидзи",
+              "kind": "transport",
+              "minutes": [
+                15,
+                25
+              ],
+              "optional": false,
+              "note": "Прямо по Oedo до Tsukijishijo.",
+              "sources": [
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
@@ -2252,7 +2016,7 @@
                 40,
                 55
               ],
-              "optional": false,
+              "optional": true,
               "note": "От Гиндзы выйти в парк, пройти по открытым аллеям и вернуться к маршруту в Маруноути. Время включает заход в парк.",
               "sources": [
                 "https://www.tokyo-park.or.jp/park/hibiya/"
@@ -2307,7 +2071,7 @@
                 75,
                 100
               ],
-              "optional": false,
+              "optional": true,
               "note": "От Tokyo Station дойти до ворот Отэмон и прогуляться по садам. Обычный майский режим 09:00–18:00, вход до 17:30. Вход свободный, возможны закрытия из-за дворцовых мероприятий.",
               "sources": [
                 "https://www.kunaicho.go.jp/en/visit/event/higashigyoen/index.html"
@@ -2326,62 +2090,47 @@
               "sources": []
             },
             {
-              "title": "Гиндза или Маруноути → Асакуса",
+              "title": "Маруноути → Киёсуми",
               "kind": "transport",
               "minutes": [
-                25,
-                40
+                20,
+                35
               ],
               "optional": false,
-              "note": "Метро и подход к отелю.",
+              "note": "Из Otemachi по Hanzomon.",
               "sources": [
-                "https://www.tokyometro.jp/lang_en/transit/index.php",
-                "https://kanzashi-tokyoasakusa.com/en/access/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
-              "title": "Sanja Matsuri в Асакусе",
-              "kind": "visit",
-              "minutes": [
-                25,
-                45
-              ],
-              "optional": true,
-              "note": "Короткая остановка у фестиваля. Святилище объявило даты 14–16 мая, детали программы могут меняться.",
-              "sources": [
-                "https://asakusajinja.jp/sanjamatsuri/schedule/"
-              ]
-            },
-            {
-              "title": "Вещи перед выездом",
+              "title": "Собрать сумку на две ночи",
               "kind": "buffer",
               "minutes": [
-                20,
-                40
+                15,
+                30
               ],
               "optional": false,
-              "note": "Собрать сумку на две ночи и передать чемоданы на доставку, если гостиницы согласовали приём 18 мая.",
+              "note": "Лекарства, документы и ценности оставить при себе.",
               "sources": []
             }
           ],
           "sources": [
-            "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html",
-            "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
-            "https://asakusajinja.jp/sanjamatsuri/schedule/",
-            "https://www.tokyometro.jp/lang_en/transit/index.php",
+            "https://www.global-yamato.com/en/hands-free-travel/pricing-guide/",
+            "https://www.tokyometro.jp/en/subwaymap/index.html",
             "https://toritoh.com/contents/category/branch/",
             "https://www.google.com/maps/dir/?api=1&origin=Toritoh+Bunten+4-8-6+Tsukiji+Chuo+Tokyo+Japan&destination=Dekitateya+KITTE+Marunouchi+2-7-2+Marunouchi+Tokyo+Japan&travelmode=walking&waypoints=Ginza+4+Chome+Crossing+Tokyo+Japan%7C%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81+%E9%8A%80%E5%BA%A7%2C+3-3-5+Ginza+Chuo+Tokyo+Japan%7CTokyo+Station+Marunouchi+Square+Tokyo+Japan&dir_action=navigate",
+            "https://www.gotokyo.org/en/destinations/central-tokyo/ginza/index.html",
+            "https://www.gotokyo.org/en/destinations/central-tokyo/tokyo-station-and-marunouchi/index.html",
             "https://www.tokyo-park.or.jp/park/hibiya/",
             "https://www.gotokyo.org/en/story/walks-and-tours/tokyo-station-and-marunouchi/",
-            "https://www.kunaicho.go.jp/en/visit/event/higashigyoen/index.html",
-            "https://kanzashi-tokyoasakusa.com/en/access/"
+            "https://www.kunaicho.go.jp/en/visit/event/higashigyoen/index.html"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
@@ -2410,7 +2159,8 @@
               "query": "Hibiya Park Tokyo",
               "lat": 35.67382,
               "lng": 139.75562,
-              "kind": "garden"
+              "kind": "garden",
+              "optional": true
             },
             {
               "name": "Маруноути Нака-дори",
@@ -2438,14 +2188,16 @@
               "query": "Otemon Gate Imperial Palace East Gardens Tokyo",
               "lat": 35.68564,
               "lng": 139.76119,
-              "kind": "view"
+              "kind": "view",
+              "optional": true
             },
             {
               "name": "Восточные сады дворца",
               "query": "Imperial Palace East Gardens Ninomaru Garden Tokyo",
               "lat": 35.6872,
               "lng": 139.75892,
-              "kind": "garden"
+              "kind": "garden",
+              "optional": true
             },
             {
               "name": "Dekitateya в KITTE",
@@ -2456,18 +2208,10 @@
               "optional": true
             },
             {
-              "name": "Асакуса-дзиндзя",
-              "query": "Asakusa Shrine Tokyo",
-              "lat": 35.71499,
-              "lng": 139.79761,
-              "kind": "shrine",
-              "optional": true
-            },
-            {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             }
           ]
@@ -2480,34 +2224,57 @@
         {
           "id": "base",
           "label": "Токио → Хаконэ",
-          "summary": "Выезд из Асакусы, переезд через Одавару, заселение в Хаконэ. Цель — приехать к 14:00–15:00.",
-          "free_time": "После заселения время до ужина свободно. Купальня и короткая прогулка по силам.",
+          "summary": "В 09:30–10:00 выехать через Shinjuku на Romancecar до Hakone-Yumoto. Обед у станции, к 14:00–15:00 заселиться в Hakonenomori Okada.",
+          "free_time": "При задержке убрать обед и взять такси к верхнему корпусу. Для ужина заселиться до 17:00.",
           "blocks": [
             {
-              "title": "Выезд из отеля и запас на Асакусу",
-              "kind": "buffer",
+              "title": "Киёсуми → Shinjuku → Odakyu",
+              "kind": "transport",
               "minutes": [
-                20,
-                35
+                60,
+                80
               ],
               "optional": false,
-              "note": "Упаковаться и оставить запас на выход через фестивальную толпу Sanja Matsuri.",
+              "note": "Oedo до Shinjuku. Включено 25–30 минут на переход к Odakyu и поиск вагона.",
               "sources": [
-                "https://asakusajinja.jp/sanjamatsuri/schedule/"
+                "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
             },
             {
-              "title": "Асакуса → Одавара → Hakonenomori Okada",
+              "title": "Romancecar до Hakone-Yumoto",
               "kind": "transport",
               "minutes": [
-                150,
-                180
+                80,
+                95
               ],
               "optional": false,
-              "note": "Синкансэн с остановкой в Одаваре, местный поезд и автобус к отелю. Ориентир от двери с пересадками.",
+              "note": "Нужен прямой поезд до Yumoto, базовый проезд и место.",
               "sources": [
-                "https://global.jr-central.co.jp/en/info/timetable/",
-                "https://www.hotel-okada.co.jp/en/"
+                "https://www.odakyu.jp/romancecar/booking/"
+              ]
+            },
+            {
+              "title": "Обед у станции",
+              "kind": "meal",
+              "minutes": [
+                35,
+                55
+              ],
+              "optional": false,
+              "note": "При задержке взять еду с собой.",
+              "sources": []
+            },
+            {
+              "title": "Yumoto → Hakonenomori Okada",
+              "kind": "transport",
+              "minutes": [
+                25,
+                50
+              ],
+              "optional": false,
+              "note": "Автобус A до Hotel Okada за ¥200, затем попросить подвоз до верхнего корпуса.",
+              "sources": [
+                "https://www.hakonenomori-okada.jp/"
               ]
             },
             {
@@ -2567,32 +2334,26 @@
             }
           ],
           "sources": [
-            "https://global.jr-central.co.jp/en/info/timetable/",
+            "https://www.tokyometro.jp/en/subwaymap/index.html",
+            "https://www.odakyu.jp/romancecar/booking/",
+            "https://www.hakonenomori-okada.jp/",
             "https://www.hakonenomori-okada.jp/facilities/",
-            "https://asakusajinja.jp/sanjamatsuri/schedule/",
             "https://www.hotel-okada.co.jp/en/",
             "https://www.yunosato-y.jp/"
           ],
           "map_points": [
             {
-              "name": "Kanzashi Asakusa",
-              "query": "THE KANZASHI TOKYO ASAKUSA 2-27-10 Asakusa Tokyo",
-              "lat": 35.71675,
-              "lng": 139.79524,
+              "name": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
+              "query": "Comfort Hotel Tokyo Kiyosumi Shirakawa, 1-6-12 Shirakawa, Koto-ku",
+              "lat": 35.68222,
+              "lng": 139.79967,
               "kind": "hotel"
             },
             {
-              "name": "Вокзал Токио",
-              "query": "Tokyo Station Marunouchi Central Exit",
-              "lat": 35.68131,
-              "lng": 139.76645,
-              "kind": "station"
-            },
-            {
-              "name": "Одавара",
-              "query": "Odawara Station Kanagawa",
-              "lat": 35.25624,
-              "lng": 139.15436,
+              "name": "Синдзюку · Odakyu",
+              "query": "Odakyu Shinjuku Station",
+              "lat": 35.69056,
+              "lng": 139.69944,
               "kind": "station"
             },
             {
@@ -2605,8 +2366,8 @@
             {
               "name": "Hakonenomori Okada",
               "query": "Hakonenomori Okada Hakone Yumoto",
-              "lat": 35.22535,
-              "lng": 139.09044,
+              "lat": 35.22648,
+              "lng": 139.09085,
               "kind": "hotel"
             }
           ]
@@ -2616,6 +2377,113 @@
     {
       "date": "2027-05-17",
       "variants": [
+        {
+          "id": "base",
+          "label": "Хаконэ · день отдыха",
+          "summary": "День отдыха у источников. Семейная купальня по записи, обед и ужин в отеле.",
+          "free_time": "Утро без экскурсий. Единственная прогулка по желанию — к водопаду Тамадарэ.",
+          "blocks": [
+            {
+              "title": "Завтрак в отеле",
+              "kind": "meal",
+              "minutes": [
+                30,
+                40
+              ],
+              "optional": false,
+              "note": "Входит в полупансион.",
+              "sources": []
+            },
+            {
+              "title": "Обед",
+              "kind": "meal",
+              "minutes": [
+                35,
+                50
+              ],
+              "optional": false,
+              "note": "Обед отдельно от полупансиона. Yamabiko с 12:00 или перекус с вечера.",
+              "sources": [
+                "https://www.hakonenomori-okada.jp/"
+              ]
+            },
+            {
+              "title": "Прогулка к водопаду Тамадарэ",
+              "kind": "walking",
+              "minutes": [
+                65,
+                95
+              ],
+              "optional": true,
+              "note": "Спуститься по дороге в сторону Хаконэ-Юмото, зайти в сад у Tenseien и вернуться в отель. На обратном пути есть подъём.",
+              "sources": [
+                "https://hakone-japan.com/plan-your-trip/accommodations/hotels/hakone-yumoto-onsen-tenseien/"
+              ]
+            },
+            {
+              "title": "Купальня по записи или общая",
+              "kind": "rest",
+              "minutes": [
+                45,
+                60
+              ],
+              "optional": false,
+              "note": "У семейной купальни 45-минутный сеанс. Остаток — подход и переодевание.",
+              "sources": [
+                "https://www.hakonenomori-okada.jp/facilities/",
+                "https://www.hotel-okada.co.jp/en/",
+                "https://www.yunosato-y.jp/"
+              ],
+              "booking": {
+                "label": "Запись на семейную купальню",
+                "level": "required",
+                "url": "https://www.hakonenomori-okada.jp/facilities/"
+              }
+            },
+            {
+              "title": "Ужин в отеле",
+              "kind": "meal",
+              "minutes": [
+                60,
+                90
+              ],
+              "optional": false,
+              "note": "Второй ужин по тарифу с полупансионом.",
+              "sources": []
+            }
+          ],
+          "sources": [
+            "https://www.hakonenomori-okada.jp/",
+            "https://hakone-japan.com/plan-your-trip/accommodations/hotels/hakone-yumoto-onsen-tenseien/",
+            "https://www.hakonenomori-okada.jp/facilities/",
+            "https://www.hotel-okada.co.jp/en/",
+            "https://www.yunosato-y.jp/"
+          ],
+          "map_points": [
+            {
+              "name": "Hakonenomori Okada",
+              "query": "Hakonenomori Okada Hakone Yumoto",
+              "lat": 35.22648,
+              "lng": 139.09085,
+              "kind": "hotel"
+            },
+            {
+              "name": "Водопад Тамадарэ",
+              "query": "Tamadare Waterfall Tenseien Hakone Yumoto",
+              "lat": 35.22687,
+              "lng": 139.09494,
+              "kind": "view",
+              "optional": true
+            },
+            {
+              "name": "Hakonenomori Okada",
+              "query": "Hakonenomori Okada Hakone Yumoto",
+              "lat": 35.22648,
+              "lng": 139.09085,
+              "kind": "hotel"
+            }
+          ]
+        },
         {
           "id": "museum",
           "label": "Хаконэ · музей скульптур и онсен",
@@ -2761,8 +2629,8 @@
             {
               "name": "Hakonenomori Okada",
               "query": "Hakonenomori Okada Hakone Yumoto",
-              "lat": 35.22535,
-              "lng": 139.09044,
+              "lat": 35.22648,
+              "lng": 139.09085,
               "kind": "hotel"
             },
             {
@@ -2803,92 +2671,8 @@
             {
               "name": "Hakonenomori Okada",
               "query": "Hakonenomori Okada Hakone Yumoto",
-              "lat": 35.22535,
-              "lng": 139.09044,
-              "kind": "hotel"
-            }
-          ]
-        },
-        {
-          "id": "base",
-          "label": "Хаконэ · день отдыха",
-          "summary": "День отдыха у источников. Забронировать семейную купальню или выбрать общие купальни. Для прогулки подойдёт сад с водопадом Тамадарэ в Хаконэ-Юмото.",
-          "free_time": "День можно провести в отеле. Прогулка к Тамадарэ по желанию.",
-          "blocks": [
-            {
-              "title": "Завтрак и ужин",
-              "kind": "meal",
-              "minutes": [
-                90,
-                130
-              ],
-              "optional": false,
-              "note": "Два раздельных приёма пищи в отеле или рядом. Время зависит от выбранного тарифа.",
-              "sources": [
-                "https://www.hakonenomori-okada.jp/facilities/"
-              ]
-            },
-            {
-              "title": "Купальня по записи или общая",
-              "kind": "rest",
-              "minutes": [
-                45,
-                60
-              ],
-              "optional": false,
-              "note": "У семейной купальни 45-минутный сеанс. Остаток — подход и переодевание.",
-              "sources": [
-                "https://www.hakonenomori-okada.jp/facilities/",
-                "https://www.hotel-okada.co.jp/en/",
-                "https://www.yunosato-y.jp/"
-              ],
-              "booking": {
-                "label": "Запись на семейную купальню",
-                "level": "required",
-                "url": "https://www.hakonenomori-okada.jp/facilities/"
-              }
-            },
-            {
-              "title": "Прогулка к водопаду Тамадарэ",
-              "kind": "walking",
-              "minutes": [
-                65,
-                95
-              ],
-              "optional": true,
-              "note": "Спуститься по дороге в сторону Хаконэ-Юмото, зайти в сад у Tenseien и вернуться в отель. На обратном пути есть подъём.",
-              "sources": [
-                "https://hakone-japan.com/plan-your-trip/accommodations/hotels/hakone-yumoto-onsen-tenseien/"
-              ]
-            }
-          ],
-          "sources": [
-            "https://www.hakonenomori-okada.jp/facilities/",
-            "https://www.hotel-okada.co.jp/en/",
-            "https://www.yunosato-y.jp/",
-            "https://hakone-japan.com/plan-your-trip/accommodations/hotels/hakone-yumoto-onsen-tenseien/"
-          ],
-          "map_points": [
-            {
-              "name": "Hakonenomori Okada",
-              "query": "Hakonenomori Okada Hakone Yumoto",
-              "lat": 35.22535,
-              "lng": 139.09044,
-              "kind": "hotel"
-            },
-            {
-              "name": "Водопад Тамадарэ",
-              "query": "Tamadare Waterfall Tenseien Hakone Yumoto",
-              "lat": 35.22687,
-              "lng": 139.09494,
-              "kind": "view",
-              "optional": true
-            },
-            {
-              "name": "Hakonenomori Okada",
-              "query": "Hakonenomori Okada Hakone Yumoto",
-              "lat": 35.22535,
-              "lng": 139.09044,
+              "lat": 35.22648,
+              "lng": 139.09085,
               "kind": "hotel"
             }
           ]
@@ -2901,8 +2685,8 @@
         {
           "id": "base",
           "label": "Хаконэ → Киото",
-          "summary": "Переезд из Хаконэ в Киото через Одавару. После заселения заглянуть на рынок Нисики и прогуляться к Камо и Понтотё.",
-          "free_time": "При позднем приезде пройти только к реке и поужинать по пути или рядом с отелем.",
+          "summary": "Из Хаконэ через Odawara на прямом Hikari в Киото. Забрать чемоданы, пройти к Камо и Понтотё.",
+          "free_time": "До 16:00 можно заглянуть на рынок Нисики. При позднем приезде поужинать рядом с Shijo.",
           "blocks": [
             {
               "title": "Выезд из отеля",
@@ -2930,15 +2714,17 @@
               ]
             },
             {
-              "title": "Заселение в Comfort Inn",
+              "title": "Заселение в Daiwa Roynet",
               "kind": "buffer",
               "minutes": [
                 15,
                 30
               ],
               "optional": false,
-              "note": "Оставить вещи и забрать чемоданы, если доставка согласована.",
-              "sources": []
+              "note": "Метро Karasuma до Shijo, выход 5. Получить доставленные вещи.",
+              "sources": [
+                "https://www.daiwaroynet.jp/kyoto-shijo/access/"
+              ]
             },
             {
               "title": "Нисики",
@@ -2947,7 +2733,7 @@
                 30,
                 50
               ],
-              "optional": false,
+              "optional": true,
               "note": "Зайти в несколько лавок по дороге к реке. Лавки работают по собственному графику.",
               "sources": [
                 "https://www.kyoto-nishiki.or.jp/en/contact/",
@@ -2984,18 +2770,19 @@
           ],
           "sources": [
             "https://global.jr-central.co.jp/en/info/timetable/",
-            "https://www.kyoto-nishiki.or.jp/en/contact/",
-            "https://kyoto.travel/en/getting-around/",
             "https://www.hotel-okada.co.jp/en/",
+            "https://www.daiwaroynet.jp/kyoto-shijo/access/",
+            "https://www.kyoto-nishiki.or.jp/en/contact/",
             "https://kyoto.travel/en/areas/central/",
+            "https://kyoto.travel/en/getting-around/",
             "https://ja.kyoto.travel/komafuda/show.php?id=2203&lang=en"
           ],
           "map_points": [
             {
               "name": "Hakonenomori Okada",
               "query": "Hakonenomori Okada Hakone Yumoto",
-              "lat": 35.22535,
-              "lng": 139.09044,
+              "lat": 35.22648,
+              "lng": 139.09085,
               "kind": "hotel"
             },
             {
@@ -3020,10 +2807,10 @@
               "kind": "station"
             },
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             },
             {
@@ -3031,7 +2818,8 @@
               "query": "Nishiki Market Kyoto",
               "lat": 35.00512,
               "lng": 135.7648,
-              "kind": "shopping"
+              "kind": "shopping",
+              "optional": true
             },
             {
               "name": "Мост Сидзё",
@@ -3062,10 +2850,10 @@
               "kind": "food"
             },
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             }
           ]
@@ -3078,8 +2866,8 @@
         {
           "id": "base",
           "label": "Фусими-Инари и Хигасияма",
-          "summary": "Утром тории Фусими-Инари и подъём к Ёцуцудзи. Затем Киёмидзу-дэра, старые улицы Хигасиямы, обед в Гионе и прогулка от Ясака через Маруяму к Тион-ин.",
-          "free_time": "Подъём к Ёцуцудзи можно сократить до нижних торий. После обеда можно уйти к набережной Камо.",
+          "summary": "Выйти около 07:00. Нижние тории Фусими-Инари, затем Киёмидзу-дэра, Хигасияма, обед в Gion Gonbe и Ясака.",
+          "free_time": "Если поднялись к Ёцуцудзи, пропустить Маруяму и Тион-ин. В дождь остаться у нижних торий. В Гионе идти только по общедоступным улицам.",
           "blocks": [
             {
               "title": "Гостиница → JR Inari",
@@ -3089,7 +2877,7 @@
                 40
               ],
               "optional": false,
-              "note": "Метро до Kyoto Station, пересадка на JR Nara Line и подходы.",
+              "note": "От выхода 5 станции Shijo до Kyoto, затем местным поездом JR Nara Line до Inari.",
               "sources": [
                 "https://kyoto.travel/en/getting-around/",
                 "https://inari.jp/en/"
@@ -3103,7 +2891,7 @@
                 30
               ],
               "optional": false,
-              "note": "Google Maps показывает 19 мин / 1,3 км и предупреждает об ограниченном доступе на отдельных дорожках. Идти через Окуся-хохайсё и обратно к нижним воротам по открытым проходам, учитывая уклон и ступени.",
+              "note": "Идти через Окуся-хохайсё и обратно к нижним воротам по открытым проходам, учитывая уклон и ступени.",
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=JR+Inari+Station%2C+Kyoto&destination=Keihan+Fushimi-inari+Station%2C+Kyoto&travelmode=walking&waypoints=Fushimi+Inari+Taisha+Romon+Gate%2C+Kyoto%7CSenbon+Torii%2C+Fushimi+Inari+Taisha%2C+Kyoto%7COkusha+Hohaisho%2C+Fushimi+Inari+Taisha%2C+Kyoto&dir_action=navigate",
                 "https://inari.jp/en/",
@@ -3130,7 +2918,7 @@
                 45,
                 65
               ],
-              "optional": false,
+              "optional": true,
               "note": "От Окуся-хохайсё подняться через тории к развилке Ёцуцудзи с видом на город и вернуться к нижнему маршруту. На тропе много ступеней.",
               "sources": [
                 "https://kyoto.travel/en/itineraries/fushimi-inari-tofukuji-hike/"
@@ -3270,7 +3058,7 @@
                 30,
                 45
               ],
-              "optional": false,
+              "optional": true,
               "note": "Зайти в парк сразу за Ясака-дзиндзя и обойти пруд.",
               "sources": [
                 "https://kyoto.travel/en/destinations/maruyama-park/"
@@ -3284,7 +3072,7 @@
                 25,
                 40
               ],
-              "optional": false,
+              "optional": true,
               "note": "Пройти от Маруямы к воротам Санмон и вернуться к маршруту в Гион.",
               "sources": [
                 "https://kyoto.travel/en/destinations/chionin-temple/"
@@ -3306,13 +3094,13 @@
             }
           ],
           "sources": [
-            "https://inari.jp/en/",
-            "https://www.keihan.co.jp/travel/en/faq/index.html",
-            "https://kyoto.travel/en/itineraries/higashiyama-at-dawn/",
             "https://kyoto.travel/en/getting-around/",
+            "https://inari.jp/en/",
             "https://www.google.com/maps/dir/?api=1&origin=JR+Inari+Station%2C+Kyoto&destination=Keihan+Fushimi-inari+Station%2C+Kyoto&travelmode=walking&waypoints=Fushimi+Inari+Taisha+Romon+Gate%2C+Kyoto%7CSenbon+Torii%2C+Fushimi+Inari+Taisha%2C+Kyoto%7COkusha+Hohaisho%2C+Fushimi+Inari+Taisha%2C+Kyoto&dir_action=navigate",
             "https://www.city.kyoto.lg.jp/fushimi/cmsfiles/contents/0000105/105173/fukakusa1.pdf#page=2",
             "https://kyoto.travel/en/itineraries/fushimi-inari-tofukuji-hike/",
+            "https://www.keihan.co.jp/travel/en/faq/index.html",
+            "https://kyoto.travel/en/itineraries/higashiyama-at-dawn/",
             "https://www.kiyomizudera.or.jp/en/location/",
             "https://www.kiyomizudera.or.jp/en/visit/",
             "https://www.google.com/maps/dir/?api=1&origin=Keihan+Kiyomizu-gojo+Station%2C+Kyoto&destination=Gion+Gonbe+%E7%A5%87%E5%9C%92+%E6%A8%A9%E5%85%B5%E8%A1%9B%2C+Kyoto&travelmode=walking&waypoints=Kiyomizu-dera+Nio-mon+Gate%2C+Kyoto%7CSannenzaka%2C+Kyoto%7CNinenzaka%2C+Kyoto&dir_action=navigate",
@@ -3322,10 +3110,10 @@
           ],
           "map_points": [
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             },
             {
@@ -3368,7 +3156,8 @@
               "query": "Yotsutsuji Intersection Fushimi Inari Kyoto",
               "lat": 34.96775,
               "lng": 135.7791,
-              "kind": "view"
+              "kind": "view",
+              "optional": true
             },
             {
               "name": "Keihan Фусими-Инари",
@@ -3424,14 +3213,16 @@
               "query": "Maruyama Park Kyoto",
               "lat": 35.00361,
               "lng": 135.78148,
-              "kind": "garden"
+              "kind": "garden",
+              "optional": true
             },
             {
               "name": "Ворота Санмон Тион-ин",
               "query": "Chion-in Sanmon Gate Kyoto",
               "lat": 35.00537,
               "lng": 135.7813,
-              "kind": "temple"
+              "kind": "temple",
+              "optional": true
             },
             {
               "name": "Ханамикодзи",
@@ -3455,10 +3246,10 @@
               "kind": "station"
             },
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             }
           ]
@@ -3470,84 +3261,101 @@
       "variants": [
         {
           "id": "base",
-          "label": "Арасияма",
-          "summary": "Мост Тогэцу-кё, Нономия, бамбуковая роща и вид из парка Камэяма. После обеда пройти по старой улице Сага-Ториимото и вернуться к реке через станцию Randen.",
-          "free_time": "Если захочется сократить день, после обеда выбрать Сага-Ториимото или прогулку у реки. Тэнрю-дзи по желанию.",
+          "label": "Северная Арасияма",
+          "summary": "К 09:00 подъехать к Отаги. Спуститься по Сага-Ториимото к саду Гио-дзи, через бамбуковую рощу пройти к обеду и реке.",
+          "free_time": "В сильный дождь вместо северного участка выбрать Тэнрю-дзи и обед. Обратно от Hankyu Arashiyama через Katsura.",
           "blocks": [
             {
-              "title": "Карасума → Hankyu Arashiyama",
+              "title": "Shijo → Kyoto → JR Saga-Arashiyama",
               "kind": "transport",
+              "minutes": [
+                35,
+                50
+              ],
+              "optional": false,
+              "note": "От Kyoto Station поезд JR Sagano до Saga-Arashiyama.",
+              "sources": [
+                "https://www.daiwaroynet.jp/kyoto-shijo/access/"
+              ]
+            },
+            {
+              "title": "Такси до Отаги",
+              "kind": "transport",
+              "minutes": [
+                10,
+                20
+              ],
+              "optional": false,
+              "note": "Поездка от JR около 5 минут плюс ожидание. Около ¥1 500 за машину.",
+              "sources": [
+                "https://www.otagiji.com/visit-en"
+              ]
+            },
+            {
+              "title": "Отаги Нэмбуцу-дзи",
+              "kind": "visit",
+              "minutes": [
+                40,
+                60
+              ],
+              "optional": false,
+              "note": "Каменные фигуры раканов. Вход ¥1 000, обычно 09:00–16:00, кроме среды и субботы.",
+              "sources": [
+                "https://www.otagiji.com/visit-en"
+              ]
+            },
+            {
+              "title": "Отаги → Сага-Ториимото → Гио-дзи",
+              "kind": "walking",
+              "minutes": [
+                25,
+                40
+              ],
+              "optional": false,
+              "note": "Оценка ходьбы без осмотра и обеда.",
+              "sources": [
+                "https://www.google.com/maps/dir/?api=1&origin=Otagi+Nenbutsuji+Kyoto&destination=Gioji+Temple+Kyoto&travelmode=walking&waypoints=Atago+Jinja+Ichi+no+Torii+Kyoto%7CSaga+Toriimoto+Preserved+Street+Kyoto&dir_action=navigate",
+                "https://www.otagiji.com/visit-en",
+                "https://www.giouji.or.jp/access/"
+              ]
+            },
+            {
+              "title": "Старая улица и моховой сад Гио-дзи",
+              "kind": "visit",
               "minutes": [
                 30,
                 45
               ],
               "optional": false,
-              "note": "Hankyu с пересадкой в Кацуре. Ориентир с подходом и ожиданием.",
+              "note": "Вход в Гио-дзи ¥500.",
               "sources": [
-                "https://www.hankyu.co.jp/global/kyoto/en/",
-                "https://kyoto.travel/en/getting-around/"
+                "https://www.giouji.or.jp/access/"
               ]
             },
             {
-              "title": "Hankyu Arashiyama → мост → роща → северные ворота",
+              "title": "Гио-дзи → роща → обед → мост → станция",
               "kind": "walking",
-              "minutes": [
-                23,
-                32
-              ],
-              "optional": false,
-              "note": "Google Maps показывает 23 мин / 1,6 км. Путь проходит через реку и Нономию по открытой улице.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Hankyu+Arashiyama+Station%2C+Kyoto&destination=Tenryu-ji+North+Gate%2C+Kyoto&travelmode=walking&waypoints=Togetsukyo+Bridge%2C+Kyoto%7CNonomiya+Shrine%2C+Kyoto%7CArashiyama+Bamboo+Grove%2C+Kyoto&dir_action=navigate",
-                "https://www.hankyu.co.jp/global/kyoto/en/",
-                "https://www.japan.travel/en/spot/1141/"
-              ]
-            },
-            {
-              "title": "Остановки у реки, Нономии и в роще",
-              "kind": "visit",
-              "minutes": [
-                25,
-                45
-              ],
-              "optional": false,
-              "note": "Осмотреть виды и сфотографироваться.",
-              "sources": [
-                "https://www.kyoto.travel/en/areas/saga-arashiyama/",
-                "https://www.japan.travel/en/spot/1141/"
-              ]
-            },
-            {
-              "title": "Парк Камэяма и вид на ущелье",
-              "kind": "visit",
               "minutes": [
                 45,
                 65
               ],
               "optional": false,
-              "note": "От бамбуковой рощи подняться к видовой площадке над рекой и вернуться к северным воротам Тэнрю-дзи. На маршруте есть ступени.",
+              "note": "Оценка ходьбы без осмотра и обеда.",
               "sources": [
-                "https://ja.kyoto.travel/tourism/single01.php?category_id=2&tourism_id=1166"
-              ],
-              "skippable": true
+                "https://www.google.com/maps/dir/?api=1&origin=Gioji+Temple+Kyoto&destination=Hankyu+Arashiyama+Station+Kyoto&travelmode=walking&waypoints=Arashiyama+Bamboo+Grove+Kyoto%7CSaga+Tofu+Ine+Kita+Shop+Kyoto%7CTogetsukyo+Bridge+Kyoto&dir_action=navigate",
+                "https://www.giouji.or.jp/access/"
+              ]
             },
             {
-              "title": "Сад Тэнрю-дзи",
+              "title": "Бамбуковая роща",
               "kind": "visit",
               "minutes": [
-                35,
-                55
+                20,
+                30
               ],
-              "optional": true,
-              "note": "Платный сад, вход через северные ворота. Обычный режим с 08:30, последний вход в 16:50.",
-              "sources": [
-                "https://www.tenryuji.com/en/visit/"
-              ],
-              "booking": {
-                "label": "Билет в сад",
-                "level": "required",
-                "url": "https://www.tenryuji.com/en/visit/"
-              }
+              "optional": false,
+              "note": "Остановки на открытых дорожках.",
+              "sources": []
             },
             {
               "title": "Обед в Saga Tofu Ine Kita-ten",
@@ -3563,62 +3371,15 @@
               ]
             },
             {
-              "title": "Сага-Ториимото",
+              "title": "У реки Кацуры",
               "kind": "visit",
               "minutes": [
-                85,
-                115
+                15,
+                30
               ],
               "optional": false,
-              "note": "От обеда пройти до исторической улицы, посмотреть старые дома и тории Атаго, затем вернуться к основному пути. Время включает дорогу в обе стороны.",
-              "sources": [
-                "https://www.mlit.go.jp/tagengo-db/en/R2-01524.html",
-                "https://kyoto.travel/en/itineraries/6-hidden-spots-to-visit-in-the-saga-arashiyama-area/"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Северные ворота → Ine → Hankyu Arashiyama",
-              "kind": "walking",
-              "minutes": [
-                18,
-                25
-              ],
-              "optional": false,
-              "note": "Google Maps показывает 18 мин / 1,2 км по улице через Тогэцу-кё. Время внутри сада выделено отдельно.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Tenryu-ji+North+Gate%2C+Kyoto&destination=Hankyu+Arashiyama+Station%2C+Kyoto&travelmode=walking&waypoints=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%E7%A8%B2+%E5%8C%97%E5%BA%97%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto&dir_action=navigate",
-                "https://www.tenryuji.com/en/visit/",
-                "https://www.kyo-ine.com/access/"
-              ]
-            },
-            {
-              "title": "Kimono Forest на станции Randen",
-              "kind": "visit",
-              "minutes": [
-                25,
-                40
-              ],
-              "optional": false,
-              "note": "По пути к мосту зайти на станцию Randen Arashiyama и пройти между колоннами с тканью. Время включает короткий заход с основной улицы.",
-              "sources": [
-                "https://www.kyotoarashiyama.jp/about/en"
-              ],
-              "skippable": true
-            },
-            {
-              "title": "Берег Кацуры у Тогэцу-кё",
-              "kind": "visit",
-              "minutes": [
-                45,
-                60
-              ],
-              "optional": false,
-              "note": "Перед мостом прогуляться по северному берегу до лодочного причала и обратно. У реки есть места для паузы.",
-              "sources": [
-                "https://ja.kyoto.travel/tourism/single01.php?category_id=2&tourism_id=1166"
-              ],
-              "skippable": true
+              "note": "Перейти мост Тогэцу-кё на южный берег.",
+              "sources": []
             },
             {
               "title": "Hankyu Arashiyama → Карасума",
@@ -3636,97 +3397,43 @@
             }
           ],
           "sources": [
-            "https://www.hankyu.co.jp/global/kyoto/en/",
-            "https://www.japan.travel/en/spot/1141/",
-            "https://www.tenryuji.com/en/visit/",
-            "https://kyoto.travel/en/getting-around/",
-            "https://www.google.com/maps/dir/?api=1&origin=Hankyu+Arashiyama+Station%2C+Kyoto&destination=Tenryu-ji+North+Gate%2C+Kyoto&travelmode=walking&waypoints=Togetsukyo+Bridge%2C+Kyoto%7CNonomiya+Shrine%2C+Kyoto%7CArashiyama+Bamboo+Grove%2C+Kyoto&dir_action=navigate",
-            "https://www.kyoto.travel/en/areas/saga-arashiyama/",
-            "https://ja.kyoto.travel/tourism/single01.php?category_id=2&tourism_id=1166",
+            "https://www.daiwaroynet.jp/kyoto-shijo/access/",
+            "https://www.otagiji.com/visit-en",
+            "https://www.google.com/maps/dir/?api=1&origin=Otagi+Nenbutsuji+Kyoto&destination=Gioji+Temple+Kyoto&travelmode=walking&waypoints=Atago+Jinja+Ichi+no+Torii+Kyoto%7CSaga+Toriimoto+Preserved+Street+Kyoto&dir_action=navigate",
+            "https://www.giouji.or.jp/access/",
+            "https://www.google.com/maps/dir/?api=1&origin=Gioji+Temple+Kyoto&destination=Hankyu+Arashiyama+Station+Kyoto&travelmode=walking&waypoints=Arashiyama+Bamboo+Grove+Kyoto%7CSaga+Tofu+Ine+Kita+Shop+Kyoto%7CTogetsukyo+Bridge+Kyoto&dir_action=navigate",
             "https://www.kyo-ine.com/access/",
-            "https://www.mlit.go.jp/tagengo-db/en/R2-01524.html",
-            "https://kyoto.travel/en/itineraries/6-hidden-spots-to-visit-in-the-saga-arashiyama-area/",
-            "https://www.google.com/maps/dir/?api=1&origin=Tenryu-ji+North+Gate%2C+Kyoto&destination=Hankyu+Arashiyama+Station%2C+Kyoto&travelmode=walking&waypoints=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%E7%A8%B2+%E5%8C%97%E5%BA%97%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto&dir_action=navigate",
-            "https://www.kyotoarashiyama.jp/about/en"
+            "https://www.hankyu.co.jp/global/kyoto/en/",
+            "https://kyoto.travel/en/getting-around/"
           ],
           "map_points": [
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             },
             {
-              "name": "Карасума",
-              "query": "Hankyu Karasuma Station Kyoto",
-              "lat": 35.00374,
-              "lng": 135.75935,
+              "name": "Киото",
+              "query": "Kyoto Station Japan",
+              "lat": 34.98538,
+              "lng": 135.75877,
               "kind": "station"
             },
             {
-              "name": "Hankyu Арасияма",
-              "query": "Hankyu Arashiyama Station Kyoto",
-              "lat": 35.00941,
-              "lng": 135.68128,
+              "name": "JR Сага-Арасияма",
+              "query": "Saga-Arashiyama Station Kyoto",
+              "lat": 35.01874,
+              "lng": 135.68131,
               "kind": "station"
             },
             {
-              "name": "Мост Тогэцу-кё",
-              "query": "Togetsukyo Bridge Kyoto",
-              "lat": 35.01253,
-              "lng": 135.6778,
-              "kind": "view"
-            },
-            {
-              "name": "Святилище Нономия",
-              "query": "Nonomiya Shrine Arashiyama Kyoto",
-              "lat": 35.01757,
-              "lng": 135.67409,
-              "kind": "shrine"
-            },
-            {
-              "name": "Бамбуковая роща",
-              "query": "Arashiyama Bamboo Grove Kyoto",
-              "lat": 35.01736,
-              "lng": 135.67148,
-              "kind": "garden"
-            },
-            {
-              "name": "Смотровая парка Камэяма",
-              "query": "Arashiyama Park Kameyama Area Observation Deck Kyoto",
-              "lat": 35.01562,
-              "lng": 135.66827,
-              "kind": "view"
-            },
-            {
-              "name": "Северные ворота Тэнрю-дзи",
-              "query": "Tenryu-ji North Gate Kyoto",
-              "lat": 35.01681,
-              "lng": 135.67227,
+              "name": "Отаги Нэмбуцу-дзи",
+              "query": "Otagi Nenbutsuji Kyoto",
+              "lat": 35.03116,
+              "lng": 135.66123,
               "kind": "temple"
-            },
-            {
-              "name": "Сад Тэнрю-дзи",
-              "query": "Tenryu-ji Sogenchi Garden Kyoto",
-              "lat": 35.01587,
-              "lng": 135.67259,
-              "kind": "garden",
-              "optional": true
-            },
-            {
-              "name": "Saga Tofu Ine Kita-ten",
-              "query": "Saga Tofu Ine Kita Shop Kyoto",
-              "lat": 35.01724,
-              "lng": 135.67464,
-              "kind": "food"
-            },
-            {
-              "name": "Сага-Ториимото",
-              "query": "Saga Toriimoto Preserved Street Kyoto",
-              "lat": 35.02802,
-              "lng": 135.6634,
-              "kind": "shopping"
             },
             {
               "name": "Тории Атаго",
@@ -3736,18 +3443,32 @@
               "kind": "shrine"
             },
             {
-              "name": "Kimono Forest",
-              "query": "Kimono Forest Randen Arashiyama Station Kyoto",
-              "lat": 35.01522,
-              "lng": 135.67776,
-              "kind": "view"
+              "name": "Сага-Ториимото",
+              "query": "Saga Toriimoto Preserved Street Kyoto",
+              "lat": 35.02802,
+              "lng": 135.6634,
+              "kind": "shopping"
             },
             {
-              "name": "Набережная Кацуры",
-              "query": "Arashiyama Pleasure Boat Boarding Point Kyoto",
-              "lat": 35.0132,
-              "lng": 135.67429,
-              "kind": "view"
+              "name": "Гио-дзи",
+              "query": "Gioji Temple Kyoto",
+              "lat": 35.02185,
+              "lng": 135.66294,
+              "kind": "temple"
+            },
+            {
+              "name": "Бамбуковая роща",
+              "query": "Arashiyama Bamboo Grove Kyoto",
+              "lat": 35.01736,
+              "lng": 135.67148,
+              "kind": "garden"
+            },
+            {
+              "name": "Saga Tofu Ine Kita-ten",
+              "query": "Saga Tofu Ine Kita Shop Kyoto",
+              "lat": 35.01724,
+              "lng": 135.67464,
+              "kind": "food"
             },
             {
               "name": "Мост Тогэцу-кё",
@@ -3771,10 +3492,10 @@
               "kind": "station"
             },
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             }
           ]
@@ -3787,8 +3508,8 @@
         {
           "id": "base",
           "label": "Нара",
-          "summary": "Парк, Большой Будда, Нигацудо и Касуга-тайся. Затем беседка Укимидо, старый квартал Нарамати и пруд Сарусава.",
-          "free_time": "После Касуга-тайся можно сократить маршрут. Платная внутренняя зона святилища и моти по желанию.",
+          "summary": "Из Киото на Kintetsu Express до Kintetsu-Nara. Парк, Большой Будда в Тодай-дзи, Нигацудо, обед в Izasa и Касуга-тайся.",
+          "free_time": "После святилища вернуться к станции или пройти через Укимидо и Нарамати. Вечером упаковать вещи.",
           "blocks": [
             {
               "title": "Гостиница → Kintetsu-Nara",
@@ -3847,32 +3568,27 @@
               ]
             },
             {
-              "title": "Izasa → Касуга-тайся → Нарамати",
+              "title": "Izasa → Касуга-тайся → станция",
               "kind": "walking",
               "minutes": [
-                44,
-                58
+                55,
+                75
               ],
               "optional": false,
-              "note": "Google Maps показывает 44 мин / 3,2 км через парк, святилище и спуск к старому кварталу.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Izasa+Chaya+Yumekaze+Hiroba%2C+Nara&destination=Naramachi+Koshi-no-Ie%2C+Nara&travelmode=walking&waypoints=Kasuga+Taisha+Second+Torii+Gate%2C+Nara%7CKasuga+Taisha%2C+Nara&dir_action=navigate",
-                "https://www.kasugataisha.or.jp/en/about_en/basic/",
-                "https://www.visitnara.jp/destinations/area/naramachi/"
-              ]
+              "note": "Оценка с возвращением напрямую к Kintetsu-Nara.",
+              "sources": []
             },
             {
-              "title": "Касуга-тайся и Нарамати",
+              "title": "Касуга-тайся",
               "kind": "visit",
               "minutes": [
-                25,
-                45
+                20,
+                35
               ],
               "optional": false,
-              "note": "Остановки у святилища и среди старых домов квартала.",
+              "note": "Оленям давать только специальные крекеры.",
               "sources": [
-                "https://www.kasugataisha.or.jp/en/about_en/basic/",
-                "https://www.visitnara.jp/destinations/area/naramachi/"
+                "https://www.visitnara.jp/venues/S01487/"
               ]
             },
             {
@@ -3895,7 +3611,7 @@
                 25,
                 35
               ],
-              "optional": false,
+              "optional": true,
               "note": "На пути к Нарамати свернуть к пруду Саги-икэ и пройти по мостику к беседке.",
               "sources": [
                 "https://visitnara.jp/venues/A01113/"
@@ -3909,7 +3625,7 @@
                 15,
                 25
               ],
-              "optional": false,
+              "optional": true,
               "note": "Зайти в старый дом в квартале Нарамати. Обычные часы 09:00–17:00. Если пришли позже, прогуляться по улицам.",
               "sources": [
                 "https://www.visitnara.jp/venues/S01099/",
@@ -3918,19 +3634,15 @@
               "skippable": true
             },
             {
-              "title": "Нарамати → Ганго-дзи → Kintetsu-Nara",
+              "title": "Дополнительный путь через Нарамати",
               "kind": "walking",
               "minutes": [
-                21,
-                27
+                15,
+                25
               ],
-              "optional": false,
-              "note": "Google Maps показывает 21 мин / 1,5 км до станции. Ганго-дзи здесь ориентир на маршруте.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Naramachi+Koshi-no-Ie%2C+Nara&destination=Kintetsu-Nara+Station%2C+Nara&travelmode=walking&waypoints=Gango-ji+Temple+%E5%85%83%E8%88%88%E5%AF%BA%2C+11+Chuincho%2C+Nara%7CNakatanidou+%E4%B8%AD%E8%B0%B7%E5%A0%82%2C+Nara&dir_action=navigate",
-                "https://www.visitnara.jp/venues/S01099/",
-                "https://www.visitnara.jp/destinations/area/naramachi/"
-              ]
+              "optional": true,
+              "note": "Вместо прямой дороги к станции пройти через Ганго-дзи.",
+              "sources": []
             },
             {
               "title": "Моти в Nakatanidou",
@@ -3952,7 +3664,7 @@
                 15,
                 25
               ],
-              "optional": false,
+              "optional": true,
               "note": "В конце прогулки пройти к пруду у Кофуку-дзи. Отсюда вернуться к станции Kintetsu-Nara.",
               "sources": [
                 "https://www.visitnara.jp/venues/A01559/"
@@ -3975,28 +3687,26 @@
             }
           ],
           "sources": [
-            "https://www.todaiji.or.jp/en/information/haikan/",
-            "https://www.kasugataisha.or.jp/en/about_en/basic/",
-            "https://www.visitnara.jp/venues/S01099/",
             "https://eki.kintetsu.co.jp/english/T5?d=1&dw=0&slCode=360-0",
             "https://kyoto.travel/en/getting-around/",
             "https://www.google.com/maps/dir/?api=1&origin=Kintetsu-Nara+Station%2C+Nara&destination=Izasa+Chaya+Yumekaze+Hiroba%2C+Nara&travelmode=walking&waypoints=Todai-ji+Nandaimon+Gate%2C+Nara%7CTodai-ji+Daibutsuden+Great+Buddha+Hall%2C+Nara%7CTodai-ji+Nigatsudo+Hall%2C+Nara&dir_action=navigate",
             "https://narashikanko.or.jp/en/spot/detail_10001.html",
             "https://www.izasa.co.jp/shop/todaiji-new/",
-            "https://www.google.com/maps/dir/?api=1&origin=Izasa+Chaya+Yumekaze+Hiroba%2C+Nara&destination=Naramachi+Koshi-no-Ie%2C+Nara&travelmode=walking&waypoints=Kasuga+Taisha+Second+Torii+Gate%2C+Nara%7CKasuga+Taisha%2C+Nara&dir_action=navigate",
-            "https://www.visitnara.jp/destinations/area/naramachi/",
+            "https://www.todaiji.or.jp/en/information/haikan/",
+            "https://www.visitnara.jp/venues/S01487/",
+            "https://www.kasugataisha.or.jp/en/about_en/basic/",
             "https://visitnara.jp/venues/A01113/",
+            "https://www.visitnara.jp/venues/S01099/",
             "https://visitnara.jp/venues/S01099/",
-            "https://www.google.com/maps/dir/?api=1&origin=Naramachi+Koshi-no-Ie%2C+Nara&destination=Kintetsu-Nara+Station%2C+Nara&travelmode=walking&waypoints=Gango-ji+Temple+%E5%85%83%E8%88%88%E5%AF%BA%2C+11+Chuincho%2C+Nara%7CNakatanidou+%E4%B8%AD%E8%B0%B7%E5%A0%82%2C+Nara&dir_action=navigate",
             "https://nakatanidou.jp/shop/",
             "https://www.visitnara.jp/venues/A01559/"
           ],
           "map_points": [
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             },
             {
@@ -4046,35 +3756,40 @@
               "query": "Kasuga Taisha Second Torii Gate Nara",
               "lat": 34.68151,
               "lng": 135.84634,
-              "kind": "shrine"
+              "kind": "shrine",
+              "optional": true
             },
             {
               "name": "Касуга-тайся",
               "query": "Kasuga Taisha Shrine Nara",
               "lat": 34.68153,
               "lng": 135.84843,
-              "kind": "shrine"
+              "kind": "shrine",
+              "optional": true
             },
             {
               "name": "Беседка Укимидо",
               "query": "Ukimido Pavilion Sagi Ike Pond Nara",
               "lat": 34.68037,
               "lng": 135.83769,
-              "kind": "view"
+              "kind": "view",
+              "optional": true
             },
             {
               "name": "Дом Косино-иэ",
               "query": "Naramachi Koshi-no-Ie Nara",
               "lat": 34.67368,
               "lng": 135.83014,
-              "kind": "museum"
+              "kind": "museum",
+              "optional": true
             },
             {
               "name": "Ганго-дзи",
               "query": "Gango-ji Temple Nara",
               "lat": 34.67754,
               "lng": 135.83098,
-              "kind": "temple"
+              "kind": "temple",
+              "optional": true
             },
             {
               "name": "Nakatanidou",
@@ -4089,7 +3804,8 @@
               "query": "Sarusawa Pond Nara",
               "lat": 34.68138,
               "lng": 135.83028,
-              "kind": "garden"
+              "kind": "garden",
+              "optional": true
             },
             {
               "name": "Кинтэцу-Нара",
@@ -4106,10 +3822,10 @@
               "kind": "station"
             },
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             }
           ]
@@ -4121,48 +3837,48 @@
       "variants": [
         {
           "id": "base",
-          "label": "Осака · Намба, Синсайбаси и Дотонбори",
-          "summary": "После переезда Намба Ясака, сад Namba Parks, рынок Куромон и обед в Дотонбори. Затем Синсайбаси и Ходзэндзи перед ранним ужином.",
-          "free_time": "При позднем приезде выбрать короткий вариант. После ужина купить завтрак и вернуться в гостиницу.",
+          "label": "Осака и вечер в KIX",
+          "summary": "К 10:00 оставить вещи на Nankai Namba. Намба Ясака, рынок Куромон, удон в Imai, Синсайбаси и Дотонбори. Ранний ужин и поезд в аэропорт.",
+          "free_time": "При очереди в Fukutaro поужинать у станции. Забрать чемоданы к 18:30, заселиться в Nikko к 20:00–21:00.",
           "blocks": [
             {
-              "title": "Киото → GRIDS Namba",
+              "title": "Киото → Nankai Namba",
               "kind": "transport",
               "minutes": [
                 60,
                 90
               ],
               "optional": false,
-              "note": "Hankyu Karasuma → Osaka-Umeda, затем Midosuji до Namba. Ориентир с чемоданом и пересадкой.",
+              "note": "Hankyu от Karasuma до Osaka-Umeda, затем Midosuji до Namba.",
               "sources": [
-                "https://www.kyoto.travel/en/getting-to/",
-                "https://business.jnto.go.jp/en/spot/2207/"
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
               ]
             },
             {
-              "title": "Оставить вещи в гостинице",
+              "title": "Сдать вещи на хранение",
               "kind": "buffer",
               "minutes": [
                 15,
                 25
               ],
               "optional": false,
-              "note": "Если номер ещё не готов, оставить чемоданы и выйти без них.",
-              "sources": []
+              "note": "n・e・s・t с 09:00 до 21:00 за ¥800 за место, запасной вариант — локеры.",
+              "sources": [
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
+              ]
             },
             {
-              "title": "GRIDS → Намба Ясака → Imai → Синсайбаси",
+              "title": "Намба → Ясака → Куромон → Imai → Синсайбаси",
               "kind": "walking",
               "minutes": [
-                33,
-                42
+                45,
+                65
               ],
               "optional": false,
-              "note": "Google Maps показывает 33 мин / 2,3 км от отеля через святилище к каналу и торговой улице.",
+              "note": "Оценка ходьбы без осмотра и обеда.",
               "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=Shinsaibashi-suji+Shopping+Street+%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%2C+Shinsaibashisuji+1-chome%2C+Chuo-ku%2C+Osaka&travelmode=walking&waypoints=Namba+Yasaka+Shrine+%E9%9B%A3%E6%B3%A2%E5%85%AB%E9%98%AA%E7%A5%9E%E7%A4%BE%2C+2-9-19+Motomachi%2C+Naniwa-ku%2C+Osaka%7CDotonbori+Imai+Honten+%E9%81%93%E9%A0%93%E5%A0%80+%E4%BB%8A%E4%BA%95+%E6%9C%AC%E5%BA%97%2C+1-7-22+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
-                "https://osaka-info.jp/en/spot/nanbayasakajinja/",
-                "https://business.jnto.go.jp/en/spot/2207/"
+                "https://www.google.com/maps/dir/?api=1&origin=Nankai+Namba+Station+Osaka&destination=Shinsaibashi-suji+Shopping+Street+Osaka&travelmode=walking&waypoints=Namba+Yasaka+Shrine+Osaka%7CKuromon+Ichiba+Market+Osaka%7CDotonbori+Imai+Honten+Osaka&dir_action=navigate",
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
               ]
             },
             {
@@ -4177,20 +3893,6 @@
               "sources": [
                 "https://osaka-info.jp/en/spot/nanbayasakajinja/"
               ]
-            },
-            {
-              "title": "Сад на крыше Namba Parks",
-              "kind": "visit",
-              "minutes": [
-                40,
-                55
-              ],
-              "optional": false,
-              "note": "От святилища пройти к Namba Parks и подняться на террасы сада. Время включает заход по пути в сторону Дотонбори.",
-              "sources": [
-                "https://osaka-info.jp/en/spot/namba-parks/"
-              ],
-              "skippable": true
             },
             {
               "title": "Рынок Куромон",
@@ -4302,51 +4004,82 @@
               ]
             },
             {
-              "title": "Fukutaro → FamilyMart → гостиница",
+              "title": "Fukutaro → Nankai Namba",
               "kind": "walking",
               "minutes": [
                 10,
                 15
               ],
               "optional": false,
-              "note": "Google Maps показывает 10 мин / 700 м. Покупка завтрака отдельным блоком.",
+              "note": "Оценка ходьбы без осмотра и обеда.",
               "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E9%9B%A3%E6%B3%A2%E4%B8%AD%E4%B8%80%E4%B8%81%E7%9B%AE%E5%BA%97%2C+%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-15-21&dir_action=navigate",
-                "https://business.jnto.go.jp/en/spot/2207/"
+                "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=Nankai+Namba+Station+Osaka&travelmode=walking&dir_action=navigate",
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
               ]
             },
             {
-              "title": "Купить завтрак на ранний поезд",
+              "title": "Забрать чемоданы",
               "kind": "buffer",
               "minutes": [
-                5,
-                10
+                10,
+                20
               ],
               "optional": false,
-              "note": "Взять готовую еду в FamilyMart.",
-              "sources": []
+              "note": "Цель — к 18:30 вернуться в n・e・s・t на станции Nankai Namba.",
+              "sources": [
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
+              ]
+            },
+            {
+              "title": "Nankai Namba → Kansai Airport",
+              "kind": "transport",
+              "minutes": [
+                55,
+                75
+              ],
+              "optional": false,
+              "note": "Airport Express около 45–50 минут плюс ожидание. При сбое линии — автобус из OCAT.",
+              "sources": [
+                "https://www.nankai.co.jp/en_railway/access-timetable"
+              ]
+            },
+            {
+              "title": "Заселиться в Hotel Nikko Kansai Airport",
+              "kind": "buffer",
+              "minutes": [
+                20,
+                35
+              ],
+              "optional": false,
+              "note": "От станции по переходу на 2-м этаже к Aeroplaza. Купить завтрак и разложить покупки для таможни.",
+              "sources": [
+                "https://www.nikkokix.com/en/access/index.html",
+                "https://www.kansai-airport.or.jp/en/access/to-airport/train"
+              ]
             }
           ],
           "sources": [
-            "https://www.kyoto.travel/en/getting-to/",
+            "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/",
+            "https://www.google.com/maps/dir/?api=1&origin=Nankai+Namba+Station+Osaka&destination=Shinsaibashi-suji+Shopping+Street+Osaka&travelmode=walking&waypoints=Namba+Yasaka+Shrine+Osaka%7CKuromon+Ichiba+Market+Osaka%7CDotonbori+Imai+Honten+Osaka&dir_action=navigate",
             "https://osaka-info.jp/en/spot/nanbayasakajinja/",
-            "https://business.jnto.go.jp/en/spot/2207/",
-            "https://2951.jp/access.html",
-            "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=Shinsaibashi-suji+Shopping+Street+%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%2C+Shinsaibashisuji+1-chome%2C+Chuo-ku%2C+Osaka&travelmode=walking&waypoints=Namba+Yasaka+Shrine+%E9%9B%A3%E6%B3%A2%E5%85%AB%E9%98%AA%E7%A5%9E%E7%A4%BE%2C+2-9-19+Motomachi%2C+Naniwa-ku%2C+Osaka%7CDotonbori+Imai+Honten+%E9%81%93%E9%A0%93%E5%A0%80+%E4%BB%8A%E4%BA%95+%E6%9C%AC%E5%BA%97%2C+1-7-22+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
-            "https://osaka-info.jp/en/spot/namba-parks/",
             "https://discover.osaka-info.jp/en/spots/kuromon-market",
             "https://www.d-imai.com/shops/honten/",
+            "https://business.jnto.go.jp/en/spot/2207/",
             "https://osaka-info.jp/en/modelcourse/course-enjoy-minami/",
             "https://www.google.com/maps/dir/?api=1&origin=Shinsaibashi-suji+Shopping+Street+%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%2C+Shinsaibashisuji+1-chome%2C+Chuo-ku%2C+Osaka&destination=Fukutaro+Honten+%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka&travelmode=walking&waypoints=Ebisu+Bridge+%E6%88%8E%E6%A9%8B%2C+Dotonbori%2C+Chuo-ku%2C+Osaka%7CHozenji+Temple+%E6%B3%95%E5%96%84%E5%AF%BA%2C+1-2-16+Namba%2C+Chuo-ku%2C+Osaka%7CTakoyaki+Doraku+Wanaka+Sennichimae+Honten+%E3%81%9F%E3%81%93%E7%84%BC%E9%81%93%E6%A5%BD+%E3%82%8F%E3%81%AA%E3%81%8B+%E5%8D%83%E6%97%A5%E5%89%8D+%E6%9C%AC%E5%BA%97%2C+11-19+Namba+Sennichimae%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
             "https://www.osaka-info.jp/en/spot/hozenji-yokocho/",
-            "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E9%9B%A3%E6%B3%A2%E4%B8%AD%E4%B8%80%E4%B8%81%E7%9B%AE%E5%BA%97%2C+%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-15-21&dir_action=navigate"
+            "https://2951.jp/access.html",
+            "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=Nankai+Namba+Station+Osaka&travelmode=walking&dir_action=navigate",
+            "https://www.nankai.co.jp/en_railway/access-timetable",
+            "https://www.nikkokix.com/en/access/index.html",
+            "https://www.kansai-airport.or.jp/en/access/to-airport/train"
           ],
           "map_points": [
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             },
             {
@@ -4364,11 +4097,11 @@
               "kind": "station"
             },
             {
-              "name": "GRIDS Premium Namba",
-              "query": "GRIDS Premium Hotel Osaka Namba 1-7-7 Nambanaka Osaka",
-              "lat": 34.66426,
-              "lng": 135.49955,
-              "kind": "hotel"
+              "name": "Nankai Namba · хранение n・e・s・t",
+              "query": "Nankai Namba Station Osaka",
+              "lat": 34.66341,
+              "lng": 135.50191,
+              "kind": "station"
             },
             {
               "name": "Намба Ясака",
@@ -4376,13 +4109,6 @@
               "lat": 34.66134,
               "lng": 135.49692,
               "kind": "shrine"
-            },
-            {
-              "name": "Сад Namba Parks",
-              "query": "Namba Parks Garden Osaka",
-              "lat": 34.66147,
-              "lng": 135.50178,
-              "kind": "garden"
             },
             {
               "name": "Рынок Куромон",
@@ -4435,17 +4161,24 @@
               "kind": "food"
             },
             {
-              "name": "FamilyMart Намбанакa",
-              "query": "ファミリーマート 難波中一丁目店 大阪市浪速区難波中1-15-21",
-              "lat": 34.6634,
-              "lng": 135.4988,
-              "kind": "food"
+              "name": "Nankai Namba · хранение n・e・s・t",
+              "query": "Nankai Namba Station Osaka",
+              "lat": 34.66341,
+              "lng": 135.50191,
+              "kind": "station"
             },
             {
-              "name": "GRIDS Premium Namba",
-              "query": "GRIDS Premium Hotel Osaka Namba 1-7-7 Nambanaka Osaka",
-              "lat": 34.66426,
-              "lng": 135.49955,
+              "name": "Станция Кансай · переход к Аэроплазе",
+              "query": "Kansai Airport Station JR Nankai",
+              "lat": 34.43591,
+              "lng": 135.24349,
+              "kind": "station"
+            },
+            {
+              "name": "Hotel Nikko Kansai Airport",
+              "query": "Hotel Nikko Kansai Airport, 1 Senshu-kuko Kita, Izumisano",
+              "lat": 34.43655,
+              "lng": 135.24282,
               "kind": "hotel"
             }
           ]
@@ -4453,47 +4186,45 @@
         {
           "id": "short",
           "label": "Осака · короткий вариант",
-          "summary": "При позднем приезде или усталости — ужин рядом с отелем и короткий круг через Ходзэндзи и мост Эбису.",
-          "free_time": "Круг после ужина можно сократить до Ходзэндзи. Затем подготовиться к раннему выезду.",
+          "summary": "При позднем приезде оставить вещи на станции Намба, поужинать, пройти через Ходзэндзи и мост Эбису. Вечером уехать в KIX.",
+          "free_time": "При очереди в Fukutaro поужинать у станции. Забрать чемоданы к 18:30, заселиться в Nikko к 20:00–21:00.",
           "blocks": [
             {
-              "title": "Киото → GRIDS Namba",
+              "title": "Киото → Nankai Namba",
               "kind": "transport",
               "minutes": [
                 60,
                 90
               ],
               "optional": false,
-              "note": "Hankyu Karasuma → Osaka-Umeda, затем Midosuji до Namba. Ориентир с чемоданом и пересадкой.",
+              "note": "Hankyu от Karasuma до Osaka-Umeda, затем Midosuji до Namba.",
               "sources": [
-                "https://www.kyoto.travel/en/getting-to/",
-                "https://business.jnto.go.jp/en/spot/2207/"
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
               ]
             },
             {
-              "title": "Оставить вещи в гостинице",
+              "title": "Сдать вещи на хранение",
               "kind": "buffer",
               "minutes": [
                 15,
                 25
               ],
               "optional": false,
-              "note": "Если номер ещё не готов, оставить чемоданы и выйти без них.",
-              "sources": []
+              "note": "n・e・s・t с 09:00 до 21:00 за ¥800 за место, запасной вариант — локеры.",
+              "sources": [
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
+              ]
             },
             {
-              "title": "GRIDS → Fukutaro",
+              "title": "Намба → Fukutaro",
               "kind": "walking",
               "minutes": [
-                9,
-                13
+                10,
+                15
               ],
               "optional": false,
-              "note": "Ориентир на первую часть маршрута от гостиницы к месту ужина.",
-              "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=Fukutaro+Honten+%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka%7CHozenji+Temple+%E6%B3%95%E5%96%84%E5%AF%BA%2C+1-2-16+Namba%2C+Chuo-ku%2C+Osaka%7CEbisu+Bridge+%E6%88%8E%E6%A9%8B%2C+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
-                "https://2951.jp/access.html"
-              ]
+              "note": "При очереди выбрать ужин у станции.",
+              "sources": []
             },
             {
               "title": "Очередь в Fukutaro",
@@ -4522,18 +4253,17 @@
               ]
             },
             {
-              "title": "Fukutaro → Ходзэндзи → мост Эбису → гостиница",
+              "title": "Ходзэндзи → Эбису → Nankai Namba",
               "kind": "walking",
               "minutes": [
-                20,
+                15,
                 25
               ],
               "optional": false,
-              "note": "Оставшаяся часть круга. Весь путь с подходом к ужину — 29 мин / 2 км по Google Maps. Можно вернуться к отелю сразу от Ходзэндзи.",
+              "note": "Сократить прогулку при нехватке времени.",
               "sources": [
-                "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=Fukutaro+Honten+%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka%7CHozenji+Temple+%E6%B3%95%E5%96%84%E5%AF%BA%2C+1-2-16+Namba%2C+Chuo-ku%2C+Osaka%7CEbisu+Bridge+%E6%88%8E%E6%A9%8B%2C+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
-                "https://www.osaka-info.jp/en/spot/hozenji-yokocho/",
-                "https://business.jnto.go.jp/en/spot/2207/"
+                "https://www.google.com/maps/dir/?api=1&origin=Nankai+Namba+Station+Osaka&destination=Nankai+Namba+Station+Osaka&travelmode=walking&waypoints=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan%7CHozenji+Temple+Namba+Osaka%7CEbisu+Bridge+Dotonbori+Osaka&dir_action=navigate",
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
               ]
             },
             {
@@ -4551,30 +4281,62 @@
               ]
             },
             {
-              "title": "Купить завтрак на ранний поезд",
+              "title": "Забрать чемоданы",
               "kind": "buffer",
               "minutes": [
-                5,
-                10
+                10,
+                20
               ],
               "optional": false,
-              "note": "Взять готовую еду рядом с гостиницей.",
-              "sources": []
+              "note": "Цель — к 18:30 вернуться в n・e・s・t на станции Nankai Namba.",
+              "sources": [
+                "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
+              ]
+            },
+            {
+              "title": "Nankai Namba → Kansai Airport",
+              "kind": "transport",
+              "minutes": [
+                55,
+                75
+              ],
+              "optional": false,
+              "note": "Airport Express около 45–50 минут плюс ожидание. При сбое линии — автобус из OCAT.",
+              "sources": [
+                "https://www.nankai.co.jp/en_railway/access-timetable"
+              ]
+            },
+            {
+              "title": "Заселиться в Hotel Nikko Kansai Airport",
+              "kind": "buffer",
+              "minutes": [
+                20,
+                35
+              ],
+              "optional": false,
+              "note": "От станции по переходу на 2-м этаже к Aeroplaza. Купить завтрак и разложить покупки для таможни.",
+              "sources": [
+                "https://www.nikkokix.com/en/access/index.html",
+                "https://www.kansai-airport.or.jp/en/access/to-airport/train"
+              ]
             }
           ],
           "sources": [
-            "https://www.kyoto.travel/en/getting-to/",
-            "https://business.jnto.go.jp/en/spot/2207/",
+            "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/",
             "https://2951.jp/access.html",
-            "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=Fukutaro+Honten+%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka%7CHozenji+Temple+%E6%B3%95%E5%96%84%E5%AF%BA%2C+1-2-16+Namba%2C+Chuo-ku%2C+Osaka%7CEbisu+Bridge+%E6%88%8E%E6%A9%8B%2C+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
-            "https://www.osaka-info.jp/en/spot/hozenji-yokocho/"
+            "https://www.google.com/maps/dir/?api=1&origin=Nankai+Namba+Station+Osaka&destination=Nankai+Namba+Station+Osaka&travelmode=walking&waypoints=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan%7CHozenji+Temple+Namba+Osaka%7CEbisu+Bridge+Dotonbori+Osaka&dir_action=navigate",
+            "https://www.osaka-info.jp/en/spot/hozenji-yokocho/",
+            "https://business.jnto.go.jp/en/spot/2207/",
+            "https://www.nankai.co.jp/en_railway/access-timetable",
+            "https://www.nikkokix.com/en/access/index.html",
+            "https://www.kansai-airport.or.jp/en/access/to-airport/train"
           ],
           "map_points": [
             {
-              "name": "Comfort Inn Сидзё-Карасума",
-              "query": "Comfort Inn Kyoto Shijokarasuma Kyoto",
-              "lat": 35.004777,
-              "lng": 135.7575143,
+              "name": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
+              "query": "Daiwa Roynet Hotel Kyoto Shijo Karasuma, Kyoto",
+              "lat": 35.00096,
+              "lng": 135.75987,
               "kind": "hotel"
             },
             {
@@ -4592,11 +4354,11 @@
               "kind": "station"
             },
             {
-              "name": "GRIDS Premium Namba",
-              "query": "GRIDS Premium Hotel Osaka Namba 1-7-7 Nambanaka Osaka",
-              "lat": 34.66426,
-              "lng": 135.49955,
-              "kind": "hotel"
+              "name": "Nankai Namba · хранение n・e・s・t",
+              "query": "Nankai Namba Station Osaka",
+              "lat": 34.66341,
+              "lng": 135.50191,
+              "kind": "station"
             },
             {
               "name": "Fukutaro Honten",
@@ -4620,17 +4382,24 @@
               "kind": "view"
             },
             {
-              "name": "FamilyMart Намбанакa",
-              "query": "ファミリーマート 難波中一丁目店 大阪市浪速区難波中1-15-21",
-              "lat": 34.6634,
-              "lng": 135.4988,
-              "kind": "food"
+              "name": "Nankai Namba · хранение n・e・s・t",
+              "query": "Nankai Namba Station Osaka",
+              "lat": 34.66341,
+              "lng": 135.50191,
+              "kind": "station"
             },
             {
-              "name": "GRIDS Premium Namba",
-              "query": "GRIDS Premium Hotel Osaka Namba 1-7-7 Nambanaka Osaka",
-              "lat": 34.66426,
-              "lng": 135.49955,
+              "name": "Станция Кансай · переход к Аэроплазе",
+              "query": "Kansai Airport Station JR Nankai",
+              "lat": 34.43591,
+              "lng": 135.24349,
+              "kind": "station"
+            },
+            {
+              "name": "Hotel Nikko Kansai Airport",
+              "query": "Hotel Nikko Kansai Airport, 1 Senshu-kuko Kita, Izumisano",
+              "lat": 34.43655,
+              "lng": 135.24282,
               "kind": "hotel"
             }
           ]
@@ -4642,34 +4411,34 @@
       "variants": [
         {
           "id": "base",
-          "label": "Осака → Москва",
-          "summary": "Плановый вылет KIX 09:30 → PVG 11:00; PVG 13:15 → SVO 18:10. Время местное. Приехать в терминал Кансая к 06:15–06:30.",
-          "free_time": "С утра только дорога. Вечер после прилёта свободный.",
+          "label": "Кансай → Москва",
+          "summary": "Выйти из Hotel Nikko к 06:00. Плановый вылет KIX 09:30 → PVG 11:00, затем PVG 13:15 → SVO 18:10. Время местное.",
+          "free_time": "Подтвердить вывоз покупок до сдачи багажа. При нехватке времени приоритет у рейса.",
           "blocks": [
             {
-              "title": "GRIDS → Nankai Namba → терминал KIX",
-              "kind": "transport",
+              "title": "Hotel Nikko → терминал KIX",
+              "kind": "walking",
               "minutes": [
-                60,
-                75
+                10,
+                20
               ],
               "optional": false,
-              "note": "Около 45–50 минут на Airport Express плюс подходы. Плановая цель — терминал к 06:15–06:30.",
+              "note": "В T1 по переходу. Цель — быть в терминале к 06:15–06:30. Терминал взять из билета.",
               "sources": [
-                "https://www.nankai.co.jp/en_railway/access-timetable"
+                "https://www.nikkokix.com/en/access/index.html"
               ]
             },
             {
-              "title": "Контроль и багаж в KIX",
+              "title": "Таможня, багаж и контроль",
               "kind": "buffer",
               "minutes": [
-                170,
+                180,
                 195
               ],
               "optional": false,
-              "note": "Запас до международного рейса. При покупках tax-free пройти таможенную процедуру до сдачи багажа.",
+              "note": "С покупками и паспортом к киоску или специальной Wi-Fi зоне Visit Japan Web. В T1 это 4-й этаж.",
               "sources": [
-                "https://www.kixdutyfree.jp/en/airport_tax_refund_guide_info.html"
+                "https://www.customs.go.jp/osaka/about/images/kix_tax%20refund_jp.pdf#page=3"
               ]
             },
             {
@@ -4687,24 +4456,17 @@
             }
           ],
           "sources": [
-            "https://www.nankai.co.jp/en_railway/access-timetable",
-            "https://www.shanghaiairport.com/pudong/xsbz/index.html",
-            "https://www.kixdutyfree.jp/en/airport_tax_refund_guide_info.html"
+            "https://www.nikkokix.com/en/access/index.html",
+            "https://www.customs.go.jp/osaka/about/images/kix_tax%20refund_jp.pdf#page=3",
+            "https://www.shanghaiairport.com/pudong/xsbz/index.html"
           ],
           "map_points": [
             {
-              "name": "GRIDS Premium Namba",
-              "query": "GRIDS Premium Hotel Osaka Namba 1-7-7 Nambanaka Osaka",
-              "lat": 34.66426,
-              "lng": 135.49955,
+              "name": "Hotel Nikko Kansai Airport",
+              "query": "Hotel Nikko Kansai Airport, 1 Senshu-kuko Kita, Izumisano",
+              "lat": 34.43655,
+              "lng": 135.24282,
               "kind": "hotel"
-            },
-            {
-              "name": "Nankai Намба",
-              "query": "Nankai Namba Station Osaka",
-              "lat": 34.66403,
-              "lng": 135.50128,
-              "kind": "station"
             },
             {
               "name": "Аэропорт Кансай",
@@ -4735,94 +4497,41 @@
   "segments": {
     "tokyo_10_a": {
       "travel_minutes": [
-        19,
-        25
+        20,
+        30
       ],
       "visit_minutes": [
-        65,
-        100
-      ],
-      "meal_minutes": [
-        50,
+        45,
         70
       ],
-      "note": "Google Maps показывает 19 мин / 1,4 км между внешними точками. Лесной путь от южного входа к основным зданиям и обратно (20–30 мин) учтён в посещении. Обед один: Sakura Tei или Maisen.",
-      "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CTakeshita+Street+Harajuku+Tokyo%7CSakura+Tei+3-20-1+Jingumae+Shibuya+Tokyo+Japan&dir_action=navigate",
-        "https://www.meijijingu.or.jp/en/access/",
-        "https://www.sakuratei.co.jp/grandmenu"
+      "meal_minutes": [
+        35,
+        55
       ],
-      "google_walking_minutes": 19,
-      "google_distance_km": 1.4
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
+      "sources": [
+        "https://www.google.com/maps/dir/?api=1&origin=Kaminarimon+Gate+Asakusa+Tokyo&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=Senso-ji+Temple+Asakusa+Tokyo%7CSumida+Park+Taito+Asakusa+Tokyo&dir_action=navigate"
+      ]
     },
     "tokyo_10_b": {
       "travel_minutes": [
-        23,
-        30
+        15,
+        25
       ],
       "visit_minutes": [
-        10,
-        15
+        30,
+        45
       ],
       "meal_minutes": [
         0,
         0
       ],
-      "note": "Google Maps показывает 23 мин / 1,6 км от Omotesando Hills к перекрёстку и Хатико. Shibuya Sky — отдельная опция.",
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
       "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Shibuya+Scramble+Crossing+Tokyo&dir_action=navigate",
-        "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
-        "https://www.gotokyo.org/en/spot/1749/index.html"
-      ],
-      "google_walking_minutes": 23,
-      "google_distance_km": 1.6
+        "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=Kappabashi+Dougu+Street+Asakusa+Tokyo&travelmode=walking&dir_action=navigate"
+      ]
     },
-    "tokyo_11_a": {
-      "travel_minutes": [
-        22,
-        30
-      ],
-      "visit_minutes": [
-        35,
-        60
-      ],
-      "meal_minutes": [
-        60,
-        95
-      ],
-      "note": "Google Maps показывает 22 мин / 1,5 км ходьбы внутри Асакусы. На завтрак и обед выделено отдельное время. При большой очереди на завтрак выбрать заведение рядом.",
-      "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=MISOJYU+Asakusa+1-7-5+Asakusa+Tokyo+Japan%7CSensoji+Temple+Asakusa+Tokyo%7CSumida+Park+Asakusa+Taito+Tokyo&dir_action=navigate",
-        "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
-        "https://kanzashi-tokyoasakusa.com/en/access/",
-        "https://misojyu.jp/1282/"
-      ],
-      "google_walking_minutes": 22,
-      "google_distance_km": 1.5
-    },
-    "tokyo_11_b": {
-      "travel_minutes": [
-        31,
-        40
-      ],
-      "visit_minutes": [
-        25,
-        55
-      ],
-      "meal_minutes": [
-        0,
-        0
-      ],
-      "note": "По желанию от Namiki к отелю через Каппабаси: Google Maps показывает 31 мин / 2,2 км. Прямой путь в отель занимает около 10–15 минут.",
-      "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=THE+KANZASHI+TOKYO+ASAKUSA+2-27-10+Asakusa+Tokyo+Japan&travelmode=walking&waypoints=Kappabashi+Dougu+Street+Tokyo+Japan&dir_action=navigate",
-        "https://www.gotokyo.org/en/destinations/eastern-tokyo/asakusa/",
-        "https://kanzashi-tokyoasakusa.com/en/access/"
-      ],
-      "google_walking_minutes": 31,
-      "google_distance_km": 2.2
-    },
-    "tokyo_13": {
+    "tokyo_12": {
       "travel_minutes": [
         26,
         35
@@ -4844,6 +4553,47 @@
       ],
       "google_walking_minutes": 26,
       "google_distance_km": 1.8
+    },
+    "tokyo_13_a": {
+      "travel_minutes": [
+        35,
+        50
+      ],
+      "visit_minutes": [
+        65,
+        100
+      ],
+      "meal_minutes": [
+        50,
+        70
+      ],
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
+      "sources": [
+        "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CTakeshita+Street+Harajuku+Tokyo%7C%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%BE%E3%81%84%E6%B3%89+%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97%2C+Jingumae+4-8-5%2C+Shibuya-ku%2C+Tokyo%2C+Japan&dir_action=navigate",
+        "https://www.meijijingu.or.jp/en/access/"
+      ]
+    },
+    "tokyo_13_b": {
+      "travel_minutes": [
+        23,
+        30
+      ],
+      "visit_minutes": [
+        10,
+        15
+      ],
+      "meal_minutes": [
+        0,
+        0
+      ],
+      "note": "Google Maps показывает 23 мин / 1,6 км от Omotesando Hills к перекрёстку и Хатико. Shibuya Sky — отдельная опция.",
+      "sources": [
+        "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Shibuya+Scramble+Crossing+Tokyo&dir_action=navigate",
+        "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
+        "https://www.gotokyo.org/en/spot/1749/index.html"
+      ],
+      "google_walking_minutes": 23,
+      "google_distance_km": 1.6
     },
     "tokyo_14_a": {
       "travel_minutes": [
@@ -4886,6 +4636,90 @@
       ],
       "google_walking_minutes": 32,
       "google_distance_km": 2.3
+    },
+    "nikko-bus-yumoto": {
+      "travel_minutes": [
+        80,
+        90
+      ],
+      "visit_minutes": [
+        0,
+        0
+      ],
+      "meal_minutes": [
+        0,
+        0
+      ],
+      "note": "Tobu-Nikko → Юмото-онсэн в одну сторону: около 80–85 мин по обычному сообщению. Ожидание и возможные пробки отдельно.",
+      "sources": [
+        "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
+        "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en"
+      ]
+    },
+    "nikko-yumoto-yunoko-yudaki": {
+      "travel_minutes": [
+        48,
+        65
+      ],
+      "visit_minutes": [
+        30,
+        60
+      ],
+      "meal_minutes": [
+        25,
+        40
+      ],
+      "note": "Google Maps показывает 48 мин / 2,9 км до остановки Юдаки-иригути. Идти при открытой тропе и безопасном спуске. Короткий вариант по северному берегу и обратно к Юмото — 20–30 мин ходьбы. Обед взять с собой, работа Rest House сезонная.",
+      "sources": [
+        "https://www.google.com/maps/dir/?api=1&origin=Yumoto+Onsen+Bus+Stop+%E6%B9%AF%E5%85%83%E6%B8%A9%E6%B3%89+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&destination=Yudaki+Iriguchi+Bus+Stop+%E6%B9%AF%E6%BB%9D%E5%85%A5%E5%8F%A3+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&travelmode=walking&waypoints=%E6%B9%AF%E3%83%8E%E6%B9%96+%E6%B9%96%E7%95%94%E5%BA%83%E5%A0%B4%2C+Yumoto%2C+Nikko%2C+Tochigi%7CNikko+Yumoto+Rest+House+%E6%97%A5%E5%85%89%E6%B9%AF%E5%85%83%E3%83%AC%E3%82%B9%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%2C+Yumoto%2C+Nikko%7CYudaki+Falls+Observation+Deck+%E6%B9%AF%E6%BB%9D+%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Yumoto%2C+Nikko&dir_action=navigate",
+        "https://www.nikkoyumoto-vc.com/hiking/",
+        "https://www.nikkoyumoto-vc.com/road/index.html",
+        "https://www.visitnikko.jp/en/itineraries/forest-and-marshes-nature-walk-yudaki-falls-to-senjogahara-marshland/"
+      ],
+      "google_walking_minutes": 48,
+      "google_distance_km": 2.9
+    },
+    "nikko-bus-chuzenji": {
+      "travel_minutes": [
+        45,
+        60
+      ],
+      "visit_minutes": [
+        0,
+        0
+      ],
+      "meal_minutes": [
+        0,
+        0
+      ],
+      "note": "Tobu-Nikko → Тюдзэндзи-онсэн в одну сторону: около 50 мин по обычному сообщению. Ожидание и возможные пробки отдельно.",
+      "sources": [
+        "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
+        "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en"
+      ]
+    },
+    "nikko-chuzenji-kegon": {
+      "travel_minutes": [
+        20,
+        27
+      ],
+      "visit_minutes": [
+        35,
+        60
+      ],
+      "meal_minutes": [
+        25,
+        40
+      ],
+      "note": "Google Maps показывает 20 мин / 1,4 км от автостанции до причала через Кэгон и тории. Обратный подход от причала к автобусу — ещё около 10–15 мин. Лифт на нижнюю площадку по желанию.",
+      "sources": [
+        "https://www.google.com/maps/dir/?api=1&origin=Chuzenji+Onsen+Bus+Terminal+%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%2C+Chugushi%2C+Nikko&destination=Chuzenjiko+Cruise+Terminal+%E8%88%B9%E3%81%AE%E9%A7%85%E4%B8%AD%E7%A6%85%E5%AF%BA%2C+Chugushi%2C+Nikko&travelmode=walking&waypoints=%E8%8F%AF%E5%8E%B3%E6%BB%9D%E7%84%A1%E6%96%99%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Chugushi%2C+Nikko%2C+Tochigi%7C%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96+%E5%A4%A7%E9%B3%A5%E5%B1%85%2C+Chugushi%2C+Nikko&dir_action=navigate",
+        "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
+        "https://www.tobu.co.jp/en/sightseeing/nikko_kinugawa/course/course1.html?version=en",
+        "https://www.kegon.jp/info/"
+      ],
+      "google_walking_minutes": 20,
+      "google_distance_km": 1.4
     },
     "tokyo_15": {
       "travel_minutes": [
@@ -4993,50 +4827,44 @@
       "google_walking_minutes": 19,
       "google_distance_km": 1.4
     },
-    "arashiyama-bridge-bamboo": {
+    "arashiyama-otagi-gioji": {
       "travel_minutes": [
-        23,
-        32
+        25,
+        40
       ],
       "visit_minutes": [
-        25,
-        45
+        70,
+        105
       ],
       "meal_minutes": [
         0,
         0
       ],
-      "note": "Google Maps показывает 23 мин / 1,6 км от Hankyu Arashiyama через мост, Нономию и короткую общедоступную дорожку в роще. Северные ворота служат ориентиром.",
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
       "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Hankyu+Arashiyama+Station%2C+Kyoto&destination=Tenryu-ji+North+Gate%2C+Kyoto&travelmode=walking&waypoints=Togetsukyo+Bridge%2C+Kyoto%7CNonomiya+Shrine%2C+Kyoto%7CArashiyama+Bamboo+Grove%2C+Kyoto&dir_action=navigate",
-        "https://www.hankyu.co.jp/global/kyoto/en/",
-        "https://www.japan.travel/en/spot/1141/",
-        "https://www.kyoto.travel/en/areas/saga-arashiyama/"
-      ],
-      "google_walking_minutes": 23,
-      "google_distance_km": 1.6
+        "https://www.google.com/maps/dir/?api=1&origin=Otagi+Nenbutsuji+Kyoto&destination=Gioji+Temple+Kyoto&travelmode=walking&waypoints=Atago+Jinja+Ichi+no+Torii+Kyoto%7CSaga+Toriimoto+Preserved+Street+Kyoto&dir_action=navigate",
+        "https://www.otagiji.com/visit-en",
+        "https://www.giouji.or.jp/access/"
+      ]
     },
-    "arashiyama-tenryuji-ine": {
+    "arashiyama-gioji-bamboo": {
       "travel_minutes": [
-        18,
-        25
+        45,
+        65
       ],
       "visit_minutes": [
-        0,
-        0
+        35,
+        60
       ],
       "meal_minutes": [
         40,
         60
       ],
-      "note": "Google Maps показывает 18 мин / 1,2 км по улице через ресторан и мост. Сад Тэнрю-дзи по желанию занимает ещё 35–55 мин, вход платный.",
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
       "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Tenryu-ji+North+Gate%2C+Kyoto&destination=Hankyu+Arashiyama+Station%2C+Kyoto&travelmode=walking&waypoints=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%E7%A8%B2+%E5%8C%97%E5%BA%97%2C+Kyoto%7CTogetsukyo+Bridge%2C+Kyoto&dir_action=navigate",
-        "https://www.tenryuji.com/en/visit/",
-        "https://www.kyo-ine.com/access/"
-      ],
-      "google_walking_minutes": 18,
-      "google_distance_km": 1.2
+        "https://www.google.com/maps/dir/?api=1&origin=Gioji+Temple+Kyoto&destination=Hankyu+Arashiyama+Station+Kyoto&travelmode=walking&waypoints=Arashiyama+Bamboo+Grove+Kyoto%7CSaga+Tofu+Ine+Kita+Shop+Kyoto%7CTogetsukyo+Bridge+Kyoto&dir_action=navigate",
+        "https://www.giouji.or.jp/access/"
+      ]
     },
     "nara-todaiji-nigatsudo-izasa": {
       "travel_minutes": [
@@ -5109,26 +4937,22 @@
     },
     "osaka-namba-yasaka-shinsaibashi": {
       "travel_minutes": [
-        33,
-        42
+        45,
+        65
       ],
       "visit_minutes": [
-        10,
-        20
+        70,
+        110
       ],
       "meal_minutes": [
-        0,
-        0
+        35,
+        55
       ],
-      "note": "Google Maps показывает 33 мин / 2,3 км. Храм закрывает ворота в 17:00 по обычным часам. Imai, если ещё не обедали, добавит 35–55 мин, магазины — по желанию.",
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
       "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=Shinsaibashi-suji+Shopping+Street+%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B%E5%95%86%E5%BA%97%E8%A1%97%2C+Shinsaibashisuji+1-chome%2C+Chuo-ku%2C+Osaka&travelmode=walking&waypoints=Namba+Yasaka+Shrine+%E9%9B%A3%E6%B3%A2%E5%85%AB%E9%98%AA%E7%A5%9E%E7%A4%BE%2C+2-9-19+Motomachi%2C+Naniwa-ku%2C+Osaka%7CDotonbori+Imai+Honten+%E9%81%93%E9%A0%93%E5%A0%80+%E4%BB%8A%E4%BA%95+%E6%9C%AC%E5%BA%97%2C+1-7-22+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
-        "https://osaka-info.jp/en/spot/nanbayasakajinja/",
-        "https://www.d-imai.com/shops/honten/",
-        "https://business.jnto.go.jp/en/spot/2207/"
-      ],
-      "google_walking_minutes": 33,
-      "google_distance_km": 2.3
+        "https://www.google.com/maps/dir/?api=1&origin=Nankai+Namba+Station+Osaka&destination=Shinsaibashi-suji+Shopping+Street+Osaka&travelmode=walking&waypoints=Namba+Yasaka+Shrine+Osaka%7CKuromon+Ichiba+Market+Osaka%7CDotonbori+Imai+Honten+Osaka&dir_action=navigate",
+        "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
+      ]
     },
     "osaka-shinsaibashi-dotonbori-dinner": {
       "travel_minutes": [
@@ -5155,112 +4979,24 @@
     },
     "osaka-late-arrival": {
       "travel_minutes": [
-        29,
-        38
+        25,
+        40
       ],
       "visit_minutes": [
-        10,
-        20
+        15,
+        25
       ],
       "meal_minutes": [
         40,
         60
       ],
-      "note": "Google Maps показывает 29 мин / 2 км на круг от отеля через Fukutaro, Ходзэндзи и Эбису. Можно вернуться сразу от храма. Очередь на ужин отдельно.",
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
       "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+%E3%82%B0%E3%83%AA%E3%83%83%E3%82%BA%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%E3%83%9B%E3%83%86%E3%83%AB%E5%A4%A7%E9%98%AA%E3%81%AA%E3%82%93%E3%81%B0%2C+1-7-7+Nambanaka%2C+Osaka&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=Fukutaro+Honten+%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka%7CHozenji+Temple+%E6%B3%95%E5%96%84%E5%AF%BA%2C+1-2-16+Namba%2C+Chuo-ku%2C+Osaka%7CEbisu+Bridge+%E6%88%8E%E6%A9%8B%2C+Dotonbori%2C+Chuo-ku%2C+Osaka&dir_action=navigate",
-        "https://2951.jp/access.html",
-        "https://www.osaka-info.jp/en/spot/hozenji-yokocho/",
-        "https://business.jnto.go.jp/en/spot/2207/"
-      ],
-      "google_walking_minutes": 29,
-      "google_distance_km": 2.0
-    },
-    "nikko-bus-yumoto": {
-      "travel_minutes": [
-        80,
-        90
-      ],
-      "visit_minutes": [
-        0,
-        0
-      ],
-      "meal_minutes": [
-        0,
-        0
-      ],
-      "note": "Tobu-Nikko → Юмото-онсэн в одну сторону: около 80–85 мин по обычному сообщению. Ожидание и возможные пробки отдельно.",
-      "sources": [
-        "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
-        "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en"
+        "https://www.google.com/maps/dir/?api=1&origin=Nankai+Namba+Station+Osaka&destination=Nankai+Namba+Station+Osaka&travelmode=walking&waypoints=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan%7CHozenji+Temple+Namba+Osaka%7CEbisu+Bridge+Dotonbori+Osaka&dir_action=navigate",
+        "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
       ]
     },
-    "nikko-yumoto-yunoko-yudaki": {
-      "travel_minutes": [
-        48,
-        65
-      ],
-      "visit_minutes": [
-        30,
-        60
-      ],
-      "meal_minutes": [
-        25,
-        40
-      ],
-      "note": "Google Maps показывает 48 мин / 2,9 км до остановки Юдаки-иригути. Идти при открытой тропе и безопасном спуске. Короткий вариант по северному берегу и обратно к Юмото — 20–30 мин ходьбы. Обед взять с собой, работа Rest House сезонная.",
-      "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Yumoto+Onsen+Bus+Stop+%E6%B9%AF%E5%85%83%E6%B8%A9%E6%B3%89+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&destination=Yudaki+Iriguchi+Bus+Stop+%E6%B9%AF%E6%BB%9D%E5%85%A5%E5%8F%A3+%E3%83%90%E3%82%B9%E5%81%9C%2C+Yumoto%2C+Nikko&travelmode=walking&waypoints=%E6%B9%AF%E3%83%8E%E6%B9%96+%E6%B9%96%E7%95%94%E5%BA%83%E5%A0%B4%2C+Yumoto%2C+Nikko%2C+Tochigi%7CNikko+Yumoto+Rest+House+%E6%97%A5%E5%85%89%E6%B9%AF%E5%85%83%E3%83%AC%E3%82%B9%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%2C+Yumoto%2C+Nikko%7CYudaki+Falls+Observation+Deck+%E6%B9%AF%E6%BB%9D+%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Yumoto%2C+Nikko&dir_action=navigate",
-        "https://www.nikkoyumoto-vc.com/hiking/",
-        "https://www.nikkoyumoto-vc.com/road/index.html",
-        "https://www.visitnikko.jp/en/itineraries/forest-and-marshes-nature-walk-yudaki-falls-to-senjogahara-marshland/"
-      ],
-      "google_walking_minutes": 48,
-      "google_distance_km": 2.9
-    },
-    "nikko-bus-chuzenji": {
-      "travel_minutes": [
-        45,
-        60
-      ],
-      "visit_minutes": [
-        0,
-        0
-      ],
-      "meal_minutes": [
-        0,
-        0
-      ],
-      "note": "Tobu-Nikko → Тюдзэндзи-онсэн в одну сторону: около 50 мин по обычному сообщению. Ожидание и возможные пробки отдельно.",
-      "sources": [
-        "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
-        "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en"
-      ]
-    },
-    "nikko-chuzenji-kegon": {
-      "travel_minutes": [
-        20,
-        27
-      ],
-      "visit_minutes": [
-        35,
-        60
-      ],
-      "meal_minutes": [
-        25,
-        40
-      ],
-      "note": "Google Maps показывает 20 мин / 1,4 км от автостанции до причала через Кэгон и тории. Обратный подход от причала к автобусу — ещё около 10–15 мин. Лифт на нижнюю площадку по желанию.",
-      "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Chuzenji+Onsen+Bus+Terminal+%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%2C+Chugushi%2C+Nikko&destination=Chuzenjiko+Cruise+Terminal+%E8%88%B9%E3%81%AE%E9%A7%85%E4%B8%AD%E7%A6%85%E5%AF%BA%2C+Chugushi%2C+Nikko&travelmode=walking&waypoints=%E8%8F%AF%E5%8E%B3%E6%BB%9D%E7%84%A1%E6%96%99%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Chugushi%2C+Nikko%2C+Tochigi%7C%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96+%E5%A4%A7%E9%B3%A5%E5%B1%85%2C+Chugushi%2C+Nikko&dir_action=navigate",
-        "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
-        "https://www.tobu.co.jp/en/sightseeing/nikko_kinugawa/course/course1.html?version=en",
-        "https://www.kegon.jp/info/"
-      ],
-      "google_walking_minutes": 20,
-      "google_distance_km": 1.4
-    },
-    "osaka-after-dinner-hotel": {
+    "osaka-after-dinner-namba": {
       "travel_minutes": [
         10,
         15
@@ -5273,14 +5009,11 @@
         0,
         0
       ],
-      "note": "Google Maps показывает 10 мин / 700 м от Fukutaro через FamilyMart до отеля. На покупку завтрака к раннему поезду оставить ещё 5–10 мин.",
+      "note": "Расчётное время пешком по маршруту без остановок и очередей. На осмотр и еду отведено отдельное время.",
       "sources": [
-        "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=GRIDS+PREMIUM+HOTEL+OSAKA+NAMBA+1-7-7+Nambanaka+Osaka+Japan&travelmode=walking&waypoints=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E9%9B%A3%E6%B3%A2%E4%B8%AD%E4%B8%80%E4%B8%81%E7%9B%AE%E5%BA%97%2C+%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-15-21&dir_action=navigate",
-        "https://business.jnto.go.jp/en/spot/2207/",
-        "https://www.nankai.co.jp/en_railway/access-timetable"
-      ],
-      "google_walking_minutes": 10,
-      "google_distance_km": 0.7
+        "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=Nankai+Namba+Station+Osaka&travelmode=walking&dir_action=navigate",
+        "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
+      ]
     }
   }
 }

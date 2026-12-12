@@ -55,15 +55,15 @@ test('transit segment never silently becomes a walking route',async({page,contex
 test('booking requirements replace food recommendation badges',async({page,site})=>{
   await open(page,site);await nav(page,'places');await expect(page.locator('.place-priority')).toHaveCount(0);
   await nav(page,'lodging');await expect(page.locator('.booking-required')).toHaveCount(4);
-  await nav(page,'itinerary');await page.getByLabel('День поездки',{exact:true}).selectOption('2027-05-12');
+  await nav(page,'itinerary');await page.getByLabel('День поездки',{exact:true}).selectOption('2027-05-11');
   await expect(page.locator('.booking-required').filter({hasText:'Билет'}).first()).toBeVisible();
 });
-test('Hakone offers a full museum day and a separate rest alternative',async({page,site})=>{
+test('Hakone defaults to rest and offers the museum as an alternative',async({page,site})=>{
   await open(page,site);await nav(page,'itinerary');await page.getByLabel('День поездки',{exact:true}).selectOption('2027-05-17');
-  await expect(page.getByLabel('Вариант дня',{exact:true})).toHaveValue('museum');
-  await expect(page.locator('.program-blocks')).toContainText('Hakone Open-Air Museum');
-  await page.getByLabel('Вариант дня',{exact:true}).selectOption('base');
+  await expect(page.getByLabel('Вариант дня',{exact:true})).toHaveValue('base');
   await expect(page.locator('.day-description')).toContainText('День отдыха');
+  await page.getByLabel('Вариант дня',{exact:true}).selectOption('museum');
+  await expect(page.locator('.program-blocks')).toContainText('Hakone Open-Air Museum');
 });
 
 for(const width of [360,390,430])test('reference and daily map fit both themes at '+width,async({page,site})=>{

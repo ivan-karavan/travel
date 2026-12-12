@@ -79,6 +79,12 @@
 .budget-card { max-width:760px; }
 .budget-total-heading { padding:0 0 22px; }
 .budget-list>div { padding:13px 0; }
+.budget-scenario { display:grid; gap:12px; }
+.budget-scenario label { display:block; min-width:0; }
+.budget-scenario input[type=number] { width:100%; min-height:44px; padding:6px 10px; border:1px solid var(--line); color:var(--ink); background:var(--paper); border-radius:7px; }
+.budget-scenario input[type=checkbox] { width:20px; height:20px; vertical-align:middle; }
+.budget-scenario output { font-weight:600; padding:14px; background:var(--soft); border-radius:8px; }
+.lodging-actions { flex-wrap:wrap; }
 .prep-calendar { padding:16px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; }
 .prep-calendar summary { font-size:17px; }
 .task-copy { font-size:16px; line-height:1.65; }

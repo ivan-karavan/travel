@@ -35,7 +35,7 @@ for (const width of [360, 390, 430]) {
       await nav(page, 'estimate');
       await expect(page.locator('input[type="number"]')).toHaveCount(0);
       await expect(page.locator('[data-action="food-budget"],[data-action="reset-budget"]')).toHaveCount(0);
-      await expect(page.locator('#budget-total')).toHaveText('594 000 ₽');
+      await expect(page.locator('#budget-total')).toHaveText('595 089 ₽');
       await nav(page, 'itinerary');
       await expect(page.locator('textarea')).toHaveCount(0);
       await nav(page, 'places');
@@ -65,7 +65,7 @@ for (const width of [360, 390, 430]) {
         await noOverflow(page);
       }
       await page.getByLabel('Раздел справочника', { exact: true }).selectOption('housing');
-      await expect(page.locator('.reference-card').first()).toContainText('THE KANZASHI');
+      await expect(page.locator('.reference-card').first()).toContainText('Comfort Hotel Tokyo Kiyosumi Shirakawa');
       const usable = await page.locator('.reference-card').first().evaluate(node => node.getBoundingClientRect().width);
       expect(usable).toBeGreaterThan(width - 50);
     });

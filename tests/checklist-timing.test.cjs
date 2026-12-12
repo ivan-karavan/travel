@@ -3,6 +3,33 @@ const assert = require('node:assert/strict');
 const core = require('../assets/planner-core.js');
 const ids = ['visa', 'flight'];
 
+test('daily maps, hotel nights, park tickets and walking dates agree with the trip plan', () => {
+  const html = require('node:fs').readFileSync(require.resolve('../japan-2027.html'), 'utf8');
+  const trip = JSON.parse(html.match(/<script id="trip-state" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  const { days } = require('../maps/japan-day-schedule.json');
+  const { segments } = require('../maps/japan-daily-walks.json');
+  assert.deepEqual([...new Set(segments.map(w => w.date))].sort(), trip.daily_google_routes_dates);
+  assert.equal(segments.length, trip.daily_google_routes_count);
+  assert.equal(trip.lodgings.reduce((sum, h) => sum + h.nights, 0), 14);
+  for (const hotel of trip.lodgings) {
+    assert.equal((Date.parse(hotel.checkout) - Date.parse(hotel.checkin)) / 86400000, hotel.nights);
+  }
+  for (const [index, day] of days.entries()) {
+    const stays = trip.lodgings.filter(h => day.date >= h.checkin && day.date < h.checkout);
+    assert.equal(stays.length, index > 0 && index < days.length - 1 ? 1 : 0, day.date);
+    for (const variant of day.variants) {
+      if (stays.length) assert.equal(variant.map_points.at(-1).name, stays[0].preferred, day.date);
+      if (index >= 2) assert.equal(variant.map_points[0].name, days[index-1].variants[0].map_points.at(-1).name, day.date);
+    }
+  }
+  const park = days.filter(d => d.variants[0].label === 'Tokyo Disneyland');
+  assert.deepEqual(park.map(d => d.date), [trip.disney.date]);
+  assert.equal(trip.disneyland_date, trip.disney.date);
+  assert.equal(trip.disney.ticket_sales_estimated_msk, '2027-03-11 08:00');
+  assert.equal(core.calculateBudget(trip.budget_rub).total, trip.budget_total_rub);
+  assert.equal(trip.budget_sensitivity_scenarios[0].fixed_rub_shopping_without_nikko, trip.budget_total_rub);
+});
+
 function storage(initial = {}) {
   const data = new Map(Object.entries(initial));
   return { data, getItem(key) { return data.get(key) ?? null; }, setItem(key, value) { data.set(key, value); } };
@@ -120,8 +147,14 @@ test('schedule covers every trip day and Google walking link with separate valid
     }
     if (walk.mode === 'walking') {
       assert.ok(time.sources.includes(walk.google_maps_url), walk.id + ': route source');
-      assert.ok(time.google_walking_minutes > 0, walk.id);
-      assert.ok(time.google_distance_km > 0, walk.id);
+      const url = new URL(walk.google_maps_url);
+      assert.deepEqual([url.searchParams.get('origin'), ...(url.searchParams.get('waypoints')?.split('|') || []), url.searchParams.get('destination')], walk.points.map(p => p.query), walk.id);
+      if (time.google_walking_minutes != null || time.google_distance_km != null) {
+        assert.ok(time.google_walking_minutes > 0 && time.google_distance_km > 0, walk.id);
+      } else {
+        assert.match(time.note, /Расчётное время/, walk.id);
+        assert.ok(time.travel_minutes[0] > 0, walk.id);
+      }
     }
   }
 });

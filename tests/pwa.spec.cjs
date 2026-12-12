@@ -36,7 +36,7 @@ test('cold offline start retains checklist and all read-only plan views', async 
   await nav(page, 'itinerary'); await page.getByLabel('День поездки', { exact: true }).selectOption('2027-05-23');
   await expect(page.locator('.day-detail')).toContainText('Москва');
   await nav(page, 'lodging'); await expect(page.locator('.lodging-card')).toHaveCount(4);
-  await nav(page, 'estimate'); await expect(page.locator('#budget-total')).toHaveText('594 000 ₽');
+  await nav(page, 'estimate'); await expect(page.locator('#budget-total')).toHaveText('595 089 ₽');
   await expect(page.locator('input[type="number"],textarea')).toHaveCount(0);
   await nav(page, 'places'); await page.getByLabel('Найти место', { exact: true }).fill('MISOJYU');
   await expect(page.locator('.place-card')).toHaveCount(1);
@@ -56,7 +56,7 @@ test('legacy checklist is preserved while legacy notes and budget edits stay out
   await ready(page, site); await nav(page, 'tasks');
   await checked(page,visa);
   await page.getByRole('checkbox', { name: flight, exact: true }).check();
-  await nav(page, 'estimate'); await expect(page.locator('#budget-total')).toHaveText('594 000 ₽');
+  await nav(page, 'estimate'); await expect(page.locator('#budget-total')).toHaveText('595 089 ₽');
   await nav(page, 'itinerary'); await expect(page.locator('textarea')).toHaveCount(0);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('japan-2027-planner-v1')))).toEqual(legacy);
 });
