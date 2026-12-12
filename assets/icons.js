@@ -1,4 +1,10 @@
 window.PlannerIcons = {
+    walk: '<circle cx="14" cy="4" r="2"/><path d="m6 22 5-7 1-6-4 2-2 4m6-6 4 5 4 1m-9 0 5 3 1 4"/>',
+    train: '<rect x="5" y="3" width="14" height="16" rx="4"/><path d="M5 11h14M8 15h1m6 0h1m-7 4-2 3m8-3 2 3M12 3v8"/>',
+    ticket: '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Zm12 0v3m0 3v2m0 3v3"/>',
+    bag: '<path d="M4 7h16l1 14H3L4 7Zm5 3V6a3 3 0 0 1 6 0v4"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9M9 5H5v14h14v-4"/>',
     overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     route: '<circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h8a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h8"/>',
     pin: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',

@@ -52,9 +52,13 @@ test('transit segment never silently becomes a walking route',async({page,contex
   await card.locator('summary').click();await card.getByRole('button',{name:'Карта остановок',exact:true}).click();
   expect(new URL(await page.locator('#map-frame').getAttribute('src')).searchParams.has('saddr')).toBe(false);
 });
-test('booking requirements replace food recommendation badges',async({page,site})=>{
+test('hotel confirmations stay in bookings and required tickets stay in the daily program',async({page,site})=>{
   await open(page,site);await nav(page,'places');await expect(page.locator('.place-priority')).toHaveCount(0);
-  await nav(page,'lodging');await expect(page.locator('.booking-required')).toHaveCount(4);
+  await nav(page,'lodging');
+  await expect(page.locator('.lodging-card')).toHaveCount(4);
+  await expect(page.locator('#workspace')).not.toContainText(/Нужна бронь|плановы[йе] вариант/i);
+  await page.getByRole('link',{name:'Брони и решения',exact:true}).click();
+  await expect(page.locator('#workspace .menu-row').filter({hasText:'Бронь не подтверждена'})).toHaveCount(4);
   await nav(page,'itinerary');await page.getByLabel('День поездки',{exact:true}).selectOption('2027-05-11');
   await expect(page.locator('.booking-required').filter({hasText:'Билет'}).first()).toBeVisible();
 });

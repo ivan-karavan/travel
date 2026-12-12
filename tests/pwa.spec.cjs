@@ -73,7 +73,7 @@ test('explicit update keeps checklist and foreign application caches', async ({ 
   for (const name of ['beauty-app:/beauty_app/:core-sentinel', 'gym-test-cache', 'travel-app:/another/:core-sentinel']) expect(names).toContain(name);
   expect(names).not.toContain('travel-app:/travel/:core-obsolete');
   await context.setOffline(true); await page.goto(site.url, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Маршрут — новая версия / })).toBeVisible();
 });
 
 test('failed update leaves the last complete offline plan usable', async ({ page, context, site }) => {
@@ -130,7 +130,7 @@ test('stalled optional image cannot block an app update', async ({ page, site })
   await ready(page, site); await page.evaluate(() => { const image = new Image(); image.src = 'slow-image.png'; document.body.append(image); });
   await expect.poll(() => site.slowImageRequested).toBe(true); await changeVersion(page, site, 'updated');
   await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Маршрут — новая версия / })).toBeVisible();
 });
 test('two windows retain independent checklist marks through update', async ({ page, context, site }) => {
   await ready(page, site); await nav(page, 'tasks'); await page.getByRole('checkbox', { name: visa, exact: true }).check();
@@ -157,8 +157,8 @@ test('checklist sync preserves expanded routes and focused place search in anoth
 });
 test('another open window can apply an update already activated elsewhere', async ({ page, context, site }) => {
   await ready(page, site); const second = await context.newPage(); await ready(second, site); await changeVersion(page, site, 'updated');
-  await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(page.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
-  await second.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(second.getByRole('heading', { name: 'Маршрут — новая версия', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(page.getByRole('heading', { name: /^Маршрут — новая версия / })).toBeVisible();
+  await second.getByRole('button', { name: 'Обновить приложение', exact: true }).click(); await expect(second.getByRole('heading', { name: /^Маршрут — новая версия / })).toBeVisible();
   await expect(second.locator('#pwa-notice')).toBeHidden();
 });
 test('installation help works on a phone and explains the first launch from its icon', async ({ page, site }) => {

@@ -69,9 +69,54 @@ test('keyboard focus stays above the fixed mobile navigation',async({page,site})
 
 test('selected day title can wrap independently from the compact date selector',async({page,site})=>{
   await page.setViewportSize({width:360,height:800});
-  await open(page,site,'#day/2027-05-14');
+  await open(page,site,'#day/2027-05-13');
   const heading=page.locator('.itinerary-title');
-  await expect(heading).toHaveText('Токио или горный Никко');
+  await expect(heading).toHaveText('Мэйдзи и энергия Сибуи');
   await expect(heading).toBeVisible();
   expect(await heading.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
+});
+
+test('date arrows keep the current mode, ticket deadline and city boundaries', async({page,site})=>{
+  await open(page,site,'#day/2027-05-10');
+  await page.getByRole('button',{name:'Программа',exact:true}).click();
+  await page.getByLabel('Следующий день').click();
+  await expect(page.locator('.itinerary-title')).toHaveText('День в Disneyland');
+  await expect(page.locator('.departure')).toBeVisible();
+  await expect(page.locator('.departure')).toContainText('06:35');
+  await page.getByLabel('Предыдущий день').click();
+  await expect(page.locator('.day-detail')).toBeVisible();
+  await page.locator('.route-filter summary').click();
+  await page.getByLabel('Город маршрута',{exact:true}).selectOption('Hakone');
+  await expect(page.getByLabel('Предыдущий день')).toBeDisabled();
+  await page.getByLabel('Следующий день').click();
+  await expect(page.getByLabel('Следующий день')).toBeDisabled();
+});
+
+test('the desktop stop list and pins select the same place',async({page,site})=>{
+  await page.setViewportSize({width:1280,height:900});
+  await open(page,site,'#day/2027-05-10');
+  const stop=page.locator('.map-index button').filter({hasText:'Namiki Yabusoba'});
+  await stop.click();
+  await expect(page.locator('.dm-selected')).toContainText('Tabelog 3.66');
+  await expect(page.locator('.dm-pin[aria-pressed=true]')).toHaveAccessibleName(/Namiki/);
+  await page.locator('.dm-pin.dm-type-hotel').click();
+  await expect(stop).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('.dm-selected')).toContainText('выход B1');
+});
+
+test('hotel links open the corresponding offline Japanese address',async({page,context,site})=>{
+  await open(page,site,'#day/2027-05-10');
+  await context.setOffline(true);
+  await page.locator('.dm-selected').getByRole('link',{name:'Жильё'}).click();
+  await expect(page.locator('#hotel-0 [lang=ja]')).toBeVisible();
+  await expect(page.locator('#hotel-0 [lang=ja]')).toContainText('東京都江東区白河');
+  await expect(page.locator('.stay-cost[open]')).toHaveCount(1);
+});
+
+test('the mobile map keeps the selected stop above the bottom navigation',async({page,site})=>{
+  await page.setViewportSize({width:360,height:800});
+  await open(page,site,'#day/2027-05-10');
+  await page.locator('.dm-pin.dm-type-food').click();
+  await expect(page.locator('.dm-selected')).toContainText('Namiki');
+  await expect.poll(()=>page.evaluate(()=>document.querySelector('.dm-selected').getBoundingClientRect().bottom<=document.querySelector('#primary-nav').getBoundingClientRect().top)).toBe(true);
 });

@@ -82,7 +82,6 @@
         </svg>
         ${tokyo.points.map(point => mapPoint(point, selected)).join("")}
       </div>
-      <figcaption class="tg-caption">Схема для ориентира. Выберите значок, чтобы увидеть место и открыть его в Google Maps.</figcaption>
     </figure>`;
   }
 
@@ -118,15 +117,14 @@
   function renderTokyo(tokyo) {
     const pointsById = new Map(tokyo.points.map(point => [point.id, point]));
     const selected = tokyo.defaultPoint;
-    return `<h2 class="tg-title">Районы Токио</h2>
-      <p class="tg-intro">${escapeHtml(tokyo.intro)}</p>
+    return `
       <div class="tg-tokyo-layout">
         <div class="tg-map-column">
           ${tokyoMap(tokyo, selected)}
           <div class="tg-detail" id="tg-point-detail" aria-live="polite" aria-atomic="true">${pointDetail(pointsById.get(selected))}</div>
-          <ul class="tg-legend" aria-label="Условные обозначения">
+          <details class="guide-notes"><summary>О схеме</summary><p>${escapeHtml(tokyo.intro)}</p><ul class="tg-legend" aria-label="Условные обозначения">
             ${Object.entries(categories).map(([type, category]) => `<li>${icon(type)}<span>${category.name}</span></li>`).join("")}
-          </ul>
+          </ul></details>
         </div>
         ${districtIndex(tokyo.regions, pointsById, selected)}
       </div>
@@ -135,8 +133,7 @@
 
   function renderPhrases(phrases) {
     const firstGroup = phrases.groups[0].id;
-    return `<h2 class="tg-title">Японские фразы</h2>
-      <p class="tg-intro">${escapeHtml(phrases.intro)}</p>
+    return `
       <div class="tg-phrase-switch" role="group" aria-label="Ситуации">
         ${phrases.groups.map(group => `<button class="tg-phrase-toggle" type="button"
           data-tg-group="${escapeHtml(group.id)}" aria-controls="tg-phrases-${escapeHtml(group.id)}"
@@ -152,7 +149,7 @@
           <p class="tg-usage">${escapeHtml(phrase.use)}</p>
         </li>`).join("")}
       </ul>`).join("")}
-      ${sourceLinks(phrases.sources)}`;
+      <details class="guide-notes"><summary>Произношение</summary><p>${escapeHtml(phrases.intro)}</p></details>${sourceLinks(phrases.sources)}`;
   }
 
   function render(section = "tokyo") {

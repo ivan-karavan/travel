@@ -117,20 +117,23 @@
   }
   function cityPanel(panel,options) {
     const selected = panel.markers.find(marker=>marker.indices.includes(options.selection?.[panel.city.id])) || panel.markers.find(marker=>marker.type==='hotel') || panel.markers.find(marker=>!['station','airport','food'].includes(marker.type)) || panel.markers[0];
-    const hotel = panel.markers.find(marker=>marker.type==='hotel');
+    const heading = options.compact && !options.multiple ? '' : `<div class="dm-city-heading"><h3>${escape(panel.city.name)}</h3><span>${stopLabel(panel.stops.length)}</span></div>`;
     const route = panel.stops.map(stop=>project(panel.viewport,stop.point.lat,stop.point.lng));
     const localSegments = [];
     for (let i=1;i<panel.stops.length;i++) if (panel.stops[i].index===panel.stops[i-1].index+1) localSegments.push(`<path class="dm-route-line" d="M${route[i-1].x} ${route[i-1].y}L${route[i].x} ${route[i].y}"/>`);
     const id = (options.idPrefix || 'dm-')+panel.city.id;
-    return `<section class="dm-city-card" data-map-city="${escape(panel.city.id)}"><div class="dm-city-heading"><div><h3>${escape(panel.city.name)}</h3><span>${stopLabel(panel.stops.length)} в программе</span></div>${hotel?`<span class="dm-hotel-label">${symbol('hotel')}Есть отель</span>`:''}</div>
+    const stops = options.compact ? `<ol class="map-index">${panel.stops.map(stop =>
+      `<li><button type="button" data-map-stop="${stop.index}" aria-pressed="${selected.indices.includes(stop.index)}">
+        <span>${stop.index+1}</span>${escape(stop.point.name)}</button></li>`).join('')}</ol>` : '';
+    return `<section class="dm-city-card" data-map-city="${escape(panel.city.id)}">${heading}
       <div class="dm-city-canvas day-route-map"><svg class="dm-map" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="Карта ${escape(panel.city.name)} с районами и маршрутом"><defs><pattern id="${id}-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none"/></pattern><clipPath id="${id}-clip"><rect width="360" height="420"/></clipPath></defs><rect class="dm-land" width="360" height="420"/><rect class="dm-grid" width="360" height="420" fill="url(#${id}-grid)"/><g clip-path="url(#${id}-clip)">${geographicLayer(panel)}${localSegments.join('')}${panel.markers.map(marker=>`<line class="dm-leader" x1="${marker.anchor.x}" y1="${marker.anchor.y}" x2="${marker.position.x}" y2="${marker.position.y}"/><circle class="dm-anchor" cx="${marker.anchor.x}" cy="${marker.anchor.y}" r="2.5"/>`).join('')}</g><g class="dm-compass" transform="translate(18 15)"><text x="0" y="1">С</text><path d="M0 8 4 20 0 17-4 20Z"/></g></svg>
       ${panel.markers.map(marker=>`<button type="button" class="dm-pin dm-type-${marker.type}${marker.optional?' dm-optional':''}" data-dm-point="${marker.indices[0]}" data-dm-visits="${marker.numbers.join(',')}" style="left:${marker.position.x/WIDTH*100}%;top:${marker.position.y/HEIGHT*100}%" aria-label="${marker.numbers.join(', ')}. ${escape(marker.point.name)} · ${typeNames[marker.type]}" aria-pressed="${marker===selected}" aria-controls="${id}-detail">${symbol(marker.type)}<span>${marker.numbers.join('/')}</span></button>`).join('')}</div>
-      <div class="dm-selected" id="${id}-detail" aria-live="polite">${options.renderDetails?.(selected,panel) ?? markerDetails(selected)}</div><details class="dm-sources"><summary>Основа карты</summary><ul>${(panel.city.sources||[]).map(url=>`<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(new URL(url).hostname.replace(/^www\./,''))}</a></li>`).join('')}</ul></details></section>`;
+      <div class="dm-selected" id="${id}-detail" aria-live="polite">${options.renderDetails?.(selected,panel) ?? markerDetails(selected)}</div>${stops}<details class="dm-sources"><summary>Источники · ${escape(panel.city.name)}</summary><ul>${(panel.city.sources||[]).map(url=>`<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(new URL(url).hostname.replace(/^www\./,''))}</a></li>`).join('')}</ul></details></section>`;
   }
   function render(points,atlas,options = {}) {
     const model = buildModel(points,atlas);
     const usedTypes = new Set(model.panels.flatMap(panel=>panel.markers.map(marker=>marker.type)));
-    return `<div class="dm-atlas">${model.journey.length>1?`<div class="dm-journey" aria-label="Переезды между городами">${model.journey.map((leg,i)=>`${i?`<span class="dm-transfer">${leg.via==='Перелёт'?symbol('airport'):'→'}<small>${leg.via}</small></span>`:''}<span class="dm-journey-city">${escape(leg.name)}</span>`).join('')}</div>`:''}<p class="dm-hint">Выберите значок: отель, место или транспорт. Номера соответствуют порядку остановок.</p>${model.panels.map(panel=>cityPanel(panel,options)).join('')}<div class="dm-legend" aria-label="Обозначения на карте">${Object.keys(typeNames).filter(type=>usedTypes.has(type)).map(type=>`<span class="dm-type-${type}">${symbol(type)}${typeNames[type]}</span>`).join('')}</div><p class="dm-caption">Схема для ориентира. Линия показывает порядок посещения, а не точный путь по улицам.</p></div>`;
+    return `<div class="dm-atlas">${model.journey.length>1?`<div class="dm-journey" aria-label="Переезды между городами">${model.journey.map((leg,i)=>`${i?`<span class="dm-transfer">${leg.via==='Перелёт'?symbol('airport'):'→'}<small class="sr-only">${leg.via}</small></span>`:''}<span class="dm-journey-city">${escape(leg.name)}</span>`).join('')}</div>`:''}${options.compact ? '' : '<p class="dm-hint">Номера обозначают порядок остановок.</p>'}${model.panels.map(panel=>cityPanel(panel,{...options,multiple:model.panels.length>1})).join('')}<div class="dm-legend" aria-label="Обозначения на карте">${Object.keys(typeNames).filter(type=>usedTypes.has(type)).map(type=>`<span class="dm-type-${type}">${symbol(type)}${typeNames[type]}</span>`).join('')}</div><p class="dm-caption">Номера и линия показывают порядок остановок. Точный путь откроется в Google Maps.</p></div>`;
   }
   const roots = new WeakMap();
   function mount(root,points,atlas,options = {}) {
@@ -139,14 +142,21 @@
     if (roots.has(root)) {roots.set(root,{model,options});return;}
     roots.set(root,{model,options});
     root.addEventListener('click',event=>{
-      const button = event.target.closest('[data-dm-point]');
+      const button = event.target.closest('[data-dm-point],[data-map-stop]');
       if (!button || !root.contains(button)) return;
       const panelNode = button.closest('[data-map-city]');
       const {model,options} = roots.get(root);
       const panel = model.panels.find(panel=>panel.city.id===panelNode.dataset.mapCity);
-      const marker = panel.markers.find(marker=>marker.indices.includes(Number(button.dataset.dmPoint)));
-      panelNode.querySelectorAll('[data-dm-point]').forEach(node=>node.setAttribute('aria-pressed',String(node===button)));
-      panelNode.querySelector('.dm-selected').innerHTML = options.renderDetails?.(marker,panel) ?? markerDetails(marker);
+      const marker = panel.markers.find(marker=>marker.indices.includes(Number(button.dataset.dmPoint ?? button.dataset.mapStop)));
+      panelNode.querySelectorAll('[data-dm-point],[data-map-stop]').forEach(node=>{
+        const index = Number(node.dataset.dmPoint ?? node.dataset.mapStop);
+        node.setAttribute('aria-pressed',String(marker.indices.includes(index)));
+      });
+      const selected = panelNode.querySelector('.dm-selected');
+      selected.innerHTML = options.renderDetails?.(marker,panel) ?? markerDetails(marker);
+      if (options.compact && matchMedia('(max-width:800px)').matches) {
+        selected.scrollIntoView({block:'nearest'});
+      }
       options.onSelect?.(marker,panel.city.id);
     });
   }

@@ -59,7 +59,7 @@
     <nav id="primary-nav" class="app-nav" aria-label="Основная навигация"></nav>
   </aside>
   <div class="workspace">
-    <header class="topbar"><div class="section-context"><h1 id="current-section">Маршрут</h1><p id="section-detail">Япония · 8–23 мая 2027</p></div><div class="topbar-tools"><button class="icon-button global-search" type="button" data-action="search" aria-label="Поиск по поездке"><span data-icon="search"></span></button></div></header>
+    <header class="topbar"><div class="section-context"><h1><span id="current-section">Маршрут</span><span class="itinerary-title"></span></h1><p id="section-detail">Япония · 8–23 мая 2027</p></div><div class="topbar-tools"><button class="icon-button global-search" type="button" data-action="search" aria-label="Поиск по поездке"><span data-icon="search"></span></button></div></header>
     <div id="pwa-strip" class="pwa-strip" aria-label="Офлайн-доступ" hidden><p id="pwa-status" class="pwa-status" role="status" aria-live="polite">Сохраняем план для работы без интернета…</p><button id="pwa-info" class="pwa-info" type="button">Об офлайне</button><div id="pwa-update" class="pwa-update" hidden><span>Доступно обновление</span><button id="pwa-reload" type="button">Обновить приложение</button></div><p id="pwa-notice" class="pwa-notice" role="status" hidden></p></div>
     <main id="workspace" class="app-main" tabindex="-1"></main>
   </div>
@@ -98,7 +98,7 @@
       <p class="eyebrow">ЯПОНИЯ · ПЛАН ПОЕЗДКИ</p>
       <h1>Япония<br>8–23 мая 2027</h1>
       <p class="intro">Первая поездка вдвоём: прогулки, Tokyo Disneyland с Premier Access и две ночи отдыха в Хаконэ. Токио → Хаконэ → Киото → Осака; Нара — дневной выезд, Никко — опция под позднюю сакуру.</p>
-      <div class="meta"><span class="badge agreed">Маршрут А</span><span class="badge pending">Плановые варианты</span></div>
+      <div class="meta"><span class="badge agreed">8–23 мая</span></div>
       <div class="stats">
         <div class="stat"><strong>2 человека</strong><span>Вылет из Москвы · гражданство РФ</span></div>
         <div class="stat"><strong>14 ночей</strong><span>При прилёте 9 мая и вылете 23 мая</span></div>
@@ -122,14 +122,14 @@
     <div class="tab-panel" role="tabpanel" id="panel-checklist" aria-labelledby="tab-checklist" tabindex="0">
     <section id="next"><h2>Чеклист поездки</h2>
 <ul class="checklist">
-<li>Выбрать номера и оформить проживание: <a href="#stays">Токио, Хаконэ, Киото и Осака</a>.</li>
-<li>Оформить <a href="#transport-flights">единый авиабилет</a> с защищёнными пересадками и сквозным багажом.</li>
-<li>Подать <a href="#visa">визовые документы</a> во второй половине февраля.</li>
-<li>Купить два билета <a href="#disney">Tokyo Disneyland</a> на 11 мая и выбрать Premier Access.</li>
-<li>Выбрать <a href="#transport-intercity">поезда между городами</a>, забронировать семейную купальню и отправку чемоданов в Киото.</li>
-<li>Оформить страховку, выбрать <a href="#connectivity">eSIM</a>, установить <a href="#apps">приложения</a> и заполнить Visit Japan Web.</li>
-<li>Выбрать еду из <a href="#food">подборки по районам</a> и сохранить <a href="#google-walks">прогулки в Google Maps</a>.</li>
-<li>Для общей карты еды <a href="#food-maps">импортировать 43 точки в My Maps</a>.</li>
+<li data-label="Забронировать отели" data-when="4 отеля · 14 ночей" data-target="lodging">Выбрать номера и оформить проживание: <a href="#stays">Токио, Хаконэ, Киото и Осака</a>.</li>
+<li data-label="Оформить единый авиабилет" data-when="Защищённые пересадки и сквозной багаж" data-target="guide/transport-flights">Оформить <a href="#transport-flights">единый авиабилет</a> с защищёнными пересадками и сквозным багажом.</li>
+<li data-label="Подать визовые документы" data-when="Вторая половина февраля" data-target="guide/visa">Подать <a href="#visa">визовые документы</a> во второй половине февраля.</li>
+<li data-label="Купить билеты в Disneyland" data-when="11 марта · 08:00 МСК" data-target="guide/disney">Купить два билета <a href="#disney">Tokyo Disneyland</a> на 11 мая и выбрать Premier Access.</li>
+<li data-label="Поезда, купальни и багаж" data-when="Выбор поездов 16 и 18 апреля" data-target="guide/transport-intercity">Выбрать <a href="#transport-intercity">поезда между городами</a>, забронировать семейную купальню и отправку чемоданов в Киото.</li>
+<li data-label="Страховка, eSIM и въезд" data-when="До вылета 8 мая" data-target="guide/preparation">Оформить страховку, выбрать <a href="#connectivity">eSIM</a>, установить <a href="#apps">приложения</a> и заполнить Visit Japan Web.</li>
+<li data-label="Еда и прогулки" data-when="Сохранить маршруты в Google Maps" data-target="guide/google-walks">Выбрать еду из <a href="#food">подборки по районам</a> и сохранить <a href="#google-walks">прогулки в Google Maps</a>.</li>
+<li data-label="Импортировать места в My Maps" data-when="43 заведения" data-target="guide/food-maps">Для общей карты еды <a href="#food-maps">импортировать 43 точки в My Maps</a>.</li>
 </ul>
 <h3>Календарь подготовки</h3><div class="table-wrap"><table><thead><tr><th>Когда</th><th>Действие</th></tr></thead><tbody>
 <tr><td>Вторая половина февраля</td><td>Запись JVAC; банковские оригиналы каждому, документы занятости, фото 35×45, анкеты и английская программа. Цель — получить визу до покупки невозвратных билетов.</td></tr>
@@ -154,7 +154,7 @@
     <li><strong>Никко:</strong> комфортен ли ранний выезд и 6–8 часов дороги за день; бывает ли укачивание на горных серпантинах. Условие поездки — подтверждённая сакура/погода.</li>
 <li>Хаконэ — отдых у источников 17 мая. Подтвердить два сеанса для совместного купания.</li>
     <li><strong>Прогулки:</strong> комфортная длина дня, лестницы и подъёмы. По умолчанию оставляем паузы и не требуем полного подъёма на Fushimi Inari.</li>
-    <li><strong>Питание:</strong> <a href="#food-preferences">аллергии, вкусы, особенный ужин, очереди и бюджет 46 200 ₽</a>; пока подборка без броней.</li>
+    <li><strong>Питание:</strong> <a href="#food-preferences">аллергии, вкусы, особенный ужин, очереди и бюджет 46 200 ₽</a>.</li>
     <li><strong>Покупки:</strong> одежда/бренды, косметика, ножи/посуда, техника/точные модели, винтаж, аниме; распределение 100 тыс. ₽ пока примерное.</li>
     <li><strong>Страховка и вещи:</strong> возраст для котировки и нужные покрытия, размеры/число чемоданов, список лекарств для поездки. Личные документы и медицинские данные не заносим в открытый план.</li>
   </ol>
@@ -166,7 +166,7 @@
     
 
 <details class="fold-section" id="decisions">
-      <summary>Параметры поездки</summary>
+      <summary>Условия поездки</summary>
       <ul>
         <li><strong>Отпуск: 8–23 мая 2027, включая дорогу.</strong> Два человека, Москва, гражданство РФ. Общий бюджет 500–600 тыс. ₽, включая покупки; это ориентир, а не жёсткий лимит.</li>
         <li><strong>Маршрут А:</strong> Токио 7 ночей → Хаконэ 2 → Киото 4 → Осака 1. Предпочтителен прилёт в Токио и возвращение из Кансая.</li>
@@ -188,7 +188,7 @@
     <section id="route">
       <h2>Маршрут по дням</h2><p><a class="map-link" href="#google-walks">Открыть Google Maps прогулки по дням</a> · <a href="#food-maps">Общая карта заведений</a></p>
 <div class="note"><p>Сэнсо-дзи и Сумида — 10 мая. <a href="https://asakusajinja.jp/sanjamatsuri/schedule/">Сандзя-мацури</a> в Асакусе проходит 14–16 мая. При желании выделить на фестиваль вторую половину 14 мая. Выезд в Хаконэ через Синдзюку проходит в стороне от перекрытий.</p></div>
-      <p>Плановый прилёт в Ханеду 9 мая около 16:00, вылет из Кансая 23 мая в 09:30.</p>
+      <p>Прилёт в Ханеду 9 мая около 16:00, вылет из Кансая 23 мая в 09:30.</p>
       <div class="route">
         <div class="route-item"><strong>Токио · 7 ночей</strong><span>Заезд 9 мая · выезд 16 мая</span></div>
         <div class="route-item"><strong>Хаконэ · 2 ночи</strong><span>Заезд 16 мая · выезд 18 мая</span></div>
@@ -198,8 +198,8 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Дата</th><th>Темп</th><th>План</th><th data-timing-column>Время программы</th></tr></thead>
         <tbody>
-          <tr><td class="day">8 мая · сб</td><td><span class="pace travel">Дорога</span></td><td><p><strong>Москва → Пекин.</strong> Плановый вылет: SVO 17:15 → PKX 05:30 9 мая. Время местное; ночной участок заканчивается на следующий день.</p></td><td data-timing-date="2027-05-08"><p><strong>Москва → Пекин: ≈ 10 ч 30 мин – 12 ч 30 мин</strong><br>До выезда в Шереметьево утро свободно.</p></td></tr>
-          <tr><td class="day">9 мая · вс</td><td><span class="pace free">Лёгкий</span></td><td><p><strong>Пекин → Токио.</strong> Плановый рейс PKX 11:20 → HND 16:00. Въезд, получение багажа, заселение в Киёсуми и ужин у выхода B1.</p></td><td data-timing-date="2027-05-09"><p><strong>Пекин → Токио: ≈ 11 ч 15 мин – 14 ч 15 мин</strong><br>Вечер без дальних поездок.</p></td></tr>
+          <tr><td class="day">8 мая · сб</td><td><span class="pace travel">Дорога</span></td><td><p><strong>Москва → Пекин.</strong> Вылет SVO 17:15 → PKX 05:30 9 мая. Время местное; ночной участок заканчивается на следующий день.</p></td><td data-timing-date="2027-05-08"><p><strong>Москва → Пекин: ≈ 10 ч 30 мин – 12 ч 30 мин</strong><br>До выезда в Шереметьево утро свободно.</p></td></tr>
+          <tr><td class="day">9 мая · вс</td><td><span class="pace free">Лёгкий</span></td><td><p><strong>Пекин → Токио.</strong> Рейс PKX 11:20 → HND 16:00. Въезд, получение багажа, заселение в Киёсуми и ужин у выхода B1.</p></td><td data-timing-date="2027-05-09"><p><strong>Пекин → Токио: ≈ 11 ч 15 мин – 14 ч 15 мин</strong><br>Вечер без дальних поездок.</p></td></tr>
           <tr><td class="day">10 мая · пн</td><td><span class="pace free">Лёгкий</span></td><td><p><strong>Сад Киёсуми и Асакуса.</strong> После завтрака в отеле зайти в сад с 09:00. Затем Сэнсо-дзи, берег Сумиды и соба у Каминаримон.</p></td><td data-timing-date="2027-05-10"><p><strong>Сад Киёсуми и Асакуса: ≈ 3–5 ч</strong><br>Внешняя ходьба: 20–30 мин<br>В дождь пропустить сад. После обеда выбрать Каппабаси или River Walk до Solamachi. Вернуться пораньше перед Disney.</p></td></tr>
           <tr><td class="day">11 мая · вт</td><td><span class="pace busy">Насыщенный</span></td><td><p><strong>Tokyo Disneyland.</strong> Tokyo Disneyland с 09:00 до 21:00. Выйти в 06:35–06:45. После входа выбрать слоты на Sugar Rush и Beauty and the Beast для обоих гостей.</p></td><td data-timing-date="2027-05-11"><p><strong>Tokyo Disneyland: ≈ 10 ч 45 мин – 14 ч 15 мин</strong><br>После основных аттракционов сделать длинный перерыв. Вечернее шоу по желанию.</p></td></tr>
           <tr><td class="day">12 мая · ср</td><td><span class="pace free">Свободный</span></td><td><p><strong>Синдзюку-гёэн.</strong> Поздний старт после парка. Сад Синдзюку-гёэн и оранжерея, затем обед в Fuunji.</p></td><td data-timing-date="2027-05-12"><p><strong>Синдзюку-гёэн: ≈ 3 ч 15 мин – 5 ч</strong><br>Внешняя ходьба: 12–16 мин<br>При желании подняться на смотровую мэрии. В сильный дождь выбрать магазины у станции.</p></td></tr>
@@ -213,7 +213,7 @@
           <tr><td class="day">20 мая · чт</td><td><span class="pace free">Прогулка</span></td><td><p><strong>Северная Арасияма.</strong> К 09:00 подъехать к Отаги. Спуститься по Сага-Ториимото к саду Гио-дзи, через бамбуковую рощу пройти к обеду и реке.</p></td><td data-timing-date="2027-05-20"><p><strong>Северная Арасияма: ≈ 4 ч 45 мин – 7 ч 30 мин</strong><br>Внешняя ходьба: 1 ч 10 мин – 1 ч 45 мин<br>В сильный дождь вместо северного участка выбрать Тэнрю-дзи и обед. Обратно от Hankyu Arashiyama через Katsura.</p></td></tr>
           <tr><td class="day">21 мая · пт</td><td><span class="pace busy">Насыщенный</span></td><td><p><strong>Нара.</strong> Из Киото на Kintetsu Express до Kintetsu-Nara. Парк, Большой Будда в Тодай-дзи, Нигацудо, обед в Izasa и Касуга-тайся.</p></td><td data-timing-date="2027-05-21"><p><strong>Нара: ≈ 5 ч 15 мин – 8 ч</strong><br>Внешняя ходьба: 1 ч 34 мин – 2 ч 5 мин<br>После святилища вернуться к станции или пройти через Укимидо и Нарамати. Вечером упаковать вещи.</p></td></tr>
           <tr><td class="day">22 мая · сб</td><td><span class="pace busy">Переезд и прогулка</span></td><td><p><strong>Осака и вечер в KIX.</strong> К 10:00 оставить вещи на Nankai Namba. Намба Ясака, рынок Куромон, удон в Imai, Синсайбаси и Дотонбори. Ранний ужин и поезд в аэропорт.</p><p><strong>Осака · короткий вариант.</strong> При позднем приезде оставить вещи на станции Намба, поужинать, пройти через Ходзэндзи и мост Эбису. Вечером уехать в KIX.</p></td><td data-timing-date="2027-05-22"><p><strong>Осака и вечер в KIX: ≈ 6 ч 45 мин – 11 ч</strong><br>Внешняя ходьба: 1 ч 12 мин – 1 ч 45 мин<br>При очереди в Fukutaro поужинать у станции. Забрать чемоданы к 18:30, заселиться в Nikko к 20:00–21:00.</p><p><strong>Осака · короткий вариант: ≈ 3 ч 45 мин – 6 ч 30 мин</strong><br>Внешняя ходьба: 25–40 мин<br>При очереди в Fukutaro поужинать у станции. Забрать чемоданы к 18:30, заселиться в Nikko к 20:00–21:00.</p></td></tr>
-          <tr><td class="day">23 мая · вс</td><td><span class="pace travel">Дорога</span></td><td><p><strong>Кансай → Москва.</strong> Выйти из Hotel Nikko к 06:00. Плановый вылет KIX 09:30 → PVG 11:00, затем PVG 13:15 → SVO 18:10. Время местное.</p></td><td data-timing-date="2027-05-23"><p><strong>Кансай → Москва: ≈ 17 ч 15 мин – 19 ч</strong><br>Внешняя ходьба: 10–20 мин<br>Подтвердить вывоз покупок до сдачи багажа. При нехватке времени приоритет у рейса.</p></td></tr>
+          <tr><td class="day">23 мая · вс</td><td><span class="pace travel">Дорога</span></td><td><p><strong>Кансай → Москва.</strong> Выйти из Hotel Nikko к 06:00. Вылет из KIX 09:30 → PVG 11:00, затем PVG 13:15 → SVO 18:10. Время местное.</p></td><td data-timing-date="2027-05-23"><p><strong>Кансай → Москва: ≈ 17 ч 15 мин – 19 ч</strong><br>Внешняя ходьба: 10–20 мин<br>Подтвердить вывоз покупок до сдачи багажа. При нехватке времени приоритет у рейса.</p></td></tr>
         </tbody>
       </table></div>
       <p class="small">Свободные дни можно переставлять по погоде.</p>
@@ -277,20 +277,21 @@
     <section id="stays">
       <h2>Где остановиться</h2>
 
-      <p>Один номер на двух взрослых, собственный санузел, некурящий; желательно около 18 м² и больше. Общая кровать от 150–160 см либо две отдельные. Для Хаконэ питание на обе ночи и понятный способ купаться вдвоём.</p>
-<div class="note warn"><p>Ориентиры за весь срок для двоих при ¥100 = 55 ₽. В суммах учтены рассчитанные сборы. Номер и скидка Genius зависят от наличия и аккаунта. Для гарантии может потребоваться карта даже при оплате в отеле. Точный час отмены указан в ваучере.</p></div>
+      <p>Цены за номер на двоих при ¥100 = 55 ₽.</p>
       <div class="table-wrap"><table>
         <thead><tr><th>Город и даты</th><th>Предпочтительный вариант</th><th>Ориентир цены</th><th>Что важно</th></tr></thead>
         <tbody>
-<tr><td><strong>Токио</strong><br>9–16 мая · 7 ночей</td><td><a href="https://www.booking.com/hotel/jp/comfort-tokyo-kiyosumi-shirakawa.html?checkin=2027-05-09&amp;checkout=2027-05-16&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Comfort Hotel Tokyo Kiyosumi Shirakawa</a><br>Twin · 19 м² · 2 × 123 см</td><td>¥171 600 ≈ 94 380 ₽<br>С запасом на налог 96 580 ₽</td><td>Завтрак для двоих 06:30–09:30. Выход B1 у входа, линии Hanzomon и Oedo. Оплата в отеле, отмена до 7 мая.</td></tr>
-<tr><td><strong>Хаконэ</strong><br>16–18 мая · 2 ночи</td><td><a href="https://www.booking.com/hotel/jp/hakonenomori-okada.html?checkin=2027-05-16&amp;checkout=2027-05-18&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Hakonenomori Okada</a><br>Family Room with Tatami Area and Mountain View · 40 м² · две кровати и татами</td><td>¥74 083 с налогом<br>С двумя сеансами ¥77 083 ≈ 42 396 ₽</td><td>Genius. Завтраки и ужины на обе ночи. Заселиться до 17:00. Семейная купальня отдельно по записи. Оплата 7 мая или сразу, отмена до 9 мая.</td></tr>
-<tr><td><strong>Киото</strong><br>18–22 мая · 4 ночи</td><td><a href="https://www.booking.com/hotel/jp/daiwa-roynet-kyoto-shijyo-karasuma.html?checkin=2027-05-18&amp;checkout=2027-05-22&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Daiwa Roynet Hotel Kyoto Shijo Karasuma</a><br>Renovated Moderate Double · 21,1 м² · кровать 168 см</td><td>¥87 210 + ¥3 200 налога<br>≈ 49 726 ₽</td><td>Около минуты от выхода 5 станции Shijo. Без завтрака. Оплата в отеле, отмена до 17 мая.</td></tr>
-<tr><td><strong>Осака</strong><br>22–23 мая · 1 ночь</td><td><a href="https://www.booking.com/hotel/jp/nikko-kansai-airport.html?checkin=2027-05-22&amp;checkout=2027-05-23&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Hotel Nikko Kansai Airport</a><br>Economy Twin · 29 м² · две кровати</td><td>¥20 600 + ¥400 налога<br>≈ 11 550 ₽</td><td>Переход к T1 и станции аэропорта. Без завтрака. Оплата в отеле, отмена до 21 мая.</td></tr>
+<tr><td><strong>Токио</strong><br>9–16 мая · 7 ночей</td><td><a href="https://www.booking.com/hotel/jp/comfort-tokyo-kiyosumi-shirakawa.html?checkin=2027-05-09&amp;checkout=2027-05-16&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Comfort Hotel Tokyo Kiyosumi Shirakawa</a><br>Twin · 19 м² · 2 × 123 см</td><td>¥171 600 ≈ 94 380 ₽<br>С запасом на налог 96 580 ₽</td><td><span>Киёсуми-Сиракава · выход B1.</span> <span class="payment-terms">Завтрак 06:30–09:30. Оплата в отеле, отмена до 7 мая.</span></td></tr>
+<tr><td><strong>Хаконэ</strong><br>16–18 мая · 2 ночи</td><td><a href="https://www.booking.com/hotel/jp/hakonenomori-okada.html?checkin=2027-05-16&amp;checkout=2027-05-18&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Hakonenomori Okada</a><br>Family Room with Tatami Area and Mountain View · 40 м² · две кровати и татами</td><td>¥74 083 с налогом<br>С двумя сеансами ¥77 083 ≈ 42 396 ₽</td><td><span>От Hotel Okada на шаттле.</span> <span class="payment-terms">Заезд до 17:00 для ужина. Купальня по записи. Genius, оплата 7 мая или сразу, отмена до 9 мая.</span></td></tr>
+<tr><td><strong>Киото</strong><br>18–22 мая · 4 ночи</td><td><a href="https://www.booking.com/hotel/jp/daiwa-roynet-kyoto-shijyo-karasuma.html?checkin=2027-05-18&amp;checkout=2027-05-22&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Daiwa Roynet Hotel Kyoto Shijo Karasuma</a><br>Renovated Moderate Double · 21,1 м² · кровать 168 см</td><td>¥87 210 + ¥3 200 налога<br>≈ 49 726 ₽</td><td><span>Shijo · выход 5, 1 мин пешком.</span> <span class="payment-terms">Оплата в отеле, отмена до 17 мая.</span> Без завтрака.</td></tr>
+<tr><td><strong>Осака</strong><br>22–23 мая · 1 ночь</td><td><a href="https://www.booking.com/hotel/jp/nikko-kansai-airport.html?checkin=2027-05-22&amp;checkout=2027-05-23&amp;group_adults=2&amp;no_rooms=1&amp;group_children=0&amp;selected_currency=JPY">Hotel Nikko Kansai Airport</a><br>Economy Twin · 29 м² · две кровати</td><td>¥20 600 + ¥400 налога<br>≈ 11 550 ₽</td><td><span>Кансай · переход к T1, 2-й этаж.</span> <span class="payment-terms">Оплата в отеле, отмена до 21 мая.</span> Без завтрака.</td></tr>
         </tbody>
       </table></div>
       <p>В Токио с 1 апреля 2027 ставка <a href="https://www.choice-hotels.jp/news/detail.php?id=2115">налога на проживание</a> составляет 3% при базе от ¥13 000 на человека за ночь. Питание и потребительский налог не входят в базу. До получения разбивки по ночам заложить ¥4 000. Суммы в Киото и Осаке также ориентировочные.</p>
       <details>
-        <summary>Альтернативы и причины отбора</summary>
+        <summary>Выбор номера и альтернативы</summary>
+        <p>Номер для двух взрослых с собственной ванной, без курения. Предпочтительны 18 м² и больше, общая кровать от 150 см или две отдельные. В Хаконэ — полупансион и купальня для двоих.</p>
+        <p>В смету входят расчётные сборы. Номер и скидка Genius зависят от наличия и аккаунта. Для гарантии может потребоваться карта даже при оплате в отеле. Уточнить час отмены в ваучере.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Объект / категория</th><th>Ориентир цены</th><th>Статус и смысл альтернативы</th></tr></thead>
           <tbody>
@@ -354,10 +355,9 @@
     <div class="tab-panel" role="tabpanel" id="panel-transport" aria-labelledby="tab-transport" tabindex="0" hidden>
     <section id="transport">
   <h2>Транспорт: что покупать и как ездить</h2>
-  <p>По одной IC-карте на человека и отдельные билеты на междугородние экспрессы. Большие чемоданы удобно отправить из Токио в Киото. Цены в таблице — ориентиры для сметы.</p>
-  <p class="jump-links"><a href="#transport-ic">Токио и IC-карта</a> · <a href="#transport-intercity">Между городами</a> · <a href="#transport-nikko">Никко и автобусы</a> · <a href="#transport-flights">Перелёты</a> · <a href="#transport-bags">Багаж</a></p>
+  <p>У каждого своя IC-карта. На междугородние экспрессы купить отдельные билеты.</p>
 
-  <details id="transport-ic" open><summary>Токио: оплата, пересадки и пополнение</summary>
+  <details id="transport-ic"><summary>Метро и IC-карта</summary>
     <ol>
       <li><strong>У каждого своя карта.</strong> Приложить к считывателю при входе и выходе; выход определяет стоимость. Если турникет не открывается, пополнить баланс у выхода или обратиться к сотруднику. Не менять физическую карту на телефон между входом и выходом.</li>
       <li><strong>Suica/PASMO — кошелёк, не безлимит.</strong> Suica работает также в совместимых сетях Киото, Осаки и на автобусах Tobu в Никко; новую ICOCA для каждого города покупать не нужно. Синкансэн и доплата за Limited Express в обычное списание IC не входят. <a href="https://www.jreast.co.jp/multi/welcomesuica/welcomesuica.html">Где принимают Suica</a>.</li>
@@ -386,7 +386,7 @@
     </ul>
   </details>
 
-  <details id="transport-intercity"><summary>Все переезды: маршрут, стоимость и билеты</summary>
+  <details id="transport-intercity"><summary>Поезда и переезды по дням</summary>
     <p class="small">Цены ниже <strong>на одного взрослого в одну сторону</strong>, если не написано иначе. Суммы «заложить» — наш бюджетный запас с городскими участками, не продаваемый сквозной тариф.</p>
     <div class="table-wrap"><table><thead><tr><th>Дата / участок</th><th>Как едем от выбранного отеля</th><th>Время и деньги</th><th>Когда покупать</th></tr></thead><tbody>
 <tr><td>9 мая · HND → Киёсуми</td><td>Взять Keikyu с продолжением на Asakusa Line до Daimon. Пересесть на Oedo до Kiyosumi-shirakawa. <a href="https://www.choice-hotels.jp/hotel/kiyosumishirakawa/access/">Отель у выхода B1</a>.</td><td>55–80 минут после получения багажа. Заложить ¥1 000.</td><td>На месте по IC.</td></tr>
@@ -415,7 +415,7 @@
 <p><strong>Если SmartEX не принимает карту:</strong> не ждать кануна переезда. Проверить регистрацию и 3-D Secure заранее; билеты на синкансэн можно купить в кассе JR в начале токийской недели, наличными/поддерживаемой картой. <a href="https://smart-ex.jp/en/faq/category/detail/?id=449">Регистрация карты</a> · <a href="https://global.jr-central.co.jp/en/tickets/buy/">Кассы JR</a>.</p>
 </details>
 
-  <details id="transport-nikko"><summary>Никко: поезда, остановки, автобусы к озёрам и цена дня</summary>
+  <details id="transport-nikko"><summary>Никко · дорога к озёрам</summary>
 <p>Основной выбор на 14 мая — Янака и Уэно. Для поездки в Никко нужны цветение у конкретного озера и хорошая погода. От гостиницы в Киёсуми до горных озёр закладывать 3–4 часа в одну сторону и запас на фестиваль у Tobu Asakusa. Поездка выходит за основную смету.</p>
     <ol>
       <li>На метро через Kuramae до Asakusa и пешком до <strong>Tobu Asakusa</strong> — не Asakusa TX. Ранний Kegon/Revaty до <strong>Tobu-Nikko</strong>, около 2 часов. У состава, который делится по пути, проверить конечную станцию своего вагона. Нужны базовый билет/IC <strong>и</strong> отдельный Limited Express ticket с местом.</li>
@@ -449,7 +449,7 @@
 <p>На пересадках следуем <strong>International Transfer</strong>; выход в город не планируется. Для обычных паспортов РФ китайский безвиз действует до 31.12.2027, до 30 дней, в том числе для транзита. <a href="https://ru.china-embassy.gov.cn/rus/lsfw_143010/zytz_142816/202605/t20260520_11914284.htm">Посольство КНР</a>.</p>
 <p>8 мая цель — SVO примерно к 14:15. На Москву ↔ аэропорт в смете 3 тыс. ₽ при поездке общественным транспортом.</p></details>
 
-  <details id="transport-bags"><summary>Чемоданы: доставка и ограничения в поездах</summary>
+  <details id="transport-bags"><summary>Доставка и размеры багажа</summary>
     <p><strong>Предложение:</strong> отправить два чемодана 15 мая из Киёсуми в Daiwa Roynet Hotel Kyoto Shijo Karasuma с вручением 18 мая, в Хаконэ взять сумку на две ночи. Нужны согласие обеих гостиниц, дата приёма и имя латиницей как в брони; ценности, паспорта, лекарства и нужную одежду оставить с собой.</p>
     <p>Yamato сейчас приводит пример Tokyo office → Kyoto hotel <strong>¥3 160 за один чемодан</strong>, от следующего дня. Для пары заложить <strong>¥6 500–8 000 / 3 575–4 400 ₽</strong> с запасом на размер/канал отправки. Это не точная котировка ваших чемоданов; гостиничный тариф и срок уточняются. <a href="https://www.global-yamato.com/en/hands-free-travel/pricing-guide/">Цена-пример Yamato</a> · <a href="https://www.global-yamato.com/en/hands-free-travel/">Как отправлять</a>.</p>
     <p>На Tokaido Shinkansen сумма трёх измерений <strong>161–250 см</strong> требует специального места с багажным пространством; свыше 250 см нельзя. До 160 см такое резервирование по размеру не нужно. Не занимать пространство за последним рядом без соответствующей брони. <a href="https://global.jr-central.co.jp/en/info/oversized-baggage/">Правила JR Central</a>.</p>
@@ -462,7 +462,6 @@
     <section id="activities">
   <h2>Развлечения и достопримечательности по городам</h2>
   <p>На входные билеты и платные пропуски в смете <strong>26 950 ₽ на двоих</strong>. Disneyland — 11 мая, 17 мая — отдых в Хаконэ. Остальное выбираем по погоде и интересам.</p>
-  <p class="jump-links"><a href="#disney">Disneyland</a> · <a href="#sights-tokyo">Токио</a> · <a href="#sights-hakone">Хаконэ</a> · <a href="#sights-kyoto">Киото</a> · <a href="#sights-nara">Нара</a> · <a href="#sights-osaka">Осака</a> · <a href="#sights-nikko">Никко</a></p>
   <div class="note"><p><strong>Приоритеты.</strong> «В маршруте / включить» — основа; «запас / опция» заменяет часть дня. Japan-guide — пользовательская шкала 1–5. Оценки Tripadvisor и целых районов подписаны отдельно. Цены указаны как ориентиры.</p></div>
   <p><a href="#route">Маршрут по дням</a> · <a href="#hakone">Фото и сравнение купален Okada / Kajikaso</a> · <a href="#questions">Сохранённые вопросы для выбора</a>.</p>
 </section>
@@ -609,10 +608,10 @@
 <section id="food">
   <h2>Еда: где поесть по вашему маршруту</h2>
   <p>Обычные японские завтраки, обеды по пути и ужины рядом с маршрутом. Цены — ориентиры на одного взрослого, кроме подписанных общих порций. Ресторанные варианты выбираем по кухне, расположению и чеку.</p>
-  <p class="jump-links"><a href="#food-maps">Карта еды</a> · <a href="#google-walks">Прогулки с едой</a> · <a href="#food-ratings">Как читать оценки</a> · <a href="#food-tokyo">Токио</a> · <a href="#food-disney">Disneyland</a> · <a href="#food-hakone">Хаконэ</a> · <a href="#food-kyoto">Киото</a> · <a href="#food-nara">Нара</a> · <a href="#food-osaka">Осака</a> · <a href="#food-nikko">Никко</a> · <a href="#food-budget">Бюджет</a> · <a href="#food-practical">Бронь и счёт</a></p>
+  <p><a href="#google-walks">Прогулки с едой на карте</a></p>
   <div class="note"><p><strong>Как пользоваться.</strong> На каждый приём пищи выбираем одно место; соседние строки — альтернативы, а не обязательный список. В таблицах цены обычно <strong>на одного взрослого</strong>; у перекусов единица продажи подписана. Для точного филиала используйте японское название и ссылку на его карточку. Оценка Tabelog — часть отбора вместе с меню, маршрутом и отзывами.</p></div>
 </section>
-<details class="fold-section" id="food-maps"><summary>Карта еды · 43 места в Google Maps</summary>
+<details class="fold-section" id="food-maps"><summary>43 места в Google Maps</summary>
 <p>Основные кандидаты, альтернативы и точки раннего завтрака сгруппированы по городам. Каждое место можно открыть отдельно; для общей карты нужен аккаунт Google и импорт CSV.</p>
 <p><a class="map-link" href="maps/japan-food-places.csv" download>Скачать 43 точки для My Maps</a> · <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Открыть Google My Maps</a></p>
 <details id="food-map-import"><summary>Импорт общей карты</summary><ol><li>Войти в Google My Maps и создать карту.</li><li>В слое выбрать «Импорт» и файл <code>japan-food-places.csv</code>.</li><li>Для размещения меток выбрать колонку <strong>«Место»</strong>, для названий — <strong>«Название»</strong>.</li><li>Для группировки выбрать <strong>«Город»</strong>.</li><li>Сохранить карту «Япония 2027 · Еда». Публичный доступ не обязателен.</li></ol><p class="small"><a href="https://support.google.com/mymaps/answer/3024836?hl=en">Импорт CSV в Google</a>.</p></details>
@@ -635,8 +634,8 @@
     <li>Официальный сайт ресторана — первый источник меню, часов, адреса и записи. Если он расходится с агрегатором, расхождение отмечено в подборке.</li>
   </ul>
 </details>
-<details class="fold-section" id="food-by-day"><summary>Еда по дням: удобные опорные точки, без броней</summary>
-<p>Это варианты, которые можно совместить с согласованным маршрутом. Для каждой строки выбираем один основной вариант; при смене погоды или очереди используем замену.</p>
+<details class="fold-section" id="food-by-day"><summary>Еда по дням</summary>
+<p>При очереди выбрать соседнее заведение из той же строки.</p>
 <div class="table-wrap"><table><thead><tr><th>Дата / район</th><th>Опорная точка</th><th>Условия и замена</th></tr></thead><tbody>
 <tr><td>9 мая · Киёсуми</td><td>Ужин у выхода B1 после заселения.</td><td>Если поздно, взять готовую еду в конбини.</td></tr>
 <tr><td>10 мая · Киёсуми и Асакуса</td><td>Завтрак в отеле. Соба в Namiki Yabusoba или темпура в Akimitsu на обед.</td><td>Если остались в Асакусе, на ужин подойдут Benkei или Yoroiya.</td></tr>
@@ -992,7 +991,7 @@
   <p><strong>На двоих до возвращения в Токио.</strong> Завтрак и ланч из конбини ¥2 400–3 600. С горячим обедом вместо ланча ¥3 000–5 600, плюс уже купленный запас, если он остался. <a href="https://www.tobu-bus.com/pc/area/nikko/">Сезонное расписание автобусов</a></p>
 </details>
 <details class="fold-section" id="food-practical">
-  <summary>Как снизить риск неудачного выбора, переплаты и лишних очередей</summary>
+  <summary>Бронь, оплата и очереди</summary>
   <ol>
     <li><strong>Филиал и меню.</strong> Выбирать по точному японскому названию, адресу и обеденному/вечернему меню. Средний расход посетителей в Tabelog — не фиксированная цена сета.</li>
     <li><strong>Читать свежие отзывы по содержанию.</strong> Полезны конкретные замечания о блюде, размере порции, счёте и ожидании. Язык посетителя сам по себе не доказывает честность отзыва. Популярность у туристов тоже не означает плохую кухню.</li>
@@ -1027,7 +1026,7 @@
   <p>Фотографии дорогих блюд, сеты в верхней части диапазона, алкоголь и платные сервисы записи не обязаны укладываться в среднюю цену каждого дня. Выбираем их вместо части обычных расходов, а не добавляем к каждому приёму пищи.</p>
 </details>
 <details class="fold-section" id="food-preferences">
-  <summary>Что уточнить потом, чтобы сузить подборку</summary>
+  <summary>Как выбрать ресторан</summary>
   <ul>
     <li>Аллергии, ограничения, продукты, которые не едите; отношение к сырой рыбе, морепродуктам и жирному свиному бульону.</li>
     <li>Хочется ли один особенный ужин, суши/кайсэки и какой чек за него комфортен.</li>
@@ -1035,13 +1034,13 @@
     <li>Сколько готовы ждать; удобнее пара броней или свободный выбор на месте.</li>
 <li>Если нужен особенный ужин, выбрать один ресторан и заранее выделить на него часть лимита.</li>
   </ul>
-  <p>Сейчас отвечать не нужно. Состав блюд и возможность учесть аллергию подтверждает конкретная кухня; карточка рейтинга и перевод меню не заменяют этот ответ.</p>
+  <p>Состав блюд и возможность исключить аллерген уточнить у персонала до заказа.</p>
 </details>
 </div>
 
     <div class="tab-panel" role="tabpanel" id="panel-shopping" aria-labelledby="tab-shopping" tabindex="0" hidden>
     <section id="shopping"><h2>Шоппинг в Японии</h2>
-<p class="jump-links"><a href="#shopping-taxfree">Tax-free</a> · <a href="#shopping-stores">Магазины</a> · <a href="#shopping-practical">Приёмы покупок</a> · <a href="#shopping-import">Багаж и ввоз</a> · <a href="#budget">Смета</a></p>
+<p><a href="#budget">Смета на покупки</a></p>
 <p>Ориентир на двоих — <strong>₽100 000 ≈ ¥181 818</strong> по расчётному курсу ₽0,55 за ¥1. В бюджет закладываем полные цены. </p>
 <details id="shopping-taxfree"><summary>Tax-free и вылет из KIX</summary>
 <ol><li><strong>На покупке.</strong> У туриста, постоянно живущего за пределами Японии, типичный статус въезда — Temporary Visitor. Предъявите оригинал загранпаспорта в участвующем магазине или у его tax-free стойки и зарегистрируйте покупку на вывоз. Оплатите полную цену. При автоматизированном проходе уточните у иммиграции, как подтвердить статус въезда для магазина, которому нужна отметка. <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html">Japan Tourism Agency</a> · <a href="https://www.mlit.go.jp/kankocho/tax-free/content/001990235.pdf">Документы по статусам</a> · <a href="https://faq.uniqlo.com/articles/Knowledge/100015855">Правила UNIQLO</a></li><li><strong>Порог.</strong> От ¥5 000 до налога на одного покупателя в одном магазине за день. Общая уполномоченная стойка может суммировать покупки того же туриста у нескольких участвующих продавцов за тот же день. Одежду и расходники можно учитывать вместе. Расходники и обычные товары учитываются вместе; специальная упаковка расходников не нужна. Еду, напитки и косметику для использования в Японии покупайте отдельным обычным чеком. Отсутствие хотя бы одной tax-free позиции лишает возврата по всей транзакции. Если использовали или съели товар, сообщите сотруднику таможни. <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html">Japan Tourism Agency</a> · <a href="https://www.nta.go.jp/publication/pamph/shohi/menzei/202506/pdf/0025006-106.pdf">NTA, изменения правил</a></li><li><strong>На вылете.</strong> Подтвердите личный вывоз в течение <strong>90 дней от покупки</strong>. Для вас это <strong>KIX, 23 мая, до сдачи багажа</strong>, с оригиналом паспорта каждого покупателя и всеми его tax-free товарами под рукой. Чеки и инструкции магазина держите рядом. Зелёный результат киоска завершает проверку, красный означает предъявление товаров сотруднику. В KIX для Temporary Visitor предусмотрен также Visit Japan Web через специальную сеть Wi-Fi международного зала вылета (в T1 на 4-м этаже). Уже сданный багаж для этой проверки не возвращают. Международная посылка домой для такого возврата не подходит. <a href="https://www.customs.go.jp/kaigairyoko/taxrefund.htm">Japan Customs</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/map.htm">Карта киосков, поиск KIX</a> · <a href="https://www.customs.go.jp/kaigairyoko/taxrefund/vjw.html">Visit Japan Web</a></li><li><strong>Возврат.</strong> Таможня подтверждает вывоз, деньги перечисляет продавец или его оператор. При покупке уточните способ выплаты, поддерживаемые карты, регистрацию реквизитов, сроки и комиссии. При ставке 10% налог — <strong>¥1 000 в чеке ¥11 000</strong>, или 9,09% полной цены. При ставке 8% на подходящие продукты — <strong>¥800 в чеке ¥10 800</strong>, или 7,41%. Комиссии уменьшают выплату. Например, Takashimaya публикует удержание 23% <strong>от суммы налога</strong> для обычных покупок и отдельно оговаривает возможные карточные и валютные комиссии. <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html">Japan Tourism Agency</a> · <a href="https://www.nta.go.jp/english/taxes/consumption_tax/01.htm">Ставки NTA</a> · <a href="https://www.takashimaya.co.jp/store/special/tax_refund_procedure/index_en.html">Условия Takashimaya</a></li></ol><p>Для вылета в 09:30 цель — быть в терминале <strong>06:15–06:30</strong>. С вечера разложите покупки по покупателям, оставив доступ для осмотра. Сверьте терминал, переход от Hotel Nikko и время открытия регистрации на 23 мая. <a href="https://www.kansai-airport.or.jp/en/flight/airlines">Авиакомпании и терминалы KIX</a></p>
@@ -1068,7 +1067,7 @@
 <ul>
 <li><strong>¥1 185 с налогом</strong>, Bioré UV Aqua Rich Watery Essence 70 г, онлайн-цена Matsukiyo. <a href="https://www.matsukiyococokara-online.com/store/catalog/product/view/id/4901301447647">Карточка товара</a></li>
 <li><strong>¥110 с налогом</strong> за базовую непродовольственную позицию DAISO с ценником ¥100 до налога. В ассортименте есть более дорогие позиции. <a href="https://jp.daisonet.com/">Официальный каталог DAISO</a> · <a href="https://jp.daisonet.com/collections/accessory0210">Косметички</a></li>
-<li>Примерное распределение лимита, пока без согласования категорий: одежда ¥50 тыс., косметика ¥30 тыс., подарки/дом ¥35 тыс., техника или винтаж ¥50 тыс., резерв ¥17 тыс. Суммарно ≈¥182 тыс.; можно перераспределять.</li>
+<li>Пример распределения лимита по категориям — одежда ¥50 тыс., косметика ¥30 тыс., подарки/дом ¥35 тыс., техника или винтаж ¥50 тыс., резерв ¥17 тыс. Суммарно ≈¥182 тыс.; можно перераспределять.</li>
 <li>Примерьте одежду и сверяйте мерки по таблице бренда. В @cosme проверьте оттенки и текстуры на тестерах. <a href="https://www.uniqlo.com/jp/ja/">UNIQLO</a> · <a href="https://www.cosme.net/store/shop/tokyo/">@cosme TOKYO</a></li>
 <li>Donki удобен для покупок за один заход. Сравнивайте цену одного артикула, объёма или комплектации между магазинами. Наличие и цены на май 2027 уточняйте ближе к поездке. <a href="https://www.donki.com/en/store/shop_detail.php?shop_id=110">Donki Dōtonbori</a></li>
 <li>В Гиндзе 15 мая выбрать лёгкие вещи. Тяжёлые покупки оставить на Киото до 21 мая. В Осаке закончить покупки до раннего ужина 22 мая, вечером в аэропорту взвесить каждое место. Для tax-free взять оригинал паспорта.</li>
@@ -1110,9 +1109,8 @@
 
     <div class="tab-panel" role="tabpanel" id="panel-preparation" aria-labelledby="tab-preparation" tabindex="0" hidden>
     <section id="preparation">
-  <h2>Подготовка: документы, приложения и связь</h2>
+  <h2>Документы, приложения и связь</h2>
   <p>На визовые расходы, страховки и связь заложено <strong>15 000 ₽ на двоих</strong>.</p>
-  <p class="jump-links"><a href="#apps">Приложения</a> · <a href="#visa">Виза</a> · <a href="#entry-japan">Въезд и документы</a> · <a href="#connectivity">Связь</a> · <a href="#money-insurance">Деньги и страховка</a> · <a href="#questions">Вопросы на потом</a></p>
 
 <details id="apps"><summary>Приложения: что установить до поездки</summary>
   <p><strong>Основной набор:</strong> Google Maps, Google Translate, Tokyo Disney Resort App и Safety tips. Дополнительные приложения зависят от телефона и способа оплаты.</p>
@@ -1160,7 +1158,7 @@
 </details>
 
 
-  <details id="visa" open><summary>Японская виза в Москве: сроки, запись, документы и сборы</summary>
+  <details id="visa"><summary>Японская виза в Москве</summary>
   
   <p><strong>Цель — подать во второй половине февраля 2027.</strong> Приём возможен не ранее трёх месяцев до поездки. Минимальный срок рассмотрения — 4 рабочих дня после полного комплекта; возможны дополнительные запросы и задержки перед праздниками. Справки собираем под дату подачи; стараемся получить визу до открытия продаж Disney 11 марта, без гарантии срока. Посольство рекомендует оплачивать расходы после визы. <a href="https://www.ru.emb-japan.go.jp/itpr_ru/FAQ.html">FAQ посольства</a>. <a href="https://www.ru.emb-japan.go.jp/itpr_ru/visainfo.html">Сроки посольства</a>.</p>
   <ul>
@@ -1200,7 +1198,7 @@
 
   <details id="connectivity"><summary>Мобильный интернет и зарядки</summary>
     <p>От 9 до 23 мая — <strong>15 календарных дней в Японии</strong>; пакет на 30 дней даёт запас. Для двух совместимых телефонов выбрать две Ubigi Japan по 10 ГБ, ориентир $33 на двоих. Интернет нужен обоим — в Disney для билетов и пропусков, в дороге для карт. Японский пакет не считаем связью для пересадок в Китае.</p>
-    <div class="table-wrap"><table><thead><tr><th>Кандидат</th><th>Плановый ориентир на одного</th><th>Условия и выбор</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr><th>Кандидат</th><th>На одного</th><th>Условия и выбор</th></tr></thead><tbody>
       <tr><td><a href="https://cellulardata.ubigi.com/rates-and-coverage/japan-data-plans/japan-10gb-30-days/?wmc-currency=USD">Ubigi Japan</a></td><td>10 GB / 30 дней · US$16,50</td><td>Для карт, мессенджеров, билетов без постоянного видео. Smartstart и раздача зависят от выбранного тарифа.</td></tr>
 <tr><td><a href="https://www.airalo.com/japan-esim?currency=USD">Airalo Unlimited</a></td><td>15 дней · US$38</td><td>Вариант для большого расхода данных. Уточнить ограничение скорости и момент активации.</td></tr>
     </tbody></table></div>
@@ -1210,13 +1208,13 @@
 
   <details id="money-insurance"><summary>Деньги, страховка и питание</summary>
     <h3>Оплата</h3>
-    <p>Иностранная банковская карта есть. Плановый стартовый запас наличных <strong>¥20 000–30 000 на двоих</strong> — часть общего бюджета, не новая статья расходов. Пригодится для IC, небольших заведений и горных автобусов. Не держать весь бюджет на одной карте.</p>
+    <p>Иностранная банковская карта есть. На первые дни взять наличными <strong>¥20 000–30 000 на двоих</strong> — часть общего бюджета, не новая статья расходов. Пригодится для IC, небольших заведений и горных автобусов. Не держать весь бюджет на одной карте.</p>
     <p><a href="https://www.sevenbank.co.jp/intlcard/card2.html">Seven Bank</a> и <a href="https://www.jp-bank.japanpost.jp/en/ias/en_ias_index.html">Japan Post Bank</a> принимают многие зарубежные карты; конкретная карта может не сработать. У Japan Post для ряда карт комиссия ¥220, плюс возможная комиссия вашего банка. При предложении DCC обычно выбираем расчёт <strong>в JPY</strong>, чтобы не покупать конвертацию банкомата/магазина; итог зависит от тарифов банка. <a href="https://www.sevenbank.co.jp/intlcard/service2.html">Как работает DCC</a>.</p>
     <h3>Страховка на 8–23 мая включительно</h3>
-    <p>Проверять медицинскую помощь, госпитализацию, эвакуацию/репатриацию, круглосуточную assistance, франшизу, лимит, исключения и покрытие транзита. Отмена поездки и багаж — дополнительные покрытия. Для котировки нужны возраст и выбранные условия; пока резерв <strong>2–5 тыс. ₽ за двоих</strong> как наш ориентир, не предложение страховщика. <a href="https://www.japan.travel/en/plan/travel-insurance-in-japan/">Что рекомендует JNTO</a>.</p>
+    <p>Проверять медицинскую помощь, госпитализацию, эвакуацию/репатриацию, круглосуточную assistance, франшизу, лимит, исключения и покрытие транзита. Отмена поездки и багаж — дополнительные покрытия. Для котировки нужны возраст и выбранные условия; в смете <strong>2–5 тыс. ₽ за двоих</strong> как наш ориентир, не предложение страховщика. <a href="https://www.japan.travel/en/plan/travel-insurance-in-japan/">Что рекомендует JNTO</a>.</p>
     <h3>Еда и повседневные мелочи</h3>
 <p>На питание заложено ¥84 000 на двоих. Завтраки 19–23 мая удобно купить в конбини. <a href="#food-budget">Смета по приёмам пищи</a>. Взять удобную обувь с нескользкой подошвой, лёгкую куртку и дождевик.</p>
-    <p>Компактный пакет для мусора, удобная обувь и небольшой зонт полезнее дополнительного тяжёлого багажа. В кафе/ресторанах дождаться посадки и посмотреть способ заказа: автомат у входа, QR или официант. Аллергии и пищевые ограничения пока не обсуждали; они сохранены в <a href="#questions">вопросах на потом</a>.</p>
+    <p>Компактный пакет для мусора, удобная обувь и небольшой зонт полезнее дополнительного тяжёлого багажа. В кафе/ресторанах дождаться посадки и посмотреть способ заказа: автомат у входа, QR или официант. При пищевых ограничениях подготовить список продуктов на японском и показать его сотруднику до заказа.</p>
   <h3>Контакты сохранить офлайн</h3><p><strong>119</strong> — скорая/пожарная, <strong>110</strong> — полиция. <strong>Japan Visitor Hotline 050-3816-2787</strong> — помощь туристам при происшествиях, круглосуточно, в том числе по-английски. Рядом сохранить контакты страховой assistance и отелей. Data-only eSIM не считать полноценной голосовой связью; для звонка при необходимости обратиться на стойку отеля/к сотруднику. <a href="https://faq.japan-travel.jnto.go.jp/en/plan/hotline/">Официальные номера JNTO</a>.</p>
 </details>
   <p><a href="#next">Чеклист поездки</a> · <a href="#questions">Предпочтения и решения</a>.</p>
@@ -1271,7 +1269,11 @@
       "preferred": "Comfort Hotel Tokyo Kiyosumi Shirakawa",
       "room": "Twin 19 m² · 2 × 123 см",
       "status": "planned",
-      "meals": "breakfast"
+      "meals": "breakfast",
+      "access": "Киёсуми-Сиракава · выход B1",
+      "address": "東京都江東区白河1-6-12",
+      "beds": "19 м² · 2 кровати",
+      "estimate_rub": 96580
     },
     {
       "city": "Hakone",
@@ -1281,7 +1283,11 @@
       "preferred": "Hakonenomori Okada",
       "room": "Family Room with Tatami Area and Mountain View 40 sqm",
       "status": "planned",
-      "meals": "half_board"
+      "meals": "half_board",
+      "access": "От Hotel Okada на шаттле",
+      "address": "神奈川県足柄下郡箱根町湯本茶屋191",
+      "beds": "40 м² · 2 кровати",
+      "estimate_rub": 42396
     },
     {
       "city": "Kyoto",
@@ -1291,7 +1297,11 @@
       "preferred": "Daiwa Roynet Hotel Kyoto Shijo Karasuma",
       "room": "Renovated Moderate Double 21.1 m² · 168 см",
       "status": "planned",
-      "meals": "room_only"
+      "meals": "room_only",
+      "access": "Shijo · выход 5, 1 мин пешком",
+      "address": "京都市下京区烏丸通仏光寺下る大政所町678",
+      "beds": "21,1 м² · 168 см",
+      "estimate_rub": 49726
     },
     {
       "city": "Osaka",
@@ -1301,7 +1311,11 @@
       "preferred": "Hotel Nikko Kansai Airport",
       "room": "Economy Twin 29 m²",
       "status": "planned",
-      "meals": "room_only"
+      "meals": "room_only",
+      "access": "Кансай · переход к T1, 2-й этаж",
+      "address": "大阪府泉佐野市泉州空港北1番地",
+      "beds": "29 м² · 2 кровати",
+      "estimate_rub": 11550
     }
   ],
   "optional_nikko_date": "2027-05-14",
@@ -3010,7 +3024,7 @@
         {
           "id": "base",
           "label": "Москва → Пекин",
-          "summary": "Плановый вылет: SVO 17:15 → PKX 05:30 9 мая. Время местное; ночной участок заканчивается на следующий день.",
+          "summary": "Вылет SVO 17:15 → PKX 05:30 9 мая. Время местное; ночной участок заканчивается на следующий день.",
           "free_time": "До выезда в Шереметьево утро свободно.",
           "blocks": [
             {
@@ -3074,7 +3088,8 @@
               "lng": 116.4105,
               "kind": "station"
             }
-          ]
+          ],
+          "key_time": "К 14:15 в Шереметьево · вылет 17:15"
         }
       ]
     },
@@ -3084,7 +3099,7 @@
         {
           "id": "base",
           "label": "Пекин → Токио",
-          "summary": "Плановый рейс PKX 11:20 → HND 16:00. Въезд, получение багажа, заселение в Киёсуми и ужин у выхода B1.",
+          "summary": "Рейс PKX 11:20 → HND 16:00. Въезд, получение багажа, заселение в Киёсуми и ужин у выхода B1.",
           "free_time": "Вечер без дальних поездок.",
           "blocks": [
             {
@@ -3188,7 +3203,8 @@
               "lng": 139.79967,
               "kind": "hotel"
             }
-          ]
+          ],
+          "key_time": "11:20 Пекин → 16:00 Ханэда"
         }
       ]
     },
@@ -3533,7 +3549,8 @@
               "lng": 139.79967,
               "kind": "hotel"
             }
-          ]
+          ],
+          "key_time": "Выйти в 06:35–06:45 · парк с 09:00"
         }
       ]
     },
@@ -5372,7 +5389,8 @@
               "lng": 139.09085,
               "kind": "hotel"
             }
-          ]
+          ],
+          "key_time": "Выехать в 09:30–10:00 · заезд до 17:00"
         }
       ]
     },
@@ -6254,7 +6272,8 @@
               "lng": 135.75987,
               "kind": "hotel"
             }
-          ]
+          ],
+          "key_time": "Выйти около 07:00"
         }
       ]
     },
@@ -6500,7 +6519,8 @@
               "lng": 135.75987,
               "kind": "hotel"
             }
-          ]
+          ],
+          "key_time": "К 09:00 в Отаги"
         }
       ]
     },
@@ -7183,7 +7203,8 @@
               "lng": 135.24282,
               "kind": "hotel"
             }
-          ]
+          ],
+          "key_time": "Забрать багаж в Намбе к 18:30"
         },
         {
           "id": "short",
@@ -7404,7 +7425,8 @@
               "lng": 135.24282,
               "kind": "hotel"
             }
-          ]
+          ],
+          "key_time": "Забрать багаж в Намбе к 18:30"
         }
       ]
     },
@@ -7414,7 +7436,7 @@
         {
           "id": "base",
           "label": "Кансай → Москва",
-          "summary": "Выйти из Hotel Nikko к 06:00. Плановый вылет KIX 09:30 → PVG 11:00, затем PVG 13:15 → SVO 18:10. Время местное.",
+          "summary": "Выйти из Hotel Nikko к 06:00. Вылет из KIX 09:30 → PVG 11:00, затем PVG 13:15 → SVO 18:10. Время местное.",
           "free_time": "Подтвердить вывоз покупок до сдачи багажа. При нехватке времени приоритет у рейса.",
           "blocks": [
             {
@@ -7491,7 +7513,8 @@
               "lng": 37.4125,
               "kind": "station"
             }
-          ]
+          ],
+          "key_time": "Выход в 06:00 · вылет в 09:30"
         }
       ]
     }
