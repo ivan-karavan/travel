@@ -89,9 +89,7 @@
   let selectedDate = today;
   let itineraryCity = 'all';
   let variantId = '';
-  let guideKey = 'route';
-  let activePanel = null;
-  let panelSlot = null;
+  let activeGuide = null;
   let taskFilter = 'remaining';
   let placeFilters = { city: 'all', category: 'all', query: '', sort: 'default' };
   let itineraryMode = 'program';
@@ -169,7 +167,6 @@
     });
   }
   adaptTables();
-  const guideIndex = panels.filter(panel => panel.id !== 'panel-route').map(panel => ({ key: panel.id.slice(6), label: trip.navigation_tabs.find(tab => panel.id === 'panel-' + tab.id).label, text: panel.textContent.replace(/\s+/g, ' ').trim() }));
   $('#primary-nav').innerHTML = nav.map(([key, title, symbol]) => `<a href="#${key}" data-nav="${key}">${icon(symbol)}<span>${title}</span></a>`).join('');
   $$('[data-icon]').forEach(node => { node.innerHTML = icon(node.dataset.icon); });
 
@@ -264,6 +261,17 @@
     ['Документы, деньги и связь','guide/preparation','wallet'],
     ['Помощь и контакты','guide/money-insurance','help']
   ];
+  const guideIndex = panels.filter(panel => panel.id !== 'panel-route').flatMap(panel => {
+    // Index each passage only in its most specific linked topic.
+    return [...$$('details[id]', panel), panel].map(node => {
+      const key = node === panel ? panel.id.slice(6) : node.id;
+      const label = topics.find(([,hash]) => hash === 'guide/' + key)?.[0]
+        || (node === panel ? trip.navigation_tabs.find(tab => tab.id === key).label : $('summary', node).textContent.trim());
+      let text = node.textContent;
+      for (const child of $$('details[id]', node)) text = text.replace(child.textContent, ' ');
+      return {key, label, text: normalize((label + ' ' + text).replace(/\s+/g, ' '))};
+    });
+  });
   function renderReferenceHub() {
     main.innerHTML = `<div class="menu-list topic-list">${topics.map(([title,hash,symbol]) =>
       menuRow(title, '', hash, symbol)).join('')}</div>`;
@@ -475,27 +483,26 @@
     main.innerHTML = `<div class="task-count"><strong>${p.done} из ${p.total}</strong><span>выполнено</span></div><div class="progress-track"><span style="width:${p.percent}%"></span></div><div class="task-filters">${[['all', 'Все'], ['remaining', 'Осталось'], ['done', 'Готово']].map(([key, title]) => `<button type="button" class="filter-pill ${taskFilter === key ? 'active' : ''}" data-task-filter="${key}" aria-pressed="${taskFilter === key}">${title}</button>`).join('')}</div><section class="tasks-card">${filtered.map(taskRow).join('') || '<p>В этом списке пока нет задач.</p>'}</section><details class="prep-calendar"><summary>Календарь подготовки</summary><ol>${prepRows.map(row => `<li><strong>${row[0]}</strong><p>${row[1]}</p></li>`).join('')}</ol></details><details class="checklist-transfer"><summary>Перенести чеклист</summary><p>Отметки хранятся в этом браузере. Скачайте их для переноса в установленное приложение или на другое устройство.</p><div>${button('Скачать чеклист', 'data-action="export-checklist"', 'download')}${button('Загрузить чеклист', 'data-action="import-checklist"', 'upload')}</div></details><div class="prep-shortcuts">${link('Виза и въезд', 'guide/visa', 'book')}${link('Приложения и карты', 'guide/apps', 'pin')}${link('Связь', 'guide/connectivity', 'people')}</div>`;
   }
 
-  function restoreGuide() { if (activePanel) { panelSlot.replaceWith(activePanel); activePanel = null; panelSlot = null; } }
-  function renderGuide(target) {
-    const node = document.getElementById(target) || document.getElementById('panel-' + target);
-    const panel = node?.closest('.tab-panel');
-    if (!panel) { renderReferenceHub(); return; }
-    guideKey = panel.id.slice(6);
+  function restoreGuide() {
+    if (!activeGuide) return;
+    // Chapters and standalone topics reuse the same nodes, but have separate snapshots.
+    for (const detail of $$('details[open]', main)) detail.open = false;
+    activeGuide.slot.replaceWith(activeGuide.content);
+    activeGuide = null;
+  }
+  function renderGuide(node, panel) {
+    const content = node.closest('details') || (panel.id === 'panel-route' ? node : panel);
+    const slot = document.createComment('guide-slot');
+    content.before(slot);
     main.innerHTML = '<div class="guide-content"></div>';
-    panel.hidden = false; panelSlot = document.createComment('guide-panel-slot'); panel.before(panelSlot);
-    $('.guide-content').append(panel); activePanel = panel;
-    if (guideKey === 'route') {
-      // Old links to the two route appendices must never reveal a second itinerary.
-      for (const section of $('#route, #options',panel)) section.hidden = !section.contains(node);
-      for (const child of $('#route > *',panel)) child.hidden = !child.contains(node);
-    }
-    if (node && node !== panel) {
-      if (target !== guideKey && target !== 'panel-' + guideKey) requestAnimationFrame(() => {
-        if (!main.contains(node)) return;
-        focus(node.tagName === 'DETAILS' ? $('summary', node) : node);
-        node.scrollIntoView({ block: 'start' });
-      });
-    }
+    content.hidden = false;
+    $('.guide-content').append(content);
+    activeGuide = {slot, content};
+    if (node !== content && panel.id !== 'panel-' + node.id) requestAnimationFrame(() => {
+      if (!main.contains(node)) return;
+      focus(node);
+      node.scrollIntoView({ block: 'start' });
+    });
   }
   function focus(node) {
     if (!node) return;
@@ -524,6 +531,13 @@
     }
     if (key === 'guide' && !parts[1]) key = 'reference';
     activeView = Object.hasOwn(viewLabels,key) ? key : key === 'day' ? 'itinerary' : 'guide';
+    const guideNode = activeView === 'guide' ? document.getElementById(target) || document.getElementById('panel-' + target) : null;
+    const panel = guideNode?.closest('.tab-panel');
+    const guideKey = panel?.id.slice(6);
+    if (activeView === 'guide' && !panel) {
+      activeView = 'reference';
+      parts = ['reference'];
+    }
     if (key === 'day' && days.some(day=>day.date===parts[1])) { itineraryCity='all'; variantId=''; selectedDate=parts[1]; }
     if (key === 'itinerary' && parts.length > 1) {
       itineraryCity=['Tokyo','Hakone','Kyoto','Osaka','Nara'].includes(parts[1])?parts[1]:'all';
@@ -532,18 +546,20 @@
     }
     document.body.dataset.view=activeView;
     delete document.body.dataset.city;
-    ({overview:renderOverview,itinerary:renderItinerary,places:renderPlaces,lodging:()=>renderLodging(parts[1]),bookings:renderBookings,estimate:renderBudget,tasks:renderTasks,reference:()=>renderReference(parts[1],parts[2]),guide:()=>renderGuide(key==='guide'?parts[1]||'route':key),settings:renderSettings,days:renderDays})[activeView]();
+    ({overview:renderOverview,itinerary:renderItinerary,places:renderPlaces,lodging:()=>renderLodging(parts[1]),bookings:renderBookings,estimate:renderBudget,tasks:renderTasks,reference:()=>renderReference(parts[1],parts[2]),guide:()=>renderGuide(guideNode,panel),settings:renderSettings,days:renderDays})[activeView]();
     const tripTopic = activeView === 'guide' && ['housing','budget','checklist'].includes(guideKey);
     const primary = ['lodging','bookings','estimate','tasks','settings'].includes(activeView) || tripTopic
       ? 'overview' : activeView === 'guide' ? (guideKey === 'route' ? 'itinerary' : 'reference') : activeView === 'days' ? 'itinerary' : activeView;
     $$('[data-nav]').forEach(node=>{if(node.dataset.nav===primary)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');});
     const topic = topics.find(([,hash]) => hash === (key === 'reference' ? 'reference/' + parts[1] : 'guide/' + target));
-    const guideTitle = trip.navigation_tabs.find(tab => tab.id === guideKey)?.label;
+    const guideTitle = guideKey === 'route' ? $('summary, h2', activeGuide.content)?.textContent
+      : guideIndex.find(item => item.key === target)?.label || trip.navigation_tabs.find(tab => tab.id === guideKey)?.label;
     const label = topic?.[0] || (activeView === 'guide' ? guideTitle : viewLabels[activeView]);
     const back = $('#back-topic');
     back.hidden = !(activeView === 'guide' || activeView === 'days' || (activeView === 'reference' && parts[1]));
-    back.href = '#' + primary;
-    back.setAttribute('aria-label','Назад · ' + viewLabels[primary]);
+    const parent = activeGuide && guideKey === 'route' ? 'days' : primary;
+    back.href = '#' + parent;
+    back.setAttribute('aria-label','Назад · ' + viewLabels[parent]);
     $('#current-section').textContent = label;
     $('#current-section').classList.toggle('sr-only', activeView === 'itinerary');
     const day=days.find(item=>item.date===selectedDate);
@@ -562,6 +578,7 @@
       if(snapshot.foodCategory)$('[data-fg-filter="'+snapshot.foodCategory+'"]',main)?.click();
       snapshot.queries.forEach(([id,value])=>{const input=document.getElementById(id);if(input&&main.contains(input)){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));}});
     }
+    if (activeGuide?.content.tagName === 'DETAILS') activeGuide.content.open = true;
     if(!options.keepScroll)window.scrollTo({top:snapshot?.scroll||0,behavior:'instant'});
     if(pendingFocus){
       const target = document.getElementById(pendingFocus);
@@ -657,7 +674,7 @@
       ...days.filter(day => normalize([day.title,dateLabel(day.date),...day.variants.flatMap(v=>v.blocks.map(b=>b.title+' '+b.note))].join(' ')).includes(value)).slice(0,4)
         .map(day => ({ hash:'day/'+day.date,title:dateLabel(day.date)+' · '+day.title,label:dayCity(day) })),
       ...core.filterPlaces(places, { query }).slice(0, 4).map(place => ({ place: place.id, title: place.name, label: cityName(place.city) })),
-      ...guideIndex.filter(item => item.text.toLocaleLowerCase('ru').replace(/ё/g, 'е').includes(value)).slice(0, 4).map(item => ({ hash: 'guide/' + item.key, title: item.label, label: 'Справочник' }))
+      ...guideIndex.filter(item => item.text.includes(value)).slice(0, 4).map(item => ({ hash: 'guide/' + item.key, title: item.label, label: 'Справочник' }))
     ] : [{ hash: 'guide/visa', title: 'Виза и документы', label: 'Подготовка' }, { hash: 'day/' + trip.disneyland_date, title: dateLabel(trip.disneyland_date) + ' · Disneyland', label: 'Маршрут' }, { hash: 'guide/transport-intercity', title: 'Поезда между городами', label: 'Транспорт' }];
     $('#search-results').innerHTML = results.map(result => result.place ? `<button type="button" class="search-result" data-search-place="${result.place}"><strong>${esc(result.title)}</strong><span>${esc(result.label)}</span></button>` : `<a class="search-result" data-search-link href="#${result.hash}"><strong>${esc(result.title)}</strong><span>${esc(result.label)}</span></a>`).join('') || '<p class="empty-state">Ничего не нашлось. Попробуйте другое название.</p>';
   }

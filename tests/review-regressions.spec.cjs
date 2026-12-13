@@ -146,11 +146,79 @@ test('guide topics use a single back path and the itinerary has one home',async(
 });
 
 test('Kyoto crowd forecast opens from the guide with the official link',async({page,site})=>{
-  await open(page,site,'#reference');
+  await open(page,site,'#guide/activities');
+  await page.locator('#disney > summary').click();
+  await page.locator('#back-topic').click();
   await page.getByRole('link',{name:'Киото без толпы',exact:true}).click();
   const guide=page.locator('#kyoto-crowds');
   await expect(guide.getByRole('link',{name:/прогноз загруженности/})).toBeVisible();
   await expect(guide.getByRole('link',{name:/прогноз загруженности/})).toHaveAttribute('href','https://global.kyoto.travel/en/comfort/');
+  expect(await page.locator('#workspace details[id]:visible').evaluateAll(nodes=>nodes.map(n=>n.id))).toEqual(['kyoto-crowds']);
+  await page.locator('#back-topic').click();
+  await page.getByRole('link',{name:'Достопримечательности',exact:true}).click();
+  await expect(page.locator('#disney')).toHaveAttribute('open','');
+  await expect(guide).not.toHaveAttribute('open','');
+});
+
+test('opening a standalone topic does not expand it in a fresh chapter',async({page,site})=>{
+  await open(page,site,'#guide/money-insurance');
+  await expect(page.locator('#money-insurance')).toHaveAttribute('open','');
+  await page.locator('#back-topic').click();
+  await page.getByRole('link',{name:'Документы, деньги и связь'}).click();
+  await expect(page.locator('#workspace #visa')).toBeVisible();
+  expect(await page.locator('#workspace details[open]').count()).toBe(0);
+});
+
+test('deep links keep sibling guide topics out of the selected screen',async({page,site})=>{
+  await page.setViewportSize({width:1280,height:800});
+  await open(page,site,'#reference');
+  for(const [target, section, sibling] of [
+    ['money-insurance','money-insurance','visa'],['visa','visa','money-insurance'],
+    ['transport-flights','transport-flights','transport-bags'],['disney','disney','kyoto-crowds'],
+    ['food-map-import','food-map-import','food-map-points'],['shopping-taxfree','shopping-taxfree','shopping-stores'],
+    ['questions','questions','decisions'],['hakone','hakone','chains'],['budget-sensitivity','budget-sensitivity','budget'],
+    ['apps-offline','apps','entry-japan'],['sakura','sakura','options']
+  ]){
+    await page.goto(site.url+'#guide/'+target);
+    await expect(page.locator('#workspace #'+section)).toHaveAttribute('open','');
+    await expect(page.locator('#workspace #'+target)).toBeVisible();
+    expect(await page.locator('#'+sibling).isVisible(),target).toBe(false);
+  }
+});
+
+test('both route appendices open independently from the day list',async({page,site})=>{
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  await open(page,site,'#days');
+  for(const [id,other] of [['sakura','options'],['options','sakura']]){
+    await page.locator('#workspace a[href="#guide/'+id+'"]').click();
+    await expect(page.locator('#workspace #'+id)).toBeVisible();
+    expect(errors).toEqual([]);
+    expect(await page.locator('#'+other).isVisible()).toBe(false);
+    await page.locator('#back-topic').click();
+    await expect(page.locator('.days-list')).toBeVisible();
+  }
+});
+
+test('search finds the standalone Kyoto topic directly',async({page,site})=>{
+  await open(page,site,'#reference');
+  await page.getByRole('button',{name:'Поиск по поездке'}).click();
+  await page.locator('#global-query').fill('Киото без толпы');
+  const results=page.locator('#search-results a');
+  await expect(results.first()).toBeVisible();
+  expect(await results.first().getAttribute('href')).toBe('#guide/kyoto-crowds');
+  expect(await results.count()).toBe(1);
+  await results.first().click();
+  await expect(page.locator('#workspace #kyoto-crowds')).toHaveAttribute('open','');
+});
+
+test('a stale guide link returns to the guide without the previous chapter heading',async({page,site})=>{
+  await open(page,site,'#guide/housing');
+  await page.goto(site.url+'#guide/removed-topic');
+  await expect(page.locator('.topic-list')).toBeVisible();
+  expect(await page.locator('#current-section').textContent()).toBe('Гид');
+  await expect(page.locator('#back-topic')).toBeHidden();
+  await expect(page.locator('[data-nav=reference]')).toHaveAttribute('aria-current','page');
 });
 
 test('names, map stops and the glossary work offline without leaving the selected day',async({page,site,context})=>{
