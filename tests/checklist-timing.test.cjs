@@ -162,6 +162,25 @@ test('public Google map embed never needs a key and escapes the place query', ()
   assert.equal(url.searchParams.has('key'), false);
 });
 
+test('each meal outside the hotel offers three or four distinct places with map links', () => {
+  const {days} = require('../maps/japan-day-schedule.json');
+  const {places} = require('../maps/japan-food-places.json');
+  const byId = new Map(places.map(place => [place.id, place]));
+  assert.equal(byId.size, places.length);
+  for (const day of days) for (const variant of day.variants) for (const block of variant.blocks) {
+    if (block.kind !== 'meal' && !block.place_ids) continue;
+    if (variant.map_points[block.point].kind === 'hotel' && /завтрак|ужин/i.test(block.title)) continue;
+    const ids = block.place_ids || [];
+    assert.ok([3,4].includes(ids.length), day.date+' '+block.title);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) {
+      const place = byId.get(id);
+      assert.ok(place, id);
+      assert.equal(new URL(place.google_maps_url).searchParams.get('query'), place.location_query);
+    }
+  }
+});
+
 test('schedule covers every trip day and Google walking link with separate valid time ranges', () => {
   const schedule = require('../maps/japan-day-schedule.json');
   const walks = require('../maps/japan-daily-walks.json').segments;

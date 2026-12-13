@@ -2,6 +2,17 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const core=require('../assets/planner-core.js');
 const places=require('../maps/japan-food-places.json').places;
+test('a meal pin opens the intended branch among the nearby options',()=>{
+  const {days}=require('../maps/japan-day-schedule.json');
+  for(const day of days)for(const variant of day.variants)for(const block of variant.blocks){
+    const point=variant.map_points[block.point];
+    if(block.kind!=='meal'||point.kind!=='food')continue;
+    const place=core.matchPlace(point,places);
+    assert.ok(block.place_ids.includes(place?.id),point.name);
+    const exact=places.find(p=>p.name===point.name);
+    if(exact)assert.equal(place.id,exact.id);
+  }
+});
 test('food markers resolve an unambiguous shortened name without inventing a rating',()=>{
   assert.equal(core.matchPlace({name:'Sakura Tei',kind:'food'},places)?.id,'harajuku_sakura_tei');
   assert.equal(core.matchPlace({name:'Sakura Tei',kind:'garden'},places),undefined);

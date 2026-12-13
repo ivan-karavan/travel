@@ -258,6 +258,7 @@
     ['Еда Японии','reference/food','bowl'],
     ['Транспорт и аэропорты','guide/transport','train'],
     ['Достопримечательности','guide/activities','mountain'],
+    ['Киото без толпы','guide/kyoto-crowds','pin'],
     ['Где поесть','guide/food','bowl'],
     ['Покупки и tax-free','guide/shopping','bag'],
     ['Документы, деньги и связь','guide/preparation','wallet'],
@@ -266,6 +267,14 @@
   function renderReferenceHub() {
     main.innerHTML = `<div class="menu-list topic-list">${topics.map(([title,hash,symbol]) =>
       menuRow(title, '', hash, symbol)).join('')}</div>`;
+  }
+  function mealChoices(ids) {
+    if (!ids?.length) return '';
+    const choices = ids.map(id => {
+      const place = places.find(item => item.id === id);
+      return `<button type="button" data-place="${esc(id)}">${esc(place.name)}<small>${esc(place.budget_jpy_text)}</small></button>`;
+    });
+    return `<details class="meal-choices"><summary>Где поесть · ${ids.length} варианта</summary>${choices.join('')}</details>`;
   }
   function timePlan(variant) {
     const references = [...new Set([...variant.sources,...variant.blocks.flatMap(block=>block.sources)])];
@@ -277,7 +286,7 @@
         <time datetime="${block.at}">${block.at}${block.zone ? `<small>${block.zone}</small>` : ''}</time>
         ${mapButton}
         <div class="step-body"><strong>${esc(block.title)}</strong>
-          <p>${esc(block.note)}</p>${optional}${bookingTag(block.booking)}</div>
+          <p>${esc(block.note)}</p>${optional}${bookingTag(block.booking)}${mealChoices(block.place_ids)}</div>
         <div class="step-actions">${termButton(block.title+' '+block.note,block.title)}</div>
       </li>`;
     }).join('')}
@@ -288,7 +297,7 @@
       <details class="timing-method"><summary>Источники</summary><ul>${references.map(url=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./,''))}${url.includes('google.com/maps')?' · маршрут':''}</a></li>`).join('')}</ul></details>
     </details>`;
   }
-  function mapCard(marker) {
+  function mapCard(marker, variant) {
     const point = marker.point;
     const place = core.matchPlace(point, places);
     const url = place?.google_maps_url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(point.query);
@@ -300,16 +309,18 @@
     }
     const index = trip.lodgings.findIndex(h => h.preferred === point.name);
     const hotel = trip.lodgings[index];
+    const meal = place && variant.blocks.find(block => marker.indices.includes(block.point) && block.place_ids);
     return `<div class="map-card-heading"><strong>${esc(point.name)}</strong>${place?.tabelog_score ? `<a class="rating" href="${esc(place.tabelog_url)}" target="_blank" rel="noopener noreferrer">Tabelog ${esc(place.tabelog_score)}</a>` : ''}</div>
       ${place ? `<p class="map-card-price">${esc(place.category)} · ${esc(place.budget_jpy_text)}${marker.optional ? ' · по желанию' : ''}</p>
         ${bookingTag(foodBookings[place.id])}<p class="map-card-note">${esc(place.notes)}</p>` : `<p class="map-card-meta">${esc(hotel?.access || point.query)}</p>`}
       <div class="map-card-actions"><a class="button primary-button" href="${esc(url)}" data-external-map target="_blank" rel="noopener noreferrer">${icon('route')}Маршрут</a>
-      ${place ? button('Подробнее', `data-place="${place.id}"`) : link('Жильё', index >= 0 ? 'lodging/' + index : 'lodging','bed')}</div>`;
+      ${place ? button('Подробнее', `data-place="${place.id}"`) : link('Жильё', index >= 0 ? 'lodging/' + index : 'lodging','bed')}</div>
+      ${mealChoices(meal?.place_ids)}`;
   }
-  function itineraryMapOptions() {
+  function itineraryMapOptions(variant) {
     const key = selectedDate + '/' + variantId;
     if (!mapSelections.has(key)) mapSelections.set(key, {});
-    return {compact:true, idPrefix:'itinerary-', selection:mapSelections.get(key), renderDetails:mapCard, onSelect(marker, city) { mapSelections.get(key)[city] = marker.indices[0]; }};
+    return {compact:true, idPrefix:'itinerary-', selection:mapSelections.get(key), renderDetails:marker=>mapCard(marker, variant), onSelect(marker, city) { mapSelections.get(key)[city] = marker.indices[0]; }};
   }
   function renderItinerary() {
     const filtered = days.filter(day => itineraryCity === 'all' || day.city === itineraryCity.toLowerCase() || (itineraryCity === 'Osaka' && day.city === 'kix'));
@@ -329,7 +340,7 @@
     </div>
     ${day.variants.length > 1 ? `<select id="day-variant" aria-label="Вариант дня">${day.variants.map(item => `<option value="${item.id}" ${item.id === variantId ? 'selected' : ''}>${esc(variationLabels[item.id] || item.label)}</option>`).join('')}</select>` : ''}
     <div class="itinerary-tabs" aria-label="Вид маршрута">${[['map','Карта','pin'],['program','Программа','checklist']].map(([mode,label,symbol]) => button(label, `data-itinerary-mode="${mode}" aria-pressed="${itineraryMode === mode}"`,symbol)).join('')}</div>
-    <section id="itinerary-map" class="itinerary-map" ${itineraryMode !== 'map' ? 'hidden' : ''}>${window.DayMap.render(variant.map_points, cityAtlas, itineraryMapOptions())}${button('Карта всего дня', 'data-action="day-map"', 'route')}</section>
+    <section id="itinerary-map" class="itinerary-map" ${itineraryMode !== 'map' ? 'hidden' : ''}>${window.DayMap.render(variant.map_points, cityAtlas, itineraryMapOptions(variant))}${button('Карта всего дня', 'data-action="day-map"', 'route')}</section>
     <section class="day-detail" ${itineraryMode !== 'program' ? 'hidden' : ''}>${timePlan(variant)}
       ${selectedWalks.map(walk => {
         const timing = schedule.segments?.[walk.id];
@@ -344,7 +355,7 @@
     ribbon.scrollLeft = chosen.offsetLeft - Math.floor(visible / 2) * stride;
     if (variant?.map_points?.length) {
       const map = $('#itinerary-map');
-      window.DayMap.mount(map, variant.map_points, cityAtlas, itineraryMapOptions());
+      window.DayMap.mount(map, variant.map_points, cityAtlas, itineraryMapOptions(variant));
       const legend = $('.dm-legend', map);
       const info = document.createElement('details');
       info.className = 'map-legend';

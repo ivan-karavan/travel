@@ -32,6 +32,21 @@ test('food pin shows its own rating and returns from details to the same selecti
   await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
   await expect(pin).toHaveAttribute('aria-pressed','true');
   await expect(details).toBeFocused();
+  await selected.locator('.meal-choices summary').click();
+  await expect(selected.locator('.meal-choices button')).toHaveCount(4);
+  await selected.getByRole('button',{name:/Yoroiya/}).click();
+  await expect(page.locator('#place-dialog-title')).toContainText('Yoroiya');
+});
+
+test('Arashiyama keeps both tofu branches separate on the map',async({page,site})=>{
+  await open(page,site,'#day/2027-05-20');
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
+  await page.locator('#itinerary-map .dm-pin.dm-type-food').click();
+  const card=page.locator('#itinerary-map .dm-selected');
+  await expect(card.locator('.map-card-note')).toContainText('Северный филиал');
+  await card.locator('.meal-choices summary').click();
+  await card.getByRole('button',{name:/Saga Tofu Ine Honten/}).click();
+  await expect(page.locator('#place-dialog')).toContainText('Tsukurimichicho 19');
 });
 
 test('day variant and view survive moving through the primary navigation',async({page,site})=>{
@@ -49,7 +64,7 @@ test('all places remain reachable and filters survive section switches',async({p
   await open(page,site,'#places');
   await page.getByText('Фильтры и сортировка',{exact:true}).click();
   await page.getByLabel('Город еды',{exact:true}).selectOption('all');
-  await expect(page.locator('.place-card')).toHaveCount(43);
+  await expect(page.locator('.place-card')).toHaveCount(require('../maps/japan-food-places.json').places.length);
   await page.getByLabel('Найти место',{exact:true}).fill('MISOJYU');
   await expect(page.locator('.place-card')).toHaveCount(1);
   await expect(page.locator('.place-card')).toContainText('Tabelog 3.48');

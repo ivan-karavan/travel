@@ -145,10 +145,23 @@ test('guide topics use a single back path and the itinerary has one home',async(
   await expect(page.locator('#primary-nav [aria-current]')).toHaveText('Маршрут');
 });
 
+test('Kyoto crowd forecast opens from the guide with the official link',async({page,site})=>{
+  await open(page,site,'#reference');
+  await page.getByRole('link',{name:'Киото без толпы',exact:true}).click();
+  const guide=page.locator('#kyoto-crowds');
+  await expect(guide.getByRole('link',{name:/прогноз загруженности/})).toBeVisible();
+  await expect(guide.getByRole('link',{name:/прогноз загруженности/})).toHaveAttribute('href','https://global.kyoto.travel/en/comfort/');
+});
+
 test('names, map stops and the glossary work offline without leaving the selected day',async({page,site,context})=>{
   await open(page,site,'#day/2027-05-12');
   await context.setOffline(true);
-  const step=page.locator('.program-block').filter({hasText:'Цукэмэн в Fuunji'});
+  const step=page.locator('.program-block').filter({hasText:'Поздний обед в Синдзюку'});
+  await step.locator('.meal-choices summary').click();
+  await expect(step.locator('[data-place]')).toHaveCount(3);
+  await step.getByRole('button',{name:/Katsukura/}).click();
+  await expect(page.locator('dialog[open]')).toContainText('14-й этаж');
+  await page.keyboard.press('Escape');
   await step.locator('.term-info').click();
   await expect(page.locator('dialog[open]')).toContainText('Лапшичная');
   await page.keyboard.press('Escape');
