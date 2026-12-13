@@ -32,8 +32,10 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
       if (!day) throw new Error('Route schedule has fewer days than the canonical plan');
       const text = day.variants.map(variant => {
         const total = plannerCore.summarizeTiming(variant);
-        const walking = total.categories.walking;
-        return '<p><strong>' + escape(variant.label) + ': ≈ ' + escape(plannerCore.formatDuration(total.total, true)) + '</strong>' + (walking ? '<br>Внешняя ходьба: ' + escape(plannerCore.formatDuration(walking)) : '') + '<br>' + escape(variant.free_time) + '</p>';
+        const window = variant.blocks[0]?.at && variant.finish
+          ? variant.blocks[0].at + '–' + variant.finish + (variant.arrival ? ' · ' + variant.arrival : '')
+          : '≈ ' + plannerCore.formatDuration(total.total, true);
+        return '<p><strong>' + escape(variant.label) + ': ' + escape(window) + '</strong><br>' + escape(variant.free_time) + '</p>';
       }).join('');
       let column = 0;
       row = row.replace(/<td\b([^>]*)>[\s\S]*?<\/td>/g, (cell, attrs) => ++column === 3 ? '<td' + attrs + '>' + day.variants.map(variant => '<p><strong>' + escape(variant.label) + '.</strong> ' + escape(variant.summary) + '</p>').join('') + '</td>' : cell);

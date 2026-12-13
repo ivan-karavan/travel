@@ -1,4 +1,4 @@
-const {nav,toggleTheme,checked}=require('./helpers/navigation.cjs');
+const {selectDay,nav,toggleTheme,checked}=require('./helpers/navigation.cjs');
 const { test: base, expect, chromium } = require('@playwright/test');
 const { mkdtemp, rm, readFile } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
@@ -30,10 +30,11 @@ test('cold offline start retains checklist and all read-only plan views', async 
   await ready(page, site); await nav(page, 'tasks');
   await page.getByRole('checkbox', { name: visa, exact: true }).check();
   await context.setOffline(true); await page.goto(site.url, { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
   await expect(page.locator('#pwa-status')).toHaveText('Без интернета · план доступен');
   await nav(page,'overview'); await expect(page.locator('#workspace a[href="#tasks"]')).toContainText('1 из 8');
-  await nav(page, 'itinerary'); await page.getByLabel('День поездки', { exact: true }).selectOption('2027-05-23');
+  await nav(page, 'itinerary'); await selectDay(page,'2027-05-23');
   await expect(page.locator('.day-detail')).toContainText('Москва');
   await nav(page, 'lodging'); await expect(page.locator('.lodging-card')).toHaveCount(4);
   await nav(page, 'estimate'); await expect(page.locator('#budget-total')).toHaveText('595 089 ₽');
@@ -46,7 +47,7 @@ test('cold offline start retains checklist and all read-only plan views', async 
   await expect(page.locator('.offline-map-message')).toContainText('нет интернета');
   await expect(page.locator('#map-frame')).toHaveCount(0);
   await page.getByRole('button', { name: 'Закрыть подробности', exact: true }).click();
-  await nav(page, 'guide'); await page.getByLabel('Раздел справочника', { exact: true }).selectOption('preparation');
+  await page.locator('[data-nav="reference"]').click(); await page.getByRole('link',{name:'Документы, деньги и связь'}).click();
   await expect(page.locator('.guide-content')).toContainText('Японская виза');
 });
 
@@ -81,6 +82,7 @@ test('failed update leaves the last complete offline plan usable', async ({ page
   await expect(page.locator('#pwa-notice')).toContainText('обновление');
   await expect(page.getByRole('button', { name: 'Обновить приложение', exact: true })).toBeHidden();
   await context.setOffline(true); await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
   await expect(page.locator('#pwa-status')).toHaveText('Без интернета · план доступен');
 });
@@ -109,12 +111,14 @@ test('mixed successful responses never replace the complete offline snapshot', a
   await expect(page.locator('#pwa-notice')).toContainText('обновление');
   await expect(page.getByRole('button', { name: 'Обновить приложение', exact: true })).toBeHidden();
   await context.setOffline(true); await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
 });
 test('failed rollback does not delete the active versions offline cache', async ({ page, context, site }) => {
   await ready(page, site); await changeVersion(page, site, 'updated'); await expect(page.getByRole('button', { name: 'Обновить приложение', exact: true })).toBeVisible();
   await changeVersion(page, site, 'rollback'); await expect(page.locator('#pwa-notice')).toContainText('обновление');
   await context.setOffline(true); await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
 });
 test('recovered storage does not let an unsaved old window overwrite a newer checklist', async ({ page, context, site }) => {
@@ -141,6 +145,7 @@ test('two windows retain independent checklist marks through update', async ({ p
 });
 test('checklist sync preserves expanded routes and focused place search in another window', async ({ page, context, site }) => {
   await ready(page, site); await nav(page, 'itinerary');
+  await selectDay(page,'2027-05-10');
   const walk = page.locator('.walk-card').first();
   await walk.locator('summary').click();
   const second = await context.newPage(); await ready(second, site); await nav(second, 'tasks');

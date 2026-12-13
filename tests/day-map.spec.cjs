@@ -1,11 +1,11 @@
-const {nav,toggleTheme,checked,openDayMap}=require('./helpers/navigation.cjs');
+const {selectDay,nav,toggleTheme,checked,openDayMap}=require('./helpers/navigation.cjs');
 const {test:base,expect}=require('@playwright/test');
 const {resolve}=require('node:path');
 const {startPwaServer}=require('./helpers/pwa-server.cjs');
 const schedule=require('../maps/japan-day-schedule.json');
 const test=base.extend({site:async({},use)=>{const server=await startPwaServer(resolve(__dirname,'../dist'));try{await use(server);}finally{await server.close();}}});
 async function open(page,site){await page.goto(site.url,{waitUntil:'domcontentloaded'});await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');await nav(page,'itinerary');}
-async function select(page,date,id){await page.getByLabel('День поездки',{exact:true}).selectOption(date);if(await page.getByLabel('Вариант дня',{exact:true}).count())await page.getByLabel('Вариант дня',{exact:true}).selectOption(id);await openDayMap(page);}
+async function select(page,date,id){await selectDay(page,date);if(await page.getByLabel('Вариант дня',{exact:true}).count())await page.getByLabel('Вариант дня',{exact:true}).selectOption(id);await openDayMap(page);}
 async function fits(page,width){expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);expect(await page.locator('#place-dialog').evaluate(node=>node.scrollWidth<=node.clientWidth+1)).toBe(true);}
 
 for(const dark of [false,true])test('all daily city maps preserve hotels, sights and transport offline '+(dark?'dark':'light'),async({page,context,site})=>{

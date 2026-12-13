@@ -155,12 +155,9 @@
   function render(section = "tokyo") {
     const data = getReference();
     const current = resolveSection(section);
-    const tabLinks = Object.entries(tabs).map(([id, label]) => `<a class="tg-tab" href="#reference/${id}"
-      ${id === current ? 'aria-current="page"' : ""}>${label}</a>`).join("");
     let content = '<p class="tg-intro">Справочник недоступен.</p>';
     if (data) content = current === "tokyo" ? renderTokyo(data.tokyo) : current === "phrases" ? renderPhrases(data.phrases) : window.FoodGuide.render();
     return `<div class="tg-guide" data-tg-guide>
-      <nav class="tg-tabs" aria-label="Разделы справочника">${tabLinks}</nav>
       ${content}
     </div>`;
   }

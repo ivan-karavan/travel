@@ -75,6 +75,41 @@ test('interleaved writes to different tasks never overwrite a saved mark or unch
   }
 });
 
+test('the start screen uses the travel date, bounded by the first and last day', () => {
+  const {days} = require('../maps/japan-day-schedule.json');
+  for (const [instant,date] of [
+    ['2026-12-13T00:00Z','08'], ['2027-05-08T15:40Z','08'], ['2027-05-08T16:00Z','09'],
+    ['2027-05-11T14:59Z','11'], ['2027-05-11T15:00Z','12'], ['2027-05-24T05:30Z','23']
+  ]) assert.equal(core.initialDay(days, new Date(instant)), '2027-05-'+date);
+});
+
+test('every itinerary step links to a stop and fits its local time window', () => {
+  const {days} = require('../maps/japan-day-schedule.json');
+  const time = stamp => {
+    assert.match(stamp,/^([01][0-9]|2[0-3]):[0-5][05]$/);
+    return Number(stamp.slice(0,2))*60 + Number(stamp.slice(3));
+  };
+  const offset = { Москва:180, Пекин:480, Шанхай:480, Токио:540, Осака:540 };
+  for (const day of days) for (const variant of day.variants) {
+    let end = -Infinity;
+    for (const block of variant.blocks) {
+      assert.ok(variant.map_points[block.point], day.date+' '+block.title);
+      const start = time(block.at) - (offset[block.zone] ?? 540);
+      assert.ok(start >= end, day.date+' '+block.title);
+      assert.equal(block.minutes[1] % 5,0);
+      end = start + block.minutes[1];
+    }
+    const finish = time(variant.finish) - (offset[variant.arrival?.split(' · ')[0]] ?? 540);
+    assert.equal(end, finish + (day.date==='2027-05-08'?1440:0), day.date);
+  }
+  const main=n=>days[n-8].variants[0].blocks;
+  assert.equal(main(10)[0].at,'09:00');
+  assert.equal(main(11)[0].at,'06:35');
+  assert.ok(main(16).find(b=>b.title.includes('Заселиться')).at < '17:00');
+  assert.equal(main(20).find(b=>b.title.includes('Каменные фигурки')).at,'09:00');
+  assert.equal(main(23)[0].at,'06:00');
+});
+
 test('blocked storage keeps pending marks in memory and reports the failure', () => {
   const disk = storage();
   disk.setItem = () => { throw new Error('quota'); };

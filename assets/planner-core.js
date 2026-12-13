@@ -91,6 +91,14 @@
     };
   }
 
+  function initialDay(days, now = new Date()) {
+    // At midnight in Beijing we are still on the overnight flight from Moscow.
+    const localDate = timeZone => new Intl.DateTimeFormat('sv-SE', { timeZone }).format(now);
+    const japan = localDate('Asia/Tokyo');
+    const date = japan <= days[1].date ? localDate('Asia/Shanghai') : japan;
+    return days.find(day => day.date === date)?.date || (date < days[0].date ? days[0] : days.at(-1)).date;
+  }
+
   function summarizeTiming(variant) {
     const result = { total: [0, 0], optional: [0, 0], categories: {} };
     for (const block of variant.blocks) {
@@ -179,5 +187,5 @@
     return matches.length === 1 ? matches[0] : undefined;
   }
 
-  return { CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels, matchPlace };
+  return { initialDay, CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels, matchPlace };
 }));

@@ -4,7 +4,7 @@ async function nav(page,key){
   const primary=['lodging','estimate','tasks','settings'].includes(key)?'overview':key==='guide'?'reference':key;
   await page.locator('#primary-nav [data-nav="'+primary+'"]').click();
   if(['lodging','estimate','tasks','settings'].includes(key))await page.locator('#workspace a[href="#'+key+'"]').click();
-  if(key==='guide')await page.locator('#workspace a[href="#guide/route"]').click();
+  if(key==='guide')await page.locator('#workspace a[href="#guide/transport"]').click();
   if(key==='reference')await page.locator('#workspace a[href="#reference/tokyo"]').click();
   if(key==='itinerary')await page.getByRole('button',{name:'Программа',exact:true}).click();
   if(key==='places'){
@@ -29,4 +29,9 @@ async function openDayMap(page){
   await page.getByRole('button',{name:'Карта',exact:true}).click();
   await page.getByRole('button',{name:'Карта всего дня',exact:true}).click();
 }
-module.exports={nav,toggleTheme,checked,openDayMap};
+async function selectDay(page,date){
+  const choice=page.locator('#date-'+date);
+  await choice.click();
+  await expect(choice).toHaveAttribute('aria-current','date');
+}
+module.exports={nav,toggleTheme,checked,openDayMap,selectDay};

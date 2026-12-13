@@ -1,4 +1,4 @@
-const {nav,toggleTheme,checked,openDayMap}=require('./helpers/navigation.cjs');
+const {selectDay,nav,toggleTheme,checked,openDayMap}=require('./helpers/navigation.cjs');
 const {test:base,expect}=require('@playwright/test');
 const {resolve}=require('node:path');
 const {startPwaServer}=require('./helpers/pwa-server.cjs');
@@ -15,7 +15,7 @@ test('theme persists offline and routine offline strip takes no space',async({pa
 test('whole day Google map includes every ordered stop rather than selected point',async({page,context,site})=>{
   await context.route('https://maps.google.com/**',r=>r.fulfill({contentType:'text/html',body:'<p>route</p>'}));
   await open(page,site);await nav(page,'itinerary');
-  await openDayMap(page);
+  await selectDay(page,'2027-05-10');await openDayMap(page);
   await page.getByRole('button',{name:'Карта города',exact:true}).click();
   await expect(page.locator('#place-dialog .day-route-map')).toBeVisible();
   const count=await page.locator('.day-map-stops li').count();expect(count).toBeGreaterThan(5);
@@ -29,25 +29,26 @@ test('whole day Google map includes every ordered stop rather than selected poin
 });
 test('reference area map and pronunciation cards work offline in both themes',async({page,context,site})=>{
   await open(page,site);await context.setOffline(true);
-  await nav(page,'reference');await expect(page.locator('#current-section')).toHaveText('Гид');
+  await nav(page,'reference');await expect(page.locator('#current-section')).toHaveText('Районы Токио');
   await expect(page.locator('.tg-map')).toBeVisible();
   for(const name of ['Асакуса','Сибуя','Синдзюку'])await expect(page.locator('#workspace')).toContainText(name);
+  await page.locator('#back-topic').click();
   await page.getByRole('link',{name:'Разговорник',exact:true}).click();
   await expect(page.locator('#workspace')).toContainText('すみません');
   await expect(page.locator('#workspace')).toContainText('сумимасэн');
   await toggleTheme(page);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
-test('dark reference tabs keep readable contrast',async({page,site})=>{
+test('dark guide header keeps readable contrast',async({page,site})=>{
   await open(page,site);if(await page.locator('html').getAttribute('data-theme')!=='dark')await toggleTheme(page);
   await nav(page,'reference');
-  const colors=await page.locator('.tg-tab[aria-current="page"]').evaluate(node=>({text:getComputedStyle(node).color,bg:getComputedStyle(node.parentElement).backgroundColor}));
+  const colors=await page.locator('#current-section').evaluate(node=>({text:getComputedStyle(node).color,bg:getComputedStyle(node.closest('.topbar')).backgroundColor}));
   const light=s=>s.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
   const a=light(colors.text),b=light(colors.bg);expect((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toBeGreaterThanOrEqual(4.5);
 });
 test('transit segment never silently becomes a walking route',async({page,context,site})=>{
   await context.route('https://maps.google.com/**',r=>r.fulfill({contentType:'text/html',body:'map'}));
-  await open(page,site);await nav(page,'itinerary');await page.getByLabel('День поездки',{exact:true}).selectOption('2027-05-19');
+  await open(page,site);await nav(page,'itinerary');await selectDay(page,'2027-05-19');
   const card=page.locator('.walk-card').filter({has:page.locator('[data-walk-map="kyoto-inari-kiyomizu-keihan"]')});
   await card.locator('summary').click();await card.getByRole('button',{name:'Карта остановок',exact:true}).click();
   expect(new URL(await page.locator('#map-frame').getAttribute('src')).searchParams.has('saddr')).toBe(false);
@@ -59,13 +60,13 @@ test('hotel confirmations stay in bookings and required tickets stay in the dail
   await expect(page.locator('#workspace')).not.toContainText(/Нужна бронь|плановы[йе] вариант/i);
   await page.getByRole('link',{name:'Брони и решения',exact:true}).click();
   await expect(page.locator('#workspace .menu-row').filter({hasText:'Бронь не подтверждена'})).toHaveCount(4);
-  await nav(page,'itinerary');await page.getByLabel('День поездки',{exact:true}).selectOption('2027-05-11');
+  await nav(page,'itinerary');await selectDay(page,'2027-05-11');
   await expect(page.locator('.booking-required').filter({hasText:'Билет'}).first()).toBeVisible();
 });
 test('Hakone defaults to rest and offers the museum as an alternative',async({page,site})=>{
-  await open(page,site);await nav(page,'itinerary');await page.getByLabel('День поездки',{exact:true}).selectOption('2027-05-17');
+  await open(page,site);await nav(page,'itinerary');await selectDay(page,'2027-05-17');
   await expect(page.getByLabel('Вариант дня',{exact:true})).toHaveValue('base');
-  await expect(page.locator('.day-description')).toContainText('День отдыха');
+  await expect(page.locator('.day-description')).toContainText('День у горячих источников');
   await page.getByLabel('Вариант дня',{exact:true}).selectOption('museum');
   await expect(page.locator('.program-blocks')).toContainText('Hakone Open-Air Museum');
 });

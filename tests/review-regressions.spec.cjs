@@ -1,3 +1,4 @@
+const {selectDay}=require('./helpers/navigation.cjs');
 const {test:base,expect}=require('@playwright/test');
 const {resolve}=require('node:path');
 const {startPwaServer}=require('./helpers/pwa-server.cjs');
@@ -37,6 +38,7 @@ test('changing route city leaves its filter open and focused',async({page,site})
 
 test('matched optional food stops keep their type and optional text',async({page,site})=>{
   await open(page,site,'#day/2027-05-21');
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await page.locator('#itinerary-map').getByRole('button',{name:/Nakatanidou/}).click();
   const selected=page.locator('#itinerary-map .dm-selected').filter({hasText:'Nakatanidou'});
   await expect(selected).toContainText('по желанию');
@@ -71,30 +73,31 @@ test('selected day title can wrap independently from the compact date selector',
   await page.setViewportSize({width:360,height:800});
   await open(page,site,'#day/2027-05-13');
   const heading=page.locator('.itinerary-title');
-  await expect(heading).toHaveText('Мэйдзи и энергия Сибуи');
+  await expect(heading).toHaveText('Мэйдзи и Сибуя');
   await expect(heading).toBeVisible();
   expect(await heading.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
 });
 
-test('date arrows keep the current mode, ticket deadline and city boundaries', async({page,site})=>{
+test('date ribbon keeps the current mode, ticket deadline and city boundaries', async({page,site})=>{
   await open(page,site,'#day/2027-05-10');
   await page.getByRole('button',{name:'Программа',exact:true}).click();
-  await page.getByLabel('Следующий день').click();
+  await selectDay(page,'2027-05-11');
   await expect(page.locator('.itinerary-title')).toHaveText('День в Disneyland');
-  await expect(page.locator('.departure')).toBeVisible();
-  await expect(page.locator('.departure')).toContainText('06:35');
-  await page.getByLabel('Предыдущий день').click();
+  await expect(page.locator('.program-block time').first()).toBeVisible();
+  await expect(page.locator('.program-block time').first()).toContainText('06:35');
+  await selectDay(page,'2027-05-10');
   await expect(page.locator('.day-detail')).toBeVisible();
   await page.locator('.route-filter summary').click();
   await page.getByLabel('Город маршрута',{exact:true}).selectOption('Hakone');
-  await expect(page.getByLabel('Предыдущий день')).toBeDisabled();
-  await page.getByLabel('Следующий день').click();
-  await expect(page.getByLabel('Следующий день')).toBeDisabled();
+  await expect(page.locator('.day-ribbon a')).toHaveCount(2);
+  await selectDay(page,'2027-05-17');
+  await expect(page.locator('.itinerary-title')).toHaveText('День в Хаконэ');
 });
 
 test('the desktop stop list and pins select the same place',async({page,site})=>{
   await page.setViewportSize({width:1280,height:900});
   await open(page,site,'#day/2027-05-10');
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   const stop=page.locator('.map-index button').filter({hasText:'Namiki Yabusoba'});
   await stop.click();
   await expect(page.locator('.dm-selected')).toContainText('Tabelog 3.66');
@@ -107,6 +110,7 @@ test('the desktop stop list and pins select the same place',async({page,site})=>
 test('hotel links open the corresponding offline Japanese address',async({page,context,site})=>{
   await open(page,site,'#day/2027-05-10');
   await context.setOffline(true);
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await page.locator('.dm-selected').getByRole('link',{name:'Жильё'}).click();
   await expect(page.locator('#hotel-0 [lang=ja]')).toBeVisible();
   await expect(page.locator('#hotel-0 [lang=ja]')).toContainText('東京都江東区白河');
@@ -116,7 +120,63 @@ test('hotel links open the corresponding offline Japanese address',async({page,c
 test('the mobile map keeps the selected stop above the bottom navigation',async({page,site})=>{
   await page.setViewportSize({width:360,height:800});
   await open(page,site,'#day/2027-05-10');
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await page.locator('.dm-pin.dm-type-food').click();
   await expect(page.locator('.dm-selected')).toContainText('Namiki');
   await expect.poll(()=>page.evaluate(()=>document.querySelector('.dm-selected').getBoundingClientRect().bottom<=document.querySelector('#primary-nav').getBoundingClientRect().top)).toBe(true);
+});
+
+test('guide topics use a single back path and the itinerary has one home',async({page,site})=>{
+  await open(page,site,'#reference');
+  const menu=page.locator('.topic-list');
+  await expect(menu.locator('a[href*="route"],a[href="#days"]')).toHaveCount(0);
+  for(const name of ['Разговорник','Районы Токио','Еда Японии','Транспорт и аэропорты','Покупки и tax-free']){
+    await menu.getByRole('link',{name,exact:true}).click();
+    await expect(page.locator('#current-section')).toHaveText(name);
+    await expect(page.locator('#guide-selector,.tg-tabs')).toHaveCount(0);
+    await expect(page.locator('#primary-nav [aria-current]')).toHaveText('Гид');
+    await page.getByRole('link',{name:'Назад · Гид'}).click();
+    await expect(menu).toBeVisible();
+  }
+  await page.locator('[data-nav=overview]').click();
+  await expect(page.locator('#workspace a[href="#days"]')).toHaveCount(0);
+  await page.goto(site.url+'#guide/route');
+  await expect(page.locator('.days-list .day-row')).toHaveCount(16);
+  await expect(page.locator('#primary-nav [aria-current]')).toHaveText('Маршрут');
+});
+
+test('names, map stops and the glossary work offline without leaving the selected day',async({page,site,context})=>{
+  await open(page,site,'#day/2027-05-12');
+  await context.setOffline(true);
+  const step=page.locator('.program-block').filter({hasText:'Цукэмэн в Fuunji'});
+  await step.locator('.term-info').click();
+  await expect(page.locator('dialog[open]')).toContainText('Лапшичная');
+  await page.keyboard.press('Escape');
+  await step.locator('[data-stop]').click();
+  await expect(page.locator('.dm-selected').first()).toContainText('Fuunji');
+  await page.getByRole('button',{name:'Программа',exact:true}).click();
+  await expect(step).toBeVisible();
+  await page.locator('[data-nav=reference]').click();
+  await page.getByRole('link',{name:'Названия и слова'}).click();
+  const search=page.getByLabel('Найти название');
+  await search.fill('Киесуми');
+  await expect(page.locator('#term-list')).toContainText('Киёсуми-Сиракава');
+  await search.fill('Shinjuku');
+  await expect(page.locator('#term-list')).toContainText('Район на западе Токио');
+});
+
+test('dates, cities and the optional budget keep their meaning',async({page,site})=>{
+  await open(page,site,'#days');
+  const colors=await page.locator('.day-row').evaluateAll(rows=>Object.fromEntries(rows.map(row=>[row.dataset.city,getComputedStyle(row.querySelector('small')).color])));
+  expect(Object.keys(colors)).toEqual(['moscow','tokyo','hakone','kyoto','nara','osaka','kix']);
+  expect(new Set(Object.values(colors)).size).toBe(7);
+  await page.locator('.day-row[data-city=nara]').click();
+  await expect(page.locator('#section-detail')).toContainText('Нара');
+  await expect(page.locator('.day-ribbon [aria-current=date]')).toHaveAttribute('data-city','nara');
+  await expect(page.locator('[data-day-step]')).toHaveCount(0);
+  await page.goto(site.url+'#estimate');
+  await page.getByRole('button',{name:'Рассчитать свой вариант'}).click();
+  await page.locator('[name=shopping]').fill('150000');
+  await expect(page.locator('dialog output')).toContainText('645 089 ₽');
+  await expect(page.locator('dialog output')).not.toContainText(/лимит|не хватает/i);
 });

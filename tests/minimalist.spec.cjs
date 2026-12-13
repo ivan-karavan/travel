@@ -6,6 +6,8 @@ async function open(page,site,hash=''){await page.goto(site.url+hash,{waitUntil:
 
 test('opening the trip gives a usable map with four visible primary destinations',async({page,site})=>{
   await open(page,site);
+  await expect(page.locator('.program-blocks')).toBeVisible();
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   await expect(page.locator('#itinerary-map .dm-map').first()).toBeVisible();
   await expect(page.locator('#primary-nav a:visible')).toHaveCount(4);
   await expect(page.locator('#theme-toggle')).toBeHidden();
@@ -17,6 +19,7 @@ test('opening the trip gives a usable map with four visible primary destinations
 
 test('food pin shows its own rating and returns from details to the same selection',async({page,site})=>{
   await open(page,site,'#day/2027-05-10');
+  await page.getByRole('button',{name:'Карта',exact:true}).click();
   const pin=page.locator('#itinerary-map').getByRole('button',{name:/Namiki Yabusoba/});
   await pin.click();
   const selected=page.locator('#itinerary-map .dm-selected').filter({hasText:'Namiki Yabusoba'});
@@ -37,7 +40,7 @@ test('day variant and view survive moving through the primary navigation',async(
   await page.getByRole('button',{name:'Программа',exact:true}).click();
   await page.locator('[data-nav="places"]').click();
   await page.locator('[data-nav="itinerary"]').click();
-  await expect(page.getByLabel('День поездки',{exact:true})).toHaveValue('2027-05-14');
+  await expect(page.locator('#date-2027-05-14')).toHaveAttribute('aria-current','date');
   await expect(page.getByLabel('Вариант дня',{exact:true})).toHaveValue('nikko_yumoto');
   await expect(page.locator('.program-blocks')).toBeVisible();
 });
@@ -64,8 +67,9 @@ test('payment and cancellation stay visible and both reference systems stay reac
   await page.getByRole('link',{name:/^Разговорник/}).click();
   await expect(page.locator('#workspace')).toContainText('すみません');
   await page.locator('[data-nav="reference"]').click();
-  await page.getByRole('link',{name:/^Весь подробный план/}).click();
-  await expect(page.getByLabel('Раздел справочника',{exact:true})).toBeVisible();
+  await page.getByRole('link',{name:'Транспорт и аэропорты'}).click();
+  await expect(page.locator('#transport')).toBeVisible();
+  await expect(page.locator('#guide-selector')).toHaveCount(0);
 });
 
 test('hotel links carry the exact stay dates and both guests',async({page,site})=>{
