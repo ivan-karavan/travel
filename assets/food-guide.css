@@ -37,4 +37,4 @@
 .fg-reference-sources {border:0;border-top:1px solid var(--line);background:none;border-radius:0;padding:12px 0;margin:0;}
 .fg-reference-sources summary {font-size:13px;color:var(--muted);cursor:pointer;}
 .fg-reference-sources ul {padding-left:18px;font-size:13px;overflow-wrap:anywhere;}
-@media(max-width:800px){.tg-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;}.tg-tab {padding:8px 6px;min-height:48px;justify-content:center;text-align:center;font-size:.875rem;}.fg-grid {grid-template-columns:minmax(0,1fr);}.fg-categories {gap:7px;}.fg-card-body {padding:15px;}}
+@media(max-width:800px){.fg-grid {grid-template-columns:minmax(0,1fr);}.fg-categories {gap:7px;}.fg-card-body {padding:15px;}}

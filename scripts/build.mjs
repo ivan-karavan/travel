@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import plannerCore from '../assets/planner-core.js';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const jsonForHtml = (value, indent) => JSON.stringify(value, null, indent).replace(/</g, '\\u003c');
 
 export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir, 'dist') } = {}) {
   const canonicalPath = resolve(rootDir, 'japan-2027.html');
@@ -19,7 +20,7 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
     if (id === 'places' && data.count !== data.places.length) throw new Error('Food map count differs from actual places');
     const expression = new RegExp('(<script id="' + id + '-data" type="application/json">)[\\s\\S]*?(</script>)');
     if (!expression.test(html)) throw new Error('Missing embedded dataset: ' + id);
-    const serialized = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
+    const serialized = jsonForHtml(data, 2);
     html = html.replace(expression, (_match, start, end) => start + '\n' + serialized + '\n' + end);
   }
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -45,6 +46,9 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
     return start + table + end;
   });
   if (html !== await readFile(canonicalPath, 'utf8')) await writeFile(canonicalPath, html);
+  // Keep the editable plan readable. Only compact the copy sent to the browser.
+  const productionHtml = html.replace(/(<script id="[^"]+" type="application\/json">)([\s\S]*?)<\/script>/g,
+    (_, start, json) => start + jsonForHtml(JSON.parse(json)) + '</script>');
   const manifest = JSON.parse(await readFile(resolve(rootDir, 'manifest.webmanifest'), 'utf8'));
   for (const icon of manifest.icons || []) {
     if (typeof icon.src !== 'string' || icon.src.startsWith('/') || icon.src.split('/').includes('..') || /^[a-z]+:/i.test(icon.src)) throw new Error('Invalid PWA icon path');
@@ -64,7 +68,8 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
   const hash = createHash('sha256').update(worker);
   const contents = new Map();
   for (const file of files) {
-    const data = await readFile(resolve(rootDir, file));
+    let data = file === 'japan-2027.html' ? Buffer.from(productionHtml) : await readFile(resolve(rootDir, file));
+    if (file.startsWith('maps/') && file.endsWith('.json')) data = Buffer.from(JSON.stringify(JSON.parse(data)));
     contents.set(file, data);
     hash.update(file).update(data);
   }

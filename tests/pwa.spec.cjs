@@ -171,3 +171,66 @@ test('installation help works on a phone and explains the first launch from its 
   await expect(page.getByRole('dialog')).toContainText('Safari'); await expect(page.getByRole('dialog')).toContainText('иконки');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('a failed first download can be retried from the app without a reload', async ({ page, site, context }) => {
+  // rollback serves the original build with one missing file, then the same build recovers.
+  site.setVariant('rollback');
+  await page.goto(site.url, {waitUntil:'domcontentloaded'});
+  await expect(page.locator('#pwa-status')).toContainText('Не удалось сохранить');
+  const retry = page.getByRole('button', { name:'Сохранить снова' });
+  expect(await retry.count()).toBe(1);
+  await page.evaluate(() => { window.stillHere = true; });
+  site.setVariant('base');
+  await retry.click();
+  await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');
+  expect(await page.evaluate(() => window.stillHere)).toBe(true);
+  await expect(retry).toBeHidden();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator('.program-blocks')).toBeVisible();
+  await expect(page.locator('#pwa-status')).toHaveText('Без интернета · план доступен');
+});
+
+test('retrying during a deployment offers the new build instead of mislabelling the open one', async ({ page, site }) => {
+  site.setVariant('broken');
+  await page.goto(site.url, {waitUntil:'domcontentloaded'});
+  await expect(page.locator('#pwa-status')).toContainText('Не удалось сохранить');
+  site.setVariant('base');
+  await page.getByRole('button', { name:'Сохранить снова' }).click();
+  await expect(page.locator('#pwa-status')).toHaveText('Новая версия готова к открытию');
+  await page.getByRole('button', { name:'Обновить приложение' }).click();
+  await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');
+});
+
+test('repair fills only missing assets and refuses a different build without clearing progress', async ({ page, site, context }) => {
+  await ready(page, site);
+  await nav(page, 'tasks');
+  await page.getByRole('checkbox', {name:visa,exact:true}).check();
+  await nav(page, 'settings');
+  await page.evaluate(async () => {
+    const key = (await caches.keys()).find(name => name.startsWith('travel-app:/travel/:core-'));
+    const cache = await caches.open(key);
+    if (!await cache.delete(new URL('assets/planner.js', location.href))) throw new Error('test asset missing');
+  });
+  const check = async () => {
+    await page.getByRole('button', {name:'Установка и офлайн'}).click();
+    await page.locator('#pwa-check').click();
+    await page.keyboard.press('Escape');
+  };
+  await check();
+  await expect(page.locator('#pwa-status')).toContainText('Не удалось сохранить');
+  const retry = page.getByRole('button', { name:'Сохранить снова' });
+  expect(await retry.count()).toBe(1);
+  site.setVariant('mixed');
+  await retry.click();
+  await expect(page.locator('#pwa-status')).toContainText('Не удалось сохранить');
+  expect(await page.evaluate(async () => !!await caches.match(new URL('assets/planner.js', location.href)))).toBe(false);
+  // A complete reinstall would fail here because the already cached walks file returns 503.
+  site.setVariant('rollback');
+  await retry.click();
+  await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');
+  await context.setOffline(true);
+  await page.reload();
+  await nav(page, 'tasks');
+  await checked(page, visa);
+});

@@ -7,43 +7,9 @@
   color: var(--ink);
 }
 
-.tg-tabs {
-  position:static;
-  z-index:auto;
-  background:var(--paper);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.tg-tab {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 12px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  font-size: .94rem;
-  text-decoration: none;
-}
-
-.tg-tab[aria-current="page"] {
-  border-color: var(--accent);
-  color: var(--ink);
-  font-weight: 700;
-}
-
 .tg-guide :is(button, a):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-.tg-title {
-  margin: 0 0 6px;
-  font-size: clamp(1.55rem, 3.8vw, 2rem);
-  line-height: 1.18;
 }
 
 .tg-intro {
@@ -363,6 +329,26 @@
   color: var(--muted);
   text-underline-offset: .15em;
 }
+
+.tg-guide:has(.tg-phrase-switch) .field-search { margin-bottom:12px; }
+.tg-phrase-status { font-size:14px; color:var(--muted); }
+.tg-show-phrase {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:44px;
+  padding:0;
+  gap:8px;
+  border:0;
+  text-align:left;
+  color:var(--ink);
+  background:none;
+}
+.tg-show-phrase .icon { color:var(--accent); width:18px; }
+.tg-show-phrase:hover { color:var(--accent); }
+.show-phrase { display:grid; place-content:center; min-height:50dvh; text-align:center; }
+.place-dialog .show-phrase [lang=ja] { font-size:clamp(26px,8vw,48px); line-height:1.5; font-weight:600; line-break:strict; text-wrap:balance; margin:16px 0; }
+.place-dialog .show-phrase p:last-child { color:var(--muted); font-size:18px; }
 
 .tg-phrase-switch {
   display: flex;

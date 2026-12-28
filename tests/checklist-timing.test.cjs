@@ -212,3 +212,44 @@ test('schedule covers every trip day and Google walking link with separate valid
     }
   }
 });
+
+test('today is distinct from the first or last itinerary day outside the trip', () => {
+  const { days } = require('../maps/japan-day-schedule.json');
+  assert.equal(core.travelDate(days, new Date('2027-05-07T17:00Z')), '2027-05-07');
+  assert.equal(core.travelDate(days, new Date('2027-05-08T16:00Z')), '2027-05-09');
+  assert.equal(core.travelDate(days, new Date('2027-05-23T15:05Z')), '2027-05-23');
+  assert.equal(core.travelDate(days, new Date('2027-05-23T21:00Z')), '2027-05-24');
+});
+
+test('the current step uses the departure zone, skips free intervals and stops at arrival', () => {
+  const { days } = require('../maps/japan-day-schedule.json');
+  const current = (day, instant) => {
+    const { date, variants } = days[day - 8];
+    return core.currentStep(date, variants[0], new Date(instant))?.title;
+  };
+  assert.equal(current(8, '2027-05-08T09:44Z'), undefined);
+  assert.equal(current(8, '2027-05-08T09:45Z'), 'Белорусский вокзал → Шереметьево');
+  assert.equal(current(9, '2027-05-09T03:30Z'), 'Вылет в Токио');
+  assert.equal(current(10, '2027-05-10T03:01Z'), 'Обед в Асакусе');
+  assert.equal(current(10, '2027-05-10T05:30Z'), undefined);
+  assert.equal(current(17, '2027-05-17T01:30Z'), undefined);
+  assert.equal(current(23, '2027-05-23T03:00Z'), 'Шанхай · пересадка в Пудуне');
+  assert.equal(current(23, '2027-05-23T15:09Z'), 'Шанхай → Москва');
+  assert.equal(current(23, '2027-05-23T15:10Z'), undefined);
+});
+
+test('an unrelated checklist cannot silently clear local marks', () => {
+  assert.throws(() => core.parseChecklistImport({ schemaVersion: 2, tasks: { unknown: true } }, ids), /unknown/i);
+  assert.deepEqual(core.parseChecklistImport({ schemaVersion: 2, tasks: {} }, ids).tasks, {});
+});
+
+test('merging an import writes only incoming marks and preserves other windows', () => {
+  const disk = storage();
+  const original = core.createChecklistStore(disk, ids);
+  const other = core.createChecklistStore(disk, ids);
+  original.read();
+  other.setTask('flight', true);
+  original.write({ tasks: { visa: true } }, { merge: true });
+  assert.deepEqual(other.read().tasks, { flight: true, visa: true });
+  assert.equal(disk.getItem(core.CHECKLIST_KEY + ':task:flight'), 'true');
+});

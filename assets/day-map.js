@@ -130,15 +130,24 @@
       ${panel.markers.map(marker=>`<button type="button" class="dm-pin dm-type-${marker.type}${marker.optional?' dm-optional':''}" data-dm-point="${marker.indices[0]}" data-dm-visits="${marker.numbers.join(',')}" style="left:${marker.position.x/WIDTH*100}%;top:${marker.position.y/HEIGHT*100}%" aria-label="${marker.numbers.join(', ')}. ${escape(marker.point.name)} · ${typeNames[marker.type]}" aria-pressed="${marker===selected}" aria-controls="${id}-detail">${symbol(marker.type)}<span>${marker.numbers.join('/')}</span></button>`).join('')}</div>
       <div class="dm-selected" id="${id}-detail" aria-live="polite">${options.renderDetails?.(selected,panel) ?? markerDetails(selected)}</div>${stops}<details class="dm-sources"><summary>Источники · ${escape(panel.city.name)}</summary><ul>${(panel.city.sources||[]).map(url=>`<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(new URL(url).hostname.replace(/^www\./,''))}</a></li>`).join('')}</ul></details></section>`;
   }
+  // Geometry is immutable for a day variant. Rendering and event handling share it.
+  const models = new WeakMap();
+  function getModel(points, atlas) {
+    const cached = models.get(points);
+    if (cached?.atlas === atlas) return cached.model;
+    const model = buildModel(points, atlas);
+    models.set(points, {atlas, model});
+    return model;
+  }
   function render(points,atlas,options = {}) {
-    const model = buildModel(points,atlas);
+    const model = getModel(points,atlas);
     const usedTypes = new Set(model.panels.flatMap(panel=>panel.markers.map(marker=>marker.type)));
-    return `<div class="dm-atlas">${model.journey.length>1?`<div class="dm-journey" aria-label="Переезды между городами">${model.journey.map((leg,i)=>`${i?`<span class="dm-transfer">${leg.via==='Перелёт'?symbol('airport'):'→'}<small class="sr-only">${leg.via}</small></span>`:''}<span class="dm-journey-city" data-city="${escape(leg.id)}">${escape(leg.name)}</span>`).join('')}</div>`:''}${options.compact ? '' : '<p class="dm-hint">Номера обозначают порядок остановок.</p>'}${model.panels.map(panel=>cityPanel(panel,{...options,multiple:model.panels.length>1})).join('')}<div class="dm-legend" aria-label="Обозначения на карте">${Object.keys(typeNames).filter(type=>usedTypes.has(type)).map(type=>`<span class="dm-type-${type}">${symbol(type)}${typeNames[type]}</span>`).join('')}</div><p class="dm-caption">Номера и линия показывают порядок остановок. Точный путь откроется в Google Maps.</p></div>`;
+    return `<div class="dm-atlas">${model.journey.length>1?`<div class="dm-journey" role="group" aria-label="Переезды между городами">${model.journey.map((leg,i)=>`${i?`<span class="dm-transfer">${leg.via==='Перелёт'?symbol('airport'):'→'}<small class="sr-only">${leg.via}</small></span>`:''}<span class="dm-journey-city" data-city="${escape(leg.id)}">${escape(leg.name)}</span>`).join('')}</div>`:''}${options.compact ? '' : '<p class="dm-hint">Номера обозначают порядок остановок.</p>'}${model.panels.map(panel=>cityPanel(panel,{...options,multiple:model.panels.length>1})).join('')}<div class="dm-legend" role="group" aria-label="Обозначения на карте">${Object.keys(typeNames).filter(type=>usedTypes.has(type)).map(type=>`<span class="dm-type-${type}">${symbol(type)}${typeNames[type]}</span>`).join('')}</div><p class="dm-caption">Номера и линия показывают порядок остановок. Схема не учитывает повороты улиц.</p></div>`;
   }
   const roots = new WeakMap();
   function mount(root,points,atlas,options = {}) {
     if (!root) return;
-    const model = buildModel(points,atlas);
+    const model = getModel(points,atlas);
     if (roots.has(root)) {roots.set(root,{model,options});return;}
     roots.set(root,{model,options});
     root.addEventListener('click',event=>{
@@ -160,5 +169,5 @@
       options.onSelect?.(marker,panel.city.id);
     });
   }
-    return {buildModel,project,classify,render,mount,stopLabel};
+    return {buildModel,getModel,project,classify,render,mount,stopLabel};
 }));

@@ -6,14 +6,18 @@
   const CHECKLIST_KEY = 'japan-2027-checklist-v1';
   const LEGACY_KEY = 'japan-2027-planner-v1';
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-  const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/g, 'е').trim();
+  // Strip Latin accents only. Removing combining marks globally changes Japanese kana.
+  const normalizeSearch = value => String(value ?? '').normalize('NFKD').replace(/([a-z])\p{M}+/giu, '$1')
+    .normalize('NFKC').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const placeText = place => normalizeSearch([place.name, place.name_ja, place.city, place.searchText,
+    place.address, place.category, place.notes, place.budget_jpy_text].join(' '));
 
   function filterPlaces(places, filters = {}) {
-    const query = normalize(filters.query);
+    const words = normalizeSearch(filters.query).split(' ').filter(Boolean);
     const result = places.filter(place =>
       (!filters.city || filters.city === 'all' || place.city === filters.city) &&
       (!filters.category || filters.category === 'all' || place.category === filters.category) &&
-      (!query || normalize([place.name, place.name_ja, place.city, place.searchText, place.address, place.category, place.notes, place.budget_jpy_text].join(' ')).includes(query))
+      (!words.length || words.every(word => (place.indexText ?? placeText(place)).includes(word)))
     );
     if (filters.sort === 'rating') result.sort((a, b) => (Number(b.tabelog_score) || 0) - (Number(a.tabelog_score) || 0));
     if (filters.sort === 'name') result.sort((a, b) => a.name.localeCompare(b.name));
@@ -33,6 +37,8 @@
 
   function parseChecklistImport(input, ids) {
     if (!record(input) || ![1, 2].includes(input.schemaVersion) || !record(input.tasks) || !Object.values(input.tasks).every(value => typeof value === 'boolean')) throw new Error('Invalid checklist file format');
+    const keys = Object.keys(input.tasks);
+    if (keys.length && !keys.some(key => ids.includes(key))) throw new Error('Unknown checklist tasks');
     return sanitizeChecklist(input, ids);
   }
 
@@ -82,21 +88,39 @@
         const saved = save();
         return { state: read(), saved };
       },
-      write(value) {
+      write(value, { merge = false } = {}) {
         const state = sanitizeChecklist(value, ids);
-        pending = Object.fromEntries(ids.map(id => [id, state.tasks[id] === true]));
+        if (merge) Object.assign(pending, state.tasks);
+        else pending = Object.fromEntries(ids.map(id => [id, state.tasks[id] === true]));
         return save();
       },
       hasPending() { return Object.keys(pending).length > 0; }
     };
   }
 
+  // The trip starts and ends in Moscow. On the outbound overnight flight the next day
+  // starts at midnight in Beijing, then dates follow Japan until the return flight.
+  const dayIn = timeZone => new Intl.DateTimeFormat('sv-SE', { timeZone });
+  const tokyo = dayIn('Asia/Tokyo'), beijing = dayIn('Asia/Shanghai'), moscow = dayIn('Europe/Moscow');
+  function travelDate(days, now = new Date()) {
+    const japan = tokyo.format(now);
+    if (moscow.format(now) < days[0].date || japan > days.at(-1).date) return moscow.format(now);
+    return japan <= days[1].date ? beijing.format(now) : japan;
+  }
+
   function initialDay(days, now = new Date()) {
-    // At midnight in Beijing we are still on the overnight flight from Moscow.
-    const localDate = timeZone => new Intl.DateTimeFormat('sv-SE', { timeZone }).format(now);
-    const japan = localDate('Asia/Tokyo');
-    const date = japan <= days[1].date ? localDate('Asia/Shanghai') : japan;
+    const date = travelDate(days, now);
     return days.find(day => day.date === date)?.date || (date < days[0].date ? days[0] : days.at(-1)).date;
+  }
+
+  // Local offsets of the May 2027 itinerary. Durations include the whole flight
+  // even when arrival is on another day or in a different time zone.
+  const zoneOffsets = { Москва: '+03:00', Пекин: '+08:00', Шанхай: '+08:00', Токио: '+09:00', Осака: '+09:00' };
+  function currentStep(date, variant, now = new Date()) {
+    return variant.blocks.find(block => {
+      const start = Date.parse(date + 'T' + block.at + (zoneOffsets[block.zone] || '+09:00'));
+      return start <= now && now < start + block.minutes[1] * 60000;
+    });
   }
 
   function summarizeTiming(variant) {
@@ -122,6 +146,15 @@
     if (high < 60) return low + '–' + high + ' мин';
     if (low % 60 === 0 && high % 60 === 0) return low / 60 + '–' + high / 60 + ' ч';
     return one(low) + ' – ' + one(high);
+  }
+
+  function directionsUrl(destination, origin, mode) {
+    const url = new URL('https://www.google.com/maps/dir/');
+    url.searchParams.set('api', '1');
+    if (origin) url.searchParams.set('origin', origin);
+    url.searchParams.set('destination', destination);
+    if (mode) url.searchParams.set('travelmode', mode);
+    return url.href;
   }
 
   function mapEmbedUrl(query) {
@@ -187,5 +220,5 @@
     return matches.length === 1 ? matches[0] : undefined;
   }
 
-  return { initialDay, CHECKLIST_KEY, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels, matchPlace };
+  return { initialDay, travelDate, currentStep, CHECKLIST_KEY, normalizeSearch, placeText, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, directionsUrl, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels, matchPlace };
 }));

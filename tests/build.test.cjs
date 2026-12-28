@@ -43,6 +43,22 @@ test('build synchronizes map data, escapes HTML boundaries and ships every requi
   } finally { await rm(rootDir, { recursive: true, force: true }); }
 });
 
+test('production compacts the embedded JSON without altering strings or the editable plan', async () => {
+  const { build } = await import('../scripts/build.mjs');
+  const { rootDir } = await fixture();
+  try {
+    const data = { dishes: [{ name: 'One  two\nthree </script>' }] };
+    await writeFile(join(rootDir, 'maps/japan-food-guide.json'), JSON.stringify(data));
+    await build({ rootDir });
+    const embedded = html => html.match(/<script id="food-guide-data"[^>]*>([\s\S]*?)<\/script>/)[1];
+    const source = embedded(await readFile(join(rootDir, 'japan-2027.html'), 'utf8'));
+    const deployed = embedded(await readFile(join(rootDir, 'dist/japan-2027.html'), 'utf8'));
+    assert.ok(deployed.length < source.length);
+    assert.deepEqual(JSON.parse(deployed), data);
+    assert.deepEqual(JSON.parse(source), data);
+  } finally { await rm(rootDir, { recursive: true, force: true }); }
+});
+
 test('production package precaches every runtime asset and keeps source development-only', async () => {
   const { build } = await import('../scripts/build.mjs');
   const { rootDir } = await fixture();
@@ -118,5 +134,20 @@ test('inconsistent source count blocks a misleading publication', async () => {
     await writeFile(join(rootDir, 'japan-2027.html'), '<script id="places-data" type="application/json">{}</script>');
     await writeFile(join(rootDir, 'maps/japan-food-places.json'), JSON.stringify({ count: 43, places: [] }));
     await assert.rejects(build({ rootDir }), /count differs/);
+  } finally { await rm(rootDir, { recursive: true, force: true }); }
+});
+
+test('offline map downloads stay compact and have the same records as the editable files', async () => {
+  const { build } = await import('../scripts/build.mjs');
+  const { rootDir } = await fixture();
+  try {
+    const file = 'maps/japan-day-schedule.json';
+    const source = JSON.stringify({days: [], segments: {}, note: 'One  two\nthree'}, null, 2);
+    await writeFile(join(rootDir, file), source);
+    await build({ rootDir });
+    const output = await readFile(join(rootDir, 'dist', file), 'utf8');
+    assert.ok(output.length < source.length);
+    assert.deepEqual(JSON.parse(output), JSON.parse(source));
+    assert.equal(await readFile(join(rootDir, file), 'utf8'), source);
   } finally { await rm(rootDir, { recursive: true, force: true }); }
 });

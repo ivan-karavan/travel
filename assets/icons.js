@@ -1,4 +1,5 @@
 window.PlannerIcons = {
+    copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>',
     walk: '<circle cx="14" cy="4" r="2"/><path d="m6 22 5-7 1-6-4 2-2 4m6-6 4 5 4 1m-9 0 5 3 1 4"/>',
     train: '<rect x="5" y="3" width="14" height="16" rx="4"/><path d="M5 11h14M8 15h1m6 0h1m-7 4-2 3m8-3 2 3M12 3v8"/>',
     ticket: '<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Zm12 0v3m0 3v2m0 3v3"/>',

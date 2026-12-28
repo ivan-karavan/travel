@@ -9,12 +9,25 @@ const CORE_PATHS = new Set(CORE_ASSETS.map(file => new URL(file, BASE).pathname)
 const INDEX = new URL('index.html', BASE).href;
 const IMAGE_HOSTS = new Set(['images.unsplash.com', 'www.hakonenomori-okada.jp', 'www.kajikaso.co.jp']);
 
+const assetRequest = file => new Request(new URL(file, BASE), { cache: 'reload', integrity: CORE_INTEGRITY[file] });
+
+async function offlineReady(repair) {
+  const cache = await caches.open(CORE_CACHE);
+  const urls = new Set((await cache.keys()).map(request => request.url));
+  const missing = CORE_ASSETS.filter(file => !urls.has(new URL(file, BASE).href));
+  if (!missing.length) return true;
+  if (!repair) return false;
+  // Add only missing files in one operation, with the same integrity checks as installation.
+  await cache.addAll(missing.map(assetRequest));
+  return true;
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const existed = (await caches.keys()).includes(CORE_CACHE);
     try {
       const cache = await caches.open(CORE_CACHE);
-      await cache.addAll(CORE_ASSETS.map(file => new Request(new URL(file, BASE), { cache: 'reload', integrity: CORE_INTEGRITY[file] })));
+      await cache.addAll(CORE_ASSETS.map(assetRequest));
     } catch (error) {
       if (!existed) await caches.delete(CORE_CACHE);
       throw error;
@@ -36,9 +49,7 @@ self.addEventListener('message', event => {
     event.waitUntil((async () => {
       let ready = false;
       try {
-        const cache = await caches.open(CORE_CACHE);
-        const matches = await Promise.all(CORE_ASSETS.map(file => cache.match(new URL(file, BASE))));
-        ready = matches.every(Boolean);
+        ready = await offlineReady(event.data.repair === true && event.data.version === VERSION);
       } catch { /* A missing cache must not be reported as offline-ready. */ }
       event.ports[0].postMessage({ ready, version: VERSION });
     })());
@@ -49,7 +60,7 @@ async function coreResource(url) {
   const cache = await caches.open(CORE_CACHE).catch(() => null);
   const cached = cache ? await cache.match(url).catch(() => null) : null;
   if (cached) return cached;
-  // Only install populates a versioned core cache, keeping an update atomic.
+  // A normal network response never enters the versioned cache without an integrity check.
   return fetch(url).catch(() => Response.error());
 }
 

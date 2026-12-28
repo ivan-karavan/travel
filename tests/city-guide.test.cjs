@@ -34,3 +34,33 @@ test('every day variant has complete finite map coordinates and a readable offli
     for(let i=0;i<labels.length;i++)for(let j=0;j<i;j++)assert.ok(Math.hypot(labels[i].x-labels[j].x,labels[i].y-labels[j].y)>=31);
   }
 });
+
+test('map directions keep the requested travel mode, station names and optional starting point', () => {
+  const transit = new URL(core.directionsUrl('Yumoto Onsen 湯元温泉', 'Tobu-Nikko & JR', 'transit'));
+  assert.equal(transit.pathname, '/maps/dir/');
+  assert.equal(transit.searchParams.get('origin'), 'Tobu-Nikko & JR');
+  assert.equal(transit.searchParams.get('destination'), 'Yumoto Onsen 湯元温泉');
+  assert.equal(transit.searchParams.get('travelmode'), 'transit');
+  const current = new URL(core.directionsUrl('Haneda'));
+  assert.equal(current.searchParams.has('origin'), false);
+  assert.equal(current.searchParams.has('travelmode'), false);
+});
+
+test('each transfer has a valid destination and keeps air travel out of road routes', () => {
+  const { days } = require('../maps/japan-day-schedule.json');
+  for (const day of days) for (const variant of day.variants) for (const block of variant.blocks) {
+    if (block.kind !== 'transport') {
+      assert.equal(block.directions, undefined, block.title);
+      continue;
+    }
+    const route = block.directions;
+    assert.ok(route, day.date + ' ' + block.title);
+    const destination = variant.map_points[route.to];
+    assert.ok(destination?.query, block.title);
+    if (route.from != null) {
+      assert.ok(variant.map_points[route.from]?.query, block.title);
+      assert.notEqual(variant.map_points[route.from].query, destination.query, block.title);
+    }
+    assert.equal(route.mode, block.title === 'Такси к храму Отаги' ? 'driving' : 'transit', block.title);
+  }
+});

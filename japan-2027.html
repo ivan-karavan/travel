@@ -49,25 +49,48 @@
 <link rel="stylesheet" href="assets/day-map.css">
 <link rel="stylesheet" href="assets/food-guide.css">
 <link rel="stylesheet" href="assets/minimalist.css">
+<script src="assets/food-guide.js" defer></script>
+<script src="assets/travel-guide.js" defer></script>
+<script src="assets/day-map.js" defer></script>
+<script src="assets/icons.js" defer></script>
+<script src="assets/planner-core.js" defer></script>
+<script src="assets/trip-search.js" defer></script>
+<script src="assets/planner.js" defer></script>
+<script src="assets/pwa.js" defer></script>
 </head>
 <body>
 
 <div id="app">
   <a class="skip-link" href="#workspace">К содержимому</a>
   <aside class="sidebar" aria-label="Планировщик поездки">
-    <a class="brand" href="#overview">tabi</a>
+    <a class="brand" href="#overview" aria-label="tabi · Япония 2027"><img src="icons/icon.svg" width="36" height="36" alt="">tabi</a>
     <nav id="primary-nav" class="app-nav" aria-label="Основная навигация"></nav>
   </aside>
   <div class="workspace">
-    <header class="topbar"><a id="back-topic" class="icon-button" href="#reference" hidden aria-label="Назад"><span data-icon="chevron"></span></a><div class="section-context"><h1><span id="current-section">Маршрут</span><span class="itinerary-title"></span></h1><p id="section-detail">Япония · 8–23 мая 2027</p></div><div class="topbar-tools"><button class="icon-button global-search" type="button" data-action="search" aria-label="Поиск по поездке"><span data-icon="search"></span></button></div></header>
-    <div id="pwa-strip" class="pwa-strip" aria-label="Офлайн-доступ" hidden><p id="pwa-status" class="pwa-status" role="status" aria-live="polite">Сохраняем план для работы без интернета…</p><button id="pwa-info" class="pwa-info" type="button">Об офлайне</button><div id="pwa-update" class="pwa-update" hidden><span>Доступно обновление</span><button id="pwa-reload" type="button">Обновить приложение</button></div><p id="pwa-notice" class="pwa-notice" role="status" hidden></p></div>
+    <header class="topbar"><a id="back-topic" class="icon-button" href="#reference" hidden aria-label="Назад"><span data-icon="chevron"></span></a><div class="section-context"><h1><span id="current-section">Маршрут</span><span class="itinerary-title"></span></h1><p id="section-detail">Япония · 8–23 мая 2027</p></div><div class="topbar-tools"><a id="today-link" class="button" hidden>Сегодня</a><button class="icon-button global-search" type="button" data-action="search" aria-label="Поиск по поездке" aria-keyshortcuts="Control+k Meta+k"><span data-icon="search"></span><span class="search-caption">Поиск</span></button></div></header>
+    <div id="pwa-strip" class="pwa-strip" role="region" aria-label="Офлайн-доступ" hidden><p id="pwa-status" class="pwa-status" role="status" aria-live="polite">Сохраняем план для работы без интернета…</p><button id="pwa-retry" type="button" hidden>Сохранить снова</button><button id="pwa-info" class="pwa-info" type="button">Об офлайне</button><div id="pwa-update" class="pwa-update" hidden><span>Доступно обновление</span><button id="pwa-reload" type="button">Обновить приложение</button></div><p id="pwa-notice" class="pwa-notice" role="status" hidden></p></div>
     <main id="workspace" class="app-main" tabindex="-1"></main>
   </div>
 </div>
-<div id="utility-parking" hidden><div id="settings-tools"><button id="theme-toggle" class="button" type="button" aria-label="Включить тёмную тему">☾</button>        <button id="install-app" class="pwa-install-button" type="button" aria-label="Добавить на главный экран" title="Добавить на главный экран"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 5h6M10 19h4m-2-10v6m-3-3 3 3 3-3"/></svg><span>Установить</span></button></div></div>
+<div id="utility-parking" hidden><div id="settings-tools"><button id="theme-toggle" class="button" type="button" aria-label="Включить тёмную тему">☾</button>        <button id="install-app" class="pwa-install-button" type="button" aria-label="Добавить на главный экран" title="Добавить на главный экран"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 5h6M10 19h4m-2-10v6m-3-3 3 3 3-3"/></svg><span>Добавить на главный экран</span></button></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title"><div class="search-dialog-head"><span data-icon="search"></span><label class="sr-only" id="search-title" for="global-query">Поиск по поездке</label><input id="global-query" type="search" placeholder="Место, день, отель или вопрос…" autocomplete="off"><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть поиск"><span data-icon="close"></span></button></div><div id="search-results" class="search-results"></div><div class="search-hint"><span>Ищите по всему плану поездки</span><kbd>Esc</kbd></div></dialog>
-<dialog id="place-dialog" class="place-dialog" aria-labelledby="place-dialog-title"><h2 id="place-dialog-title"></h2><div id="place-dialog-content"></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Закрыть подробности"><span data-icon="close"></span></button></dialog>
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+  <div class="search-dialog-head">
+    <span data-icon="search"></span>
+    <label class="sr-only" id="search-title" for="global-query">Поиск по поездке</label>
+    <input id="global-query" type="search" placeholder="Дата, место, фраза" autocomplete="off" enterkeyhint="search" aria-controls="search-results">
+    <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть поиск"><span data-icon="close"></span></button>
+  </div>
+  <div id="search-results" class="search-results"></div>
+  <div class="search-hint"><span id="search-count" role="status"></span><span class="search-keys"><kbd>↑ ↓</kbd> Выбрать <kbd>Enter</kbd> Открыть <kbd>Esc</kbd> Закрыть</span></div>
+</dialog>
+<dialog id="place-dialog" class="place-dialog" aria-labelledby="place-dialog-title">
+  <header class="dialog-heading">
+    <h2 id="place-dialog-title"></h2>
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Закрыть подробности"><span data-icon="close"></span></button>
+  </header>
+  <div id="place-dialog-content"></div>
+</dialog>
 <input id="import-file" type="file" accept="application/json,.json" hidden>
 <dialog id="pwa-dialog" class="pwa-dialog" aria-labelledby="pwa-dialog-title">
   <h2 id="pwa-dialog-title">План поездки в телефоне</h2>
@@ -78,15 +101,15 @@
   <p><strong>Компьютер:</strong> используйте значок установки в адресной строке Chrome или Edge.</p>
   <h3>Первое открытие с иконки</h3>
   <p>После установки запустите приложение с новой иконки при подключении к интернету. Дождитесь надписи «План сохранён офлайн» именно в приложении. После этого его можно закрыть и открыть снова без сети.</p>
-  <p class="pwa-help-note">На iPhone отметки Safari и установленного приложения хранятся отдельно. Для переноса скачайте чеклист в Safari и импортируйте JSON на экране «Чеклист» в приложении.</p>
+  <p class="pwa-help-note">На iPhone отметки Safari и установленного приложения хранятся отдельно. Скачайте чеклист в Safari. В приложении откройте «Поездка → Подготовка → Перенести чеклист» и загрузите файл JSON.</p>
   <h3>Пользоваться планом без интернета</h3>
   <p>Если открываете <a href="https://ivan-karavan.github.io/travel/">планировщик</a> в браузере без установки, дождитесь «План сохранён офлайн» в этом браузере.</p>
   <ul>
     <li>Весь справочник, маршрут, адреса мест, варианты жилья, смета и файлы карт доступны на устройстве.</li>
-    <li>Отметки чеклиста сохраняются в приложении. Его можно скачать и перенести на другое устройство.</li>
+    <li>Чеклист с отметками можно скачать и перенести на другое устройство.</li>
     <li>Внешние карты, бронирования и сайты заведений требуют интернета. Фотографии сохраняются после просмотра.</li>
   </ul>
-  <p class="pwa-help-note">В открытом приложении переход на новую версию выполняется кнопкой «Обновить приложение». После закрытия всех окон подготовленное обновление может примениться при следующем запуске. Очистка данных сайта может удалить офлайн-копию; после этого откройте план с интернетом.</p>
+  <p class="pwa-help-note">Когда появится новая версия, нажмите «Обновить приложение». Если закрыть все окна, обновление может установиться при следующем запуске. Перед очисткой данных сайта скачайте чеклист. После очистки откройте план с интернетом, чтобы снова сохранить его на устройстве.</p>
   <button id="pwa-check" class="pwa-check" type="button">Проверить обновления</button>
   <p id="pwa-check-feedback" class="pwa-help-note" role="status" aria-live="polite"></p>
 </dialog>
@@ -122,24 +145,24 @@
     <div class="tab-panel" role="tabpanel" id="panel-checklist" aria-labelledby="tab-checklist" tabindex="0">
     <section id="next"><h2>Чеклист поездки</h2>
 <ul class="checklist">
-<li data-label="Забронировать отели" data-when="4 отеля · 14 ночей" data-target="lodging">Выбрать номера и оформить проживание: <a href="#stays">Токио, Хаконэ, Киото и Осака</a>.</li>
-<li data-label="Оформить единый авиабилет" data-when="Защищённые пересадки и сквозной багаж" data-target="guide/transport-flights">Оформить <a href="#transport-flights">единый авиабилет</a> с защищёнными пересадками и сквозным багажом.</li>
-<li data-label="Подать визовые документы" data-when="Вторая половина февраля" data-target="guide/visa">Подать <a href="#visa">визовые документы</a> во второй половине февраля.</li>
-<li data-label="Купить билеты в Disneyland" data-when="11 марта · 08:00 МСК" data-target="guide/disney">Купить два билета <a href="#disney">Tokyo Disneyland</a> на 11 мая и выбрать Premier Access.</li>
-<li data-label="Поезда, купальни и багаж" data-when="Выбор поездов 16 и 18 апреля" data-target="guide/transport-intercity">Выбрать <a href="#transport-intercity">поезда между городами</a>, забронировать семейную купальню и отправку чемоданов в Киото.</li>
-<li data-label="Страховка, eSIM и въезд" data-when="До вылета 8 мая" data-target="guide/preparation">Оформить страховку, выбрать <a href="#connectivity">eSIM</a>, установить <a href="#apps">приложения</a> и заполнить Visit Japan Web.</li>
-<li data-label="Еда и прогулки" data-when="Сохранить маршруты в Google Maps" data-target="guide/google-walks">Выбрать еду из <a href="#food">подборки по районам</a> и сохранить <a href="#google-walks">прогулки в Google Maps</a>.</li>
-<li data-label="Импортировать места в My Maps" data-when="Вся подборка" data-target="guide/food-maps">Для общей карты еды <a href="#food-maps">импортировать все точки в My Maps</a>.</li>
+<li data-task-id="task-17c5lbx" data-label="Забронировать отели" data-when="4 отеля · 14 ночей" data-target="lodging">Выбрать номера и забронировать отели в <a href="#stays">Токио, Хаконэ, Киото и Осаке</a>.</li>
+<li data-task-id="task-1ply481" data-label="Оформить единый авиабилет" data-when="Защищённые пересадки и сквозной багаж" data-target="guide/transport-flights">Оформить <a href="#transport-flights">единый авиабилет</a> с защищёнными пересадками и сквозным багажом.</li>
+<li data-task-id="task-x1hnq0" data-label="Подать визовые документы" data-when="Вторая половина февраля" data-target="guide/visa">Подать <a href="#visa">визовые документы</a> во второй половине февраля.</li>
+<li data-task-id="task-1jtc6mo" data-label="Купить билеты в Disneyland" data-when="Начало продаж ориентировочно 11 марта в 08:00 МСК" data-target="guide/disney">Купить два билета в <a href="#disney">Tokyo Disneyland</a> на 11 мая и выбрать Premier Access.</li>
+<li data-task-id="task-1a4y798" data-label="Спланировать переезды и купальни" data-when="Билеты на поезда · 16 и 18 апреля" data-target="guide/transport-intercity"><a href="#transport-intercity">Выбрать поезда между городами</a>, <a href="#hakone">забронировать семейную купальню</a> и <a href="#transport-bags">заказать доставку чемоданов в Киото</a>.</li>
+<li data-task-id="task-1xv72xe" data-label="Подготовить страховку, связь и въезд" data-when="До вылета 8 мая" data-target="guide/preparation"><a href="#money-insurance">Оформить страховку</a>, <a href="#connectivity">выбрать eSIM</a>, <a href="#apps">установить приложения</a> и <a href="#entry-japan">заполнить Visit Japan Web</a>.</li>
+<li data-task-id="task-bw1znr" data-label="Выбрать места для еды и прогулок" data-when="Сохранить маршруты в Google Maps" data-target="guide/google-walks"><a href="#food">Выбрать, где поесть</a>, и <a href="#google-walks">сохранить прогулки в Google Maps</a>.</li>
+<li data-task-id="task-mda04o" data-label="Импортировать места в My Maps" data-when="80 заведений на одной карте" data-target="guide/food-map-import"><a href="#food-map-import">Импортировать 80 мест в My Maps</a>, чтобы видеть их на одной карте.</li>
 </ul>
 <h3>Календарь подготовки</h3><div class="table-wrap"><table><thead><tr><th>Когда</th><th>Действие</th></tr></thead><tbody>
-<tr><td>Вторая половина февраля</td><td>Запись JVAC; банковские оригиналы каждому, документы занятости, фото 35×45, анкеты и английская программа. Цель — получить визу до покупки невозвратных билетов.</td></tr>
-<tr><td>11 марта · 08:00 МСК</td><td>Открытие продаж Disneyland на 11 мая. Покупка после получения визы либо с осознанным принятием риска невозвратности.</td></tr>
-<tr><td>14 апреля · с 03:00 МСК</td><td>Только для поездки в Никко — места Tobu с понятной отменой. Основной маршрут на 14 мая — Янака и Уэно.</td></tr>
+<tr><td>Вторая половина февраля</td><td>Записаться в JVAC. Для каждого подготовить оригиналы из банка, документы о занятости, фото 35×45 и анкету. Составить программу на английском. Получить визу желательно до покупки невозвратных билетов.</td></tr>
+<tr><td>11 марта · 08:00 МСК</td><td>Ориентировочное начало продаж в Disneyland на 11 мая. Покупать после получения визы. Если купить раньше и визу не дадут, деньги за билеты можно потерять.</td></tr>
+<tr><td>14 апреля · с 03:00 МСК</td><td>Если планируете Никко, выбрать места на поезда Tobu с подходящими условиями отмены. Основной план 14 мая — Янака и Уэно.</td></tr>
 <tr><td>16 и 18 апреля · с 04:00 МСК</td><td>16-го выбрать прямой Romancecar Shinjuku → Hakone-Yumoto, 18-го — Hikari Odawara → Kyoto с учётом времени спуска от гостиницы.</td></tr>
 <tr><td>При выборе жилья</td><td>Запросить семейную купальню на 16 и 17 мая, трансфер Okada и питание на две ночи. Согласовать доставку в Daiwa на 18 мая с отправкой 15 мая.</td></tr><tr><td>До 6 мая</td><td>Проверить гарантию картой и сроки из ваучеров. Ориентиры бесплатной отмены — до 7 мая в Токио, 9 мая в Хаконэ, 17 мая в Киото и 21 мая в Кансай. Оплата Okada возможна уже 7 мая.</td></tr>
-<tr><td>До вылета</td><td>Страховка на 8–23 мая, eSIM, приложения, Visit Japan Web и личные офлайн-файлы.</td></tr>
+<tr><td>До вылета</td><td>Оформить страховку на 8–23 мая, установить eSIM и приложения, заполнить Visit Japan Web. Сохранить личные документы на телефоне для доступа без сети.</td></tr>
 <tr><td>13 мая вечером</td><td>Выбрать Никко по цветению и погоде либо городской день Токио. При отказе отменить оба сегмента Tobu до отправления.</td></tr>
-<tr><td>22 мая вечером</td><td>Забрать вещи на Nankai Namba к 18:30. Сесть на Airport Express до KIX, заселиться в Hotel Nikko. Разложить покупки по владельцам паспортов.</td></tr><tr><td>23 мая в 06:00</td><td>По переходу к T1, цель — вход в терминал к 06:15–06:30. Подтвердить вывоз покупок до сдачи багажа.</td></tr>
+<tr><td>22 мая вечером</td><td>Забрать вещи на Nankai Namba и к 18:30 выйти на платформу. На Airport Express доехать до KIX, заселиться в Hotel Nikko. Разложить покупки по владельцам паспортов.</td></tr><tr><td>23 мая в 06:00</td><td>Выйти из отеля и по переходу дойти до T1 к 06:15–06:30. Подтвердить вывоз покупок до сдачи багажа.</td></tr>
 </tbody></table></div></section>
 
 <details class="fold-section" id="questions"><summary>Предпочтения и решения</summary>
@@ -184,6 +207,7 @@
     </details>
     </div>
 
+    <noscript id="guide-sections">
     <div class="tab-panel" role="tabpanel" id="panel-route" aria-labelledby="tab-route" tabindex="0" hidden>
     <section id="route">
       <h2>Маршрут по дням</h2><p><a class="map-link" href="#google-walks">Открыть Google Maps прогулки по дням</a> · <a href="#food-maps">Общая карта заведений</a></p>
@@ -451,10 +475,10 @@
 <p>8 мая цель — SVO примерно к 14:15. На Москву ↔ аэропорт в смете 3 тыс. ₽ при поездке общественным транспортом.</p></details>
 
   <details id="transport-bags"><summary>Доставка и размеры багажа</summary>
-    <p><strong>Предложение:</strong> отправить два чемодана 15 мая из Киёсуми в Daiwa Roynet Hotel Kyoto Shijo Karasuma с вручением 18 мая, в Хаконэ взять сумку на две ночи. Нужны согласие обеих гостиниц, дата приёма и имя латиницей как в брони; ценности, паспорта, лекарства и нужную одежду оставить с собой.</p>
+    <p><strong>15 мая отправить два чемодана из Киёсуми в Киото.</strong> Согласовать с обеими гостиницами доставку в <a href="#lodging/2">Daiwa Roynet Hotel Kyoto Shijo Karasuma</a> на 18 мая. Указать имя латиницей как в брони. Сохранить квитанцию с номером отправления.</p>
     <p>Yamato сейчас приводит пример Tokyo office → Kyoto hotel <strong>¥3 160 за один чемодан</strong>, от следующего дня. Для пары заложить <strong>¥6 500–8 000 / 3 575–4 400 ₽</strong> с запасом на размер/канал отправки. Это не точная котировка ваших чемоданов; гостиничный тариф и срок уточняются. <a href="https://www.global-yamato.com/en/hands-free-travel/pricing-guide/">Цена-пример Yamato</a> · <a href="https://www.global-yamato.com/en/hands-free-travel/">Как отправлять</a>.</p>
     <p>На Tokaido Shinkansen сумма трёх измерений <strong>161–250 см</strong> требует специального места с багажным пространством; свыше 250 см нельзя. До 160 см такое резервирование по размеру не нужно. Не занимать пространство за последним рядом без соответствующей брони. <a href="https://global.jr-central.co.jp/en/info/oversized-baggage/">Правила JR Central</a>.</p>
-  <p><strong>Отправка — предпочтительно 15 мая</strong>, до фестивального дня выезда. Согласовать доставку 18 мая, сохранить tracking; отправка 16-го остаётся запасом после подтверждения. В сумке оставить смену одежды ещё на день на случай задержки доставки. Это не меняет две ночи в Хаконэ.</p>
+  <p><strong>В Хаконэ взять сумку на две ночи.</strong> Паспорта, ценности, лекарства и смену одежды на случай задержки доставки оставить при себе. Запасной вариант — отправить чемоданы 16 мая, в день фестиваля, если гостиницы подтвердят сроки.</p>
 </details>
 </section>
     </div>
@@ -464,7 +488,7 @@
   <h2>Развлечения и достопримечательности по городам</h2>
   <p>На входные билеты и платные пропуски в смете <strong>26 950 ₽ на двоих</strong>. Disneyland — 11 мая, 17 мая — отдых в Хаконэ. Остальное выбираем по погоде и интересам.</p>
   <div class="note"><p><strong>Приоритеты.</strong> «В маршруте / включить» — основа; «запас / опция» заменяет часть дня. Japan-guide — пользовательская шкала 1–5. Оценки Tripadvisor и целых районов подписаны отдельно. Цены указаны как ориентиры.</p></div>
-  <p><a href="#route">Маршрут по дням</a> · <a href="#hakone">Фото и сравнение купален Okada / Kajikaso</a> · <a href="#questions">Сохранённые вопросы для выбора</a>.</p>
+  <p><a href="#route">Маршрут по дням</a> · <a href="#hakone">Фото и сравнение купален Okada / Kajikaso</a> · <a href="#questions">Что ещё решить</a>.</p>
 </section>
 <details class="fold-section" id="disney">
   <summary>Disneyland · 11 мая · билеты и Premier Access</summary>
@@ -542,7 +566,7 @@
       <tr><td>Kamo River / Pontocho</td><td>В маршруте · вечер 18/19 мая</td><td><a href="https://www.japan-guide.com/e/e3921.html">Pontocho 3,7</a></td><td>Набережная и переулок свободны; рестораны обычно открываются около 17:00, цены разные (<a href="https://www.japan-guide.com/e/e3921.html">часы и описание</a>).</td><td>Спокойная прогулка и ужин. Выбрать ресторан заранее; не нужно превращать переулок в отдельный дневной блок.</td></tr>
       <tr><td>Сандзё-кай</td><td>18 мая, 16:00</td><td>—</td><td><a href="https://sanjokai.kyoto.jp/?page_id=977" target="_blank" rel="noopener">Крытая улица</a>, вход свободный. Часы у лавок разные.</td><td>Семейные лавки чая, тофу и солений между Сэмбон и Хорикавой. При позднем приезде идти сразу к Камо.</td></tr>
 <tr><td>Северная Арасияма</td><td>20 мая с 09:00</td><td>—</td><td><a href="https://www.otagiji.com/visit-en">Отаги</a> ¥1 000, 09:00–16:00, выходные среда и суббота. <a href="https://www.giouji.or.jp/access/">Гио-дзи</a> ¥500.</td><td>От JR Saga-Arashiyama на такси к Отаги около ¥1 500 за машину. Спуститься по Сага-Ториимото к Адасино и моховому саду Гио-дзи.</td></tr><tr><td>Адасино Нэмбуцу-дзи и Тогэцу-кё</td><td>20 мая с 10:10</td><td>—</td><td><a href="https://nenbutsuji.jp/" target="_blank" rel="noopener">Адасино</a> ¥500. В мае вход 09:00–16:30. Мост бесплатный.</td><td>Лестница в бамбуке на территории храма. После Гио-дзи через Сэйрё-дзи выйти к обеду и реке. В сильный дождь вместо северного участка выбрать <a href="https://www.tenryuji.com/en/visit/">сад Тэнрю-дзи</a> за ¥500.</td></tr>
-      <tr><td>Опции Arashiyama: Okochi Sanso / Monkey Park</td><td>Запас · выбрать одну</td><td>Пользовательской оценки JG не нашёл</td><td>Okochi: ¥1 000, 09:00–17:00 (<a href="https://kyoto-museums.city.kyoto.lg.jp/en/museum/563/">музейная ассоциация</a>). Monkey Park: текущий тариф и часы не подтверждены; уточнить у <a href="https://www.monkeypark.jp/">парка</a>.</td><td>Okochi — тихий сад, но доплата; Monkey — подъём по склону, не лёгкая прогулка.</td></tr>
+      <tr><td>Опции Arashiyama: Okochi Sanso / Monkey Park</td><td>Запас · выбрать одну</td><td>Оценка пользователей Japan-guide не указана</td><td>Okochi: ¥1 000, 09:00–17:00 (<a href="https://kyoto-museums.city.kyoto.lg.jp/en/museum/563/">музейная ассоциация</a>). Monkey Park: текущий тариф и часы не подтверждены; уточнить у <a href="https://www.monkeypark.jp/">парка</a>.</td><td>Okochi — тихий сад, но доплата; Monkey — подъём по склону, не лёгкая прогулка.</td></tr>
       <tr><td>Kinkakuji</td><td>Запас · северный выезд</td><td><a href="https://www.japan-guide.com/e/e3908.html">4,4</a></td><td>Взрослый ¥500; 09:00–17:00 (<a href="https://www.shokoku-ji.jp/en/kinkakuji/access/">официально</a>).</td><td>Красивый павильон у пруда, но внутрь не пускают; визит короткий, фото-точка часто людная. Не ехать ради галочки.</td></tr>
       <tr><td>Ginkakuji + Philosopher’s Path + Nanzenji</td><td>Замена Arashiyama · полдня</td><td><a href="https://www.japan-guide.com/e/e3907.html">Ginkakuji 4,1</a>; <a href="https://www.japan-guide.com/e/e3906.html">Path 4,0</a>; Nanzenji 3,9</td><td>Ginkakuji ¥1 000, апрель–ноябрь 08:30–17:00 (<a href="https://www.shokoku-ji.jp/en/ginkakuji/access/">официально</a>); Path бесплатен.</td><td>Связный маршрут вдоль канала. В мае нет сакуры, ради которой часто выбирают тропу; прогулка всё равно приятная.</td></tr>
       <tr><td>Nijo Castle</td><td>Запас · если есть силы 22 мая</td><td><a href="https://www.japan-guide.com/e/e3918.html">4,0</a></td><td>Территория+Ninomaru ¥1 300; 08:45–16:00, замок закрывается в 17:00 (<a href="https://nijo-jocastle.city.kyoto.lg.jp/admission/ticket/?lang=en">билет</a>; <a href="https://nijo-jocastle.city.kyoto.lg.jp/guide/annai/?lang=en">часы</a>).</td><td>Большой исторический комплекс, закладывать 2–3 часа. Honmaru — отдельный билет и запись; не планировать перед долгим переездом.</td></tr>
@@ -615,24 +639,26 @@
 
 <div class="tab-panel" role="tabpanel" id="panel-food" aria-labelledby="tab-food" tabindex="0" hidden>
 <section id="food">
-  <h2>Еда: где поесть по вашему маршруту</h2>
-  <p>Обычные японские завтраки, обеды по пути и ужины рядом с маршрутом. Цены — ориентиры на одного взрослого, кроме подписанных общих порций. Ресторанные варианты выбираем по кухне, расположению и чеку.</p>
-  <p><a href="#google-walks">Прогулки с едой на карте</a></p>
-  <div class="note"><p><strong>Как пользоваться.</strong> В программе дня раскройте «Где поесть» и выберите одно место. В карточке есть японское название, адрес и кнопка карты. Если ожидание дольше 15 минут, посмотрите соседние варианты. В таблицах цены обычно <strong>на одного взрослого</strong>; у перекусов единица продажи подписана. Для точного филиала используйте японское название и ссылку на его карточку. Оценка Tabelog — часть отбора вместе с меню, маршрутом и отзывами.</p></div>
+  <h2>Где поесть по пути</h2>
+  <p>В программе дня откройте «Еда по пути», чтобы увидеть варианты по времени, или «Где поесть» у конкретной остановки. Если ждать дольше 15 минут, посмотрите соседние места.</p>
+  <p>В карточке заведения есть японское название, адрес и карта. Чтобы попасть в нужный филиал, ориентируйтесь на японское название и адрес.</p>
+  <p>Цены указаны для сметы на одного взрослого, если рядом с суммой не указана порция или другая единица. При выборе учитывайте меню, цену, отзывы, оценку Tabelog и расстояние от маршрута.</p>
+  <p><a href="#places">Все заведения</a> · <a href="#google-walks">Прогулки с едой на карте</a></p>
 </section>
 <details class="fold-section" id="food-maps"><summary>80 мест в Google Maps</summary>
-<p>В файле есть адреса, условия и ссылки. Для группировки по городам используйте колонку «Город». Каждое место можно открыть отдельно; для общей карты нужен аккаунт Google и импорт CSV.</p>
-<p><a class="map-link" href="maps/japan-food-places.csv" download>Скачать все точки для My Maps</a> · <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Открыть Google My Maps</a></p>
-<details id="food-map-import"><summary>Импорт общей карты</summary><ol><li>Войти в Google My Maps и создать карту.</li><li>В слое выбрать «Импорт» и файл <code>japan-food-places.csv</code>.</li><li>Для размещения меток выбрать колонку <strong>«Место»</strong>, для названий — <strong>«Название»</strong>.</li><li>Для группировки выбрать <strong>«Город»</strong>.</li><li>Сохранить карту «Япония 2027 · Еда». Публичный доступ не обязателен.</li></ol><p class="small"><a href="https://support.google.com/mymaps/answer/3024836?hl=en">Импорт CSV в Google</a>.</p></details>
+<p>Отдельные точки открываются из карточки заведения. Чтобы собрать их на одной карте, понадобится аккаунт Google и файл CSV с адресами, условиями и ссылками.</p>
+<details id="food-map-import"><summary>Импорт общей карты</summary>
+<p><a class="map-link" href="maps/japan-food-places.csv" download>Скачать 80 мест в CSV</a> · <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">Открыть Google My Maps</a></p>
+<ol><li>Войти в Google My Maps и создать карту.</li><li>В слое выбрать «Импорт» и файл <code>japan-food-places.csv</code>.</li><li>Для размещения меток выбрать колонку <strong>«Место»</strong>, для названий — <strong>«Название»</strong>.</li><li>Для группировки выбрать <strong>«Город»</strong>.</li><li>Сохранить карту «Япония 2027 · Еда». Публичный доступ не обязателен.</li></ol><p class="small"><a href="https://support.google.com/mymaps/answer/3024836?hl=en">Импорт CSV в Google</a>.</p></details>
 <details id="food-map-points"><summary>Открыть отдельное место</summary><div class="table-wrap"><table><thead><tr><th>Город</th><th>Место</th><th>Ориентир и ограничения</th></tr></thead><tbody><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%89%E3%83%BC%E3%82%81%E3%82%93%E5%BC%81%E6%85%B6+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97%2C+Hanakawado+2-17-9%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Benkei Asakusa Honten</a><br><span class="small">らーめん弁慶 浅草本店 · TB 3.66</span></td><td>¥950–980 на человека<br><span class="small">Ужин в Асакусе по желанию 10 мая, ежедневно 10:00–04:00, только наличные.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%97%E3%81%96%E3%82%93%E3%81%BE%E3%81%84+%E6%B5%85%E8%8D%89%E9%9B%B7%E9%96%80%E5%BA%97%2C+Asakusa+1-3-6%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Sushizanmai Asakusa Kaminarimon</a><br><span class="small">すしざんまい 浅草雷門店 · TB 3.10</span></td><td>от ¥217 за нигири; сет ¥3,828 на человека<br><span class="small">В будни с 11:00, в выходные с 10:00. Последний заказ еды в 21:30.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8E%9F%E5%AE%BF+%E3%81%95%E3%81%8F%E3%82%89%E4%BA%AD%2C+Jingumae+3-20-1%2C+Shibuya-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Harajuku Sakura Tei</a><br><span class="small">原宿 さくら亭 · TB 3.36</span></td><td>¥1,500–2,200 на человека<br><span class="small">Окономияки готовят за столом; ежедневно 11:00–23:00, последний заказ 22:00.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9F%E3%82%BD%E3%82%B8%E3%83%A5%E3%82%A6+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97%2C+Asakusa+1-7-5%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">MISOJYU Asakusa Honten</a><br><span class="small">ミソジュウ 浅草本店 · TB 3.48</span></td><td>¥850 на человека<br><span class="small">Утренний сет подают до 10:00; ресторан открыт 08:00–16:00.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%A6%E6%9C%A8%E8%97%AA%E8%95%8E%E9%BA%A6%2C+Kaminarimon+2-11-9%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Namiki Yabusoba</a><br><span class="small">並木藪蕎麦 · TB 3.66</span></td><td>¥1,000–2,300 на человека<br><span class="small">Ср и чт закрыто; порция лапши небольшая.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E9%BA%A9%E7%BE%85+%E7%A7%8B%E5%85%89+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97%2C+Asakusa+2-15-1%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Tempura Akimitsu Asakusa Honten</a><br><span class="small">天麩羅 秋光 浅草本店 · TB 3.45</span></td><td>¥1,840–2,450 на человека<br><span class="small">Часы закрытия расходятся: сайты указывают последний заказ в 20:00 или 21:00.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A2%A8%E9%9B%B2%E5%85%90+%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97%2C+Yoyogi+2-14-3%2C+Hokuto+Daiichi+Bldg.%2C+Shibuya-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Fuunji Shinjuku Honten</a><br><span class="small">風雲児 新宿本店 · TB 3.76</span></td><td>¥1,000 на человека<br><span class="small">Очередь; обеденный отзыв описывает ожидание около 40 минут. Может закончиться бульон.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B1%B1%E5%AE%B6+%E5%BE%A1%E5%BE%92%E7%94%BA%E5%BA%97%2C+Ueno+6-2-6%2C+1F%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Tonkatsu Yamabe Okachimachi</a><br><span class="small">とんかつ山家 御徒町店 · TB 3.50</span></td><td>¥950–1,500 на человека<br><span class="small">Без брони; только наличные. Возможна очередь.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%AD%9A%E8%8D%89%2C+Ueno+6-10-7%2C+Ameyoko+Plaza%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Uokusa</a><br><span class="small">魚草 · TB 3.55</span></td><td>¥1,000 за сашими; саке и намэро по ¥500 за порцию<br><span class="small">Едят стоя; оплата наличными за каждый заказ. Открыто с полудня.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%A5%E3%82%81%E3%81%97+%E9%B3%A5%E8%97%A4%E5%88%86%E5%BA%97%2C+Tsukiji+4-8-6%2C+Chuo-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Toritoh Bunten</a><br><span class="small">鳥めし 鳥藤分店 · TB 3.54</span></td><td>¥1,200–1,300 на человека<br><span class="small">Ранний обед/завтрак; работает 08:30–13:30, закрыт в воскресенье, праздники и дни закрытия рынка.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%B9%E5%AE%A4%E8%8A%B1%E3%81%BE%E3%82%8B+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97%2C+Marunouchi+2-7-2%2C+KITTE+5F%2C+Chiyoda-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Nemuro Hanamaru KITTE Marunouchi</a><br><span class="small">根室花まる KITTE丸の内店 · TB 3.54</span></td><td>¥2,000–2,999 по карточке; вечерний чек ¥5,000–5,999 на человека<br><span class="small">Необязательный вариант у Tokyo Station; возможное ожидание 1–2 часа, цены могут быть высокими.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%82%B0%E3%83%AC%E3%83%B3+ASAKUSA%2C+Asakusa+2-6-15%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">FUGLEN ASAKUSA</a><br><span class="small">フグレン ASAKUSA · TB 3.47</span></td><td>около ¥1,350 за кофе с круассаном; ¥1,910 за вафлю с кофе<br><span class="small">Второй вариант завтрака; вафли доступны до 18:00.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E5%90%8D%E4%BB%A3%E3%82%89%E3%83%BC%E3%82%81%E3%82%93+%E4%B8%8E%E3%82%8D%E3%82%90%E5%B1%8B%2C+Asakusa+1-36-7%2C+Taito-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Yoroiya Asakusa</a><br><span class="small">浅草名代らーめん 与ろゐ屋 · TB 3.65</span></td><td>¥950 на человека<br><span class="small">Рамен; заказ до 20:30.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%BE%E3%81%84%E6%B3%89+%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97%2C+Jingumae+4-8-5%2C+Shibuya-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Maisen Aoyama Honten</a><br><span class="small">とんかつ まい泉 青山本店 · TB 3.43</span></td><td>¥1,990 за корейку на человека<br><span class="small">Тонкацу у Omotesando; цена по отзыву за ноябрь.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A9%E3%81%B7%E3%82%89%E6%96%B0%E5%AE%BF%E3%81%A4%E3%81%AA%E5%85%AB+%E6%96%B0%E5%AE%BF%E9%AB%98%E5%B3%B6%E5%B1%8B%E5%BA%97%2C+Sendagaya+5-24-2%2C+13F%2C+Shibuya-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Tsunahachi Shinjuku Takashimaya</a><br><span class="small">天ぷら新宿つな八 新宿高島屋店 · TB 3.24</span></td><td>¥2,090 за обед на человека<br><span class="small">Будний обед; заказ до 16:00.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%B8%E4%BA%94%2C+Sotokanda+1-8-14%2C+Chiyoda-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Marugo</a><br><span class="small">丸五 · TB 3.73</span></td><td>¥2,000–2,999 на человека<br><span class="small">Только наличные; наблюдали ожидание 40–90 минут.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E5%A4%9C%E5%B9%B2%E3%81%97%E3%81%A8%E6%B5%B7%E9%AE%AE%E4%B8%BC+%E3%81%A7%E3%81%8D%E3%81%9F%E3%81%A6%E5%B1%8B+KITTE%E4%B8%B8%E3%81%AE%E5%86%85%E5%BA%97%2C+Marunouchi+2-7-2%2C+KITTE+B1%2C+Chiyoda-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Dekitateya KITTE Marunouchi</a><br><span class="small">一夜干しと海鮮丼 できたて屋 KITTE丸の内店 · TB 3.42</span></td><td>около ¥1,672–2,090 на человека<br><span class="small">Замена Hanamaru в том же здании; последний заказ 21:30.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%96%8B%E8%8A%B1%E5%B1%8B+by+the+sea%2C+Maruyamacho+23-7%2C+1F%2C+Shibuya-ku%2C+Tokyo%2C+Japan" target="_blank" rel="noopener">Kaikaya by the Sea</a><br><span class="small">開花屋 by the sea · TB 3.39</span></td><td>¥6,380 за курс на человека; напитки отдельно<br><span class="small">Рыбный курс; по понедельникам 17:00–22:30, кухня до 21:30. Отдельные блюда: сбор ¥440. В выходные вечером нужна бронь.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E8%8F%9C%E5%91%B3%E3%81%AE%E3%82%80%E3%82%89+%E7%83%8F%E4%B8%B8%E6%9C%AC%E5%BA%97%2C+Hashibenkeicho+224%2C+Nakagyo-ku%2C+Kyoto%2C+Japan" target="_blank" rel="noopener">Kyosaimi Nomura Karasuma Honten</a><br><span class="small">京菜味のむら 烏丸本店 · TB 3.49</span></td><td>¥850–1,100 на человека<br><span class="small">Завтрак 07:00–14:30; живая очередь, иногда долгое ожидание.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AE%A4%E7%94%BA%E5%B9%B2%E7%89%A9%E9%A3%9F%E5%A0%82+%E3%82%81%E3%81%97%E3%81%95%E3%82%93%E3%81%A9%2C+Kikusuibokocho+585%2C+Nakagyo-ku%2C+Kyoto%2C+Japan" target="_blank" rel="noopener">Meshi Sando</a><br><span class="small">室町干物食堂 めしさんど · TB 3.48</span></td><td>¥1,089–1,309 на человека<br><span class="small">Удобно у отеля; возможны нерегулярные закрытия.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A5%87%E5%9C%92+%E6%A8%A9%E5%85%B5%E8%A1%9B%2C+Gionmachi+Kitagawa+254%2C+Higashiyama-ku%2C+Kyoto%2C+Japan" target="_blank" rel="noopener">Gion Gonbe</a><br><span class="small">祇園 権兵衛 · TB 3.48</span></td><td>¥1,400–1,600 на человека; включение налога не уточнено<br><span class="small">В среду открыто 11:30–15:00 и 17:00–20:00; четверг выходной.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%E7%A8%B2+%E5%8C%97%E5%BA%97%2C+Saga+Tenryuji+Kitatsukurimichicho+46-2%2C+Ukyo-ku%2C+Kyoto%2C+Japan&amp;query_place_id=ChIJ__87Q_-pAWARyRrG6t5ZSEs" target="_blank" rel="noopener">Saga Tofu Ine Kita-ten</a><br><span class="small">嵯峨とうふ稲 北店 · TB 3.45</span></td><td>ценовой ориентир: около ¥2,500 на человека по отзыву августа 2026; налог не указан<br><span class="small">Северный филиал на подходе к Тэнрю-дзи. С 11:00. Если очередь, пройти к главному филиалу или реке.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E6%9C%A8%E9%B6%8F%E5%8D%B5+%E9%8C%A6+%E6%9C%AC%E5%BA%97%2C+Higashiuoyacho+182%2C+Nakagyo-ku%2C+Kyoto%2C+Japan" target="_blank" rel="noopener">Miki Keiran Nishiki Honten</a><br><span class="small">三木鶏卵 錦 本店 · TB 3.48</span></td><td>¥690 за небольшую даси-маки на двоих (цена онлайн, не у прилавка)<br><span class="small">На вынос; 09:00–17:00. На рынке просят есть рядом с лавкой.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E4%BB%A3%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89+%E4%B8%89%E6%9D%A1%E6%9C%AC%E5%BA%97%2C+Ishibashicho+16%2C+Nakagyo-ku%2C+Kyoto%2C+Japan" target="_blank" rel="noopener">Katsukura Sanjo Honten</a><br><span class="small">名代とんかつ かつくら 三条本店 · TB 3.24</span></td><td>¥1,780–1,920 на человека<br><span class="small">Ужин; открыт до 21:00, последний заказ 20:30.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%99%E3%81%97%E3%81%A6%E3%81%A4+%E5%85%88%E6%96%97%E7%94%BA%E5%BA%97%2C+Ishiyacho+133-1%2C+1F%2C+Nakagyo-ku%2C+Kyoto%2C+Japan" target="_blank" rel="noopener">Sushitetsu Pontocho</a><br><span class="small">すしてつ 先斗町店 · TB 3.47</span></td><td>от ¥308 за нигири; ужин ¥4,000–4,999 на человека по отзывам<br><span class="small">На двоих живая очередь; закрыто по средам и во второй вторник месяца.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E7%B2%82%2C+Odawaracho+220%2C+Shimogyo-ku%2C+Kyoto%2C+Japan" target="_blank" rel="noopener">Matsukume</a><br><span class="small">松粂 · TB 3.47</span></td><td>¥1,600 за обеденный мини-кайсэки; вечерний курс ¥5,500<br><span class="small">Обед можно бронировать; на ужин нужна бронь накануне. Вторник выходной.</span></td></tr><tr><td>Нара</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9F%BF%E3%81%AE%E8%91%89%E3%81%9A%E3%81%97+%E5%B9%B3%E5%AE%97+%E5%A5%88%E8%89%AF%E5%BA%97+%E6%9C%AC%E9%A4%A8%2C+Imamikadocho+30-1%2C+Nara%2C+Japan" target="_blank" rel="noopener">Hiraso Nara Honten</a><br><span class="small">柿の葉ずし 平宗 奈良店 本館 · TB 3.32</span></td><td>¥1,650–1,940 на человека<br><span class="small">Понедельник выходной; после 14:30 до 17:00 доступно только ассорти суши.</span></td></tr><tr><td>Нара</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E9%A3%9F%E4%BA%8B%E5%87%A6+%E3%82%90%E3%81%96%E3%81%95%E8%8C%B6%E5%B1%8B+%E5%A4%A2%E9%A2%A8%E3%81%B2%E3%82%8D%E3%81%B0%E5%BA%97%2C+Kasuganocho+16%2C+2F%2C+Nara%2C+Japan" target="_blank" rel="noopener">Izasa Chaya Yumekaze Hiroba</a><br><span class="small">お食事処 ゐざさ茶屋 夢風ひろば店 · TB 3.28</span></td><td>¥1,800–2,150 на человека<br><span class="small">Рядом с Тодай-дзи; открыто 11:00–17:00, выходные объявляют отдельно.</span></td></tr><tr><td>Нара</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%97%E6%B4%A5%E9%A6%99+%E5%85%AC%E5%9C%92%E5%BA%97%2C+Noboriojicho+59-11%2C+Nara%2C+Japan" target="_blank" rel="noopener">Kamameshi Shizuka Koen</a><br><span class="small">志津香 公園店 · TB 3.48</span></td><td>¥1,710 за камамэси по отзыву; ценовой ориентир дневного чека ¥2,000–2,999 по Tabelog<br><span class="small">Возможны длинные очереди; налог не указан.</span></td></tr><tr><td>Нара</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E8%B0%B7%E5%A0%82%2C+Hashimotocho+29%2C+Nara%2C+Japan" target="_blank" rel="noopener">Nakatanidou</a><br><span class="small">中谷堂 · TB 3.72</span></td><td>¥200 за штуку; ¥600 за три<br><span class="small">С 10:00 до распродажи, максимум до 19:00; выходные объявляют отдельно.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E9%A0%93%E5%A0%80+%E4%BB%8A%E4%BA%95+%E6%9C%AC%E5%BA%97%2C+1-7-22+Dotonbori%2C+Chuo-ku%2C+Osaka%2C+Japan" target="_blank" rel="noopener">Dotonbori Imai Honten</a><br><span class="small">道頓堀 今井 本店 · TB 3.58</span></td><td>¥930–1,850 на человека<br><span class="small">Открыто 11:30–21:30; среда и 4-й вторник месяца обычно выходные.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%9F%E3%81%93%E7%84%BC%E9%81%93%E6%A5%BD+%E3%82%8F%E3%81%AA%E3%81%8B+%E5%8D%83%E6%97%A5%E5%89%8D+%E6%9C%AC%E5%BA%97%2C+11-19+Namba+Sennichimae%2C+Chuo-ku%2C+Osaka%2C+Japan" target="_blank" rel="noopener">Takoyaki Doraku Wanaka Sennichimae Honten</a><br><span class="small">たこ焼道楽 わなか 千日前 本店 · TB 3.49</span></td><td>¥700 за коробку из 8 штук; около ¥350 на человека при делении на двоих<br><span class="small">Короткая остановка; часы субботы ориентировочно 09:30–21:00, наличные.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E5%A4%AA%E9%83%8E+%E6%9C%AC%E5%BA%97%2C+2-3-17+Sennichimae%2C+Chuo-ku%2C+Osaka%2C+Japan" target="_blank" rel="noopener">Fukutaro Honten</a><br><span class="small">福太郎 本店 · TB 3.70</span></td><td>¥1,080–1,580 за блюдо; два блюда ¥2,660 на двоих<br><span class="small">Ранний ужин; прямой приход, по субботам с 12:00.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%91%B3%E4%B9%83%E5%AE%B6+%E6%9C%AC%E5%BA%97%2C+1-7-16+Namba%2C+Chuo-ku%2C+Osaka%2C+Japan" target="_blank" rel="noopener">Ajinoya Honten</a><br><span class="small">味乃家 本店 · TB 3.58</span></td><td>¥1,100–1,780 за блюдо; FastPass дополнительно ¥660 на человека<br><span class="small">Альтернатива Fukutaro; понедельник выходной, FastPass не гарантирует время посадки.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%85%83%E7%A5%96%E4%B8%B2%E3%81%8B%E3%81%A4+%E3%81%A0%E3%82%8B%E3%81%BE+%E6%B3%95%E5%96%84%E5%AF%BA%E5%BA%97%2C+1-1-4+Namba%2C+Chuo-ku%2C+Osaka%2C+Japan" target="_blank" rel="noopener">Ganso Kushikatsu Daruma Hozenji-ten</a><br><span class="small">元祖串かつ だるま 法善寺店 · TB 3.43</span></td><td>¥2,200–3,000 на человека с обязательным напитком<br><span class="small">Замена окономияки; субботний визит без брони, кухня до 22:00.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E9%9B%A3%E6%B3%A2%E4%B8%AD%E4%B8%80%E4%B8%81%E7%9B%AE%E5%BA%97%2C+1-15-21+Nambanaka%2C+Naniwa-ku%2C+Osaka%2C+Japan" target="_blank" rel="noopener">FamilyMart Nambanaka 1-chome</a><br><span class="small">ファミリーマート 難波中一丁目店</span></td><td>¥500–800 на человека<br><span class="small">Купить завтрак на 23 мая вечером 22 мая перед поездом в KIX, магазин круглосуточный.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E9%A3%9F%E4%BA%8B%E5%87%A6+%E5%B1%B1%E5%BD%A6%2C+191+Yumotochaya%2C+Hakone%2C+Kanagawa%2C+Japan" target="_blank" rel="noopener">Yamabiko at Yunosato Okada</a><br><span class="small">お食事処 山彦 · TB 3.08</span></td><td>¥900–1,690 на человека<br><span class="small">Обед после онсэна; доступ посетителей уточнить на ресепшене, возможны закрытия комплекса.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AF%E3%81%A4%E8%8A%B1+%E6%9C%AC%E5%BA%97%2C+635+Yumoto%2C+Hakone%2C+Kanagawa%2C+Japan" target="_blank" rel="noopener">Hatsuhana Soba Honten</a><br><span class="small">はつ花 本店 · TB 3.49</span></td><td>¥1,400–1,600 на человека<br><span class="small">Среда выходной (перенос при празднике); 10:00–19:00, без брони.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%BE%E3%82%93%E3%81%98%E3%82%85%E3%81%86%E5%B1%8B%E3%83%BB%E8%8F%9C%E3%81%AE%E8%8A%B1%2C+705+Yumoto%2C+1F%2C+Hakone%2C+Kanagawa%2C+Japan" target="_blank" rel="noopener">Manjuya Nanohana</a><br><span class="small">まんじゅう屋・菜の花 · TB 3.21</span></td><td>¥140 за штуку<br><span class="small">Перекус у станции; 09:00–17:30, выходные нерегулярные.</span></td></tr><tr><td>Никко</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E6%97%A5%E5%85%89%E6%9D%BE%E5%8E%9F%E5%BA%97%2C+267-1+Matsubaramachi%2C+Nikko%2C+Tochigi%2C+Japan" target="_blank" rel="noopener">FamilyMart Nikko Matsubara</a><br><span class="small">ファミリーマート 日光松原店</span></td><td>¥700–1,000 на человека<br><span class="small">Круглосуточно; купить ланч у станции Tobu-Nikko, если хватает времени на пересадке.</span></td></tr><tr><td>Никко</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%97%A5%E5%85%89%E6%B9%AF%E5%85%83%E3%83%AC%E3%82%B9%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%2C+Yumoto%2C+north+shore+of+Lake+Yunoko%2C+Kohan-mae+bus+stop%2C+Nikko%2C+Tochigi%2C+Japan" target="_blank" rel="noopener">Nikko Yumoto Rest House</a><br><span class="small">日光湯元レストハウス · TB 3.35</span></td><td>¥1,000–1,999 на человека по отзывам<br><span class="small">Сезонное кафе; график на май 2027 неизвестен, взять наличные.</span></td></tr><tr><td>Disneyland</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8F%E3%83%B3%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%99%E3%82%A2%E3%83%BB%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3+%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89+1-1+Maihama+Urayasu+Chiba+Japan" target="_blank" rel="noopener">Hungry Bear Restaurant · Tokyo Disneyland</a><br><span class="small">ハングリーベア・レストラン</span></td><td>Карри ¥900–1,200, напиток ¥360 на человека по официальному меню; цены могут измениться к маю 2027<br><span class="small">11 мая внутри Tokyo Disneyland; нужен входной билет в парк. Есть Mobile Order. Меню и часы в мае 2027 могут отличаться.</span></td></tr><tr><td>Disneyland</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%9E%E3%83%BB%E3%82%B5%E3%83%A9%E3%81%AE%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3+%E6%9D%B1%E4%BA%AC%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89+1-1+Maihama+Urayasu+Chiba+Japan" target="_blank" rel="noopener">Grandma Sara’s Kitchen · Tokyo Disneyland</a><br><span class="small">グランマ・サラのキッチン</span></td><td>Омурайсу с говяжьим рагу ¥1 680, напиток ¥360<br><span class="small">11 мая внутри Tokyo Disneyland; нужен билет в парк. Есть Mobile Order. Сезонное блюдо с морепродуктами до 31.03.2027 не закладываем на май.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B7%B1%E5%B7%9D+%E9%87%9C%E5%8C%A0%2C+Shirakawa+2-1-13%2C+Koto-ku%2C+Tokyo" target="_blank" rel="noopener">Fukagawa Kamashō</a><br><span class="small">深川 釜匠</span></td><td>Рис с моллюсками ¥1 490<br><span class="small">От выхода B2 около двух минут. Вс до 20:00, пн выходной. Взять фукагава-мэси с грибами или рис с бульоном за ¥1 690.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%87%E3%83%8B%E3%83%BC%E3%82%BA+%E6%B8%85%E6%BE%84%E5%BA%97%2C+Kiyosumi+2-6-9%2C+Koto-ku%2C+Tokyo" target="_blank" rel="noopener">Denny’s Kiyosumi</a><br><span class="small">デニーズ 清澄店</span></td><td>Горячие блюда по меню<br><span class="small">Семейный ресторан с рисом, котлетами и пастой. От выхода A3 идти на запад около пяти минут. Вечером работает до 23:00.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B5%A4%E6%9C%AD%E5%A0%82+%E6%B8%85%E6%BE%84%E5%BA%97%2C+Shirakawa+1-7-13%2C+Koto-ku%2C+Tokyo" target="_blank" rel="noopener">Akafudado Kiyosumi</a><br><span class="small">赤札堂 清澄店</span></td><td>Готовая еда по ценнику<br><span class="small">Супермаркет у выхода B1 до 22:00. Взять бэнто в номер, если остались готовые наборы.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E4%BB%A3%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89+%E6%96%B0%E5%AE%BF%E9%AB%99%E5%B3%B6%E5%B1%8B%E5%BA%97%2C+Sendagaya+5-24-2%2C+Shibuya-ku%2C+Tokyo%2C+14F" target="_blank" rel="noopener">Katsukura Shinjuku Takashimaya</a><br><span class="small">名代とんかつ かつくら 新宿髙島屋店</span></td><td>Тонкацу по меню<br><span class="small">14-й этаж Takashimaya, этажом выше Tsunahachi. С 11:00, кухня до 21:00. Открытие после ремонта намечено на март 2027.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%86%E3%81%A9%E3%82%93%E4%BC%8A%E5%91%82%E6%B3%A2%2C+Jingumae+4-28-26%2C+Shibuya-ku%2C+Tokyo" target="_blank" rel="noopener">Udon Iroha</a><br><span class="small">うどん伊呂波</span></td><td>Удон по меню<br><span class="small">Лапша с японскими или итальянскими соусами в переулках Ура-Харадзюку. В будни с 12:00, кухня до 20:30.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B1%B1%E5%AE%B6+%E4%B8%8A%E9%87%8E%E5%BA%97%2C+Ueno+4-5-1%2C+Taito-ku%2C+Tokyo" target="_blank" rel="noopener">Tonkatsu Yamabe Ueno</a><br><span class="small">とんかつ山家 上野店</span></td><td>Тонкацу с рисом около ¥950<br><span class="small">Филиал со стороны Амэёко. Обед 11:00–15:00. Сравнить очередь с филиалом Окатимати до того, как вставать в хвост.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%B3%A5%E8%97%A4+%E3%81%A8%E3%82%8A%E3%81%9D%E3%81%B0%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89%2C+Tsukiji+Uogashi+Odawarabashi+3F%2C+Tsukiji+6-26-1%2C+Chuo-ku%2C+Tokyo" target="_blank" rel="noopener">Toritoh Tori Soba Stand</a><br><span class="small">鳥藤 とりそばスタンド</span></td><td>Лапша с курицей ¥1 200<br><span class="small">На третьем этаже в общем зале у рынка. 07:00–14:00 в дни работы рынка. Здесь специализируются на курином бульоне.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%AF%89%E5%9C%B0%E8%97%AA%E3%81%9D%E3%81%B0%2C+Tsukiji+Uogashi+Odawarabashi+3F%2C+Tsukiji+6-26-1%2C+Chuo-ku%2C+Tokyo" target="_blank" rel="noopener">Tsukiji Yabusoba</a><br><span class="small">築地藪そば</span></td><td>Соба или темпура по меню<br><span class="small">В одном зале с Tori Soba Stand, 07:30–18:00 в дни работы рынка. Есть гречневая лапша и рис с темпурой.</span></td></tr><tr><td>Disneyland</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E3%83%BB%E3%82%A6%E3%83%83%E3%83%89%E3%83%81%E3%83%A3%E3%83%83%E3%82%AF%E3%83%BB%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%2C+Tokyo+Disneyland%2C+Westernland%2C+Maihama+1-1%2C+Urayasu%2C+Chiba" target="_blank" rel="noopener">Camp Woodchuck Kitchen</a><br><span class="small">キャンプ・ウッドチャック・キッチン</span></td><td>Рисовый сэндвич ¥710, набор ¥1 250<br><span class="small">В Westernland у реки. Нужен билет в парк. В приложении выбрать свободное время Disney Mobile Order. Меню зависит от сезона.</span></td></tr><tr><td>Никко</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A7%85%E3%83%8A%E3%82%AB%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97+ACCESS+%E6%9D%B1%E6%AD%A6%E6%97%A5%E5%85%89%E9%A7%85%2C+Tobu-Nikko+Station%2C+Nikko%2C+Tochigi" target="_blank" rel="noopener">ACCESS Tobu-Nikko</a><br><span class="small">駅ナカショップ ACCESS 東武日光駅</span></td><td>Бэнто по ценнику<br><span class="small">Внутри станции с 08:00. Купить коробку с обедом до посадки в автобус, если есть время.</span></td></tr><tr><td>Никко</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B9%96%E6%A5%BD%2C+Chugushi+2482%2C+Nikko%2C+Tochigi" target="_blank" rel="noopener">Koraku</a><br><span class="small">湖楽</span></td><td>Обед по меню<br><span class="small">Восточный берег Тюдзэндзи. Столовая с видом на озеро, магазин открыт 08:00–17:00 вне зимы. Уточнить часы кухни на входе.</span></td></tr><tr><td>Никко</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8F%AF%E5%8E%B3%E6%BB%9D+%E3%81%8A%E5%9C%9F%E7%94%A3%E3%81%B2%E3%81%97%E3%82%84%2C+Chugushi+2479-2%2C+Nikko%2C+Tochigi" target="_blank" rel="noopener">Hishiya Kegon</a><br><span class="small">華厳滝 お土産ひしや</span></td><td>Крокеты с юбой по ценнику<br><span class="small">Перекус у водопада Кэгон до возвращения к озеру. 09:00–16:30. Взять с собой бэнто для полноценного обеда.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%B1%E3%81%9D%E3%81%B0%2C+Yumoto+704%2C+Hakone%2C+Kanagawa" target="_blank" rel="noopener">Yama Soba</a><br><span class="small">山そば</span></td><td>Соба с горными овощами около ¥1 130<br><span class="small">Две минуты от станции. Фирменное блюдо — лапша с тёртым ямсом. Вс 11:00–18:00, пн до 17:00.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8F%E3%82%A4%E3%82%AB%E3%83%A9%E4%B8%AD%E8%8F%AF+%E6%97%A5%E6%B8%85%E4%BA%AD%2C+Yumoto+703%2C+Hakone%2C+Kanagawa" target="_blank" rel="noopener">Nisshintei</a><br><span class="small">ハイカラ中華 日清亭</span></td><td>Рамен по меню<br><span class="small">Лапша ручной работы рядом с Yama Soba. Обед 11:00–15:00, выходной во вторник.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A1%E3%81%8F%E8%86%B3%2C+Yumoto+699%2C+Hakone%2C+Kanagawa" target="_blank" rel="noopener">Chikuzen</a><br><span class="small">ちく膳</span></td><td>Удон по меню<br><span class="small">На торговой улице у станции. С 10:30 до 18:00 или пока не закончится лапша. Вторник выходной.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%99%E3%83%A9%E3%83%95%E3%82%A9%E3%83%AC%E3%82%B9%E3%82%BF%2C+Hakone+Open-Air+Museum%2C+Ninotaira+1121%2C+Hakone%2C+Kanagawa" target="_blank" rel="noopener">Bella Foresta</a><br><span class="small">ベラフォレスタ</span></td><td>Шведский стол ¥2 600<br><span class="small">В будни с 11:00, последний заказ в 15:00.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BD%AB%E5%88%BB%E3%81%AE%E6%A3%AE%E3%83%80%E3%82%A4%E3%83%8B%E3%83%B3%E3%82%B0%2C+Hakone+Open-Air+Museum%2C+Ninotaira+1121%2C+Hakone%2C+Kanagawa" target="_blank" rel="noopener">Chokoku-no-Mori Dining</a><br><span class="small">彫刻の森ダイニング</span></td><td>Горячий обед по меню<br><span class="small">10:00–17:00, посадка до 16:30.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BD%AB%E5%88%BB%E3%81%AE%E6%A3%AE%E7%BE%8E%E8%A1%93%E9%A4%A8%E3%82%AB%E3%83%95%E3%82%A7%2C+Hakone+Open-Air+Museum%2C+Ninotaira+1121%2C+Hakone%2C+Kanagawa" target="_blank" rel="noopener">Hakone Open-Air Museum Café</a><br><span class="small">彫刻の森美術館カフェ</span></td><td>Кафе · лёгкий перекус<br><span class="small">В Green Gallery рядом с павильоном Пикассо, 09:00–17:00. Нужен билет в музей.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BF%97%E6%B4%A5%E5%B1%8B+%E5%9B%9B%E6%9D%A1%E7%83%8F%E4%B8%B8%E5%BA%97%2C+Shijo+Subway+Station%2C+Shimogyo-ku%2C+Kyoto" target="_blank" rel="noopener">Sizuya Shijo Karasuma</a><br><span class="small">志津屋 四条烏丸店</span></td><td>Выпечка по ценнику<br><span class="small">Пекарня внутри станции Сидзё. 07:30–21:00. Попробовать булочку Carnet. Перед выездом в 07:00 купить завтрак с вечера.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E5%9B%9B%E6%9D%A1%E5%AE%A4%E7%94%BA%E5%BA%97%2C+Kankobokocho+83%2C+Shimogyo-ku%2C+Kyoto" target="_blank" rel="noopener">FamilyMart Shijo Muromachi</a><br><span class="small">ファミリーマート 四条室町店</span></td><td>Онигири и бэнто по ценнику<br><span class="small">Круглосуточный магазин у Сидзё. Для раннего выхода взять завтрак с вечера.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9+%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC+%E3%81%8B%E3%82%89%E3%81%99%E3%81%BE%E4%BA%AC%E9%83%BD%E3%83%9B%E3%83%86%E3%83%AB%E5%BA%97%2C+Nijo+Hanjikicho+652%2C+Shimogyo-ku%2C+Kyoto" target="_blank" rel="noopener">Starbucks Karasuma Kyoto Hotel</a><br><span class="small">スターバックス コーヒー からすま京都ホテル店</span></td><td>Кофе и сэндвичи по меню<br><span class="small">В здании Karasuma Kyoto Hotel рядом с метро. 07:00–22:30. На выезд 19 мая купить еду накануне.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%A4%83%E5%AD%90%E3%81%AE%E7%8E%8B%E5%B0%86+%E4%B8%89%E6%9D%A1%E5%BA%97%2C+Ishiyacho+118-1%2C+Nakagyo-ku%2C+Kyoto" target="_blank" rel="noopener">Gyoza no Ohsho Sanjo</a><br><span class="small">餃子の王将 三条店</span></td><td>Гёдза и жареный рис по меню<br><span class="small">У западного конца моста Сандзё, на Киямати. Во вторник 11:00–22:30, кухня до 22:00.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92+%E3%81%8A%E3%81%8B%E3%82%8B%2C+Yasaka+Shinchitominagacho+132%2C+Higashiyama-ku%2C+Kyoto" target="_blank" rel="noopener">Gion Okaru</a><br><span class="small">京都祇園 おかる</span></td><td>Карри-удон по меню<br><span class="small">Удон в густом карри. В среду обед 11:00–15:00. От станции Гион-Сидзё около трёх минут.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A3%B9%E9%8C%A2%E6%B4%8B%E9%A3%9F%2C+Gionmachi+Kitagawa+238%2C+Higashiyama-ku%2C+Kyoto" target="_blank" rel="noopener">Issen Yoshoku</a><br><span class="small">壹錢洋食</span></td><td>Лепёшка по меню<br><span class="small">На Сидзё в Гионе. В будни с 11:00. Горячая лепёшка с начинкой и соусом для лёгкого обеда.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%E7%A8%B2+%E6%9C%AC%E5%BA%97%2C+Saga+Tenryuji+Tsukurimichicho+19%2C+Ukyo-ku%2C+Kyoto" target="_blank" rel="noopener">Saga Tofu Ine Honten</a><br><span class="small">嵯峨とうふ稲 本店</span></td><td>Наборы тофу по меню<br><span class="small">Главный филиал по пути от северного к мосту. Тофу и юба, 11:00–19:00. Меню филиалов различается.</span></td></tr><tr><td>Киото</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B5%90%E5%B1%B1%E3%82%88%E3%81%97%E3%82%80%E3%82%89%2C+Saga+Tenryuji+Susukinobabacho+3%2C+Ukyo-ku%2C+Kyoto" target="_blank" rel="noopener">Arashiyama Yoshimura</a><br><span class="small">嵐山よしむら</span></td><td>Набор «Арасияма» ¥1 980<br><span class="small">У северного конца моста Тогэцу-кё. В будни 11:00–16:00. Соба и рис с темпурой. Если очередь длинная, вернуться к лавкам у Тэнрю-дзи.</span></td></tr><tr><td>Нара</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9D%E3%81%B0+%E3%82%8F%E3%82%89%E3%81%B9+%E5%96%9C%E5%BA%B5%2C+Yumekaze+Hiroba%2C+Kasuganocho+16%2C+Nara" target="_blank" rel="noopener">Warabe Kian</a><br><span class="small">おそば わらべ 喜庵</span></td><td>Соба по меню<br><span class="small">В комплексе Yumekaze Hiroba у Тодай-дзи. 11:00–18:00, кухня до 17:30.</span></td></tr><tr><td>Нара</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%A4%A7%E5%92%8C%E7%89%9B%E3%82%89%E3%83%BC%E3%82%81%E3%82%93+%E5%9F%8E%2C+Yumekaze+Hiroba%2C+Kasuganocho+16%2C+Nara" target="_blank" rel="noopener">Yamato Beef Ramen</a><br><span class="small">大和牛らーめん 城</span></td><td>Рамен с местной говядиной<br><span class="small">В комплексе Yumekaze Hiroba у Тодай-дзи. С 10:00, также есть жареный рис и гёдза.</span></td></tr><tr><td>Нара</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%89%B5%E4%BD%9C%E9%89%84%E6%9D%BF%E6%96%99%E7%90%86+%E5%92%8C%2C+Yumekaze+Hiroba%2C+Kasuganocho+16%2C+Nara" target="_blank" rel="noopener">Nagomi</a><br><span class="small">創作鉄板料理 和</span></td><td>Блюда на горячей плите<br><span class="small">В комплексе Yumekaze Hiroba у Тодай-дзи. В будни с 11:30, выходные нерегулярные.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%AA%E3%82%93%E3%81%B0%E3%81%86%E3%81%A9%E3%82%93%2C+Namba+3-2-14%2C+Chuo-ku%2C+Osaka" target="_blank" rel="noopener">Namba Udon</a><br><span class="small">なんばうどん</span></td><td>Кицунэ-удон ¥460<br><span class="small">От площади перед Takashimaya зайти на Нанкай-дори. Слева у начала улицы лапшичная с удоном и собой.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%82%E3%81%A3%E3%81%A1%E3%81%A1%E6%9C%AC%E8%88%97+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97%2C+Soemoncho+7-19%2C+Chuo-ku%2C+Osaka" target="_blank" rel="noopener">Acchichi Honpo Dotonbori</a><br><span class="small">あっちち本舗 道頓堀店</span></td><td>Такояки по меню<br><span class="small">У канала до поворота к Ходзэндзи. По субботам с 09:00.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%9F%E3%81%93%E7%84%BC+%E5%8D%81%E5%85%AB%E7%95%AA+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97%2C+Dotonbori+1-7-21%2C+Chuo-ku%2C+Osaka" target="_blank" rel="noopener">Takoyaki Juhachiban Dotonbori</a><br><span class="small">たこ焼 十八番 道頓堀店</span></td><td>Такояки по меню<br><span class="small">В здании Nakaza Kuidaore на первом этаже. 11:00–21:00.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E9%A7%85%E5%BA%97%2C+Kansai+Airport+Station%2C+Osaka" target="_blank" rel="noopener">FamilyMart KIX Station</a><br><span class="small">ファミリーマート 関西空港駅店</span></td><td>Завтрак около ¥500–800<br><span class="small">Круглосуточный магазин у станции. Взять завтрак по пути к отелю.</span></td></tr><tr><td>Осака</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E9%96%A2%E7%A9%BA%E3%82%A8%E3%82%A2%E3%83%AD%E3%83%97%E3%83%A9%E3%82%B62%E9%9A%8E%E5%BA%97%2C+Aeroplaza+2F%2C+Kansai+International+Airport%2C+Osaka" target="_blank" rel="noopener">Lawson Aeroplaza</a><br><span class="small">ローソン 関空エアロプラザ2階店</span></td><td>Завтрак около ¥500–800<br><span class="small">На втором этаже Aeroplaza, у перехода к терминалу. Работает круглосуточно.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A0%E3%81%97%E8%8C%B6%E6%BC%AC%E3%81%91%EF%BC%8B%E8%82%89%E3%81%86%E3%81%A9%E3%82%93+%E3%81%88%E3%82%93%2C+KITTE+B1%2C+Marunouchi+2-7-2%2C+Tokyo" target="_blank" rel="noopener">En KITTE</a><br><span class="small">だし茶漬け＋肉うどん えん</span></td><td>Рис с бульоном или удон<br><span class="small">Этаж B1 под террасой. В субботу 10:00–22:00.</span></td></tr><tr><td>Токио</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0+%E7%A6%8F%E5%91%B3%2C+KITTE+B1%2C+Marunouchi+2-7-2%2C+Tokyo" target="_blank" rel="noopener">Fukumi KITTE</a><br><span class="small">中華そば 福味</span></td><td>Рамен по меню<br><span class="small">В зоне лапшичных на B1, павильон 02. По субботам 11:00–21:00.</span></td></tr><tr><td>Хаконэ</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%AE%B1%E6%A0%B9%E6%9A%81%E5%BA%B5%E6%9C%AC%E5%BA%97+%E6%9A%81%E4%BA%AD%2C+Yumotochaya+182-7%2C+Hakone%2C+Kanagawa" target="_blank" rel="noopener">Hakone Akatsukian Akatsukitei</a><br><span class="small">箱根暁庵本店 暁亭</span></td><td>Холодная соба около ¥1 200<br><span class="small">У реки в Юмото-тяя, в старом японском доме. В понедельник с 11:00. Лапша ручной работы. В среду закрыто.</span></td></tr></tbody></table></div></details></details>
 
 <details class="fold-section" id="food-ratings">
   <summary>Японские рейтинги: почему «3,5» — сильная оценка</summary>
-  <p>Вы, скорее всего, слышали о <strong>食べログ — Tabelog</strong>. Шкала там тоже из пяти, но итоговый балл рассчитывается с разными весами отзывов. Это не простое среднее и не характеристика того, как «все японцы ставят оценки».</p>
-  <div class="table-wrap"><table><thead><tr><th>Tabelog</th><th>Что сообщает сама площадка</th><th>Как выбираем для вашей поездки</th></tr></thead><tbody>
-    <tr><td><strong>4,00 и выше</strong></td><td>Примерно верхние 0,07%.</td><td>Специально гнаться за такими баллами не нужно: цена, доступность и маршрут могут оказаться неудобными.</td></tr>
-    <tr><td><strong>3,50–3,99</strong></td><td>Примерно верхние 3%.</td><td>Сильный кандидат, если устраивают кухня, чек и очередь.</td></tr>
-    <tr><td><strong>Ниже 3,50</strong></td><td>Около 97%; сюда входят новые заведения и места с недостаточным количеством оценок.</td><td>Не отбрасываем автоматически. Для будничного обеда 3,2–3,49 может оказаться разумнее долгого ожидания; это наш рабочий фильтр, не официальный порог качества.</td></tr>
+  <p><strong>食べログ (Tabelog)</strong> оценивает заведения по пятибалльной шкале. У отзывов разный вес, поэтому среднее арифметическое может отличаться от оценки на сайте.</p>
+  <div class="table-wrap"><table><thead><tr><th>Tabelog</th><th>Что сообщает сама площадка</th><th>Как выбирать по пути</th></tr></thead><tbody>
+    <tr><td><strong>4,00 и выше</strong></td><td>Примерно верхние 0,07%.</td><td>Сравнить цены, свободные места и время на дорогу.</td></tr>
+    <tr><td><strong>3,50–3,99</strong></td><td>Примерно верхние 3%.</td><td>Хороший вариант, если устраивают кухня, чек и очередь.</td></tr>
+    <tr><td><strong>Ниже 3,50</strong></td><td>Около 97%; сюда входят новые заведения и места с недостаточным количеством оценок.</td><td>Для обеда по пути стоит рассмотреть и места с оценкой 3,2–3,49, особенно если в других заведениях длинная очередь. Это ориентир для поездки.</td></tr>
   </tbody></table></div>
   <p>Баллы меняются, формула опубликована лишь частично. По объяснению Tabelog, платное продвижение может влиять на порядок <strong>Default</strong>, а не на сам балл. Смотрим конкретную карточку и отзывы, а не только первый результат поиска. <a href="https://tabelog.com/en/help/score">Методика и диапазоны Tabelog</a>.</p>
   <h3>Какие сайты пригодятся</h3>
@@ -1167,7 +1193,7 @@
   <ul class="checklist">
     <li>Установить приложения по официальным ссылкам на оба телефона и войти в аккаунты. До 11 марта разобраться с MyDisney, до апреля — с оплатой SmartEX.</li>
     <li>Скачать языковые пакеты, доступные области карт и при необходимости карты Organic Maps. Проверить текст/камеру/маршрут в авиарежиме.</li>
-    <li>Сохранить сам HTML-план, билеты/подтверждения и нужные адреса на каждом телефоне. QR-коды, страховку, контакты и схемы пересадок хранить в личных офлайн-файлах.</li>
+    <li>На каждом телефоне открыть <a href="#settings">«Офлайн и настройки»</a> и дождаться надписи «План сохранён офлайн». Отдельно сохранить билеты, подтверждения, QR-коды, страховку, адреса, контакты и схемы пересадок.</li>
     <li>Перед редкими переездами сохранить скриншоты остановки, обратного расписания и названия места по-японски. Живую транспортную навигацию Google офлайн не предполагаем.</li>
     <li>Проверить доступ к банковскому приложению, почте и кодам 3DS/SMS в поездке: туристическая data-only eSIM не заменяет ваш основной номер.</li>
     <li>Перед маем обновить приложения и карты; зарядка и пауэрбанк нужны для Disney, навигации и билетов.</li>
@@ -1224,7 +1250,15 @@
     <p>Розетки <strong>Type A, 100 V</strong>. Для блока с маркировкой <strong>100–240 V, 50/60 Hz</strong> обычно достаточно переходника формы вилки. Переходник напряжение не преобразует. Взять power bank с читаемой ёмкостью и проверить ограничения China Eastern в <a href="#shopping-import">разделе багажа</a>. <a href="https://business.jnto.go.jp/en/plan/plug-and-electricity/">Электричество в Японии</a>.</p>
   </details>
 
-  <details id="money-insurance"><summary>Деньги, страховка и питание</summary>
+  <details id="money-insurance"><summary>Помощь в Японии, деньги и страховка</summary>
+    <div class="help-contacts">
+      <a href="tel:119"><span>Скорая и пожарная служба</span><strong>119</strong></a>
+      <a href="tel:110"><span>Полиция</span><strong>110</strong></a>
+      <a href="tel:05038162787"><span>Japan Visitor Hotline</span><strong>050-3816-2787</strong></a>
+    </div>
+    <p>Линия для туристов работает круглосуточно, в том числе на английском. <a href="https://www.japan.travel/en/plan/hotline/">Телефоны служб в Японии</a>.</p>
+    <p>Если eSIM поддерживает только интернет, попросите сотрудника отеля или человека рядом позвонить. <a href="#reference/phrases/Вызовите скорую, пожалуйста">«Вызовите скорую, пожалуйста» по-японски</a>.</p>
+    <p>Сохранить на телефоне контакты службы помощи страховой компании и отелей. <a href="https://faq.japan-travel.jnto.go.jp/en/plan/hotline/">Справочная служба JNTO</a>.</p>
     <h3>Оплата</h3>
     <p>Иностранная банковская карта есть. На первые дни взять наличными <strong>¥20 000–30 000 на двоих</strong> — часть общего бюджета, не новая статья расходов. Пригодится для IC, небольших заведений и горных автобусов. Не держать весь бюджет на одной карте.</p>
     <p><a href="https://www.sevenbank.co.jp/intlcard/card2.html">Seven Bank</a> и <a href="https://www.jp-bank.japanpost.jp/en/ias/en_ias_index.html">Japan Post Bank</a> принимают многие зарубежные карты; конкретная карта может не сработать. У Japan Post для ряда карт комиссия ¥220, плюс возможная комиссия вашего банка. При предложении DCC обычно выбираем расчёт <strong>в JPY</strong>, чтобы не покупать конвертацию банкомата/магазина; итог зависит от тарифов банка. <a href="https://www.sevenbank.co.jp/intlcard/service2.html">Как работает DCC</a>.</p>
@@ -1233,7 +1267,6 @@
     <h3>Еда и повседневные мелочи</h3>
 <p>На питание заложено ¥84 000 на двоих. Завтраки 19–23 мая удобно купить в конбини. <a href="#food-budget">Смета по приёмам пищи</a>. Взять удобную обувь с нескользкой подошвой, лёгкую куртку и дождевик.</p>
     <p>Компактный пакет для мусора, удобная обувь и небольшой зонт полезнее дополнительного тяжёлого багажа. В кафе/ресторанах дождаться посадки и посмотреть способ заказа: автомат у входа, QR или официант. При пищевых ограничениях подготовить список продуктов на японском и показать его сотруднику до заказа.</p>
-  <h3>Контакты сохранить офлайн</h3><p><strong>119</strong> — скорая/пожарная, <strong>110</strong> — полиция. <strong>Japan Visitor Hotline 050-3816-2787</strong> — помощь туристам при происшествиях, круглосуточно, в том числе по-английски. Рядом сохранить контакты страховой assistance и отелей. Data-only eSIM не считать полноценной голосовой связью; для звонка при необходимости обратиться на стойку отеля/к сотруднику. <a href="https://faq.japan-travel.jnto.go.jp/en/plan/hotline/">Официальные номера JNTO</a>.</p>
 </details>
   <p><a href="#next">Чеклист поездки</a> · <a href="#questions">Предпочтения и решения</a>.</p>
 </section>
@@ -1265,6 +1298,7 @@
 
     
     </div>
+    </noscript>
     <footer class="footer"><p>План поездки. Основной текст, таблицы и оформление доступны без интернета; внешние фотографии и сайты источников — при подключении. Персональные реквизиты, номера карт и паспортов не включены.</p></footer>
   </main>
 
@@ -1427,11 +1461,11 @@
     }
   ],
   "visa_target_submission": "second_half_of_February_2027_to_aim_before_Disney_sales",
-  "canonical_local_path": "/Users/isperevoschikov/dev/travel/japan-2027.html",
+  "canonical_local_path": "japan-2027.html",
   "food_map_status": "requires_google_signin",
   "daily_google_routes_status": "ready",
   "food_map_count": 80,
-  "food_map_csv_path": "/Users/isperevoschikov/dev/travel/maps/japan-food-places.csv",
+  "food_map_csv_path": "maps/japan-food-places.csv",
   "food_map_google_url": null,
   "daily_google_routes_count": 27,
   "daily_google_routes_dates": [
@@ -3709,12 +3743,17 @@
               "at": "12:45",
               "title": "Белорусский вокзал → Шереметьево",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
               ],
               "optional": false,
-              "note": "Поехать на аэроэкспрессе. Время включает ожидание и переход к терминалу.",
+              "note": "Сесть на аэроэкспресс. В расписании есть запас на ожидание и переход к терминалу.",
               "point": 0,
               "sources": [
                 "https://aeroexpress.ru/en/aero/route/sheremetyevo"
@@ -3730,7 +3769,7 @@
                 180
               ],
               "optional": false,
-              "note": "Попросить оба посадочных талона и проверить, что чемоданы оформлены до Ханэды в Токио.",
+              "note": "Попросить оба посадочных талона. На багажных бирках должна стоять Ханэда (HND).",
               "point": 1,
               "sources": [],
               "zone": "Москва"
@@ -3829,7 +3868,7 @@
                 90
               ],
               "optional": false,
-              "note": "Время уже токийское. Пройти паспортный контроль и таможню, взять по карте Welcome Suica на человека.",
+              "note": "Пройти паспортный контроль, получить багаж и пройти таможню. Взять по карте Welcome Suica на человека.",
               "point": 1,
               "sources": [],
               "zone": "Токио"
@@ -3838,12 +3877,17 @@
               "at": "17:30",
               "title": "В отель в районе Киёсуми",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 75,
                 75
               ],
               "optional": false,
-              "note": "Поезд Keikyu до Даймона с переходом на линию Asakusa. В Даймоне пересесть на метро Oedo до Киёсуми-Сиракава и выйти через B1.",
+              "note": "Поездом Keikyu с переходом на линию Asakusa доехать до Даймона. Пересесть на Oedo до Киёсуми-Сиракава. Выход B1.",
               "point": 2,
               "sources": [
                 "https://www.choice-hotels.jp/hotel/kiyosumishirakawa/access/"
@@ -3873,7 +3917,7 @@
                 45
               ],
               "optional": false,
-              "note": "До 20:00 можно успеть за рисом с моллюсками в Kamashō. При позднем приезде выбрать горячий ужин в Denny’s или взять еду у выхода B1.",
+              "note": "До 20:00 можно успеть в Kamashō за рисом с моллюсками. Если приехали позже, поужинать в Denny’s или купить еду у выхода B1.",
               "point": 2,
               "sources": [],
               "zone": "Токио",
@@ -3942,7 +3986,7 @@
                 60
               ],
               "optional": false,
-              "note": "К открытию пройти от отеля к пруду. По дорожкам среди каменных фонарей обойти пруд по кругу. Вход ¥150.",
+              "note": "Дойти от отеля к открытию сада. Обойти пруд по дорожкам с каменными фонарями. Вход ¥150.",
               "point": 1,
               "sources": [
                 "https://www.tokyo-park.or.jp/park/kiyosumi/"
@@ -3952,12 +3996,17 @@
               "at": "10:00",
               "title": "На метро в Асакусу",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 40,
                 40
               ],
               "optional": false,
-              "note": "По линии Oedo до Курамаэ. По улице перейти к линии Asakusa и проехать одну остановку.",
+              "note": "По линии Oedo доехать до Курамаэ. По улице перейти к линии Asakusa и проехать одну остановку.",
               "point": 2,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -3972,7 +4021,7 @@
                 80
               ],
               "optional": false,
-              "note": "У фонаря Каминаримон свернуть с Накамисэ на параллельную улицу. У ворот Ходзомон выйти к храму Сэнсо-дзи, затем пройти к реке.",
+              "note": "У фонаря свернуть с Накамисэ на параллельную улицу. Через ворота Ходзомон выйти к храму Сэнсо-дзи, затем спуститься к реке.",
               "point": 3,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Kaminarimon+Gate+Asakusa+Tokyo&destination=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&travelmode=walking&waypoints=Senso-ji+Temple+Asakusa+Tokyo%7CSumida+Park+Taito+Asakusa+Tokyo&dir_action=navigate",
@@ -3989,7 +4038,7 @@
                 45
               ],
               "optional": false,
-              "note": "У ворот Каминаримон есть соба и суши. За раменом зайти в Yoroiya по пути от храма, за темпурой в Akimitsu по дороге к Каппабаси.",
+              "note": "У ворот Каминаримон подают собу и суши. За раменом зайти в Yoroiya по пути от храма, за темпурой — в Akimitsu по дороге к Каппабаси.",
               "point": 5,
               "sources": [],
               "place_ids": [
@@ -4008,7 +4057,7 @@
                 60
               ],
               "optional": true,
-              "note": "Примерно 20 минут пешком до магазинов кухонной утвари. Если устали, после обеда сразу к метро.",
+              "note": "До магазинов кухонной утвари около 20 минут пешком. Если устали, после обеда можно сразу идти к метро.",
               "point": 6,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Namiki+Yabusoba+2-11-9+Kaminarimon+Tokyo+Japan&destination=Kappabashi+Dougu+Street+Asakusa+Tokyo&travelmode=walking&dir_action=navigate",
@@ -4019,6 +4068,10 @@
               "at": "13:45",
               "title": "Обратно в Киёсуми",
               "kind": "transport",
+              "directions": {
+                "to": 7,
+                "mode": "transit"
+              },
               "minutes": [
                 45,
                 45
@@ -4119,6 +4172,11 @@
               "at": "06:35",
               "title": "Из отеля в Disneyland",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 55,
                 55
@@ -4145,6 +4203,8 @@
                 "https://www.tokyodisneyresort.jp/en/tdl/monthly/calendar/202705/"
               ],
               "booking": {
+                "title": "Disneyland и Premier Access",
+                "guide": "disney",
                 "label": "Билет на 11 мая",
                 "level": "required",
                 "url": "https://www.tokyodisneyresort.jp/en/tdl/ticket/purchase"
@@ -4159,7 +4219,7 @@
                 120
               ],
               "optional": false,
-              "note": "После входа обоих гостей взять бесплатный Standby Pass на Sugar Rush. Если его нет, первым купить Premier Access на Sugar Rush. Следующий платный проход доступен через час или с начала первого слота, что наступит раньше.",
+              "note": "Когда оба войдут в парк, взять бесплатный Standby Pass на Sugar Rush. Если его нет, сначала купить Premier Access на Sugar Rush. Следующий платный проход доступен через час или с начала первого сеанса, смотря что раньше.",
               "point": 3,
               "sources": [
                 "https://www.tokyodisneyresort.jp/en/tdl/daily/calendar.html",
@@ -4195,7 +4255,7 @@
                 435
               ],
               "optional": false,
-              "note": "В Adventureland прокатиться на Pirates of the Caribbean. В Westernland сесть на пароход Mark Twain. С 12 мая обе достопримечательности закрываются на обслуживание. Слоты из приложения важнее порядка обхода.",
+              "note": "В Adventureland прокатиться на Pirates of the Caribbean, в Westernland — на пароходе Mark Twain. С 12 мая обе достопримечательности закрываются на обслуживание. Маршрут подстроить под время в приложении.",
               "point": 4,
               "sources": [
                 "https://www.tokyodisneyresort.jp/en/tdl/daily/calendar.html",
@@ -4221,6 +4281,11 @@
               "at": "20:00",
               "title": "Возвращение из Майхамы",
               "kind": "transport",
+              "directions": {
+                "from": 5,
+                "to": 6,
+                "mode": "transit"
+              },
               "minutes": [
                 60,
                 60
@@ -4321,6 +4386,11 @@
               "at": "09:30",
               "title": "В район Синдзюку",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 45,
                 45
@@ -4348,6 +4418,8 @@
                 "https://policies.env.go.jp/national-garden/shinjukugyoen/english/highlights/greenhouse/"
               ],
               "booking": {
+                "title": "Сад Синдзюку-гёэн",
+                "guide": "sights-tokyo",
                 "label": "Входной билет",
                 "level": "required",
                 "url": "https://policies.env.go.jp/national-garden/shinjukugyoen/english/guide/information/"
@@ -4378,7 +4450,7 @@
                 65
               ],
               "optional": true,
-              "note": "На осмотр и очередь оставить до 45 минут, на спуск и дорогу к южному выходу ещё 20. Если вход задерживается, идти на обед.",
+              "note": "Оставить до 45 минут на очередь и осмотр и ещё 20 минут на спуск и дорогу к южному выходу. Если очередь длиннее, идти на обед.",
               "point": 5,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Gyoen+Shinjuku+Gate+Tokyo&destination=Fuunji+Shinjuku+2-14-3+Yoyogi+Tokyo+Japan&travelmode=walking&waypoints=Tokyo+Metropolitan+Government+Building+South+Observatory+Tokyo&dir_action=navigate",
@@ -4395,7 +4467,7 @@
                 55
               ],
               "optional": false,
-              "note": "От мэрии ближе Fuunji с цукэмэном. Очередь продолжается внутри, обед до 15:00. У южного выхода в Takashimaya сравнить темпуру на 13-м и тонкацу на 14-м этаже.",
+              "note": "Ближе всего к мэрии Fuunji с цукэмэном. Обед до 15:00, часть очереди внутри. У южного выхода в Takashimaya на 13-м этаже подают темпуру, на 14-м — тонкацу.",
               "point": 6,
               "sources": [
                 "https://www.fu-unji.com/"
@@ -4410,6 +4482,10 @@
               "at": "14:40",
               "title": "На метро в Киёсуми",
               "kind": "transport",
+              "directions": {
+                "to": 7,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
@@ -4511,6 +4587,11 @@
               "at": "08:30",
               "title": "В Харадзюку",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 45,
                 45
@@ -4531,7 +4612,7 @@
                 60
               ],
               "optional": false,
-              "note": "Пройти по лесной аллее через деревянные ворота тории к главному двору синтоистского святилища.",
+              "note": "По лесной аллее через деревянные ворота тории выйти к главному двору синтоистского святилища.",
               "point": 2,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Harajuku+Station+Tokyo&destination=Omotesando+Hills+Tokyo&travelmode=walking&waypoints=Meiji+Jingu+Tokyo%7CUra+Harajuku+Jingumae+4-chome+Tokyo%7C%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%BE%E3%81%84%E6%B3%89+%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97%2C+Jingumae+4-8-5%2C+Shibuya-ku%2C+Tokyo%2C+Japan&dir_action=navigate",
@@ -4611,7 +4692,7 @@
                 30
               ],
               "optional": false,
-              "note": "У станции найти памятник верному псу и перейти перекрёсток вместе с толпой.",
+              "note": "Найти у станции памятник Хатико и перейти знаменитый перекрёсток.",
               "point": 9,
               "sources": [
                 "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html"
@@ -4665,6 +4746,8 @@
                 "https://www.shibuya-scramble-square.com/sky/ticket/"
               ],
               "booking": {
+                "title": "Смотровая Shibuya Sky",
+                "guide": "sights-tokyo",
                 "label": "Билет на время входа",
                 "level": "required",
                 "url": "https://www.shibuya-scramble-square.com/sky/ticket/"
@@ -4674,12 +4757,17 @@
               "at": "17:30",
               "title": "Домой без пересадок",
               "kind": "transport",
+              "directions": {
+                "from": 13,
+                "to": 14,
+                "mode": "transit"
+              },
               "minutes": [
                 40,
                 40
               ],
               "optional": false,
-              "note": "На станции Сибуя сесть на Hanzomon до Киёсуми-Сиракава. Без смотровой уехать в 16:15.",
+              "note": "На станции Сибуя сесть на Hanzomon до Киёсуми-Сиракава. Если пропустили смотровую, можно уехать в 16:15.",
               "point": 13,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -4829,6 +4917,11 @@
               "at": "09:00",
               "title": "К станции Ниппори",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 45,
                 45
@@ -4866,7 +4959,7 @@
                 75
               ],
               "optional": false,
-              "note": "Найти позолоченные ворота Уэно Тосёгу, затем спуститься к пруду Синобадзу. В дождь вместо прогулки выбрать Национальный музей. В музей нужен билет.",
+              "note": "Найти позолоченные ворота Уэно Тосёгу и спуститься к пруду Синобадзу. В дождь вместо прогулки можно пойти в Национальный музей. Для входа нужен билет.",
               "point": 6,
               "sources": [
                 "https://www.gotokyo.org/en/spot/399/index.html",
@@ -4898,7 +4991,7 @@
                 55
               ],
               "optional": false,
-              "note": "Сравнить очереди в двух Yamabe по сторонам от путей JR. В Uokusa подают рыбу за стойкой, едят стоя. Взять наличные.",
+              "note": "Сравнить очереди в двух Yamabe по обе стороны от путей JR. В Uokusa рыбу подают за стойкой, едят стоя. Взять наличные.",
               "point": 9,
               "sources": [],
               "place_ids": [
@@ -4944,6 +5037,10 @@
               "at": "15:50",
               "title": "Обратно в Киёсуми",
               "kind": "transport",
+              "directions": {
+                "to": 14,
+                "mode": "transit"
+              },
               "minutes": [
                 40,
                 40
@@ -5094,6 +5191,11 @@
               "at": "06:30",
               "title": "К вокзалу Tobu Asakusa",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
@@ -5109,18 +5211,25 @@
               "at": "07:50",
               "title": "Экспресс до Тобу-Никко",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 110,
                 110
               ],
               "optional": false,
-              "note": "По расписанию Tobu есть утренний экспресс в 07:50. Подобрать рейс на дату и купить места в обе стороны.",
+              "note": "Ориентир — утренний экспресс в 07:50. Подобрать рейс на дату поездки и купить места в обе стороны.",
               "point": 2,
               "sources": [
                 "https://www.tobu.co.jp/en/sightseeing/nikko_kinugawa/course/course1.html?version=en",
                 "https://www.tobu.co.jp/en/express_info/purchase/?version=en"
               ],
               "booking": {
+                "title": "Экспресс в Никко",
+                "guide": "transport-nikko",
                 "label": "Билет на экспресс",
                 "level": "required",
                 "url": "https://www.tobu.co.jp/en/express_info/purchase/?version=en"
@@ -5130,6 +5239,11 @@
               "at": "10:00",
               "title": "Горный автобус до Юмото",
               "kind": "transport",
+              "directions": {
+                "from": 2,
+                "to": 3,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -5198,6 +5312,10 @@
               "at": "14:30",
               "title": "Обратно к станции Тобу-Никко",
               "kind": "transport",
+              "directions": {
+                "to": 7,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -5214,12 +5332,17 @@
               "at": "17:20",
               "title": "Экспресс в Токио",
               "kind": "transport",
+              "directions": {
+                "from": 7,
+                "to": 8,
+                "mode": "transit"
+              },
               "minutes": [
                 120,
                 120
               ],
               "optional": false,
-              "note": "Целевое окно отправления. Запас на задержку автобуса уже заложен.",
+              "note": "Плановое время отправления. На случай задержки автобуса в плане есть запас.",
               "point": 7,
               "sources": [
                 "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en",
@@ -5230,12 +5353,17 @@
               "at": "19:20",
               "title": "Из Асакусы в гостиницу",
               "kind": "transport",
+              "directions": {
+                "from": 8,
+                "to": 9,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
               ],
               "optional": false,
-              "note": "Через Курамаэ. При толпе из-за фестиваля удобнее через Осиагэ по линии Hanzomon.",
+              "note": "Ехать через Курамаэ. Если на фестивале многолюдно, удобнее через Осиагэ по линии Hanzomon.",
               "point": 9,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -5344,6 +5472,11 @@
               "at": "06:30",
               "title": "К вокзалу Tobu Asakusa",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
@@ -5359,18 +5492,25 @@
               "at": "07:50",
               "title": "Экспресс до Тобу-Никко",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 110,
                 110
               ],
               "optional": false,
-              "note": "По расписанию Tobu есть утренний экспресс в 07:50. Подобрать рейс на дату и купить места в обе стороны.",
+              "note": "Ориентир — утренний экспресс в 07:50. Подобрать рейс на дату поездки и купить места в обе стороны.",
               "point": 2,
               "sources": [
                 "https://www.tobu.co.jp/en/sightseeing/nikko_kinugawa/course/course1.html?version=en",
                 "https://www.tobu.co.jp/en/express_info/purchase/?version=en"
               ],
               "booking": {
+                "title": "Экспресс в Никко",
+                "guide": "transport-nikko",
                 "label": "Билет на экспресс",
                 "level": "required",
                 "url": "https://www.tobu.co.jp/en/express_info/purchase/?version=en"
@@ -5380,6 +5520,11 @@
               "at": "10:00",
               "title": "Автобус к озеру Тюдзэндзи",
               "kind": "transport",
+              "directions": {
+                "from": 2,
+                "to": 3,
+                "mode": "transit"
+              },
               "minutes": [
                 60,
                 60
@@ -5401,7 +5546,7 @@
                 50
               ],
               "optional": false,
-              "note": "Начать с бесплатной верхней площадки. В туман стоит больше времени оставить на озеро.",
+              "note": "Начать с бесплатной верхней площадки. В туман оставить больше времени на озеро.",
               "point": 4,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Chuzenji+Onsen+Bus+Terminal+%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%2C+Chugushi%2C+Nikko&destination=Chuzenjiko+Cruise+Terminal+%E8%88%B9%E3%81%AE%E9%A7%85%E4%B8%AD%E7%A6%85%E5%AF%BA%2C+Chugushi%2C+Nikko&travelmode=walking&waypoints=%E8%8F%AF%E5%8E%B3%E6%BB%9D%E7%84%A1%E6%96%99%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Chugushi%2C+Nikko%2C+Tochigi%7C%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96+%E5%A4%A7%E9%B3%A5%E5%B1%85%2C+Chugushi%2C+Nikko&dir_action=navigate",
@@ -5463,6 +5608,11 @@
               "at": "15:00",
               "title": "Автобус до Тобу-Никко",
               "kind": "transport",
+              "directions": {
+                "from": 8,
+                "to": 9,
+                "mode": "transit"
+              },
               "minutes": [
                 60,
                 60
@@ -5479,6 +5629,11 @@
               "at": "17:20",
               "title": "Экспресс до Асакусы",
               "kind": "transport",
+              "directions": {
+                "from": 9,
+                "to": 10,
+                "mode": "transit"
+              },
               "minutes": [
                 120,
                 120
@@ -5495,6 +5650,11 @@
               "at": "19:20",
               "title": "В гостиницу через Курамаэ",
               "kind": "transport",
+              "directions": {
+                "from": 10,
+                "to": 11,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
@@ -5626,6 +5786,7 @@
             {
               "at": "08:45",
               "title": "Отправить чемоданы в Киото",
+              "hotel_address": "Kyoto",
               "kind": "buffer",
               "minutes": [
                 30,
@@ -5642,6 +5803,11 @@
               "at": "09:15",
               "title": "На рынок Цукидзи",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 25,
                 25
@@ -5757,6 +5923,10 @@
               "at": "15:15",
               "title": "От станции Отэмати до отеля",
               "kind": "transport",
+              "directions": {
+                "to": 11,
+                "mode": "transit"
+              },
               "minutes": [
                 35,
                 35
@@ -5908,6 +6078,11 @@
               "at": "09:30",
               "title": "К вокзалу Синдзюку",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 80,
                 80
@@ -5923,6 +6098,11 @@
               "at": "11:00",
               "title": "На Romancecar в Хаконэ",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -5956,6 +6136,11 @@
               "at": "13:20",
               "title": "Автобус A и подвоз в гору",
               "kind": "transport",
+              "directions": {
+                "from": 2,
+                "to": 3,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
@@ -5976,7 +6161,7 @@
                 30
               ],
               "optional": false,
-              "note": "Заселиться до 17:00. Подтвердить время двух отдельных сеансов в семейной купальне.",
+              "note": "Для ужина успеть в отель до 17:00. Подтвердить время обоих сеансов в семейной купальне.",
               "point": 3,
               "sources": []
             },
@@ -5997,6 +6182,8 @@
                 "https://www.yunosato-y.jp/"
               ],
               "booking": {
+                "title": "Купальня в Хаконэ",
+                "guide": "hakone",
                 "label": "Запись на семейную купальню",
                 "level": "required",
                 "url": "https://www.hakonenomori-okada.jp/facilities/"
@@ -6093,7 +6280,7 @@
                 60
               ],
               "optional": false,
-              "note": "В комплексе с 12:00 открыт Yamabiko. За собой ручной работы спуститься к Akatsukitei у реки. Ещё два варианта у станции в 20 минутах от нижнего Hotel Okada. Обратно идти в гору.",
+              "note": "Yamabiko в комплексе открывается в 12:00. За лапшой соба ручной работы спуститься к Akatsukitei у реки. Ещё два места у станции, в 20 минутах от нижнего Hotel Okada. Обратно идти в гору.",
               "point": 0,
               "sources": [
                 "https://www.hakonenomori-okada.jp/",
@@ -6130,7 +6317,7 @@
                 60
               ],
               "optional": false,
-              "note": "Ориентир для записи на второй сеанс. На саму купальню 45 минут, на переход и переодевание — ещё 15.",
+              "note": "Второй сеанс забронировать примерно на 16:00. На купальню отвести 45 минут, на переход и переодевание — ещё 15.",
               "point": 2,
               "sources": [
                 "https://www.hakonenomori-okada.jp/facilities/",
@@ -6138,6 +6325,8 @@
                 "https://www.yunosato-y.jp/"
               ],
               "booking": {
+                "title": "Купальня в Хаконэ",
+                "guide": "hakone",
                 "label": "Запись на семейную купальню",
                 "level": "required",
                 "url": "https://www.hakonenomori-okada.jp/facilities/"
@@ -6222,6 +6411,11 @@
               "at": "09:00",
               "title": "Спуститься к Хаконэ-Юмото",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 1,
+                "mode": "transit"
+              },
               "minutes": [
                 40,
                 40
@@ -6240,6 +6434,11 @@
               "at": "09:40",
               "title": "Горный поезд к музею",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
@@ -6260,7 +6459,7 @@
                 120
               ],
               "optional": false,
-              "note": "Пройти между скульптурами на лужайках. В плохую погоду уделить больше времени крытым павильонам.",
+              "note": "Осмотреть скульптуры на лужайках. В плохую погоду провести больше времени в крытых павильонах.",
               "point": 3,
               "sources": [
                 "https://www.hakone-oam.or.jp/en/info/"
@@ -6290,6 +6489,11 @@
               "at": "13:20",
               "title": "Вернуться в отель",
               "kind": "transport",
+              "directions": {
+                "from": 4,
+                "to": 6,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -6322,6 +6526,8 @@
                 "https://www.yunosato-y.jp/"
               ],
               "booking": {
+                "title": "Купальня в Хаконэ",
+                "guide": "hakone",
                 "label": "Запись на семейную купальню",
                 "level": "required",
                 "url": "https://www.hakonenomori-okada.jp/facilities/"
@@ -6426,6 +6632,11 @@
               "at": "09:30",
               "title": "Через Хаконэ-Юмото в Одавару",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 80,
                 80
@@ -6447,7 +6658,7 @@
                 80
               ],
               "optional": false,
-              "note": "Найти турникеты скоростной линии Tokaido Shinkansen. Купить бэнто — коробку с обедом в дорогу.",
+              "note": "Найти турникеты скоростной линии Tokaido Shinkansen. Купить в дорогу бэнто — коробку с обедом.",
               "point": 2,
               "sources": [
                 "https://global.jr-central.co.jp/en/info/timetable/",
@@ -6458,6 +6669,11 @@
               "at": "12:10",
               "title": "Прямой поезд Hikari до Киото",
               "kind": "transport",
+              "directions": {
+                "from": 2,
+                "to": 3,
+                "mode": "transit"
+              },
               "minutes": [
                 125,
                 125
@@ -6474,6 +6690,11 @@
               "at": "14:15",
               "title": "Метро до отеля Daiwa Roynet",
               "kind": "transport",
+              "directions": {
+                "from": 3,
+                "to": 4,
+                "mode": "transit"
+              },
               "minutes": [
                 45,
                 45
@@ -6504,6 +6725,11 @@
               "at": "15:30",
               "title": "Метро до Нидзё",
               "kind": "transport",
+              "directions": {
+                "from": 4,
+                "to": 5,
+                "mode": "transit"
+              },
               "minutes": [
                 30,
                 30
@@ -6537,6 +6763,11 @@
               "at": "16:55",
               "title": "К мосту Сандзё",
               "kind": "transport",
+              "directions": {
+                "from": 8,
+                "to": 9,
+                "mode": "transit"
+              },
               "minutes": [
                 25,
                 25
@@ -6743,6 +6974,11 @@
               "at": "07:00",
               "title": "К святилищу Фусими-Инари",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 40,
                 40
@@ -6781,7 +7017,7 @@
                 60
               ],
               "optional": true,
-              "note": "Это развилка на склоне с видом на город. Если идёте наверх, на обратном пути спуститься к нижним воротам. После обеда пропустить парк Маруяма.",
+              "note": "От развилки на склоне открывается вид на город. Если поднимаетесь сюда, спуститесь к нижним воротам и пропустите парк Маруяма после обеда.",
               "point": 6,
               "sources": [
                 "https://kyoto.travel/en/itineraries/fushimi-inari-tofukuji-hike/"
@@ -6791,6 +7027,11 @@
               "at": "09:30",
               "title": "В восточный Киото, район Хигасияма",
               "kind": "transport",
+              "directions": {
+                "from": 7,
+                "to": 8,
+                "mode": "transit"
+              },
               "minutes": [
                 35,
                 35
@@ -6835,6 +7076,8 @@
                 "https://www.kiyomizudera.or.jp/en/visit/"
               ],
               "booking": {
+                "title": "Храм Киёмидзу-дэра",
+                "guide": "sights-kyoto",
                 "label": "Входной билет",
                 "level": "required",
                 "url": "https://www.kiyomizudera.or.jp/en/visit/"
@@ -6849,7 +7092,7 @@
                 50
               ],
               "optional": false,
-              "note": "Спуск по каменным ступеням мимо чайных и лавок с керамикой к кварталу Гион.",
+              "note": "Спуститься по каменным ступеням мимо чайных и лавок с керамикой к кварталу Гион.",
               "point": 12,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Kiyomizu-dera+Nio-mon+Gate%2C+Kyoto&destination=Gion+Gonbe+%E7%A5%87%E5%9C%92+%E6%A8%A9%E5%85%B5%E8%A1%9B%2C+Kyoto&travelmode=walking&waypoints=Sannenzaka%2C+Kyoto%7CNinenzaka%2C+Kyoto&dir_action=navigate",
@@ -6910,6 +7153,11 @@
               "at": "15:15",
               "title": "От Гиона к отелю",
               "kind": "transport",
+              "directions": {
+                "from": 19,
+                "to": 20,
+                "mode": "transit"
+              },
               "minutes": [
                 30,
                 30
@@ -7113,6 +7361,11 @@
               "at": "07:50",
               "title": "На запад Киото в Арасияму",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 50,
                 50
@@ -7133,6 +7386,11 @@
               "at": "08:40",
               "title": "Такси к храму Отаги",
               "kind": "transport",
+              "directions": {
+                "from": 2,
+                "to": 3,
+                "mode": "driving"
+              },
               "minutes": [
                 20,
                 20
@@ -7153,7 +7411,7 @@
                 45
               ],
               "optional": false,
-              "note": "В буддийском храме около 1 200 фигур учеников Будды с разными выражениями лиц. Вход ¥1 000, выходные среда и суббота.",
+              "note": "В храме около 1 200 фигур учеников Будды. У каждой своё выражение лица. Вход ¥1 000. По средам и субботам храм закрыт.",
               "point": 3,
               "sources": [
                 "https://www.otagiji.com/visit-en"
@@ -7200,7 +7458,7 @@
                 50
               ],
               "optional": false,
-              "note": "Спуститься по Сага-Ториимото и свернуть к Гио-дзи. На переход оставить около 20 минут, на моховой сад под клёнами полчаса. Вход ¥500.",
+              "note": "Спуститься по Сага-Ториимото и свернуть к Гио-дзи. Дорога займёт около 20 минут, на сад под клёнами останется полчаса. Вход ¥500.",
               "point": 7,
               "sources": [
                 "https://www.giouji.or.jp/access/"
@@ -7259,6 +7517,11 @@
               "at": "14:00",
               "title": "Обратно в центр Киото",
               "kind": "transport",
+              "directions": {
+                "from": 11,
+                "to": 12,
+                "mode": "transit"
+              },
               "minutes": [
                 45,
                 45
@@ -7403,6 +7666,11 @@
               "at": "08:00",
               "title": "Из Киото в Нару",
               "kind": "transport",
+              "directions": {
+                "from": 0,
+                "to": 2,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -7446,7 +7714,7 @@
                 70
               ],
               "optional": false,
-              "note": "После Большого Будды идти по дорожке за Тодай-дзи вдоль старых стен. Подняться по крытой лестнице на террасу Нигацудо за видом на крыши Нары.",
+              "note": "За храмом Тодай-дзи идти вдоль старых стен. По крытой лестнице подняться на террасу Нигацудо с видом на крыши Нары.",
               "point": 5,
               "sources": [
                 "https://narashikanko.or.jp/en/spot/detail_10001.html",
@@ -7540,6 +7808,11 @@
               "at": "15:30",
               "title": "Обратно в Киото",
               "kind": "transport",
+              "directions": {
+                "from": 14,
+                "to": 16,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -7716,6 +7989,11 @@
               "at": "08:15",
               "title": "Из Киото в Осаку",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 3,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -7741,7 +8019,7 @@
                 25
               ],
               "optional": false,
-              "note": "Стойка хранения n・e・s・t на вокзале Nankai Namba работает 09:00–21:00. За чемодан ¥800. Сохранить точку на карте.",
+              "note": "Стойка n・e・s・t на вокзале Nankai Namba работает с 09:00 до 21:00. Хранение стоит ¥800 за чемодан. Сохранить точку на карте.",
               "point": 3,
               "sources": [
                 "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
@@ -7892,6 +8170,11 @@
               "at": "18:30",
               "title": "Прямой поезд до аэропорта Кансай",
               "kind": "transport",
+              "directions": {
+                "from": 12,
+                "to": 13,
+                "mode": "transit"
+              },
               "minutes": [
                 70,
                 70
@@ -8063,6 +8346,11 @@
               "at": "14:00",
               "title": "Киото → район Намба",
               "kind": "transport",
+              "directions": {
+                "from": 1,
+                "to": 3,
+                "mode": "transit"
+              },
               "minutes": [
                 90,
                 90
@@ -8098,7 +8386,7 @@
                 85
               ],
               "optional": false,
-              "note": "От хранения дойти до ближайшего ресторана со свободными столиками. Выбрать окономияки, кусикацу или удон. К 17:25 закончить ужин. Если задержались, пропустить прогулку и забрать вещи.",
+              "note": "От стойки хранения дойти до ближайшего ресторана со свободными столиками. Выбрать окономияки, кусикацу или удон. Закончить ужин к 17:25. Если задержались, пропустить прогулку и забрать вещи.",
               "point": 4,
               "sources": [
                 "https://2951.jp/access.html"
@@ -8147,6 +8435,11 @@
               "at": "18:30",
               "title": "Поезд в аэропорт Кансай",
               "kind": "transport",
+              "directions": {
+                "from": 7,
+                "to": 8,
+                "mode": "transit"
+              },
               "minutes": [
                 70,
                 70
@@ -8335,7 +8628,7 @@
                 135
               ],
               "optional": false,
-              "note": "По местному времени до следующего рейса 2 часа 15 минут. Следовать International Transfer. При получении багажа этой стыковки недостаточно.",
+              "note": "До следующего рейса 2 часа 15 минут. Идти по указателям International Transfer. Если нужно получать багаж, времени на пересадку не хватит.",
               "point": 2,
               "sources": [
                 "https://www.shanghaiairport.com/pudong/xsbz/index.html"
@@ -8351,7 +8644,7 @@
                 595
               ],
               "optional": false,
-              "note": "Время вылета китайское. В Шереметьево прилетите в 18:10 по Москве.",
+              "note": "Вылет по китайскому времени. Прилёт в Шереметьево в 18:10 по Москве.",
               "point": 2,
               "sources": [
                 "https://www.shanghaiairport.com/pudong/xsbz/index.html"
@@ -11718,8 +12011,6 @@
   ]
 }
 </script>
-<script src="assets/food-guide.js" defer></script>
-<script src="assets/travel-guide.js" defer></script>
 <script id="city-atlas-data" type="application/json">
 {
   "cities": [
@@ -16573,10 +16864,5 @@
   ]
 }
 </script>
-<script src="assets/day-map.js" defer></script>
-<script src="assets/icons.js" defer></script>
-<script src="assets/planner-core.js" defer></script>
-<script src="assets/planner.js" defer></script>
-<script src="assets/pwa.js" defer></script>
 </body>
 </html>

@@ -22,3 +22,12 @@ test('always shows the canonical estimate, ignoring legacy edits', () => {
   assert.equal(core.calculateBudget({ food: 50000, housing: 176000 }, { food: 55000 }).total, 226000);
   assert.equal(core.calculateBudget({ food: 50000 }, { food: 0 }).total, 50000);
 });
+
+test('search matches separate words, macrons and punctuation without changing Japanese kana', () => {
+  const branch = { id: 'tofu', name: 'Kyōto Tōfu', name_ja: 'ギオン', searchText: 'Киото мисо-суп' };
+  for (const query of ['TOFU kyoto', '  КИОТО   мисо суп ', 'ギオン']) {
+    assert.deepEqual(core.filterPlaces([branch], { query }), [branch], query);
+  }
+  assert.deepEqual(core.filterPlaces([branch], { query: 'キオン' }), []);
+  assert.deepEqual(core.filterPlaces([branch], { query: 'ギオン осака' }), []);
+});

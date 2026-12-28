@@ -10,7 +10,7 @@
     if (button) {
       const label = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
       button.setAttribute('aria-label', label); button.title = label;
-      button.textContent = theme === 'dark' ? '☀' : '☾';
+      button.textContent = theme === 'dark' ? '☀  Включить светлую тему' : '☾  Включить тёмную тему';
     }
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#171e1c' : '#f4f6f1');
   }

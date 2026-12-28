@@ -134,16 +134,24 @@
   function renderPhrases(phrases) {
     const firstGroup = phrases.groups[0].id;
     return `
-      <div class="tg-phrase-switch" role="group" aria-label="Ситуации">
+      <div class="field-search">
+        <input id="phrase-query" type="search" aria-label="Найти фразу" placeholder="Поиск по всем фразам" autocomplete="off">
+      </div>
+      <div class="tg-phrase-switch" role="group" aria-label="Ситуации" data-group="${firstGroup}">
         ${phrases.groups.map(group => `<button class="tg-phrase-toggle" type="button"
           data-tg-group="${escapeHtml(group.id)}" aria-controls="tg-phrases-${escapeHtml(group.id)}"
           aria-pressed="${group.id === firstGroup}">${escapeHtml(group.title)}</button>`).join("")}
       </div>
+      <p class="tg-phrase-status" role="status" hidden></p>
       ${phrases.groups.map(group => `<ul class="tg-phrases" id="tg-phrases-${escapeHtml(group.id)}"
         aria-label="${escapeHtml(group.title)}"${group.id === firstGroup ? "" : " hidden"}>
-        ${group.items.map(phrase => `<li class="tg-phrase">
+        ${group.items.map(phrase => `<li class="tg-phrase" data-phrase-search="${escapeHtml(window.PlannerCore.normalizeSearch([phrase.meaning, phrase.ja, phrase.romaji, phrase.ru].join(' ')))}">
           <strong class="tg-meaning">${escapeHtml(phrase.meaning)}</strong>
-          <span class="tg-japanese" lang="ja">${escapeHtml(phrase.ja)}</span>
+          <button type="button" class="tg-show-phrase" data-show-phrase>
+            <span class="sr-only">Показать крупно · ${escapeHtml(phrase.meaning)}</span>
+            <span class="tg-japanese" lang="ja">${escapeHtml(phrase.ja)}</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+          </button>
           <span class="tg-romaji" lang="ja-Latn">${escapeHtml(phrase.romaji)}</span>
           <span class="tg-pronunciation">${escapeHtml(phrase.ru)}</span>
           <p class="tg-usage">${escapeHtml(phrase.use)}</p>
@@ -152,11 +160,11 @@
       <details class="guide-notes"><summary>Произношение</summary><p>${escapeHtml(phrases.intro)}</p></details>${sourceLinks(phrases.sources)}`;
   }
 
-  function render(section = "tokyo") {
+  function render(section = "tokyo", foodGuide, places) {
     const data = getReference();
     const current = resolveSection(section);
     let content = '<p class="tg-intro">Справочник недоступен.</p>';
-    if (data) content = current === "tokyo" ? renderTokyo(data.tokyo) : current === "phrases" ? renderPhrases(data.phrases) : window.FoodGuide.render();
+    if (data) content = current === "tokyo" ? renderTokyo(data.tokyo) : current === "phrases" ? renderPhrases(data.phrases) : window.FoodGuide.render(foodGuide, places);
     return `<div class="tg-guide" data-tg-guide>
       ${content}
     </div>`;
@@ -179,26 +187,47 @@
     }
   }
 
-  function selectPhraseGroup(button, guide) {
-    guide.querySelectorAll("[data-tg-group]").forEach(control => {
-      const active = control === button;
-      control.setAttribute("aria-pressed", active);
-      document.getElementById(control.getAttribute("aria-controls")).hidden = !active;
-    });
+  function filterPhrases(guide, group) {
+    const input = guide.querySelector('#phrase-query');
+    const choices = guide.querySelector('.tg-phrase-switch');
+    if (group) {
+      choices.dataset.group = group;
+      input.value = '';
+    }
+    const words = window.PlannerCore.normalizeSearch(input.value).split(' ').filter(Boolean);
+    let count = 0;
+    for (const control of choices.querySelectorAll('[data-tg-group]')) {
+      const active = control.dataset.tgGroup === choices.dataset.group;
+      control.setAttribute('aria-pressed', String(active && !words.length));
+      const list = document.getElementById(control.getAttribute('aria-controls'));
+      let matches = 0;
+      for (const phrase of list.children) {
+        phrase.hidden = !words.every(word => phrase.dataset.phraseSearch.includes(word));
+        if (!phrase.hidden) matches++;
+      }
+      list.hidden = words.length ? !matches : !active;
+      count += matches;
+    }
+    const status = guide.querySelector('.tg-phrase-status');
+    status.hidden = !words.length;
+    status.textContent = count ? 'По всем темам · ' + count : 'Такой фразы нет. Попробуйте другое слово.';
   }
 
   function mount() {
     window.FoodGuide?.mount();
     if (mounted) return;
     mounted = true;
+    document.addEventListener('input', event => {
+      if (event.target.id === 'phrase-query') filterPhrases(event.target.closest('[data-tg-guide]'));
+    });
     document.addEventListener("click", event => {
       const control = event.target.closest("[data-tg-point], [data-tg-group]");
       const guide = control?.closest("[data-tg-guide]");
       if (!guide) return;
       if (control.hasAttribute("data-tg-point")) selectPoint(control, guide);
-      else selectPhraseGroup(control, guide);
+      else filterPhrases(guide, control.dataset.tgGroup);
     });
   }
 
-  window.TravelGuide = {render, mount, mapCategories:categories, sectionLabel:section=>tabs[resolveSection(section)]};
+  window.TravelGuide = {render, mount, getReference, mapCategories:categories, sectionLabel:section=>tabs[resolveSection(section)]};
 })();

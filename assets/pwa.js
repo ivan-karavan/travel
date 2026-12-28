@@ -8,6 +8,7 @@
   const updateBanner = document.getElementById('pwa-update');
   const updateButton = document.getElementById('pwa-reload');
   const checkButton = document.getElementById('pwa-check');
+  const retryButton = document.getElementById('pwa-retry');
   const checkFeedback = document.getElementById('pwa-check-feedback');
   const build = document.querySelector('meta[name="app-build"]')?.content;
   const base = new URL('../', document.currentScript.src);
@@ -50,6 +51,7 @@
   strip.hidden = false;
 
   function renderStatus() {
+    retryButton.hidden = !failed || !navigator.onLine;
     if (reloadAvailable) {
       status.textContent = 'Новая версия готова к открытию';
       strip.dataset.state = 'ready';
@@ -57,7 +59,7 @@
       status.textContent = navigator.onLine ? 'План сохранён офлайн' : 'Без интернета · план доступен';
       strip.dataset.state = 'ready';
     } else if (failed) {
-      status.textContent = 'Не удалось сохранить план для офлайна';
+      status.textContent = navigator.onLine ? 'Не удалось сохранить план для работы без сети' : 'План сохранён не полностью. Подключитесь к интернету.';
       strip.dataset.state = 'error';
     } else {
       status.textContent = navigator.onLine ? 'Сохраняем план для работы без интернета…' : 'Офлайн-копия ещё не готова';
@@ -69,7 +71,7 @@
   function message(worker, data) {
     return new Promise((resolve, reject) => {
       const channel = new MessageChannel();
-      const timeout = setTimeout(() => { channel.port1.close(); reject(new Error('Worker status timeout')); }, 5000);
+      const timeout = setTimeout(() => { channel.port1.close(); reject(new Error('Worker status timeout')); }, data.repair ? 60000 : 5000);
       channel.port1.onmessage = event => {
         clearTimeout(timeout);
         channel.port1.close();
@@ -79,12 +81,12 @@
     });
   }
 
-  async function checkStatus() {
+  async function checkStatus(repair = false) {
     const worker = registration?.active;
     if (!worker || worker.state !== 'activated') return;
     const request = ++statusRequest;
     try {
-      const result = await message(worker, { type: 'GET_OFFLINE_STATUS' });
+      const result = await message(worker, { type: 'GET_OFFLINE_STATUS', repair, version:build });
       if (request !== statusRequest) return;
       offlineReady = result.ready === true && result.version === build;
       reloadAvailable = result.ready === true && result.version !== build;
@@ -92,7 +94,7 @@
         updateBanner.hidden = false;
         notice.hidden = true;
       }
-      failed = !offlineReady && result.version === build;
+      failed = !offlineReady && !reloadAvailable;
     } catch {
       if (request !== statusRequest) return;
       offlineReady = false;
@@ -109,8 +111,10 @@
     }
   }
 
+  const watched = new WeakSet();
   function watch(worker, installing = false) {
-    if (!worker) return;
+    if (!worker || watched.has(worker)) return;
+    watched.add(worker);
     const changed = () => {
       if (worker.state === 'installed') announceUpdate();
       if (worker.state === 'activated') checkStatus();
@@ -130,12 +134,13 @@
   }
 
   function connect(value) {
+    const changed = registration !== value;
     registration = value;
     watch(registration.installing, true);
     watch(registration.active);
     announceUpdate();
-    registration.addEventListener('updatefound', () => watch(registration.installing, true));
-    checkStatus();
+    if (changed) registration.addEventListener('updatefound', () => watch(value.installing, true));
+    else checkStatus();
   }
 
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -145,13 +150,23 @@
     } else checkStatus();
   });
 
-  navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.href, updateViaCache: 'none' })
-    .then(connect)
-    .catch(async () => {
+  async function registerWorker() {
+    try {
+      connect(await navigator.serviceWorker.register(new URL('sw.js', base), { scope: base.href, updateViaCache: 'none' }));
+    } catch {
       const existing = await navigator.serviceWorker.getRegistration(base.href).catch(() => null);
       if (existing?.scope === base.href && existing.active) connect(existing);
       else { failed = true; renderStatus(); }
-    });
+    }
+  }
+  registerWorker();
+  retryButton.addEventListener('click', () => {
+    if (!failed || !navigator.onLine) return;
+    failed = false;
+    renderStatus();
+    if (registration?.active?.state === 'activated') checkStatus(true);
+    else registerWorker();
+  });
 
   updateButton.addEventListener('click', () => {
     if (!registration?.waiting && !reloadAvailable) return;
@@ -177,6 +192,7 @@
   }
   checkButton.addEventListener('click', () => {
     if (!navigator.onLine) { checkFeedback.textContent = 'Для загрузки обновлений подключитесь к интернету.'; return; }
+    if (!registration?.active) { checkFeedback.textContent = 'Сначала сохраните план на устройстве.'; return; }
     checkUpdates(true);
   });
   window.addEventListener('online', () => { renderStatus(); checkUpdates(); });
