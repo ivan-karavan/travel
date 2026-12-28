@@ -41,7 +41,8 @@ window.TripSearch = function createTripSearch({ days, places, lodgings, phrases,
       for (const block of variant.blocks) {
         const point = variant.map_points[block.point];
         add({ title: block.title, hash: hash + '/' + block.at, icon: 'route',
-          label: date + ' · ' + city + ' · ' + block.at }, [point?.name], [date, city, block.at, block.note].join(' '), hash);
+          label: date + ' · ' + city + ' · ' + block.at }, [point?.name],
+          [date, city, block.at, block.note, block.detail, block.notice?.label, block.notice?.text].join(' '), hash);
       }
     }
   }

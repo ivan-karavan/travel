@@ -19,6 +19,10 @@ async function noOverflow(page) {
     const overflow = Array.from(document.querySelectorAll('main *,dialog[open] *')).filter(node => {
       const box = node.getBoundingClientRect();
       if (node.closest('.day-ribbon') && !node.classList.contains('day-ribbon')) return false;
+      // Roads extend past the viewport so the map can pan. Keep testing the SVG
+      // itself, every label, pin and control, and any geometry without clipping.
+      const map = node.closest('svg.dm-map');
+      if (map && node.matches('g,polygon,polyline,path') && getComputedStyle(map).overflowX === 'hidden') return false;
       return box.width > 0 && box.height > 0 && box.right > innerWidth + 2;
     }).slice(0, 5).map(node => ({ tag: node.tagName, class: node.className }));
     return { width: innerWidth, actual: document.documentElement.scrollWidth, overflow };

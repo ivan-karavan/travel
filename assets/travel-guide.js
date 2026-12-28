@@ -1,6 +1,4 @@
 (() => {
-  const mapWidth = 336;
-  const mapHeight = 360;
   const categories = {
     temple: {name: "Буддийский храм", drawing: '<path d="M3 9c4 0 7-2 9-5 2 3 5 5 9 5M5 10h14m-12 0v5m10-5v5M3 16h18m-15 0v4h12v-4"/>'},
     shrine: {name: "Святилище", drawing: '<path d="M3 5c5 3 13 3 18 0M5 9h14M5 12h14M7 8v12m10-12v12m-5-11v3"/>'},
@@ -45,50 +43,42 @@
     </ul>`;
   }
 
-  function mapPoint(point, selected) {
-    const position = `left:${point.x / mapWidth * 100}%;top:${point.y / mapHeight * 100}%`;
-    const label = `${point.name}. ${categories[point.type].name}`;
-    return `<button class="tg-map-point" type="button" style="${position}"
-      data-tg-point="${escapeHtml(point.id)}" aria-label="${escapeHtml(label)}"
-      aria-controls="tg-point-detail" aria-pressed="${point.id === selected}">${icon(point.type)}</button>`;
+  function mountTokyo(root, atlas) {
+    const {points, defaultPoint} = getReference().tokyo;
+    const options = {
+      reference:true,
+      selection: {tokyo:points.findIndex(point=>point.id===defaultPoint)},
+      renderDetails:marker=>pointDetail(marker.point)
+    };
+    root.innerHTML = window.DayMap.render(points,atlas,options);
+    for (const pin of root.querySelectorAll('[data-dm-point]')) {
+      const point = points[Number(pin.dataset.dmPoint)];
+      pin.classList.add('tg-map-point');
+      pin.dataset.tgPoint = point.id;
+      pin.setAttribute('aria-label', point.name + ' · ' + categories[point.type].name);
+    }
+    window.DayMap.mount(root,points,atlas,options);
   }
 
-  function tokyoMap(tokyo, selected) {
-    return `<figure class="tg-figure">
-      <div class="tg-map-frame">
-        <svg class="tg-map" viewBox="0 0 ${mapWidth} ${mapHeight}" role="img" aria-labelledby="tg-map-title">
-          <title id="tg-map-title">Схема районов Токио. Север вверху, Токийский залив на юго-востоке.</title>
-          <defs>
-            <pattern id="tg-map-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M24 0H0v24" fill="none" stroke="currentColor" stroke-opacity=".14"/>
-            </pattern>
-          </defs>
-          <rect class="tg-map-land" width="${mapWidth}" height="${mapHeight}"/>
-          <rect class="tg-map-grid" width="${mapWidth}" height="${mapHeight}" fill="url(#tg-map-grid)"/>
-          <path class="tg-map-park" d="M40 130q19-7 33 0l17 14-9 16-28 3-13-14Z"/>
-          <path class="tg-map-park" d="m40 170 27 3 12 17-11 20-26 1-13-15Z"/>
-          <path class="tg-map-park" d="m174 73 19-9 13 12 1 16-17 13-13-14Z"/>
-          <path class="tg-map-park" d="m153 161 17-3 10 15-2 21-23 13-15-13Z"/>
-          <path class="tg-map-waterline" d="M280-6c8 19 13 39 5 51-6 11-14 17-11 31 2 11 14 22 13 35-1 18-13 25-13 38 0 24-10 26-24 43-12 15-9 31-13 45-3 10-10 17-14 34"/>
-          <path class="tg-map-bay" d="M336 244l-18 2-9 13-20 1-11 13-24-1-12 14-22-9-17 4-11-8-21 7-15 18-10 2-17 30-20 30h227Z"/>
-          <path class="tg-map-island" d="m255 313 13-13 21 5 4 16-16 13-17-5Zm43-37 16-6 14 9-6 15-20 1-4-10Z"/>
-          <g class="tg-map-compass" transform="translate(24 27)">
-            <text text-anchor="middle" y="-8">С</text>
-            <path d="M0 0l6 19-6-4-6 4Z"/>
-          </g>
-          <text class="tg-water-label" x="262" y="156" transform="rotate(-70 262 156)">Сумида</text>
-          <text class="tg-water-label" x="151" y="326">Токийский залив</text>
-          ${tokyo.labels.map(label => `<text class="tg-map-label" x="${label.x}" y="${label.y}" text-anchor="${label.align}">${escapeHtml(label.text)}</text>`).join("")}
-        </svg>
-        ${tokyo.points.map(point => mapPoint(point, selected)).join("")}
-      </div>
-    </figure>`;
+  function photos(ids, group) {
+    if (!ids?.length) return '';
+    const sights = getReference().sights;
+    return `<div class="sight-strip">${ids.slice(0,3).map((id, i) => {
+      const name = escapeHtml(sights[id].name);
+      const more = i === 2 && ids.length > 3 ? '+' + (ids.length-3) : '';
+      return `<button type="button" class="sight-photo" id="photo-${group}-${i}" data-tip data-photos="${ids.join(' ')}"
+        data-slide="${i}" aria-label="Фото · ${name}${more ? ' '+more : ''}" aria-haspopup="dialog" aria-controls="route-tip">
+        <img src="assets/sights/${id}.webp" loading="lazy" decoding="async" alt="${name}">
+        ${more ? `<span>${more}</span>` : ''}
+      </button>`;
+    }).join('')}</div>`;
   }
 
   function pointDetail(point) {
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(point.query)}`;
     return `<div class="tg-detail-title">${icon(point.type)}<h3>${escapeHtml(point.name)}</h3></div>
       <p class="tg-detail-location">${escapeHtml(point.where)}</p>
+      ${point.sight ? photos([point.sight], 'tokyo-' + point.id) : ''}
       <p class="tg-detail-note">${escapeHtml(point.note)}</p>
       <a class="tg-detail-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">Показать на карте</a>`;
   }
@@ -120,9 +110,8 @@
     return `
       <div class="tg-tokyo-layout">
         <div class="tg-map-column">
-          ${tokyoMap(tokyo, selected)}
-          <div class="tg-detail" id="tg-point-detail" aria-live="polite" aria-atomic="true">${pointDetail(pointsById.get(selected))}</div>
-          <details class="guide-notes"><summary>О схеме</summary><p>${escapeHtml(tokyo.intro)}</p><ul class="tg-legend" aria-label="Условные обозначения">
+          <div class="tg-map"></div>
+          <details class="guide-notes"><summary>О карте</summary><p>${escapeHtml(tokyo.intro)}</p><ul class="tg-legend" aria-label="Условные обозначения">
             ${Object.entries(categories).map(([type, category]) => `<li>${icon(type)}<span>${category.name}</span></li>`).join("")}
           </ul></details>
         </div>
@@ -172,15 +161,18 @@
 
   function selectPoint(button, guide) {
     const id = button.dataset.tgPoint;
-    const point = getReference().tokyo.points.find(item => item.id === id);
     const detail = guide.querySelector("#tg-point-detail");
-    if (!point || !detail) return;
-    if (button.getAttribute("aria-pressed") !== "true") {
-      guide.querySelectorAll("[data-tg-point]").forEach(control => {
-        control.setAttribute("aria-pressed", control.dataset.tgPoint === id);
-      });
-      detail.innerHTML = pointDetail(point);
+    if (button.classList.contains("tg-index-point")) {
+      const pin = [...guide.querySelectorAll('.tg-map-point')].find(node=>node.dataset.tgPoint===id);
+      if (!pin) return;
+      window.StreetMap.reveal(pin);
+      pin.focus({preventScroll:true});
+      pin.click();
+      return;
     }
+    guide.querySelectorAll(".tg-index-point").forEach(control => {
+      control.setAttribute("aria-pressed", control.dataset.tgPoint === id);
+    });
     const {top, bottom} = detail.getBoundingClientRect();
     if (bottom > window.innerHeight || top < 72) {
       detail.scrollIntoView({block: "center"});
@@ -213,8 +205,10 @@
     status.textContent = count ? 'По всем темам · ' + count : 'Такой фразы нет. Попробуйте другое слово.';
   }
 
-  function mount() {
+  function mount(atlas) {
     window.FoodGuide?.mount();
+    const map = document.querySelector('.tg-map');
+    if (map) mountTokyo(map,atlas);
     if (mounted) return;
     mounted = true;
     document.addEventListener('input', event => {
@@ -229,5 +223,5 @@
     });
   }
 
-  window.TravelGuide = {render, mount, getReference, mapCategories:categories, sectionLabel:section=>tabs[resolveSection(section)]};
+  window.TravelGuide = {render, mount, photos, getReference, mapCategories:categories, sectionLabel:section=>tabs[resolveSection(section)]};
 })();

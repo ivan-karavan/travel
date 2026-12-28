@@ -12,7 +12,7 @@ test('theme persists offline and routine offline strip takes no space',async({pa
   await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
   await expect(page.locator('#pwa-strip')).toBeHidden();
 });
-test('whole day Google map includes every ordered stop rather than selected point',async({page,context,site})=>{
+test('the full map keeps every visit but Google previews only the chosen walk in order',async({page,context,site})=>{
   await context.route('https://maps.google.com/**',r=>r.fulfill({contentType:'text/html',body:'<p>route</p>'}));
   await open(page,site);await nav(page,'itinerary');
   await selectDay(page,'2027-05-10');await openDayMap(page);
@@ -20,8 +20,15 @@ test('whole day Google map includes every ordered stop rather than selected poin
   await expect(page.locator('#place-dialog .day-route-map')).toBeVisible();
   const count=await page.locator('.day-map-stops li').count();expect(count).toBeGreaterThan(5);
   await page.getByRole('button',{name:'Маршрут Google',exact:true}).click();
+  await expect(page.locator('#map-frame')).toHaveCount(0);
+  await page.locator('#day-directions [data-preview-walk="tokyo_10_a"]').click();
   const url=new URL(await page.locator('#map-frame').getAttribute('src'));
-  expect(url.searchParams.get('daddr').split(' to:')).toHaveLength(count-1);
+  const walk=require('../maps/japan-daily-walks.json').segments.find(w=>w.id==='tokyo_10_a');
+  expect([url.searchParams.get('saddr'),...url.searchParams.get('daddr').split(' to:')]).toEqual(walk.points.map(p=>p.query));
+  await page.locator('#day-directions [data-preview-walk="tokyo_10_b"]').click();
+  const second=new URL(await page.locator('#map-frame').getAttribute('src'));
+  expect(second.searchParams.get('daddr')).toContain('Kappabashi');
+  expect(second.searchParams.get('daddr')).not.toContain('Hotel');
   await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
   await context.setOffline(true);
   await openDayMap(page);

@@ -1,5 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
+const dm=require('../assets/day-map.js');
+const itinerary=require('../maps/japan-day-schedule.json');
 const fixture={cities:[
   {id:'kyoto',name:'Киото',bounds:[135.65,34.9,135.85,35.1],areas:[{name:'Сидзё',lat:35.0,lng:135.76}],features:[],sources:[]},
   {id:'nara',name:'Нара',bounds:[135.75,34.6,135.9,34.75],areas:[{name:'Парк Нара',lat:34.68,lng:135.84}],features:[],sources:[]}
@@ -63,4 +65,44 @@ test('pins keep clearance for selection and focus rings on narrow phones',()=>{
     assert.ok(marker.position.x>=32&&marker.position.x<=328);
     assert.ok(marker.position.y>=32&&marker.position.y<=388);
   }
+});
+
+test('walking paths follow the street network between visits and never bridge transfers', () => {
+  const distance = (a,b) => Math.hypot((a.lat-b.lat)*111195, (a.lng-b.lng)*111195*Math.cos(a.lat*Math.PI/180));
+  let count = 0;
+  for (const day of itinerary.days) for (const variant of day.variants) {
+    const points = variant.map_points;
+    const walks = variant.walking_paths || [];
+    assert.equal(walks.some(walk=>walk.alternate),Boolean(variant.walk_option));
+    for (const route of walks.flatMap(walk=>walk.alternate ? [walk,walk.alternate] : [walk])) {
+      count++;
+      const line = dm.decodePath(route.geometry);
+      assert.ok(line.length > 3 * route.stops.length, route.name);
+      assert.ok(distance(points[route.stops[0]],line[0]) < 60, route.name);
+      assert.ok(distance(points[route.stops.at(-1)],line.at(-1)) < 60, route.name);
+      let total = 0;
+      for (let i=1;i<line.length;i++) total+=distance(line[i-1],line[i]);
+      assert.ok(Math.abs(total-route.meters)/route.meters < .04, route.name);
+      let index=0;
+      for (const stop of route.stops) {
+        while (index < line.length && distance(points[stop],line[index]) > 60) index++;
+        assert.ok(index < line.length, route.name+' · '+points[stop].name);
+      }
+      for (const {directions} of variant.blocks) {
+        if (directions?.from == null) continue;
+        assert.ok(!route.stops.includes(directions.from) || !route.stops.includes(directions.to), route.name);
+      }
+    }
+    if (variant.blocks.some(block => block.kind === 'walking') && day.date !== '2027-05-23') {
+      assert.ok(variant.walking_paths?.length, day.date + ' · ' + variant.id);
+    }
+  }
+  assert.ok(count >= 29);
+});
+
+test('the offline atlas does not invent a path where no walk is planned', () => {
+  const atlas = require('../maps/japan-city-atlas.json');
+  const flight = itinerary.days.at(-1).variants[0];
+  const html = dm.render(flight.map_points, atlas);
+  assert.doesNotMatch(html, /dm-route-line|dm-walk-line|линия показывают порядок/);
 });

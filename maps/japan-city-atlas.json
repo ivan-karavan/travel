@@ -2,6 +2,25 @@
   "cities": [
     {
       "id": "tokyo",
+      "transit": {
+        "haneda": {"label":"Keikyu · Asakusa","osm":3340253,"geometry":"ek}wE}fatYqDxg@wAbOc@~B}@zBgJjPsC|IKdAe@~Lc@xE_EzRiGnYwBlL[`EoBle@IzAWtAWt@aAvA{b@~c@cAx@cARq@CsAg@qCiBkJwEcBcAq@c@yLsJgGeEoHcEgNkIwIuDmEuA_G}AuBw@mG{CaBm@oBk@sAWuHaAeCQyB@iM|@gFN}[gBwE]uBW}Cq@wAc@q_Aa]aCeAqC}AeG{Ec@UoAYw@I}AF{q@vIkJhAoGl@wD`AwKrFs@RaATeBPaB@}AG_ADkA^_BvAw@`@mBb@iEj@}ALaB?sFo@s@?}FVuKEoFc@}O{BkCs@yDuAsXaMsIeEcAs@qAoA}AsBeHyMwGwQi@iC}@aHm@iCy@aBo@u@}@o@{@a@oBm@gCg@gc@eD"},
+        "daimon": {"label":"Oedo","osm":3355612,"geometry":"}esxEa~~sY^wHUeBOa@o@s@WQ]KkRgDmF]yA[s@c@uGgGcFmEu@g@mFuCs@g@i@s@]aAMmBBc@TgAb@{@tG{HhKkOxE{G`AkAbBwArAo@x@WfGeAz@]t@a@p@k@`DgDh@u@N_@PeA?kAGc@]aAcSi\\_[_f@oAgBc@c@}AmAiBiAaByAqAmB_D_Ia@}@mAsBoIsL_EwE{A{AuFkDmCqA{@OiFQ_Be@qL_JgFqDk@S{@AeOhA"},
+        "kuramae": {"label":"Oedo","osm":3355612,"geometry":"{fxxEmlgtY{DTgD@_J`@oZdAyf@zBkZdAoJTm@L_@Tm@n@_@pAMfAs@~CUn@{A|Bq@xA{@fCc@hB"},
+        "asakusa": {"label":"Asakusa","osm":3302734,"geometry":"gh|xEk|etYqI}KwBgCoDyCoJoFgAeAiAmB"},
+        "tsuki": {"label":"Oedo","osm":3355612,"geometry":"{fxxEmlgtYdOiAz@@j@RfFpDpL~I~Ad@hFPz@NlCpAlEjCf@^zAzA~DvEnIrLlArB`@|@~C~HpAlB`BxA|CpBlAhAdHrK"},
+        "kiba": {"label":"Yurakucho","osm":443269,"geometry":"qvtxEyudtY~GeIdFqFtAmBxKcUbA_B`FcFhIoHhDaEtHkHjB{B`FcFtAiB|FyIjAsBz@_CXeA~AaJv@cCdAuBjBiCd@y@jCwFjKqQ|BeFp@eCNiAHiAAsCGkAOgA{AwGi@oDeBa\\mAq["},
+        "mai": {"label":"JR Keiyo","osm":5326726,"geometry":"{cqxEg`mtYiDmw@G_FtEqpBLwDTkCfBsJpHgYx@sDlPum@bQyp@pEmO|A{F"},
+        "otemachi": {"label":"Hanzomon","osm":443279,"geometry":"gdxxEgpgtYb@dLf@pC`@|@l@|@tD`E~AvAvBxAr@l@l@r@f@|@Z`APdAFjAAfAKhASdAuAlE{@zBeB`E{C|Ek@p@s@h@uDbCgFvDmHnGm@v@c@v@g@lAWdAa@rCAxCFfANdAnA|G^tJr@hJAnAoAhJgApLq@xB_B`Em@vCi@|Li@tF"},
+        "shinjuku": {"label":"Marunouchi","osm":443282,"geometry":"mayxEwaatYxIvA|FjA`E`AtAT~DVx@?l@Gr@WbDgBx@Qz@Az@JtKhDx@Nz@AbFiAbAI`ADlBp@x@`@r@b@h@p@^nAN|@bAfIx@vEHdBAr@MhAcCvIk@jCOpAc@zHg@xD_@`B}CtJq@fCu@hDwCtKGlA?hANfAZdAb@|@hEhEt@jAj@~APdAxAjQGdBIl@cBrGc@~@k@n@s@b@mFbCsBtAyClA{@PqAx@g@j@{@pBS`AKlAM`FOdA{@~Bc@l@{@v@yBjAo@l@yBhDm@n@m@h@iBz@}Bp@q@FyHBy@DoARmAr@y@bA_@`AWdAqAzGo@fCeCpIo@jCg@jC]pCCzE`Bb^BrCOlCwDpZ"},
+        "oedo": {"label":"Oedo","osm":3355612,"geometry":"kjyxE{~ssYzF{AdAe@d@_@nD{Dn@e@bFkAzHcArGuAx@[n@q@^{@p@eCF}AIgAUaAeB}D[aASkAGcAQmMPcC~C}SpCqOH_AAkGJiBXoBf@iBd@kAfAgBx@}@hBqAnAm@lKgEl@]h@i@vBkDp@}@n@_@~I_Dn@c@b@s@bAuEZ{@n@{@XSbHgA`JkA`Cy@rBuBtKeQpEeFv@a@lEyAdAIjADtLrB`AIz@SjC_Av@m@f@u@^}@XmAxCwU\\oE~CgRJiAt@{RJkA^qB~AaF|@_GAs@OcAUi@o@q@a@S{@M{Ga@}@Qy@m@g@cAMu@?{AhBea@UeBa@w@u@o@y@SoQ_DmF]yA[s@c@uGgGcFmEu@g@mFuCs@g@i@s@]aAGc@EiABc@TgAN_@hHwIhKkOxE{G`AkAbBwArAo@x@WfGeAtAm@lA}@vDaER[ZaAFiAIiA]aAcSi\\_[_f@oAgBc@c@}AmAiBiAaByAqAmB_D_Ia@}@mAsBoIsL_EwE{A{AuFkDmCqA{@OiFQ_Be@qL_JgFqDk@S{@AeOhA"},
+        "meiji": {"label":"Chiyoda","osm":443284,"geometry":"_{txEwqvsYc@z@}E`OqFrNsFxO"},
+        "shibuya": {"label":"Hanzomon","osm":443279,"geometry":"gwsxE_qtsYMeCyA_Ow@}CoHoMuEwIu@kA_AkA_IsGeQoO}H_GcAkAeA{BsDcNeAqC{GmWaJgd@gA{Ea@gAoLaUyB_F_@eBKkAa@_KQuBSkA]mAe@_AuAgBq@e@wAk@y@Q{@EyB@sFJ{@FsFz@u@DyMw@gBQoVoHmFkAuBaAs@g@wA_BkAsB{@iCoCuNu@qF[gDaCiZOcNHcCL{Ad@mCz@{Bl@cAj@m@l@k@v@e@pBq@vASzA?pFRvDVrEHlFCzA_@l@_@f@e@p@iAZ}@N_AbCkWh@}Ll@wC~AaEp@yBfAqLnAiJ@oAs@iJ_@uJoA}GOeAGgA@yC`@sCVeAf@mAb@w@l@w@lHoGfFwDtDcCr@i@j@q@zC}Eb@aA|B{FtAmEReAJiA@gAGkAQeA[aAg@}@m@s@s@m@wByA_BwAuDaEm@}@a@}@g@qCc@eL"},
+        "ueno": {"label":"Oedo","osm":3355612,"geometry":"{fxxEmlgtY{DTgD@_J`@oZdAyf@zBkZdAoJTm@L_@Tm@n@_@pAMfA_@lBi@`BmBxC{AdEcB~Gm@|Cg@fH_Cze@[zE}Ap[_@~E{@lQ"},
+        "nippori": {"label":"JR","osm":5195692,"geometry":"q_}xEsubtYwIaAgB@oD`@yBHoAEwB_@aC}@gI{EiAy@sPuNuAaAoAg@qAUwAEoAFwAXi@RiBjAmFrFcOdPsGlHiBxCqCnFqAfBcCnC"},
+        "iwa": {"label":"Shinjuku","osm":443259,"geometry":"uwzxEc{btYNeLPiCd@eCx@eC`@y@tAmBnDmEvFwG|McOnAsBbB{El@uB\\aBX{BPcDZyU\\{MCaH"},
+        "morishita": {"label":"Oedo","osm":3355612,"geometry":"kiyxEsigtYjVaAfDAzDU"},
+        "tsukiji": {"label":"Oedo","osm":3355612,"geometry":"{fxxEmlgtYdOiAz@@j@RfFpDpL~I~Ad@hFPz@NlCpAtFjDzAzA~DvEnIrLlArB`@|@~C~HpAlB`BxAhBhA|AlAb@b@nAfB~Z~e@bSh\\\\`AFb@?jAQdAO^i@t@aDfDq@j@u@`@{@\\w@PuCb@wAZsAh@mAx@sBzBuO~T"}
+      },
       "name": "Токио",
       "bounds": [139.665, 35.515, 139.922, 35.765],
       "areas": [
@@ -44,6 +63,17 @@
     },
     {
       "id": "kyoto",
+      "transit": {
+        "kyo": {"label":"Karasuma","osm":536800,"geometry":"wlstEiqr{XfIDbXC~MM`CDve@KfCWrCc@"},
+        "oike": {"label":"Karasuma","osm":536800,"geometry":"wlstEiqr{XyEF{R@}HF}HE"},
+        "nijo": {"label":"Tozai","osm":536803,"geometry":"g`utEgmr{XChUY~GQzAYtAgBpF[fCc@hTk@~L_@xLDjCLv@nBhG"},
+        "sanjo": {"label":"Tozai","osm":536803,"geometry":"egutEwrp{XNyHFw@RoAfBqFXuAP{AX_HBs\\E{LFmXKgJO}FFoBLu@Tq@d@{@RYpCgCz@}AVoAJaBCw@"},
+        "inari": {"label":"JR Nara","osm":11370090,"geometry":"q~otEgpr{XCyEEq@Q_B_A_GIoAE_JR{B\\{A^}@j@}@jDsDpG}Hd@e@tAaA`Ae@bA[vAY`AGneA_AnGQ~AOlB]"},
+        "saga": {"label":"JR Sagano","osm":10154358,"geometry":"gdptEc{q{XD|E`@zCPxBBxO[fJK|PMhBO`Au@bCq@pAs@bA{@v@mAp@gA^cARaCPeb@~BsN|@mIp@yWzAqG?sa@e@cFJiBAgFKiFYeFEcBR}@TeAf@mBdBmApBWr@a@`BUfBeF|u@uCh`@q@|JE~A?~DLxDXpDdApIh@jGh@fKnFho@d@pGNjGSrIuAd[e@pNeBh`@cAdY{Av\\"},
+        "katsura": {"label":"Hankyu","osm":11985598,"geometry":"}{ttEckc{XzBaExA}CbBkC|BaChCgBvAq@|@Yr]kJbAa@~HwBlASrDaAtFaB|Am@rCuAfEqClC_ClGeHxJ}Lf@{@dFkGl@g@vHgJdRoUrA{A`As@fAg@bA[~AMlDTjLdAhDF"},
+        "karasuma": {"label":"Hankyu","osm":10255878,"geometry":"m|ntEgqg{X{HEsHk@kB[aCs@{As@{A}@kCwBkBsBiBiCaB}Ccd@giAkBoDwBaDkE{EaFaFqd@}e@oAyA_CaDa@u@Qi@OuAKaf@Hum@KkKGea@Cc`@DsN"},
+        "keihan": {"label":"Keihan","osm":1921059,"geometry":"yvltEylt{XyLU_D_@yGqAkCWiJD}APmDr@uBB_BWm@SyC}A_BYo@?yStC{Pn@kANaCr@aC|A}BdAcC~@i@DaK`@_DFyBIwL}@kGiA"}
+      },
       "name": "Киото",
       "bounds": [135.631, 34.943, 135.822, 35.062],
       "areas": [
@@ -97,6 +127,9 @@
     },
     {
       "id": "osaka",
+      "transit": {
+        "namba": {"label":"Midosuji","osm":2411153,"geometry":"k_yrEak_zXzHqB|@mAdAkCZYr@[nX}Hv@ShAKxSx@~PFdq@bAxIDf\\b@fa@XnVC"}
+      },
       "name": "Осака",
       "bounds": [135.19, 34.385, 135.565, 34.755],
       "areas": [
@@ -156,6 +189,10 @@
     },
     {
       "id": "hakone",
+      "transit": {
+        "toOdawara": {"label":"Hakone Tozan","osm":11072816,"geometry":"mr`vEq|_pYOkAK}D_@qHV}El@yD@iB[oCUiAoAyEg@}@i@k@aAaAsFqEyBqCuC}EeCiGm@y@sC}C}@{AsPs^oMyNsEmGa@w@_@sAo@sKY}AaAoDQqBFoB|@sHDiBU}ED_F_AoJCiAJqALi@`@eA~A{ClCaKnAmKv@iELsA@cAG}@]yAk@eAcA}@yIuE_Aa@wBo@iMcH{AiAiGkDgF_Bc@SyD{CqGeE"},
+        "hakone": {"label":"Hakone Tozan","osm":10535228,"geometry":"iq`vE{v_pYRv@^t@~BbBd@z@f@dEJj@j@~AJf@@l@Gn@Yt@yCbD]f@Ot@u@vHgAdFgCrJSzAC~@rAxUSjR?zCJ|@Vt@b@j@l@\\t@H\\Ar@MTOb@m@J]l@sELaEDz@OrHhBjKHlACnAUhB[p@uBnCe@fA[lAS~BArFMp@e@x@{@^_J|ASH]Z]j@m@lCi@|@g@VkHvBc@`@U`@w@pCfA{Ct@e@b@E`@BlExAjA@d@Kb@SnBwAoC|Bk@x@c@rAOjBRdTKbAe@`Au@t@oA`@qDb@a@NON_@fAGfALr@t@vA@ZI^[Vg@@cBI_@LYh@SvASj@[Rs@ROLm@bBgC~BM^C`@TdBAXMVWN{AF[LqBpC}@bAg@fAa@zGApAr@rLCvCT|@^f@l@\\hDb@jDjAjCHXDb@Rb@h@\\bAb@nBCr@Wb@MHODiBEc@PQVoAjGa@xA@r@d@|@Db@Qh@ULc@CwCyCUIe@CiBd@a@BkPNq@TmC`BON[v@"}
+      },
       "name": "Хаконэ и Одавара",
       "bounds": [138.972, 35.167, 139.199, 35.311],
       "areas": [
@@ -184,6 +221,13 @@
     },
     {
       "id": "nikko",
+      "transit": {
+        "kegon": {"label":"Tobu Bus","osm":8170947,"geometry":"ofh_F}hdsYPHKd@qPhp@qDzMUp@_@p@}CxDq@fAmAxBkCtFg@rAbAnB`@dATbCB|BSnFUvBw@lFaDfP?n@x@jMh@bFd@fBdFfLZ`@z@xBx@zLzCfUrD`\\zFhOr@x@tEzDp@jA^hAjBpV\\fBf@~An@tAj@z@rDhE|AnA|@d@E`@DXvD|FbFzFlCpCrAbBnA|BjLlRbChEjAtD|@|ArK|K|@ZxB^|@^fAx@H`@FzE`@pI`@x@lA|@wA`EwAvBoCfDcDfFWbAI~@a@~BsHrZ{Lj]KbABjHNjLVx@rBfDVp@LpAT|EDdCUlAkBtEkCpEKl@Ft@Tf@b@`@l@Rl@?f@M^[|@cA|@qAx@yATo@vAaGdBkEF]?_@QeB@OLQRCZRlAzB^HPODUK_@oAeAg@gAaAqFEaAJ_A^mALQ\\EXPFh@k@|BAp@Pr@p@dAhBxAfAnB`Bt@fBtC^^lBfAbA~@^?LS@MGYs@c@oAe@u@u@Yg@eBcEDc@VKLBT^\\hA\\h@fAdAbDbBhAxApBtD|@hAnBlB^l@^zAD~CEbAIb@m@jB?VLXTHLALGLUDUDwBLq@Vg@XSpAa@^@NNDZGV{A~B]hCq@bBGl@N\\RBNGL]JuA\\}@xAmA^IXLJ^EVkAdBkBdDUv@?LLVLDTIXk@d@mBJMPGZJJXAXuA|CYnAEh@DRNNN@NIL[A}AFUTQL?TNFf@k@lCOfBAXJh@FFTBHCJQB[Iy@Be@t@{CZUXDNZCb@q@hAO`@CZV|ATt@LJJ?JEHUMk@c@g@Kc@@k@LYj@QV?RFd@d@Vv@B`AMbA]`@sA`@i@Z]`@GTCp@DVJZd@r@Np@Cj@K^_@`@]F_@Qi@m@i@WY@o@NKHSVQh@GhEEXIL]DQIo@{A_@KQFQTSjAMPWD_@QWi@]aB?a@X}A?_AMq@Y_@YDk@t@[JqAFYVg@nBOR}@l@Sd@BpCa@~FQl@UP[B[KmA{@_@Gk@JoBz@e@BUKU]Kq@Ai@Qc@]Ey@p@a@?UWg@kASaAGs@BqCOUKC]NGP?VdA`GVn@l@p@hCvAfAlAf@~@RvBzCnk@DnDGv@SdAg@bBs@xAw@hA]t@s@pCY`B]lKUz@_@l@k@X{@JkEDc@Na@^u@^aFKD}EtA@ZZ}@pAYA?uA"},
+        "backKegon": {"label":"Tobu Bus","osm":8170948,"geometry":"cpf_Fg`mrYJN}@pAYA@mB[?CqCkAsNaByAqOyKa@m@e@mAi@s@qAs@y@Ww@Cy@y@_@w@OyAMa@gBgBiBu@GKFQN@jB~@`A~@z@RJVFx@HFHCDSc@sAWW{@_@e@u@o@k@Um@UeBQMsAOYMWYUiAe@}@@MJGLHf@nAZf@hA\\LE@SEG{@QY[{@kBeBsFDILDf@dB\\v@z@dBTNDSaA}Aq@oDe@kAJQNDdBrFNLFE?Se@{@c@oDi@oADON@lCzGh@dAJABWk@qA[uBiAuBCWNEl@lA~AfAVZl@xAVVLAFc@?w@O_@wBgB}@gC]Ss@KIK?KHIJ?lA^\\Tt@hBJBDIAQ_AgB?ODEHAFDLd@d@x@NNH?HI?Qk@m@AMDIN@ZZp@ZPBLEDKEUUKw@?GCCSPETH`@@TEd@]F?HJ?`@_@dALRJEZoA?{Bn@sCXi@b@WRYJq@@_ALCJNO`AHJNENWBQQgAo@oBQCyAfAODGG?KjAu@JO@MGGK@i@f@YJQCIQ@OXSzBa@BIEKQAuB`@QAKKLU`Cc@PU?mAFcAp@iDAoDPuAL_@lAkA`@_BJQxEqEz@mA|@{A`BaE|BuDrAqC`AuA~AeBfCmGHo@EeCU}EMqAWq@sBgDWy@OkLCkHDm@Li@rLw\\rHsZ`@_CH_AVcAbDgFhEsFRaABq@s@cQG{EIa@gAy@}@_@yB_@}@[sK}K}@}AkAuDcCiEkLmRoA}BsAcBmCqCcF{FwD}FEYDa@}@e@}AoAsDiEk@{@o@uAg@_B]gBaByTe@aBO_@g@u@}DcDq@y@sGwPsDa\\{CgUm@yJuAkDMq@qF_MYoAi@cFy@kM?o@`DgPv@mFTwBRoFC}BUcCa@eAcAoBf@sAjCuFlAyBp@gA|CyD^q@Tq@pD{MpPip@Je@QI"},
+        "yumoto": {"label":"Tobu Bus","osm":8269069,"geometry":"_hh_F{idsY`Af@Kd@cVd_AeGdJaGbMdBtDX`Gi@fJyEtWbB~UbJjTx@zLnIhr@zFhOhGtFpAtCjBpVdAfEnGzIzCtB?z@vD|FdMpN~Rt\\hCrGrK|KvDz@dCxAr@nQnBvBwA`EkKfOwJvb@{Lj]FzWbDrGh@tLaCbHkCpECbBx@hAzARfAi@zBuClGwQDeEn@NlAzBp@EEu@wBmCaAqFDaC^mAj@W`@z@m@nDbAxBhBxAfAnB`Bt@fCtDpEfCF{@cCiAoA}AeBcEDc@d@GpArCjFhDzDnGlEdFd@zF}@rELp@b@FZ]JmCd@yAjBu@n@PAr@{A~BwAzGN\\b@Cv@qDxAmAx@BDv@mEpIp@R~@yCx@IHr@uBvGTb@^GRoCx@Am@zI`@PTUA{Bt@{Cd@U\\~@gAlCb@`Cb@\\Tc@u@uAEeApAk@pAdBIdC{C~Ae@v@@hA`A`COjA}@h@sBwAuAZe@`AGhE[l@g@MaAcBm@\\a@|A}@So@cCX_Eg@qAmA~@mBTy@`CaBfB]pKg@~@eDkAaEjAk@i@_@_CyBj@qAeDCeE_@Ya@`@|AhIvDhCnBlCnDfo@AfFyFtOu@bNk@fBiAl@uFJ{BnAaFKKdJeAjG?dIkCrOkDpMtAjOBnNuBvV_AhDgEfH_DdRcO`ZsKbOcHtZmB|@mOhBwAp@qAlBc@~E|AxKf@zIt@dB|CnBJrA{JhOyGzBsGp@iAdAa@vBXzBvBzGlCrCIlAcAF}@_DkBwBaEGSi@LeDm@gAaDq@oBfBeADg@w@cAeHo@iAwA{@{Fy@}NBwHqA{IrBiLhEa^bAqMbCck@j`@oS~OmNfXkEhPyOlPaC`EmC`Hs@nFw@nBgAT}EoA{Cz@aNfIsC^o@j@KjAcC|AaE[sC_ByBh@a@~AfBtHYnCmAfAcIzA"},
+        "backYudaki": {"label":"Tobu Bus","osm":8269070,"geometry":"cjq_Fe``rYzNoOjEiPrKmTfCkD~z@{m@|DeBxJ{A`^cAhLiEzIsBvHpA|NCzFx@vAz@n@hAbAdHf@v@dAEnBgB`Dp@l@fAMdDRh@`EFjBvB|@~Cx@@RwAmCsCwB{GY{B`@wBhAeArGq@xG{BzJiOKsA}CoBu@eBg@{I}AyKb@_FpAmBvAq@hPqB`BkAxFkXlLwPdM_VxAmEbCyOfEgHv@cC|B}WCoNuAkOvCsK~BiMd@}DCeHbAuFNwTeAsNuAgBePiLqBoDoEyA_AiAk@yCgBgBmBy@J[pFvCf@tA]gBiDyCk@sCwCeA{@gCLUpA`ChA\\NY{Au@aD_JRCvCrGsCmJZKtB`GkBuITMbE~IcA_FiAuBJ]xF`HG{BwBgB}@gC{Aw@`Cj@`AlBu@yC~ArB]aBnB|@Lg@yAc@hADbAc@Hl@_@dAXLjA_JpA{ALqBXJElAb@o@aAwD{BhAGSxAsAwAl@[UZc@zBa@AUeDP`DoAhAaQzAkBl@qBtG_HpJeR`D{DfCmG_@eNcDsGMeW`Ma^vJwb@lJ{MVsBeAaYeCyAwD{@sK}KiCsG_Su\\eMqNwD}F?{@{CuBoG{IeAgEaByTe@aBw@uAoF}EsGwPoIir@m@yJoJmVcB_VxEuWh@gJYaGeBuD`GcMdGeJbVe_AEo@"},
+        "backYumoto": {"label":"Tobu Bus","osm":8269070,"geometry":"kxs_Fk_~qYbI{AlAgAXoCwBuIVq@rCw@rC~AnEVtByAJkAn@k@rC_@`NgIzC{@|EnAfAUv@oBr@oFlCaH`CaExOmPjEiPlNgXnS_Pbk@k`@pMcC`^cAhLiEzIsBvHpA|NCzFx@vAz@n@hAbAdHf@v@dAEnBgB`Dp@l@fAMdDRh@`EFjBvB|@~Cx@@RwAmCsCwB{GY{B`@wBhAeArGq@xG{BzJiOKsA}CoBu@eBg@{I}AyKb@_FpAmBvAq@hPqB`BkAxFkXlLwPdM_VxAmEbCyOtFiKfC_YCoNuAkOvCsK~BiMd@}DCeHbAuFNwTeAsNuAgBePiLqBoDoEyA_AiAk@yCgBgBmBy@J[pFvCf@tA]gBiDyCk@sCwCeA{@gCLUpA`ChA\\NY{Au@aD_JRCvCrGsCmJZKtB`GkBuITMbE~IcA_FiAuBJ]xF`HG{BwBgB}@gC{Aw@`Cj@`AlBu@yC~ArB]aBnB|@Lg@yAc@hADbAc@Hl@_@dAXLjA_JpA{ALqBXJElAb@o@aAwD{BhAGSxAsAwAl@[UZc@zBa@AUeDP`DoAhAaQzAkBl@qBtG_HpJeR`D{DfCmG_@eNcDsGMeW`Ma^vJwb@lJ{MVsBeAaYeCyAwD{@sK}KiCsG_Su\\eMqNwD}F?{@{CuBoG{IeAgEaByTe@aBw@uAoF}EsGwPoIir@m@yJoJmVcB_VxEuWh@gJYaGeBuD`GcMdGeJbVe_AEo@"}
+      },
       "name": "Никко и Оку-Никко",
       "bounds": [139.374, 36.677, 139.659, 36.844],
       "areas": [
@@ -214,6 +258,9 @@
     },
     {
       "id": "moscow",
+      "transit": {
+        "aero": {"label":"Аэроэкспресс","osm":3255502,"geometry":"c|lsIqyjdFgCaHkF{JgD_FkEgD{GyBuQoDgc@gGeE_A_J{DsDIcj@nFsMxBwUjGwG|FyLpZeFdG}E`BqTdD}]hUgDv@_t@vA_Ea@yCiAmCoBeMwPyCuCaFeCaHg@}Dp@eDzA_NxMaFpCaQfDwY`IsHl@}CIiNeC{QqEaNg@{LzBcmAn`@gGbAiQrAuWhAuMLoShAgCz@{EnDmGnJ{FnRgh@xoBoDvIkDpF}EzFwCzBwk@|VsiFpuB_H`EcR`UoGvDua@bF{WrJ{x@~T}dAl_@sL~C_v@jWoCxAqCbDkBxD{AvF{@vGUhFLfJ|BxNdDnHrbAzyAhEvJpCxJtC|Qz@rKjAh]FfPk@tU}Dxx@Ahf@lJfqAQiG}Hu`A_@yVJsVjDes@|@m[{@ss@nAaNvCiK|DiFfB}@dBM|CJjErArD~C`CbFnFlX~B~QdD~Ovk@b{AfDlKxBlNnCt\\|Bpo@bBhU"}
+      },
       "name": "Москва и Шереметьево",
       "bounds": [37.295, 55.719, 37.685, 56.017],
       "areas": [

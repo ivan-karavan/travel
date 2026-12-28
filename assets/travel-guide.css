@@ -1,7 +1,4 @@
 .tg-guide {
-  --tg-water: color-mix(in srgb, #69a6c7 26%, var(--soft));
-  --tg-water-edge: color-mix(in srgb, #4a9cc1 55%, var(--soft));
-  --tg-water-ink: color-mix(in srgb, #5099bf 26%, var(--ink));
   max-width: 62rem;
   min-width: 0;
   color: var(--ink);
@@ -32,86 +29,9 @@
   min-width: 0;
 }
 
-.tg-figure {
-  margin: 0;
-}
-
-.tg-map-frame {
-  position: relative;
-  aspect-ratio: 336 / 360;
-  overflow: hidden;
-  border-radius: 12px;
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
-  background: var(--soft);
-}
-
-.tg-map {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.tg-map-land {
-  fill: var(--soft);
-}
-
-.tg-map-grid {
-  color: var(--muted);
-}
-
-.tg-map-park {
-  fill: color-mix(in srgb, var(--accent) 13%, var(--soft));
-  stroke: color-mix(in srgb, var(--accent) 32%, var(--soft));
-  stroke-width: .8;
-}
-
-.tg-map-waterline {
-  fill: none;
-  stroke: var(--tg-water-edge);
-  stroke-width: 7;
-}
-
-.tg-map-bay {
-  fill: var(--tg-water);
-  stroke: var(--tg-water-edge);
-  stroke-width: 1.1;
-}
-
-.tg-map-island {
-  fill: var(--soft);
-  stroke: var(--tg-water-edge);
-  stroke-width: 1.1;
-}
-
-.tg-map-label {
-  fill: var(--ink);
-  stroke: var(--soft);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-  paint-order: stroke fill;
-  font-size: 13.6px;
-  font-weight: 670;
-}
-
-.tg-water-label {
-  fill: var(--tg-water-ink);
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.tg-map-compass {
-  fill: var(--ink);
-  font-size: 13px;
-  font-weight: 750;
-}
-
-.tg-caption {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: .85rem;
-  line-height: 1.45;
-}
+.tg-map .dm-city-card {margin-top:0;}
+.tg-map .dm-pin > span {display:none;}
+.tg-map .dm-pin .dm-symbol {width:20px;height:20px;}
 
 .tg-symbol {
   --tg-symbol-color: var(--accent);
@@ -154,35 +74,6 @@
   --tg-symbol-color: color-mix(in srgb, #a96024 57%, var(--ink));
 }
 
-.tg-map-point {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  transform: translate(-50%, -50%);
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-
-.tg-map-point .tg-symbol {
-  inline-size: 30px;
-  block-size: 30px;
-  box-shadow: 0 1px 3px #142b4020;
-}
-
-.tg-map-point[aria-pressed="true"] .tg-symbol {
-  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
-}
-
-.tg-map-point:focus-visible {
-  z-index: 1;
-}
-
-.tg-detail,
 .tg-index {
   padding: 15px;
   border: 1px solid var(--line);
@@ -190,9 +81,6 @@
   background: var(--paper);
 }
 
-.tg-detail {
-  margin-top: 12px;
-}
 
 .tg-detail-title {
   display: flex;
@@ -432,9 +320,6 @@
     background: var(--soft);
   }
 
-  .tg-map-point:hover .tg-symbol {
-    border-color: var(--accent);
-  }
 }
 
 @media (max-width: 870px) {

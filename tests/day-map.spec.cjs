@@ -24,11 +24,21 @@ for(const dark of [false,true])test('all daily city maps preserve hotels, sights
     if(variant.map_points.some(p=>p.kind==='hotel'))expect(await page.locator('#place-dialog .dm-pin.dm-type-hotel').count()).toBeGreaterThan(0);
     if(variant.map_points.some(p=>p.kind==='station'))expect(await page.locator('#place-dialog .dm-pin.dm-type-station,#place-dialog .dm-pin.dm-type-airport').count()).toBeGreaterThan(0);
     await fits(page,390);
-    const index=Number(await page.locator('#place-dialog .dm-pin[aria-pressed="false"]').first().getAttribute('data-dm-point'));
+    const index=Number(await page.locator('#place-dialog .dm-pin[aria-pressed="false"]:visible').first().getAttribute('data-dm-point'));
     const pin=page.locator('#place-dialog [data-dm-point="'+index+'"]');
     const card=pin.locator('xpath=ancestor::section[contains(@class,"dm-city-card")]');
     await pin.click();await expect(pin).toHaveAttribute('aria-pressed','true');
     await expect(card.locator('.dm-selected strong')).toHaveText(variant.map_points[index].name);
+    // At city scale nearby stops share a pin. The list still targets each one directly.
+    const grouped = page.locator('#place-dialog .dm-pin[hidden]').first();
+    if (await grouped.count()) {
+      const hidden = await grouped.getAttribute('data-dm-point');
+      await page.locator('[data-day-stop="'+hidden+'"]').click();
+      const revealed = page.locator('#place-dialog [data-dm-point="'+hidden+'"]');
+      await expect(revealed).toBeVisible();
+      await expect(revealed).toHaveAttribute('aria-pressed','true');
+      await expect(revealed.locator('xpath=ancestor::section[1]').locator('.dm-selected strong')).toHaveText(variant.map_points[hidden].name);
+    }
     await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
   }
 });

@@ -12,11 +12,13 @@
   let cityAtlas;
   const foodGuide = json('food-guide-data');
   const reference = window.TravelGuide.getReference();
+  const sightPhotos = window.TravelGuide.photos;
   // Only the active topic belongs in the live page. Keep the original nodes for deep links.
   const source = document.createDocumentFragment();
   source.append($('#source-document'));
   const main = $('#workspace');
   const dialog = $('#place-dialog');
+  const tip = $('#route-tip');
   const numberFormat = new Intl.NumberFormat('ru-RU');
   const money = amount => numberFormat.format(amount) + ' ₽';
   const dateFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', day:'numeric', month:'long'});
@@ -73,10 +75,18 @@
     if (value) matches.sort((a,b) => Number(normalize(b.name).startsWith(value)) - Number(normalize(a.name).startsWith(value)));
     $('#term-list').innerHTML = definitions(matches) || '<p>По этому запросу ничего нет.</p>';
   }
-  function termButton(text, label) {
-    const items = relatedTerms(text);
-    if (!items.length) return '';
-    return `<button type="button" class="term-info" data-terms="${items.map(item=>terms.indexOf(item)).join(',')}" aria-label="Что это · ${esc(label)}">${icon('info')}</button>`;
+  function termButton(block) {
+    const items = relatedTerms([block.title,block.note,block.detail].join(' '));
+    if (!items.length && !block.sights && !block.detail) return '';
+    return `<button type="button" class="term-info" id="info-${block.at}" data-tip data-terms="${items.map(item=>terms.indexOf(item)).join(',')}"
+      ${block.detail ? `data-explanation="${esc(block.detail)}"` : ''}
+      ${block.sights ? `data-photos="${block.sights.join(' ')}"` : ''}
+      aria-haspopup="dialog" aria-controls="route-tip" aria-label="Что это · ${esc(block.title)}">${icon('info')}</button>`;
+  }
+  function noticeButton(notice, id) {
+    if (!notice) return '';
+    return `<button type="button" class="step-notice" id="attention-${id}" data-tip data-notice="${esc(notice.text)}"
+      aria-haspopup="dialog" aria-controls="route-tip">${icon('warning')}${esc(notice.label)}${icon('chevron')}</button>`;
   }
   let hotelRows;
   function prepareChapters() {
@@ -147,6 +157,17 @@
     task.node.append(input, text);
   });
   function moveContents(from, into) { while (from.firstChild) into.append(from.firstChild); }
+  let photoGroup = 0;
+  const visits = new Map();
+  for (const day of days) for (const variant of day.variants) for (const block of variant.blocks) {
+    for (const id of block.sights || []) {
+      if (!visits.has(id)) visits.set(id, {
+        hash:['itinerary','all',day.date,variant.id,block.at].join('/'),
+        label:dateLabel(day.date)+' · '+block.at,
+        optional:variant!==day.variants[0] || block.optional
+      });
+    }
+  }
   function adaptTables(content) {
     $$('table', content).forEach(table => {
       const headings = table.tHead ? Array.from(table.tHead.rows[table.tHead.rows.length - 1].cells).map(cell => cell.textContent.trim()) : [];
@@ -158,6 +179,11 @@
         moveContents(table.caption, caption); list.append(caption);
       }
       const rows = Array.from(table.tBodies).flatMap(body => Array.from(body.rows));
+      const visitOf = row => visits.get(row.dataset.sights?.split(' ')[0]);
+      if (rows[0]?.dataset.sights) {
+        const order = row => visitOf(row)?.hash || 'z';
+        rows.sort((a,b)=>order(a).localeCompare(order(b)));
+      }
       rows.forEach(row => {
         const cells = Array.from(row.cells);
         if (!cells.length) return;
@@ -168,7 +194,10 @@
         const title = document.createElement('div'); title.className = 'reference-card-heading';
         title.setAttribute('role', 'heading'); title.setAttribute('aria-level', '3');
         if (cells[0].id) title.id = cells[0].id;
+        const originalName = $('.sight-original', cells[0]);
+        originalName?.remove();
         moveContents(cells[0], title); card.append(title);
+        if (row.dataset.sights) card.insertAdjacentHTML('beforeend', sightPhotos(row.dataset.sights.split(' '), 'guide-' + photoGroup++));
         const details = document.createElement('dl');
         cells.slice(1).forEach((cell, index) => {
           const term = document.createElement('dt'); term.textContent = headings[index + 1] || 'Подробности';
@@ -180,9 +209,20 @@
           const more = document.createElement('details');
           more.className = 'reference-more';
           const summary = document.createElement('summary');
-          summary.textContent = 'Подробнее';
+          summary.textContent = row.dataset.sights ? 'Цены и подробности' : 'Подробнее';
           const primary = document.createElement('dl');
           primary.append(details.children[0], details.children[1]);
+          if (originalName) {
+            const name = document.createElement('dt'), value = document.createElement('dd');
+            name.textContent = 'Название на карте';
+            value.textContent = originalName.textContent;
+            details.prepend(name,value);
+          }
+          const visit = visitOf(row);
+          if (visit) {
+            const destination = primary.lastElementChild;
+            destination.innerHTML = link(visit.label + (visit.optional ? ' · по желанию' : ''), visit.hash, 'calendar');
+          }
           more.append(summary, details);
           card.append(primary, more);
         } else card.append(details);
@@ -361,7 +401,7 @@
   function renderSettings() {
     main.innerHTML = `<section class="settings-section">
       <h2>План на устройстве</h2><p id="settings-offline-status" role="status">${esc(offlineStatus())}</p>
-      <p class="view-footnote">После сохранения без сети работают программа, схемы городов, адреса и гид. Для Google Maps и бронирования нужен интернет.</p>
+      <p class="view-footnote">Без сети доступны программа, карты прогулок, фотографии достопримечательностей, адреса и гид. Для Google Maps и бронирования нужен интернет.</p>
       ${button('Установка и офлайн', 'data-action="offline-help"', 'download')}
     </section>
     <section class="settings-section"><h2>Внешний вид и установка</h2><div id="settings-controls"></div></section>
@@ -421,8 +461,9 @@
         <time datetime="${block.at}">${block.at}${block.zone ? `<small>${block.zone}</small>` : ''}</time>
         ${mapButton}
         <div class="step-body"><strong>${esc(block.title)}</strong>
-          <p>${esc(block.note)}</p>${optional}${bookingTag(block.booking)}${address}${mealChoices(block.place_ids)}</div>
-        <div class="step-actions">${termButton(block.title+' '+block.note,block.title)}</div>
+          ${block.note ? `<p>${esc(block.note)}</p>` : ''}${optional}${bookingTag(block.booking)}${noticeButton(block.notice,block.at)}${address}${mealChoices(block.place_ids)}
+          ${sightPhotos(block.sights, 'step-' + block.at)}</div>
+        <div class="step-actions">${termButton(block)}</div>
       </li>`;
     }).join('')}
     <li class="program-end"><time>${variant.finish}</time><span>${esc(last)}</span></li></ol>`;
@@ -435,12 +476,29 @@
       <details class="timing-method"><summary>Источники</summary><ul>${references.map(url=>`<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./,''))}${url.includes('google.com/maps')?' · маршрут':''}</a></li>`).join('')}</ul></details>
     </details>`;
   }
-  function mapCard(marker, variant) {
+  function mapCard(marker, variant, group = 'map') {
     const point = marker.point;
     const place = core.matchPlace(point, places);
     const url = place?.google_maps_url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(point.query);
     if (!place && marker.type !== 'hotel') {
-      const match = relatedTerms(point.name)[0];
+      if (point.sight) {
+        const sight = reference.sights[point.sight];
+        return `<div class="map-sight">
+          ${sightPhotos([point.sight], group + '-' + marker.indices[0])}
+          <div class="map-card-heading"><strong>${esc(point.name)}</strong></div>
+          <p class="map-card-note">${esc(sight.caption)}</p></div>
+          <a class="dm-google-link" href="${esc(core.directionsUrl(point.query))}" target="_blank" rel="noopener noreferrer" data-external-map>Как добраться ↗</a>`;
+      }
+      const transfer = variant.blocks.find(block=>block.directions && marker.indices.includes(block.directions.to))
+        || variant.blocks.find(block=>block.directions && marker.indices.includes(block.directions.from));
+      if (transfer) {
+        const {from,to,mode} = transfer.directions;
+        const href = core.directionsUrl(variant.map_points[to].query, variant.map_points[from]?.query, mode);
+        return `<div class="map-card-heading"><strong>${esc(point.name)}</strong></div>
+          <p class="map-card-note">${transfer.at} · ${esc(transfer.note)}</p>
+          <a class="dm-google-link" href="${esc(href)}" data-external-map target="_blank" rel="noopener noreferrer">Переезд в Google Maps ↗</a>`;
+      }
+      const match = relatedTerms(point.name).sort((a,b)=>b.name.length-a.name.length)[0];
       if (!match) return undefined;
       return `<div class="map-card-heading"><strong>${esc(point.name)}</strong></div><p class="map-card-note">${esc(match.meaning)}</p>
         <a class="dm-google-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" data-external-map>Открыть на карте ↗</a>`;
@@ -455,10 +513,16 @@
       ${place ? button('Подробнее', `data-place="${place.id}"`) : link('Жильё', index >= 0 ? 'lodging/' + index : 'lodging','bed')}</div>
       ${mealChoices(meal?.place_ids)}`;
   }
+  function pathOptions(variant) {
+    return {walks:variant.walking_paths,choice:variant.walk_option,
+      transit:variant.transit_paths,alternateTransit:variant.alternate_transit_paths};
+  }
   function itineraryMapOptions(variant) {
     const key = selectedDate + '/' + variantId;
     if (!mapSelections.has(key)) mapSelections.set(key, {});
-    return {compact:true, idPrefix:'itinerary-', selection:mapSelections.get(key), renderDetails:marker=>mapCard(marker, variant), onSelect(marker, city) { mapSelections.get(key)[city] = marker.indices[0]; }};
+    return {compact:true, idPrefix:'itinerary-', ...pathOptions(variant),
+      selection:mapSelections.get(key), renderDetails:marker=>mapCard(marker, variant),
+      onSelect(marker, city) { mapSelections.get(key)[city] = marker.indices[0]; }};
   }
   function renderItinerary() {
     const filtered = days.filter(day => itineraryCity === 'all' || day.city === itineraryCity.toLowerCase() || (itineraryCity === 'Osaka' && day.city === 'kix'));
@@ -488,6 +552,7 @@
           ${day.stay ? button('Адрес отеля', `data-hotel-address="${trip.lodgings.indexOf(day.stay)}"`, 'bed') : link('Перелёт и багаж', 'guide/transport-flights', 'plane')}
           ${mealLink(day, variant) || link('Документы', 'guide/preparation', 'book')}
         </div>
+      ${noticeButton(variant.notice,'day')}
       ${variant.city === 'nikko' ? `<a class="nikko-cost" href="#estimate">${icon('wallet')}Никко · ещё около ${money(trip.budget_jpy.optional_nikko * trip.budget_conversion_rub_per_jpy)} на двоих${icon('chevron')}</a>` : ''}
       </div>
       ${timePlan(variant)}
@@ -523,24 +588,55 @@
     if (map.firstElementChild) return;
     cityAtlas ??= json('city-atlas-data');
     const options = itineraryMapOptions(variant);
+    const directions = variant.blocks.some(block=>block.directions) || variant.walking_paths;
     map.innerHTML = window.DayMap.render(variant.map_points, cityAtlas, options)
-      + button('Карта всего дня', 'data-action="day-map"', 'route');
+      + `<div class="map-more">${button('Карта всего дня', 'data-action="day-map"', 'pin')}
+        ${directions ? button('Как добраться', 'data-action="day-directions"', 'route') : ''}</div>`;
     window.DayMap.mount(map, variant.map_points, cityAtlas, options);
     const info = document.createElement('details');
     info.className = 'map-legend';
     info.innerHTML = `<summary>${icon('info')}О карте</summary>`;
     info.append($('.dm-legend', map), $('.dm-caption', map), ...$$('.dm-sources', map));
-    $('.dm-atlas', map).after(info);
+    map.append(info);
   }
 
   const itineraryKey = () => ['itinerary', itineraryCity, selectedDate, variantId, itineraryMode].join('/');
+  let mapJump;
+  function showStepOnMap(step, remember = true) {
+    const control = $('[data-stop]',step);
+    if (!control) return;
+    mapJump = {hash:location.hash, day:selectedDate, variant:variantId, step:step.id};
+    if (remember) history.pushState({...history.state,tabiMap:mapJump}, '');
+    switchItineraryMode('map');
+    const visit = String(Number(control.dataset.stop) + 1);
+    const pin = $$('#itinerary-map [data-dm-visits]').find(node => node.dataset.dmVisits.split(',').includes(visit));
+    if (!pin) return;
+    window.StreetMap.reveal(pin);
+    pin.click();
+    pin.focus({preventScroll:true});
+    $('.dm-selected',pin.closest('.dm-city-card')).scrollIntoView({block:'nearest'});
+  }
+  function restoreMapJump() {
+    const saved = history.state?.tabiMap;
+    const jump = saved || mapJump;
+    if (!jump || jump.hash!==location.hash || activeView!=='itinerary' ||
+        jump.day!==selectedDate || jump.variant!==variantId) return;
+    const step = document.getElementById(jump.step);
+    if (!step) return;
+    if (saved && !mapJump) showStepOnMap(step,false);
+    if (!saved) {
+      mapJump = null;
+      switchItineraryMode('program');
+      focus($('[data-stop]',step));
+    }
+  }
   function switchItineraryMode(mode) {
     if (mode === itineraryMode) return;
     snapshotView();
     itineraryMode = mode;
-    if (mode === 'map') prepareDayMap(selectedVariant(days.find(day => day.date === selectedDate)));
     $('#itinerary-map').hidden = mode !== 'map';
     $('.day-detail').hidden = mode !== 'program';
+    if (mode === 'map') prepareDayMap(selectedVariant(days.find(day => day.date === selectedDate)));
     for (const tab of $$('[data-itinerary-mode]')) {
       tab.setAttribute('aria-pressed', String(mode === tab.dataset.itineraryMode));
     }
@@ -580,7 +676,8 @@
       ${variant.blocks.filter(block => block.place_ids?.length).map(block => `
         <section class="meal-group">
           <h2><time>${block.at}</time> ${esc(block.title)}</h2>
-          <p>${esc(block.note)}</p>
+          <p>${esc(block.note)}${block.detail ? ' ' + esc(block.detail) : ''}</p>
+          ${noticeButton(block.notice,'meal-'+block.at)}
           <div class="places-grid">${block.place_ids.map(id => placeCard(placesById.get(id), true)).join('')}</div>
         </section>`).join('')}`;
   }
@@ -702,7 +799,8 @@
       return;
     }
     main.innerHTML = window.TravelGuide.render(section, foodGuide, places);
-    window.TravelGuide.mount();
+    if (section === 'tokyo') cityAtlas ??= json('city-atlas-data');
+    window.TravelGuide.mount(cityAtlas);
     if (section === 'phrases' && word) {
       const input = $('#phrase-query', main);
       input.value = word;
@@ -991,11 +1089,129 @@
     else if(options.focus)focus(main);
   }
 
-  function openDialog(title, html) {
+  let tipAnchor, slide = 0;
+  function positionTip() {
+    if (!tip.open || !tipAnchor?.isConnected) return;
+    const anchor = tipAnchor.getBoundingClientRect();
+    const {width, height} = tip.getBoundingClientRect();
+    const gap = 14;
+    const maxLeft = document.documentElement.clientWidth - width - gap;
+    const maxTop = window.innerHeight - height - gap;
+    const beside = anchor.right + gap <= maxLeft;
+    const left = beside ? anchor.right + gap : anchor.right - width;
+    const top = beside ? anchor.top - 8 : anchor.bottom <= maxTop ? anchor.bottom
+      : anchor.top - height >= gap ? anchor.top - height : (window.innerHeight - height) / 2;
+    tip.style.left = Math.max(gap, Math.min(left, maxLeft)) + 'px';
+    tip.style.top = Math.max(gap, Math.min(top, maxTop)) + 'px';
+  }
+  function renderSlide(next) {
+    const ids = tipAnchor.dataset.photos.split(' ');
+    slide = (next + ids.length) % ids.length;
+    const sight = reference.sights[ids[slide]];
+    $('#route-tip-title').textContent = sight.name;
+    const image = $('.sight-preview img', tip);
+    image.alt = sight.name;
+    image.src = 'assets/sights/' + ids[slide] + '.webp';
+    $('.sight-caption', tip).textContent = sight.caption;
+    $('.sight-credit', tip).innerHTML = `Фото · <a href="${esc(sight.source)}" target="_blank" rel="noopener noreferrer">${esc(sight.author)}</a> ·
+      <a href="${esc(sight.license_url)}" target="_blank" rel="noopener noreferrer">${esc(sight.license)}</a>`;
+    if (ids.length > 1) $('.slide-position', tip).textContent = (slide+1) + ' из ' + ids.length;
+    tip.scrollTop = 0;
+  }
+  function showTip(trigger, remember = true) {
+    const items = trigger.dataset.terms ? trigger.dataset.terms.split(',').map(index => terms[index]) : [];
+    const glossary = items.length ? `<dl class="term-list">${definitions(items)}</dl>` : '';
+    const explanation = trigger.dataset.explanation ? `<p class="tip-explanation">${esc(trigger.dataset.explanation)}</p>` : '';
+    tipAnchor = trigger;
+    if (trigger.dataset.notice) {
+      $('#route-tip-title').textContent = trigger.textContent.trim();
+      $('#route-tip-body').textContent = trigger.dataset.notice;
+    } else if (trigger.dataset.photos) {
+      const multiple = trigger.dataset.photos.includes(' ');
+      $('#route-tip-body').innerHTML = `<div class="sight-preview">
+          <img alt="">
+          ${multiple ? `<button type="button" data-shift="-1" aria-label="Предыдущее фото">${icon('chevron')}</button>
+            <button type="button" data-shift="1" aria-label="Следующее фото">${icon('chevron')}</button>
+            <span class="slide-position" aria-live="polite"></span>` : ''}
+        </div><p class="sight-caption" aria-live="polite"></p>${explanation}<small class="sight-credit"></small>
+        ${glossary ? `<details class="tip-terms"><summary>Названия и слова</summary>${glossary}</details>` : ''}`;
+      renderSlide(Number(trigger.dataset.slide || 0));
+    } else {
+      $('#route-tip-title').textContent = trigger.closest('.program-block').querySelector('.step-body strong').textContent;
+      $('#route-tip-body').innerHTML = explanation + glossary;
+    }
+    // Same URL, one Back press. The program and its scroll position stay mounted.
+    if (remember) history.pushState({...history.state, tabiTip:{view:renderedKey, id:trigger.id}}, '');
+    trigger.focus({preventScroll:true});
+    tip.showModal();
+    $('#route-tip-title').focus({preventScroll:true});
+    tip.scrollTop = 0;
+    positionTip();
+  }
+  function syncTip() {
+    const saved = history.state?.tabiTip;
+    const trigger = saved?.view === renderedKey ? document.getElementById(saved.id) : null;
+    if (trigger?.matches('[data-tip]')) showTip(trigger, false);
+    else if (tip.open) tip.close();
+  }
+  function dismiss(modal) {
+    if ((modal === tip && history.state?.tabiTip) || (modal === dialog && history.state?.tabiDialog)) history.back();
+    else modal.close();
+  }
+  for (const modal of [tip,dialog]) {
+    modal.addEventListener('cancel', event => {
+      event.preventDefault();
+      dismiss(modal);
+    });
+  }
+  tip.addEventListener('keydown', event => {
+    if (!tipAnchor?.dataset.photos || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    renderSlide(slide + (event.key === 'ArrowRight' ? 1 : -1));
+  });
+  let swipe;
+  tip.addEventListener('touchstart', event => {
+    swipe = event.touches.length === 1 && event.target.closest('.sight-preview') ? event.touches[0] : null;
+  },{passive:true});
+  tip.addEventListener('touchend', event => {
+    if (!swipe || !tip.open) return;
+    const dx = event.changedTouches[0].clientX - swipe.clientX;
+    const dy = event.changedTouches[0].clientY - swipe.clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy)*1.5)) renderSlide(slide + (dx<0 ? 1 : -1));
+    swipe = null;
+  },{passive:true});
+  tip.addEventListener('close', () => {
+    if (tip.open) return;
+    tipAnchor = null;
+    $('#route-tip-body').replaceChildren();
+  });
+  function restoreLayers() {
+    const saved = history.state?.tabiDialog;
+    if (!saved && dialog.open) dialog.close();
+    restoreMapJump();
+    if (saved?.view===renderedKey && !dialog.open) {
+      if (saved.kind==='day') showDayMap(saved.directions);
+      if (saved.kind==='hotel' && trip.lodgings[saved.index]) showHotel(saved.index,saved.map);
+      if (saved.kind==='place') showPlace(saved.id,saved.map);
+      if (saved.kind==='walk') {
+        const walk = walks.find(item=>item.id===saved.id);
+        if (walk) showMap(walk.points,walk.google_maps_url,walk.title,saved.index);
+      }
+    }
+    syncTip();
+  }
+  window.addEventListener('popstate', restoreLayers);
+  window.addEventListener('resize', positionTip);
+  new ResizeObserver(positionTip).observe(tip);
+
+  function openDialog(title, html, entry) {
     const heading = $('#place-dialog-title');
     heading.textContent = title; heading.tabIndex = -1;
     $('#place-dialog-content').innerHTML = html;
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      if (entry && !history.state?.tabiDialog) history.pushState({...history.state,tabiDialog:{...entry,view:renderedKey}}, '');
+      dialog.showModal();
+    }
     heading.focus({preventScroll:true}); dialog.scrollTop = 0;
   }
   function addressCard(value, japanese = false) {
@@ -1027,7 +1243,7 @@
     openDialog(hotel.preferred, `<p class="modal-access">${icon('pin')}${esc(cityName(hotel.city))} · ${esc(hotel.access)}</p>
       ${addressCard(hotel.address, true)}
       ${mapWidget([{name:hotel.preferred, query}], url)}
-      <div class="modal-sources">${link('Номер и условия проживания', 'lodging/' + index, 'bed')}</div>`);
+      <div class="modal-sources">${link('Номер и условия проживания', 'lodging/' + index, 'bed')}</div>`, {kind:'hotel',index,map:showMap});
     if (showMap || !navigator.onLine) loadMap();
   }
 
@@ -1070,7 +1286,9 @@
   }
   function showMap(points, routeUrl, title, index = -1) {
     const transit = new URL(routeUrl).searchParams.get('travelmode') === 'transit';
-    openDialog(title, mapWidget(points, routeUrl)); currentMap.index = Math.max(index, 0); currentMap.fullDay = points.length > 1 && index < 0 && !transit;
+    const walk = walks.find(item=>item.points===points);
+    openDialog(title, mapWidget(points, routeUrl), walk && {kind:'walk',id:walk.id,index});
+    currentMap.index = Math.max(index, 0); currentMap.fullDay = points.length > 1 && index < 0 && !transit;
     if ($('#map-point')) $('#map-point').value = currentMap.fullDay ? 'route' : String(currentMap.index);
     loadMap();
   }
@@ -1092,7 +1310,8 @@
     if (walks.length) sections.push(`<h3>Пешком</h3><ol>${walks.map(walk =>
       `<li><a href="${esc(walk.google_maps_url)}" data-external-map target="_blank" rel="noopener noreferrer">
         ${esc(walk.title.replace(/^\d+ мая · /, ''))} ${icon('external')}</a>
-        <p>${walk.points.map(point => esc(point.name)).join(' → ')}</p></li>`).join('')}</ol>`);
+        <p>${walk.points.map(point => esc(point.name)).join(' → ')}</p>
+        ${button('Показать здесь', `data-preview-walk="${esc(walk.id)}" aria-expanded="false"`, 'pin')}</li>`).join('')}</ol>`);
     if (!sections.length) sections.push(`<h3>Остановки</h3><p>${points.map(point => esc(point.name)).join(' → ')}</p>`);
     return sections.join('');
   }
@@ -1108,28 +1327,34 @@
     $('.day-map-stops', dialog).hidden = !city;
     directions.hidden = city;
     $('#day-map-description').textContent = city
-      ? 'Выберите точку на схеме или остановку в списке.'
+      ? 'Выберите остановку на карте или в списке.'
       : navigator.onLine ? 'Участки открываются в Google Maps. Время и пересадки смотрите в программе.'
         : 'Без сети доступны остановки и подсказки для пересадок. Для Google Maps нужен интернет.';
     for (const tab of $$('[data-day-view]', dialog)) tab.setAttribute('aria-pressed', String(tab.dataset.dayView === view));
     if (city && !canvas.firstElementChild) {
-      canvas.innerHTML = window.DayMap.render(points, cityAtlas);
-      window.DayMap.mount(canvas, points, cityAtlas);
+      const options = {...pathOptions(variant),
+        renderDetails:marker=>marker.point.sight ? mapCard(marker,variant,'full') : undefined};
+      canvas.innerHTML = window.DayMap.render(points, cityAtlas, options);
+      window.DayMap.mount(canvas, points, cityAtlas, options);
     }
     if (!city && !directions.firstElementChild) directions.innerHTML = routeLinks(day, variant);
-    // Keep the all-stops walking sketch separate from directions for actual journeys.
-    const preview = $('.walking-preview', directions);
-    if (city || !navigator.onLine) { preview?.remove(); return; }
-    if (!preview && points.length > 1 && window.DayMap.getModel(points, cityAtlas).panels.length === 1
-        && !variant.blocks.some(block => block.kind === 'flight')) {
-      const sketch = document.createElement('details');
-      sketch.className = 'walking-preview';
-      sketch.innerHTML = `<summary>Пешая схема всех точек</summary>
-        <p>Линия соединяет остановки пешком, включая участки с транспортом.</p>
-        <iframe id="map-frame" title="Google Maps · пешая схема" src="${esc(core.routeEmbedUrl(points))}" loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-      directions.append(sketch);
+    if (city || !navigator.onLine) previewWalk(null);
+    for (const control of $$('[data-preview-walk]', directions)) control.hidden = !navigator.onLine;
+  }
+  function previewWalk(trigger) {
+    const active = $('#day-directions [aria-expanded=true]', dialog);
+    if (active) {
+      $('#day-directions iframe', dialog)?.remove();
+      active.setAttribute('aria-expanded','false');
+      active.innerHTML = icon('pin') + 'Показать здесь';
     }
+    if (!trigger || active === trigger || !navigator.onLine) return;
+    const walk = walks.find(item => item.id === trigger.dataset.previewWalk && item.mode === 'walking');
+    if (!walk) return;
+    trigger.setAttribute('aria-expanded','true');
+    trigger.innerHTML = icon('close') + 'Скрыть карту';
+    trigger.insertAdjacentHTML('afterend', `<iframe id="map-frame" title="Google Maps · ${esc(walk.title)}"
+      src="${esc(core.routeEmbedUrl(walk.points))}" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`);
   }
 
   function showDayMap(directions = false) {
@@ -1145,7 +1370,7 @@
       <div id="map-canvas"></div><div id="day-directions" hidden></div>
       <ol class="day-map-stops">${points.map((point, index) => `<li>
         <button type="button" data-day-stop="${index}">${esc(point.name)}${point.optional ? ' · по желанию' : ''}</button>
-      </li>`).join('')}</ol>`);
+      </li>`).join('')}</ol>`, {kind:'day',directions});
     currentMap = { day, variant, points };
     setDayMapView(directions ? 'google' : 'city');
   }
@@ -1173,7 +1398,7 @@
       <div class="modal-sources">
         ${place.tabelog_url ? `<a href="${esc(place.tabelog_url)}" target="_blank" rel="noopener noreferrer">Tabelog${place.tabelog_score ? ' · ' + esc(place.tabelog_score) : ''}</a>` : ''}
         ${place.official_url ? `<a href="${esc(place.official_url)}" target="_blank" rel="noopener noreferrer">Сайт заведения</a>` : ''}
-      </div>`);
+      </div>`, {kind:'place',id,map:show});
     if (show) loadMap();
   }
   function mapFromLink(anchor) {
@@ -1194,7 +1419,7 @@
   let searchTarget;
 
   function showSearch() {
-    if (dialog.open || $('#pwa-dialog').open) return;
+    if (tip.open || dialog.open || $('#pwa-dialog').open) return;
     if (!searchDialog.open) {
       searchInput.value = '';
       search('');
@@ -1274,7 +1499,7 @@
     // Give native dialogs a return target even when a pointer click didn't focus the button.
     if (target.tagName === 'BUTTON' && document.activeElement !== target) target.focus({preventScroll:true});
     if (target.classList.contains('skip-link')) { event.preventDefault(); focus(main); return; }
-    if (target.hasAttribute('data-close-dialog')) target.closest('dialog').close();
+    if (target.hasAttribute('data-close-dialog')) dismiss(target.closest('dialog'));
     if (target.hasAttribute('data-search-link')) {
       searchDialog.close();
       if (target.hash.startsWith('#reference/')) searchTarget = target.hash;
@@ -1289,21 +1514,13 @@
     }
     if (target.dataset.searchPlace) { $('#search-dialog').close(); showPlace(target.dataset.searchPlace); }
     if (target.dataset.place) showPlace(target.dataset.place);
-    if (target.dataset.terms) {
-      const items = target.dataset.terms.split(',').map(index=>terms[index]);
-      openDialog('Что это', `<dl class="term-list">${definitions(items)}</dl>`);
+    if (target.hasAttribute('data-tip')) showTip(target);
+    if (target.dataset.shift) renderSlide(slide + Number(target.dataset.shift));
+    if (target.dataset.stop !== undefined) showStepOnMap(target.closest('.program-block'));
+    if (target.dataset.itineraryMode) {
+      if (target.dataset.itineraryMode === 'program' && history.state?.tabiMap) history.back();
+      else switchItineraryMode(target.dataset.itineraryMode);
     }
-    if (target.dataset.stop !== undefined) {
-      const index = Number(target.dataset.stop);
-      switchItineraryMode('map');
-      const pin = $$('#itinerary-map [data-dm-visits]').find(node => node.dataset.dmVisits.split(',').includes(String(index + 1)));
-      if (pin) {
-        pin.click();
-        pin.focus({preventScroll:true});
-        pin.closest('.dm-city-card').scrollIntoView({block:'nearest'});
-      }
-    }
-    if (target.dataset.itineraryMode) switchItineraryMode(target.dataset.itineraryMode);
     if (target.dataset.placeMap) showPlace(target.dataset.placeMap, true);
     if (target.dataset.walkMap) { const walk = walks.find(item => item.id === target.dataset.walkMap); if (walk) showMap(walk.points, walk.google_maps_url, walk.title, target.dataset.point === undefined ? -1 : Number(target.dataset.point)); }
     if (target.dataset.hotelMap !== undefined) showHotel(target.dataset.hotelMap, true);
@@ -1330,11 +1547,13 @@
     if (action === 'budget-scenario' || action === 'budget-nikko') showBudgetScenario(action === 'budget-nikko');
     if (action === 'day-map') showDayMap();
     if (action === 'day-directions') showDayMap(true);
+    if (target.dataset.previewWalk) previewWalk(target);
     if (target.dataset.dayView) setDayMapView(target.dataset.dayView);
     if (target.dataset.dayStop !== undefined) {
       const visit = String(Number(target.dataset.dayStop) + 1);
       const pin = $$('[data-dm-visits]', dialog).find(node => node.dataset.dmVisits.split(',').includes(visit));
       if (pin) {
+        window.StreetMap.reveal(pin);
         pin.click();
         pin.focus({ preventScroll:true });
         const top = $('.dialog-heading', dialog).getBoundingClientRect().bottom;
@@ -1357,13 +1576,24 @@
       if (target.hasAttribute('data-external-map') && !navigator.onLine) {
         event.preventDefault();
         if (dialog.open && currentMap) loadMap();
-        else toast('Для Google Maps нужен интернет. Схема дня доступна без сети.');
+        else toast('Для Google Maps нужен интернет. Карта дня доступна без сети.');
         return;
       }
-      if (dialog.contains(target) && target.hash && target.origin === location.origin) dialog.close();
       if (mapFromLink(target)) { event.preventDefault(); return; }
       if (!target.hash || target.origin !== location.origin || target.pathname !== location.pathname ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || target.target === '_blank') return;
+      if (dialog.contains(target)) {
+        // A link out of a card replaces its history entry. Back returns to the caller.
+        if (history.state?.tabiDialog) {
+          event.preventDefault();
+          if (target.hash === location.hash) { dismiss(dialog); return; }
+          nextParent = {to:target.hash,hash:location.hash || '#itinerary',label:$('#current-section').textContent};
+          dialog.close();
+          location.replace(target.href);
+          return;
+        }
+        dialog.close();
+      }
       if (target.dataset.nav === activeView && (activeView === 'itinerary' || target.hash === location.hash)) {
         event.preventDefault();
         window.scrollTo({ top:0, behavior:'instant' });
@@ -1420,7 +1650,12 @@
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); showSearch(); }
 
   });
-  $$('dialog').forEach(node => node.addEventListener('click', event => { if (event.target === node) { const box = node.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) node.close(); } }));
+  $$('dialog').forEach(node => node.addEventListener('click', event => {
+    if (event.target !== node) return;
+    const box = node.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) dismiss(node);
+  }));
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     currentMap = null;
@@ -1453,10 +1688,13 @@
     }
     nextParent = null;
     for (const modal of $$('dialog[open]')) modal.close();
+    mapJump = null;
     render({ focus: true });
+    restoreLayers();
   });
   document.body.classList.add('app-ready');
   render();
+  restoreLayers();
   // Give the program a frame before preparing search. Each stage also works on demand.
   const warmup = [prepareChapters, indexPlaces, indexGuide, prepareSearch];
   function scheduleSearch() {
