@@ -2,9 +2,15 @@
 (() => {
   'use strict';
   const map = window.DayMap;
-  const width = 360, height = 420;
+  const WIDTH = 360, HEIGHT = 420;
   const requests = new Map(), controllers = new WeakMap();
-  const alternateWalks = new WeakSet();
+  const alternateWalks = new WeakSet(), cameras = new WeakMap();
+  const observer = new ResizeObserver(entries=>{
+    for (const {target} of entries) {
+      if (!target.isConnected) observer.unobserve(target);
+      else controllers.get(target.closest('[data-map-city]'))?.resize();
+    }
+  });
   const cities = ['tokyo','kyoto','osaka','hakone','nikko','nara','kix','moscow','beijing','shanghai'];
   const layerOrder = ['park','water','stream','river','rail','street','main','terminal','path'];
   const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
@@ -43,7 +49,7 @@
   function streetLayer(svg, panel, packs) {
     const v = panel.viewport, group = svg.querySelector('[data-streets]');
     const west = Math.floor(panel.city.bounds[0]), north = Math.ceil(panel.city.bounds[3]);
-    const sx = width/(v.east-v.west), sy = height/(v.north-v.south);
+    const sx = WIDTH/(v.east-v.west), sy = HEIGHT/(v.north-v.south);
     const layers = new Map(), added = new Set();
     group.setAttribute('transform',`translate(${(west-v.west)*sx} ${(v.north-north)*sy}) scale(${sx/1e5} ${sy/1e5})`);
     svg.querySelector('.dm-overview').after(group);
@@ -54,8 +60,8 @@
     }
     const overview = packs.some(p=>p.overview);
     return function loadVisible(view,meters) {
-      const left = v.west + view.x / sx, right = left + width / view.zoom / sx;
-      const top = v.north - view.y / sy, bottom = top - height / view.zoom / sy;
+      const left = v.west + view.x / sx, right = left + view.w / sx;
+      const top = v.north - view.y / sy, bottom = top - view.h / sy;
       for (const pack of packs) {
         const b = pack.bounds;
         if (b && (b[0]>top || b[1]>right || b[2]<bottom || b[3]<left)) continue;
@@ -80,7 +86,7 @@
     scale.style.width = (distance/meters*100) + '%';
   }
 
-  function mount(card,panel,originals) {
+  function mount(card,panel,originals,onSelect) {
     let walks = originals;
     const canvas = card.querySelector('.dm-city-canvas');
     const svg = canvas.querySelector('.dm-map');
@@ -90,9 +96,11 @@
     const buttons = Array.from(canvas.querySelectorAll('.dm-pin'));
     const controls = Array.from(card.querySelectorAll('[data-map-fit]'));
     const zoomOut = card.querySelector('[data-zoom="-1"]'), zoomIn = card.querySelector('[data-zoom="1"]');
-    const span = (panel.viewport.north-panel.viewport.south)*111195*width/height;
+    const day = !!card.closest('.dm-day');
+    const span = (panel.viewport.north-panel.viewport.south)*111195*WIDTH/HEIGHT;
     const maxZoom = Math.max(2, span / 170);
-    let view = {x:0,y:0,zoom:1,mode:'all'};
+    let view, width, height, minZoom, animation;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const toScreen = point => ({x:(point.x-view.x)*view.zoom, y:(point.y-view.y)*view.zoom});
     const pins = panel.markers.map((marker,i)=>({marker,button:buttons[i]}));
     let active = buttons.find(button=>button.getAttribute('aria-pressed')==='true');
@@ -108,6 +116,14 @@
       }
     }
     const legend = canvas.querySelector('.dm-transit-key');
+    const picker = card.querySelector('[data-toggle-walks]');
+    const reset = card.querySelector('[data-reset-view]');
+    let compact = false;
+    const safeArea = mode => ({
+      left:28, right:Math.max(60,width-(day?(height<164?116:80):28)),
+      top:compact ? (height<260?74:82) : legend && (!mode || mode==='all') && height>230 ? 58 : 28,
+      bottom:Math.max(98,height-42)
+    });
     let loadVisible;
     const streetNames = [];
     loadCity(panel.city.id).then(packs => {
@@ -115,26 +131,37 @@
       loadVisible = streetLayer(svg,panel,packs);
       for (const pack of packs) for (const [lat,lng,angle,name] of pack.labels || []) {
         const point = map.project(panel.viewport,lat,lng);
-        if (point.x>=0 && point.x<=width && point.y>=0 && point.y<=height) streetNames.push({point,angle,name});
+        if (point.x>=0 && point.x<=WIDTH && point.y>=0 && point.y<=HEIGHT) streetNames.push({point,angle,name});
       }
       draw();
     });
 
     function draw() {
-      svg.setAttribute('viewBox',[view.x,view.y,width/view.zoom,height/view.zoom].join(' '));
+      if (!view) return;
+      svg.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
       const meters = span/view.zoom;
       loadVisible?.(view,meters);
-      setScale(scale,meters);
+      setScale(scale,meters*width/WIDTH);
       svg.classList.toggle('dm-distant',meters>6500);
       svg.classList.toggle('dm-close',meters<2300);
-      svg.classList.toggle('dm-zoomed',view.zoom>1.01);
-      canvas.classList.toggle('dm-walking',walks.length>0 && view.mode!=='all');
-      zoomOut.disabled = view.zoom<=1.001;
+      svg.classList.toggle('dm-zoomed',view.zoom>minZoom+.001);
+      canvas.classList.toggle('dm-walking',!!walks[view.mode]);
+      if (picker) {
+        const walk = walks[view.mode];
+        const label = walk ? walk.name+' · '+map.distanceLabel(walk.meters) : 'Прогулки';
+        const text = picker.querySelector('span');
+        if (text.textContent!==label) {
+          text.textContent = label;
+          picker.setAttribute('aria-label',walk?'Прогулки · '+label:label);
+        }
+      }
+      if (reset) reset.hidden = view.mode==='all' && !view.manual;
+      zoomOut.disabled = view.zoom<=minZoom+.001 && view.mode==='all';
       zoomIn.disabled = view.zoom>=maxZoom-.001;
       const visible = [];
       for (const pin of pins) {
         const {x,y} = toScreen(pin.marker.anchor);
-        const omitted = view.mode!=='all' && pin.button!==active && originals.some((original,i)=>
+        const omitted = !!walks[view.mode] && pin.button!==active && originals.some((original,i)=>
           original.alternate && pin.marker.indices.some(index =>
             (original.stops.includes(index)||original.alternate.stops.includes(index)) && !walks[i].stops.includes(index)));
         pin.button.hidden = omitted || x<0 || y<0 || x>width || y>height;
@@ -143,7 +170,8 @@
       // Collapse crowded pins instead of drawing long spokes over the actual walk.
       const priority = pin => pin.button === active ? 0 : ['food','hotel'].includes(pin.marker.type) ? 1 : 2;
       visible.sort((a,b)=>priority(a)-priority(b));
-      map.placeMarkers(visible,44,true);
+      const area = safeArea(view.mode);
+      map.placeMarkers(visible,46,true,area);
       const elements = [];
       for (const {button,position,anchor,nearby} of visible) {
         if (!position) { button.hidden=true; continue; }
@@ -164,13 +192,13 @@
       const shown = visible.filter(p=>p.position);
       if (shown.length || labels.length || streetNames.length) {
         const placed = [];
-        const topMargin = legend && !canvas.classList.contains('dm-walking') ? 31 : 7;
+        const topMargin = area.top-21;
         function labelAt(name,x,y,type,angle=0) {
           const radius = name.length*(/[一-龯ぁ-ヿ]/.test(name)?5.8:3.7);
           const radians = angle*Math.PI/180;
           const half = Math.max(8,Math.abs(Math.cos(radians))*radius);
           const vertical = Math.max(8,Math.abs(Math.sin(radians))*radius);
-          if (x<half+6 || x>width-half-6 || y<vertical+topMargin || y>height-vertical-20 ||
+          if (x<half+6 || x>area.right+20-half || y<vertical+topMargin || y>height-vertical-24 ||
               shown.some(p=>Math.abs(p.position.x-x)<half+21&&Math.abs(p.position.y-y)<vertical+19) ||
               placed.some(p=>Math.abs(p.x-x)<half+p.half+5&&Math.abs(p.y-y)<vertical+p.vertical+2)) return false;
           const text = svgNode('text',{class:type,x,y});
@@ -182,7 +210,7 @@
         }
         for (const {marker,position,nearby} of shown) {
           const name = marker.point.name;
-          if (nearby || name.length>22 || (view.zoom<=1.01 && shown.length>8)) continue;
+          if (nearby || name.length>26 || (view.mode==='all' && shown.length>8)) continue;
           const {x,y} = position;
           if (labelAt(name,x,y-30,'dm-place-label') || labelAt(name,x,y+31,'dm-place-label')) continue;
           const dx = 24+name.length*3.7;
@@ -214,26 +242,72 @@
       }
     }
 
-    function move(zoom,x,y,mode='') {
-      zoom = clamp(zoom,1,maxZoom);
-      if (zoom===1 && !mode) mode='all';
-      view = {zoom,mode,x:clamp(x,0,width*(1-1/zoom)),y:clamp(y,0,height*(1-1/zoom))};
+    function move(zoom,x,y,mode='',manual=true) {
+      if (animation) cancelAnimationFrame(animation.frame);
+      animation = null;
+      zoom = clamp(zoom,minZoom,maxZoom);
+      const w = width/zoom, h = height/zoom;
+      // The centre can reach a stop on the very edge of the city projection.
+      view = {zoom,mode,manual,w,h,x:clamp(x,-w/2,WIDTH-w/2),y:clamp(y,-h/2,HEIGHT-h/2)};
+      if (!locationPoint) cameras.set(panel,{...view,width,height});
       for (const control of controls) control.setAttribute('aria-pressed',String(control.dataset.mapFit===mode));
       walkShapes.forEach((g,i)=>g.classList.toggle('dm-other-walk',!!mode && mode!=='all' && String(i)!==mode));
       draw();
     }
-    function center(point,zoom,mode) {
-      zoom=clamp(zoom,1,maxZoom);
-      move(zoom,point.x-width/(2*zoom),point.y-height/(2*zoom),mode);
+    function center(point,zoom,mode='',manual=true,smooth=false) {
+      zoom=clamp(zoom,minZoom,maxZoom);
+      const {left,right,top,bottom} = safeArea(mode);
+      const x = point.x-(left+right)/(2*zoom), y = point.y-(top+bottom)/(2*zoom);
+      if (!smooth || reduced.matches || !view || !day) {
+        move(zoom,x,y,mode,manual);
+        return;
+      }
+      const from = view, start = performance.now();
+      if (animation) cancelAnimationFrame(animation.frame);
+      const tick = now=>{
+        const t = 1 - (1-clamp((now-start)/180,0,1))**3;
+        const scale = 1 / ((1-t)/from.zoom + t/zoom);
+        move(scale,from.x+(x-from.x)*t,from.y+(y-from.y)*t,mode,manual);
+        if (t<1 && card.isConnected) animation = {frame:requestAnimationFrame(tick),zoom};
+      };
+      animation = {frame:requestAnimationFrame(tick),zoom};
+    }
+    function overview(smooth=false) {
+      center({x:WIDTH/2,y:HEIGHT/2},minZoom,'all',false,smooth);
+    }
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (!w || !h || (width===w && height===h)) return;
+      const previous = view || cameras.get(panel);
+      width=w; height=h;
+      compact = !!picker?.offsetWidth;
+      overlay.setAttribute('viewBox','0 0 '+width+' '+height);
+      const area = safeArea('all');
+      // The base projection already includes 40% padding around the route.
+      minZoom = Math.min((area.right-area.left)*1.4/WIDTH,(area.bottom-area.top)*1.4/HEIGHT);
+      if (previous?.manual) {
+        const {x,y,w,h,zoom,mode} = previous;
+        const z = Math.max(zoom,minZoom);
+        if (previous.width===width && previous.height===height) move(z,x,y,mode);
+        else move(z,x+w/2-width/(2*z),y+h/2-height/(2*z),mode);
+      } else if (previous && walks[previous.mode]) fitWalk(Number(previous.mode),false);
+      else if (!previous && card.querySelector('[data-open-walk]')) fitWalk(0,false);
+      else overview();
     }
     function zoomBy(factor) {
       const pin = pins.find(p=>p.button===active&&!p.button.hidden);
-      const point = pin && view.zoom===1 ? pin.marker.anchor : {x:view.x+width/(2*view.zoom),y:view.y+height/(2*view.zoom)};
-      center(point,view.zoom*factor);
+      const zoom = (animation?.zoom ?? view.zoom)*factor;
+      if (zoom<=minZoom) { overview(true); return; }
+      const mode = view.mode==='all'?'':view.mode;
+      const {left,right,top,bottom} = safeArea(mode);
+      const point = !view.manual && pin ? pin.marker.anchor
+        : {x:view.x+(left+right)/(2*view.zoom),y:view.y+(top+bottom)/(2*view.zoom)};
+      center(point,zoom,mode,true,true);
     }
     function reveal(button) {
       const marker = locate(button);
-      if (option && marker && !walks.some(walk=>walk.stops.some(stop=>marker.indices.includes(stop)))) {
+      if (!marker) return;
+      if (option && !walks.some(walk=>walk.stops.some(stop=>marker.indices.includes(stop)))) {
         const other = originals.some(walk=>{
           const route = option.checked ? walk : walk.alternate;
           return route?.stops.some(stop=>marker.indices.includes(stop));
@@ -241,47 +315,39 @@
         if (other) changeWalk(!option.checked);
       }
       active = button;
-      if (marker) center(marker.anchor,Math.max(view.zoom*(button.dataset.cluster ? 2 : 1),span/650));
-    }
-    function keepBelow(button, top) {
-      const shift = top - button.getBoundingClientRect().top;
-      if (shift <= 0 || view.zoom === 1 || !canvas.clientHeight) return;
-      move(view.zoom, view.x, view.y - shift * height / canvas.clientHeight / view.zoom, view.mode);
+      if (button.dataset.cluster) center(marker.anchor,Math.max(view.zoom*2,span/650));
+      else if (button.hidden) {
+        const i = walks.findIndex(walk=>marker.indices.some(index=>walk.stops.includes(index)));
+        if (i>=0 && view.mode!==String(i)) fitWalk(i,false);
+        else center(marker.anchor,view.zoom,i>=0?String(i):'');
+      }
     }
     function fitWalk(i, select = true) {
       const walk = walks[i];
-      const pin = pins.find(p=>p.marker.indices.includes(walk.stops[0]));
-      if (pin) active=pin.button;
+      if (select) active = pins.find(p=>p.marker.indices.includes(walk.stops[0]))?.button || active;
       const points = walk.points.map(p=>map.project(panel.viewport,p.lat,p.lng));
       const xs = points.map(p=>p.x), ys = points.map(p=>p.y);
       const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
-      const zoom = Math.min((width-76)/(right-left),(height-76)/(bottom-top));
-      center({x:(left+right)/2,y:(top+bottom)/2},zoom,String(i));
-      if (select && pin) pin.button.click();
-    }
-    function updateWalk(useAlternate) {
-      if (!option) return;
-      option.checked = useAlternate;
-      canvas.classList.toggle('dm-alternate',useAlternate);
-      walks = originals.map((original,i)=>{
-        const walk = useAlternate && original.alternate || original;
-        const button = controls[i+1];
-        button.firstChild.textContent = walk.name+' ';
-        button.querySelector('small').textContent = map.distanceLabel(walk.meters);
-        for (const path of walkShapes[i].children) path.setAttribute('d',walk.path);
-        return walk;
-      });
+      const area = safeArea(String(i));
+      const zoom = Math.min((area.right-area.left)/(right-left),(area.bottom-area.top)/(bottom-top));
+      center({x:(left+right)/2,y:(top+bottom)/2},zoom,String(i),false);
+      if (select) onSelect(walk.stops[0]);
     }
     function changeWalk(useAlternate) {
       if (useAlternate) alternateWalks.add(panel);
       else alternateWalks.delete(panel);
-      // The program and full-day dialog use the same immutable panel.
-      for (const node of document.querySelectorAll('[data-map-city]')) {
-        const controller = controllers.get(node);
-        if (controller?.panel === panel) controller.updateWalk(useAlternate);
-      }
+      option.checked = useAlternate;
+      canvas.classList.toggle('dm-alternate',useAlternate);
+      walks = originals.map((original,i)=>{
+        const walk = useAlternate && original.alternate || original;
+        const label = controls[i+1].querySelector('span');
+        label.firstChild.textContent = walk.name;
+        label.querySelector('small').textContent = map.distanceLabel(walk.meters);
+        for (const path of walkShapes[i].children) path.setAttribute('d',walk.path);
+        return walk;
+      });
     }
-    controllers.set(card,{reveal,keepBelow,panel,updateWalk});
+    controllers.set(card,{reveal,resize});
     const locateButton = card.querySelector('[data-locate]');
     const note = card.querySelector('.dm-location-note');
     function clearLocation() {
@@ -307,7 +373,7 @@
           locateButton.disabled = false;
           if (!card.isConnected) return;
           const point = map.project(panel.viewport,coords.latitude,coords.longitude);
-          if (point.x<0 || point.x>width || point.y<0 || point.y>height) {
+          if (point.x<0 || point.x>WIDTH || point.y<0 || point.y>HEIGHT) {
             note.textContent='Вы за пределами этой карты. Выберите другой день или город.';
             return;
           }
@@ -320,41 +386,35 @@
         },fail,{enableHighAccuracy:true,maximumAge:0,timeout:12000});
       } catch (error) { fail(error); }
     });
-    if (alternateWalks.has(panel)) updateWalk(true);
+    if (alternateWalks.has(panel)) changeWalk(true);
     option?.addEventListener('change',()=>{
       changeWalk(option.checked);
-      const tab = controls.find(button=>button.getAttribute('aria-pressed')==='true');
-      const current = Number(tab?.dataset.mapFit);
-      const index = originals[current]?.alternate ? current : originals.findIndex(walk=>walk.alternate);
+      const index = originals[view.mode]?.alternate ? Number(view.mode) : originals.findIndex(walk=>walk.alternate);
       fitWalk(index);
     });
     zoomOut.addEventListener('click',()=>zoomBy(.5));
     zoomIn.addEventListener('click',()=>zoomBy(2));
+    reset?.addEventListener('click',()=>overview(true));
+    if (day) canvas.addEventListener('wheel',event=>{
+      if (!event.deltaY || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      const delta = event.deltaY * (event.deltaMode===1 ? 16 : event.deltaMode===2 ? height : 1);
+      const z = clamp(view.zoom*Math.exp(-delta*.002),minZoom,maxZoom);
+      if (z===minZoom) { overview(); return; }
+      const rect = canvas.getBoundingClientRect();
+      const shift = 1/view.zoom - 1/z;
+      move(z,view.x+(event.clientX-rect.left)*shift,view.y+(event.clientY-rect.top)*shift,view.mode==='all'?'':view.mode);
+    },{passive:false});
     card.addEventListener('click',event=>{
       const pin = event.target.closest('.dm-pin');
       if (pin) {
-        active=pin;
-        if (pin.dataset.cluster) reveal(pin);
+        reveal(pin);
+        onSelect(Number(pin.dataset.dmPoint),{fromPin:true});
         return;
       }
-      const toggle = card.querySelector('[data-toggle-stops]');
-      if (event.target.closest('[data-toggle-stops]')) {
-        toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
-        return;
-      }
-      const control = event.target.closest('[data-map-fit],[data-map-stop]');
+      const control = event.target.closest('[data-map-fit]');
       if (!control) return;
-      if (control.hasAttribute('data-map-stop')) {
-        const pin = pins.find(p=>p.marker.indices.includes(Number(control.dataset.mapStop)));
-        if (pin) {
-          active=pin.button;
-          if (active.hidden || active.dataset.cluster) reveal(active);
-          if (toggle.getAttribute('aria-expanded')==='true') {
-            toggle.setAttribute('aria-expanded','false');
-            active.focus({preventScroll:true});
-          }
-        }
-      } else if (control.dataset.mapFit==='all') move(1,0,0,'all');
+      if (control.dataset.mapFit==='all') overview();
       else fitWalk(Number(control.dataset.mapFit));
     });
     canvas.addEventListener('keydown',event=>{
@@ -362,30 +422,40 @@
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (Object.hasOwn(directions,event.key)) {
         const [dx,dy]=directions[event.key];
-        move(view.zoom,view.x+dx*55/view.zoom,view.y+dy*55/view.zoom);
+        move(view.zoom,view.x+dx*55/view.zoom,view.y+dy*55/view.zoom,view.mode==='all'?'':view.mode);
       } else if (event.key==='+' || event.key==='=') zoomBy(2);
       else if (event.key==='-') zoomBy(.5);
-      else if (event.key==='Home') move(1,0,0,'all');
+      else if (event.key==='Home') overview();
       else return;
       event.preventDefault();
     });
-    gestures(canvas,()=>view,maxZoom,move);
-    if (card.querySelector('[data-open-walk]')) fitWalk(0,false);
-    else draw();
+    gestures(canvas,()=>view,zoom=>clamp(zoom,minZoom,maxZoom),move);
+    resize();
+    observer.observe(canvas);
   }
 
-  function gestures(canvas,camera,maxZoom,move) {
+  function gestures(canvas,camera,limit,move) {
     const active = new Map();
-    let start, dragged=false, rect;
+    let start, dragged=false, rect, frame;
     function gesture() {
       const [a,b=a] = active.values();
-      return {x:((a.clientX+b.clientX)/2-rect.left)*width/rect.width,
-        y:((a.clientY+b.clientY)/2-rect.top)*height/rect.height,
-        span:Math.max(1, Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),view:camera()};
+      return {x:(a.clientX+b.clientX)/2-rect.left,y:(a.clientY+b.clientY)/2-rect.top,
+        span:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),view:camera()};
+    }
+    function pan() {
+      frame=null;
+      const current=gesture();
+      const v=start.view;
+      const z=limit(v.zoom*current.span/start.span);
+      move(z,v.x+start.x/v.zoom-current.x/z,v.y+start.y/v.zoom-current.y/z,v.mode==='all'?'':v.mode);
+    }
+    function flush() {
+      if (frame) { cancelAnimationFrame(frame); pan(); }
     }
     canvas.addEventListener('pointerdown',event=>{
       if (event.button!==0 || active.size>=2) return;
       if (!active.size) { dragged=false; rect=canvas.getBoundingClientRect(); }
+      flush();
       active.set(event.pointerId,event);
       start=gesture();
       event.target.setPointerCapture(event.pointerId);
@@ -393,15 +463,15 @@
     canvas.addEventListener('pointermove',event=>{
       if (!active.has(event.pointerId)) return;
       active.set(event.pointerId,event);
-      const current=gesture();
-      if (!dragged && Math.hypot(current.x-start.x,current.y-start.y)<5 && active.size===1) return;
+      if (!dragged && active.size===1 && Math.hypot(event.clientX-rect.left-start.x,event.clientY-rect.top-start.y)<5) return;
       dragged=true;
-      const v=start.view;
-      const z=clamp(v.zoom*current.span/start.span,1,maxZoom);
-      move(z,v.x+start.x/v.zoom-current.x/z,v.y+start.y/v.zoom-current.y/z);
+      frame ??= requestAnimationFrame(pan);
     });
     function release(event) {
-      if (active.delete(event.pointerId) && active.size) start=gesture();
+      if (!active.has(event.pointerId)) return;
+      flush();
+      active.delete(event.pointerId);
+      if (active.size) start=gesture();
     }
     for (const type of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(type,release);
     canvas.addEventListener('click',event=>{
@@ -411,7 +481,6 @@
 
   window.StreetMap = {
     mount,
-    reveal:button=>controllers.get(button.closest('[data-map-city]'))?.reveal(button),
-    keepBelow:(button,top)=>controllers.get(button.closest('[data-map-city]'))?.keepBelow(button,top)
+    reveal:button=>controllers.get(button.closest('[data-map-city]'))?.reveal(button)
   };
 })();

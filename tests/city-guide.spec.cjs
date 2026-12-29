@@ -16,10 +16,9 @@ test('the full map keeps every visit but Google previews only the chosen walk in
   await context.route('https://maps.google.com/**',r=>r.fulfill({contentType:'text/html',body:'<p>route</p>'}));
   await open(page,site);await nav(page,'itinerary');
   await selectDay(page,'2027-05-10');await openDayMap(page);
-  await page.getByRole('button',{name:'Карта города',exact:true}).click();
-  await expect(page.locator('#place-dialog .day-route-map')).toBeVisible();
-  const count=await page.locator('.day-map-stops li').count();expect(count).toBeGreaterThan(5);
-  await page.getByRole('button',{name:'Маршрут Google',exact:true}).click();
+  await expect(page.locator('#itinerary-map .day-route-map')).toBeVisible();
+  const count=await page.locator('.map-index li').count();expect(count).toBeGreaterThan(5);
+  await page.getByRole('button',{name:'Как добраться',exact:true}).click();
   await expect(page.locator('#map-frame')).toHaveCount(0);
   await page.locator('#day-directions [data-preview-walk="tokyo_10_a"]').click();
   const url=new URL(await page.locator('#map-frame').getAttribute('src'));
@@ -30,9 +29,10 @@ test('the full map keeps every visit but Google previews only the chosen walk in
   expect(second.searchParams.get('daddr')).toContain('Kappabashi');
   expect(second.searchParams.get('daddr')).not.toContain('Hotel');
   await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
+  await page.getByRole('button',{name:'Свернуть карту'}).click();
   await context.setOffline(true);
   await openDayMap(page);
-  await expect(page.locator('#place-dialog .day-route-map')).toBeVisible();
+  await expect(page.locator('#itinerary-map .day-route-map')).toBeVisible();
 });
 test('reference area map and pronunciation cards work offline in both themes',async({page,context,site})=>{
   await open(page,site);await context.setOffline(true);
@@ -87,8 +87,8 @@ for(const width of [360,390,430])test('reference and daily map fit both themes a
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     }
     await nav(page,'itinerary');await openDayMap(page);
-    await page.getByRole('button',{name:'Карта города',exact:true}).click();
+    await expect(page.locator('#itinerary-map .dm-city-canvas')).toBeInViewport();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.getByRole('button',{name:'Закрыть подробности',exact:true}).click();
+    await page.getByRole('button',{name:'Свернуть карту'}).click();
   }
 });

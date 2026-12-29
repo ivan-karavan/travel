@@ -41,6 +41,8 @@ test('matched optional food stops keep their type and optional text',async({page
   await page.getByRole('button',{name:'Карта',exact:true}).click();
   await page.locator('#itinerary-map').getByRole('button',{name:/Nakatanidou/}).click();
   const selected=page.locator('#itinerary-map .dm-selected').filter({hasText:'Nakatanidou'});
+  await selected.getByRole('button',{name:'О месте'}).click();
+  await expect(selected.locator('.map-card-body')).toBeVisible();
   await expect(selected).toContainText('по желанию');
   await expect(selected).toContainText('перекус');
   await expect(selected).toContainText('Tabelog 3.72');
@@ -111,6 +113,7 @@ test('hotel links open the corresponding offline Japanese address',async({page,c
   await open(page,site,'#day/2027-05-10');
   await context.setOffline(true);
   await page.getByRole('button',{name:'Карта',exact:true}).click();
+  await page.getByRole('button',{name:'О месте'}).click();
   await page.locator('.dm-selected').getByRole('link',{name:'Жильё'}).click();
   await expect(page.locator('#hotel-0 [lang=ja]')).toBeVisible();
   await expect(page.locator('#hotel-0 [lang=ja]')).toContainText('東京都江東区白河');

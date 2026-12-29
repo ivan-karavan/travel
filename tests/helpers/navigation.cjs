@@ -27,7 +27,8 @@ async function checked(page,name){
 }
 async function openDayMap(page){
   await page.getByRole('button',{name:'Карта',exact:true}).click();
-  await page.getByRole('button',{name:'Карта всего дня',exact:true}).click();
+  await page.getByRole('button',{name:'На весь экран',exact:true}).click();
+  await expect(page.locator('#itinerary-map[data-expanded]')).toBeVisible();
 }
 async function selectDay(page,date){
   const choice=page.locator('#date-'+date);

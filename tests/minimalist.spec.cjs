@@ -23,6 +23,8 @@ test('food pin shows its own rating and returns from details to the same selecti
   const pin=page.locator('#itinerary-map').getByRole('button',{name:/Namiki Yabusoba/});
   await pin.click();
   const selected=page.locator('#itinerary-map .dm-selected').filter({hasText:'Namiki Yabusoba'});
+  await selected.getByRole('button',{name:'О месте'}).click();
+  await expect(selected.getByRole('link',{name:'Tabelog 3.66',exact:true})).toBeVisible();
   await expect(selected).toContainText('Tabelog 3.66');
   await expect(selected).toContainText('1,000–2,300');
   const details=selected.getByRole('button',{name:'Подробнее',exact:true});
@@ -43,6 +45,7 @@ test('Arashiyama keeps both tofu branches separate on the map',async({page,site}
   await page.getByRole('button',{name:'Карта',exact:true}).click();
   await page.locator('#itinerary-map .dm-pin.dm-type-food').click();
   const card=page.locator('#itinerary-map .dm-selected');
+  await card.getByRole('button',{name:'О месте'}).click();
   await expect(card.locator('.map-card-note')).toContainText('Северный филиал');
   await card.locator('.meal-choices summary').click();
   await card.getByRole('button',{name:/Saga Tofu Ine Honten/}).click();

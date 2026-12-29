@@ -300,15 +300,17 @@ test('the offline stop list selects the right city, marker and visit without ope
   await open(page, site, '#day/2027-05-21');
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Карта', exact: true }).click();
-  await page.getByRole('button', { name: 'Карта всего дня' }).click();
-  const modal = page.getByRole('dialog');
-  const stop = modal.locator('.day-map-stops').getByRole('button', { name: /Нигацудо/ });
+  await page.getByRole('button', { name: 'На весь экран' }).click();
+  const map = page.locator('#itinerary-map');
+  await map.locator('[data-toggle-stops]').click();
+  const stop = map.locator('.map-index').getByRole('button', { name: /Нигацудо/ });
   expect(await stop.count()).toBe(1);
   await stop.click();
-  const pin = modal.locator('[aria-pressed=true].dm-pin').filter({ hasText: '6' });
+  const pin = map.locator('[aria-pressed=true].dm-pin').filter({ hasText: '6' });
   await expect(pin).toHaveAccessibleName(/Нигацудо/);
-  await expect(modal.locator('.dm-selected').filter({ hasText: 'Нигацудо' })).toBeInViewport();
-  await expect(modal.locator('iframe')).toHaveCount(0);
+  await expect(map.locator('[data-map-city=nara]')).toBeVisible();
+  await expect(map.locator('.dm-selected').filter({ hasText: 'Нигацудо' })).toBeInViewport();
+  await expect(map.locator('iframe')).toHaveCount(0);
 });
 
 test('preparation opens transfer directly from settings and labels both theme choices', async ({ page, site }) => {
@@ -524,17 +526,19 @@ test('a restaurant lists its meal slots and jumps to an expanded list in the rig
   await expect(page.locator('#place-query')).toHaveValue('Sizuya');
 });
 
-test('a selected stop and its caption stay below the sticky dialog header on a small phone', async ({ page, site }) => {
+test('a selected stop and its caption stay inside the enlarged map on a small phone', async ({ page, site }) => {
   await page.setViewportSize({ width:320, height:660 });
   await open(page, site, '#day/2027-05-19');
   await page.getByRole('button', { name:'Карта', exact:true }).click();
-  await page.getByRole('button', { name:'Карта всего дня' }).click();
-  await page.locator('[data-day-stop="9"]').click();
-  const visible = await page.getByRole('dialog').evaluate(modal => {
-    const header = modal.querySelector('header').getBoundingClientRect();
-    const pin = modal.querySelector('.dm-pin[aria-pressed=true]').getBoundingClientRect();
-    const caption = modal.querySelector('.dm-selected').getBoundingClientRect();
-    return { top: pin.top - header.bottom, bottom: modal.getBoundingClientRect().bottom - caption.bottom };
+  await page.getByRole('button', { name:'На весь экран' }).click();
+  await page.locator('[data-toggle-stops]').click();
+  await page.locator('[data-map-stop="9"]').click();
+  await expect(page.locator('.dm-selected')).toBeVisible();
+  const visible = await page.locator('#itinerary-map').evaluate(map => {
+    const header = map.querySelector('[data-toggle-walks]').getBoundingClientRect();
+    const pin = map.querySelector('.dm-pin[aria-pressed=true]').getBoundingClientRect();
+    const caption = map.querySelector('.dm-selected').getBoundingClientRect();
+    return { top: pin.top - header.bottom, bottom: map.getBoundingClientRect().bottom - caption.bottom };
   });
   expect(visible.top).toBeGreaterThanOrEqual(0);
   expect(visible.bottom).toBeGreaterThanOrEqual(0);
@@ -647,7 +651,7 @@ test('standalone guide chapters reference a visible heading, and both route cont
   await page.locator('[data-nav=itinerary]').click();
   await expect(page.getByRole('group', {name:'Вид маршрута'})).toBeVisible();
   await page.getByRole('button', {name:'Карта', exact:true}).click();
-  await page.locator('.map-legend > summary').click();
+  await page.getByRole('button',{name:'О карте',exact:true}).click();
   await expect(page.getByRole('group', {name:'Обозначения на карте'})).toBeVisible();
 });
 

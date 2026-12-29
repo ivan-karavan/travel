@@ -58,16 +58,17 @@
     }
     return points;
   }
-  function placeMarkers(markers, spacing = 52, groupNearby = false) {
+  function placeMarkers(markers, spacing = 52, groupNearby = false, bounds = {left:32,top:32,right:WIDTH-32,bottom:HEIGHT-32}) {
+    const {left,top,right,bottom} = bounds;
     const placed = [];
     for (const marker of markers) {
       const {x,y} = marker.anchor;
-      const candidates = [{x:Math.max(32,Math.min(WIDTH-32,x)),y:Math.max(32,Math.min(HEIGHT-32,y))}];
+      const candidates = [{x:Math.max(left,Math.min(right,x)),y:Math.max(top,Math.min(bottom,y))}];
       // Find the nearest clear touch target. The dot stays on the actual coordinates.
       for (let r=spacing/2; r<=spacing*(groupNearby ? .75 : 3); r+=spacing/4) {
         for (let a=0;a<16;a++) {
           const dx = x + r * Math.cos(a*Math.PI/8), dy = y + r * Math.sin(a*Math.PI/8);
-          if (dx>=32 && dx<=WIDTH-32 && dy>=32 && dy<=HEIGHT-32) candidates.push({x:dx,y:dy});
+          if (dx>=left && dx<=right && dy>=top && dy<=bottom) candidates.push({x:dx,y:dy});
         }
       }
       if (!groupNearby) {
@@ -120,7 +121,7 @@
     return {panels,journey};
   }
   function symbol(type) {
-    const drawing = extraSymbols[type] || sharedSymbols[type]?.drawing || '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/>';
+    const drawing = extraSymbols[type] || sharedSymbols[type]?.drawing || globalThis.PlannerIcons?.[type] || '<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/>';
     return `<svg class="dm-symbol" data-map-symbol="${type}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawing}</svg>`;
   }
   function geographicLayer(panel) {
@@ -150,56 +151,92 @@
       }).join('')
     };
   }
-  function cityPanel(panel,options) {
+  function initialStop(panel, options) {
+    const saved = panel.stops.find(stop => stop.index === options.selection?.index)?.index
+      ?? options.selection?.[panel.city.id]
+      ?? panel.stops.find(stop => stop.index === options.currentPoint)?.index;
+    if (saved != null) return {index:saved};
+    const walks = panelWalks(panel,options);
+    if (walks.length && (panel.viewport.north-panel.viewport.south > .052 || panel.markers.length > 11)) {
+      return {index:walks[0].stops[0], walk:true};
+    }
+    const first = panel.markers.find(marker=>marker.type==='hotel')
+      || panel.markers.find(marker=>!['station','airport','food'].includes(marker.type)) || panel.markers[0];
+    return {index:first.indices[0]};
+  }
+
+  function cityPanel(panel,options,visit) {
     const walks = panelWalks(panel,options);
     const transit = transitLayer(panel,options.transit);
     const alternate = options.alternateTransit && walks.some(walk=>walk.alternate)
       ? transitLayer(panel,options.alternateTransit) : null;
-    const saved = options.selection?.[panel.city.id]
-      ?? panel.stops.find(stop => stop.index === options.currentPoint)?.index;
-    const openWalk = options.compact && saved == null && walks.length && (panel.viewport.north-panel.viewport.south > .052 || panel.markers.length > 11);
-    const index = openWalk ? walks[0].stops[0] : saved;
-    const selected = panel.markers.find(marker=>marker.indices.includes(index)) || panel.markers.find(marker=>marker.type==='hotel') || panel.markers.find(marker=>!['station','airport','food'].includes(marker.type)) || panel.markers[0];
-    const heading = options.reference || (options.compact && !options.multiple) ? '' : `<div class="dm-city-heading"><h3>${escape(panel.city.name)}</h3><span>${stopLabel(panel.stops.length)}</span></div>`;
-    const tools = `<div class="dm-tools" role="group" aria-label="Масштаб и прогулки">
-      <div class="dm-views">
-        <button type="button" data-map-fit="all" aria-pressed="true">Все точки</button>
-        ${walks.map((walk,i)=>`<button type="button" data-map-fit="${i}" aria-pressed="false">${escape(walk.name)} <small>${distanceLabel(walk.meters)}</small></button>`).join('')}
-      </div>
-      <button type="button" data-zoom="-1" aria-label="Отдалить" disabled>−</button>
-      <button type="button" data-zoom="1" aria-label="Приблизить">+</button>
+    const {index,walk} = initialStop(panel,options);
+    const selected = panel.markers.find(marker=>marker.indices.includes(visit ?? index));
+    const {reference} = options;
+    const icon = options.icon || symbol;
+    const id = (reference ? 'tg-' : 'itinerary-') + panel.city.id;
+    const detailId = reference ? 'tg-point-detail' : 'map-visit';
+    const views = `<div class="dm-views" role="group" aria-label="Обзор и прогулки">
+      <button type="button" data-map-fit="all" aria-pressed="true">Все точки</button>
+      ${walks.map((walk,i)=>`<button type="button" data-map-fit="${i}" aria-pressed="false">
+        ${icon('walk')}<span>${escape(walk.name)}<small>${distanceLabel(walk.meters)}</small></span></button>`).join('')}
     </div>`;
-    const id = (options.idPrefix || 'dm-')+panel.city.id;
-    const detailId = options.reference ? 'tg-point-detail' : id+'-detail';
-    const stops = options.compact ? `<button type="button" data-toggle-stops aria-expanded="false" aria-controls="${id}-stops">Остановки · ${panel.stops.length}</button><ol class="map-index" id="${id}-stops">${panel.stops.map(stop =>
-      `<li><button type="button" data-map-stop="${stop.index}" aria-pressed="${selected.indices.includes(stop.index)}">
-        <span>${stop.index+1}</span>${escape(stop.point.name)}</button></li>`).join('')}</ol>` : '';
-    return `<section class="dm-city-card" data-city="${escape(panel.city.id)}" data-map-city="${escape(panel.city.id)}">${heading}
-      <div class="dm-frame" ${openWalk?'data-open-walk':''}>
-      ${tools}
-      ${walks.some(walk=>walk.alternate) ? `<label class="dm-choice"><input type="checkbox" data-walk-choice>${escape(options.choice)}</label>` : ''}
-      <div class="dm-city-canvas day-route-map" tabindex="0" role="group" aria-label="${escape(panel.city.name)}. Стрелки сдвигают карту, плюс и минус меняют масштаб.">
-        <svg class="dm-map" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${escape(panel.city.name)} · ${walks.length ? 'Пешие маршруты и остановки' : 'Остановки'}">
-          <g data-streets></g>
-          ${geographicLayer(panel)}
-          ${transit.paths ? `<g class="dm-transit"><g>${transit.paths}</g>${alternate ? `<g>${alternate.paths}</g>` : ''}</g>` : ''}
-          ${walks.map((walk,i)=>`<g data-walk="${i}"><path class="dm-walk-border" d="${walk.path}"/><path class="dm-walk-line" d="${walk.path}"/></g>`).join('')}
-        </svg>
-        <svg class="dm-overlay" viewBox="0 0 ${WIDTH} ${HEIGHT}" aria-hidden="true"></svg>
-        ${transit.label ? `<span class="dm-transit-key"><span>${transit.label}</span>${alternate ? `<span>${alternate.label}</span>` : ''}</span>` : ''}
-        <span class="dm-scale"></span>
-      ${panel.markers.map(marker=>`<button type="button" class="dm-pin dm-type-${marker.type}${marker.optional?' dm-optional':''}" data-dm-point="${marker.indices[0]}" data-dm-visits="${marker.numbers.join(',')}" style="left:${marker.position.x/WIDTH*100}%;top:${marker.position.y/HEIGHT*100}%" aria-label="${marker.numbers.join(', ')}. ${escape(marker.point.name)} · ${typeNames[marker.type]}" aria-pressed="${marker===selected}" aria-controls="${detailId}">${symbol(marker.type)}<span>${marker.numbers.join('/')}</span></button>`).join('')}</div>
-      <div class="dm-attribution">
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
-        <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Исправить карту</a>
-        <button type="button" data-locate aria-describedby="${id}-location">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4"/>
-          </svg>Где я</button>
+    const zoom = `<button type="button" data-zoom="1" aria-label="Приблизить" title="Приблизить">+</button>
+      <button type="button" data-zoom="-1" aria-label="Отдалить" title="Отдалить" disabled>−</button>`;
+    const locate = `<button type="button" data-locate aria-label="Где я" title="Где я" aria-describedby="${id}-location">
+      ${icon('locate')}${reference?'Где я':''}</button>`;
+    return `<section class="dm-city-card" data-city="${escape(panel.city.id)}" data-map-city="${escape(panel.city.id)}" aria-label="${escape(panel.city.name)}">
+      <div class="dm-frame" ${walk && (visit == null || visit===index)?'data-open-walk':''}>
+        ${reference ? `<div class="dm-tools">${views}${zoom}</div>` : walks.length ? `
+          <button type="button" class="dm-walk-picker" data-toggle-walks aria-expanded="false" aria-controls="map-walks">
+            ${icon('walk')}<span>Прогулки</span>${icon('chevron')}
+          </button>
+          <div class="dm-paths" id="map-walks">
+            <div class="dm-tools">${views}</div>
+            ${walks.some(walk=>walk.alternate) ? `<label class="dm-choice"><input type="checkbox" data-walk-choice><span>${escape(options.choice)}</span></label>` : ''}
+          </div>` : ''}
+        <div class="dm-surface">
+          <div class="dm-city-canvas day-route-map" tabindex="0" role="group" aria-label="${escape(panel.city.name)}. Стрелки сдвигают карту, плюс и минус меняют масштаб.">
+            <svg class="dm-map" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${escape(panel.city.name)} · ${walks.length ? 'Пешие маршруты и остановки' : 'Остановки'}">
+              <g data-streets></g>
+              ${geographicLayer(panel)}
+              ${transit.paths ? `<g class="dm-transit"><g>${transit.paths}</g>${alternate ? `<g>${alternate.paths}</g>` : ''}</g>` : ''}
+              ${walks.map((walk,i)=>`<g data-walk="${i}"><path class="dm-walk-border" d="${walk.path}"/><path class="dm-walk-line" d="${walk.path}"/></g>`).join('')}
+            </svg>
+            <svg class="dm-overlay" viewBox="0 0 ${WIDTH} ${HEIGHT}" aria-hidden="true"></svg>
+            ${transit.label ? `<span class="dm-transit-key"><span>${transit.label}</span>${alternate ? `<span>${alternate.label}</span>` : ''}</span>` : ''}
+            <span class="dm-scale"></span>
+            ${panel.markers.map(marker=>`<button type="button" class="dm-pin dm-type-${marker.type}${marker.optional?' dm-optional':''}" data-dm-point="${marker.indices[0]}" data-dm-visits="${marker.numbers.join(',')}" aria-label="${marker.numbers.join(', ')}. ${escape(marker.point.name)} · ${typeNames[marker.type]}" aria-pressed="${marker===selected}" aria-controls="${detailId}">${symbol(marker.type)}<span>${marker.numbers.join('/')}</span></button>`).join('')}
+          </div>
+          ${reference ? '' : `<div class="dm-float">
+            <button type="button" data-action="day-map" aria-label="На весь экран" title="На весь экран">${icon('expand')}${icon('collapse')}</button>
+            ${zoom}${locate}
+            <button type="button" data-reset-view aria-label="Показать весь город" title="Показать весь город">${icon('reset')}</button>
+          </div>`}
+          <div class="dm-attribution">
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>
+            ${reference ? `<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Исправить карту</a>${locate}` : ''}
+          </div>
+          <div id="${id}-location" class="dm-location-note" role="status"></div>
+        </div>
       </div>
-      <div id="${id}-location" class="dm-location-note" role="status"></div>
+      ${reference ? `<div class="dm-selected tg-detail" id="${detailId}" aria-live="polite">${options.renderDetails(selected,panel)}</div>${sources(panel)}` : ''}
+    </section>`;
+  }
+
+  function sources(panel) {
+    return `<details class="dm-sources"><summary>Источники · ${escape(panel.city.name)}</summary><ul>${(panel.city.sources||[]).map(url=>`<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(new URL(url).hostname.replace(/^www\./,''))}</a></li>`).join('')}</ul></details>`;
+  }
+  function legend(model) {
+    const usedTypes = new Set(model.panels.flatMap(panel=>panel.markers.map(marker=>marker.type)));
+    return `<div class="dm-legend" role="group" aria-label="Обозначения на карте">
+        ${Object.keys(typeNames).filter(type=>usedTypes.has(type)).map(type=>`<span class="dm-type-${type}">${symbol(type)}${typeNames[type]}</span>`).join('')}
       </div>
-      <div class="dm-selected${options.reference?' tg-detail':''}" id="${detailId}" aria-live="polite">${options.renderDetails?.(selected,panel) ?? markerDetails(selected)}</div>${stops}<details class="dm-sources"><summary>Источники · ${escape(panel.city.name)}</summary><ul>${(panel.city.sources||[]).map(url=>`<li><a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(new URL(url).hostname.replace(/^www\./,''))}</a></li>`).join('')}</ul></details></section>`;
+      <p>Номера идут по порядку остановок. Два номера у одного места означают, что вы вернётесь сюда. Нажмите метку с плюсом, чтобы рассмотреть соседние места.</p>
+      <p>Сплошная линия показывает путь пешком, пунктир — местный транспорт. Междугородние переезды и перелёты есть в программе дня.</p>
+      <p>Подробные улицы есть вблизи остановок. Карта не учитывает временные перекрытия. В парках и храмах следуйте указателям.</p>
+      <p>Улицы и пути — <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> и <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM</a>. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Сообщить об ошибке</a></p>
+      ${model.panels.map(sources).join('')}`;
   }
   // Geometry is immutable for a day variant. Rendering and event handling share it.
   const models = new WeakMap();
@@ -231,49 +268,174 @@
     paths.set(panel,{source:options.walks,walks});
     return walks;
   }
+  function panelFor(model,index) {
+    return model.panels.find(panel=>panel.stops.some(stop=>stop.index===index)) || model.panels[0];
+  }
+  function stopList(model,options) {
+    const stops = model.panels.flatMap(panel=>panel.stops.map(stop=>({...stop,city:panel.city}))).sort((a,b)=>a.index-b.index);
+    return `<ol class="map-index" id="day-stops" aria-label="Остановки по порядку">${stops.map(({index,point,type,city},i)=>{
+      const cityHeading = model.panels.length>1 && city!==stops[i-1]?.city;
+      const time = options.visitTime?.(index);
+      return `<li data-city="${escape(city.id)}">
+        ${cityHeading ? `<div class="dm-list-city">${escape(options.cityName?.(city) || city.name)}</div>` : ''}
+        <button type="button" data-map-stop="${index}" aria-pressed="false" aria-controls="map-visit">
+          <span class="dm-number">${index+1}</span><span>${escape(point.name)}${point.optional?'<small>По желанию</small>':''}</span>
+          ${time ? `<time>${escape(time)}</time>` : symbol(type)}
+        </button>
+      </li>`;
+    }).join('')}</ol>`;
+  }
   function render(points,atlas,options = {}) {
     const model = getModel(points,atlas);
-    if (options.reference) return `<div class="dm-atlas">${cityPanel(model.panels[0],options)}</div>`;
-    const usedTypes = new Set(model.panels.flatMap(panel=>panel.markers.map(marker=>marker.type)));
-    const journey = model.journey.length>1 ? `<div class="dm-journey" role="group" aria-label="Переезды между городами">
-      ${model.journey.map((leg,i)=>`${i?`<span class="dm-transfer">${leg.via==='Перелёт'?symbol('airport'):'→'}<small class="sr-only">${leg.via}</small></span>`:''}
-        <span class="dm-journey-city" data-city="${escape(leg.id)}">${escape(leg.name)}</span>`).join('')}</div>` : '';
-    return `<div class="dm-atlas">${journey}
-      ${model.panels.map(panel=>cityPanel(panel,{...options,multiple:model.panels.length>1})).join('')}
-      <div class="dm-legend" role="group" aria-label="Обозначения на карте">
-        ${Object.keys(typeNames).filter(type=>usedTypes.has(type)).map(type=>`<span class="dm-type-${type}">${symbol(type)}${typeNames[type]}</span>`).join('')}
+    if (!model.panels.length) return '';
+    const panel = panelFor(model,options.selection?.index ?? options.currentPoint);
+    if (options.reference) return `<div class="dm-atlas">${cityPanel(panel,options)}</div>`;
+    const icon = options.icon || symbol;
+    const cities = [...new Set(model.journey.map(leg=>leg.id))].map(id=>model.panels.find(p=>p.city.id===id).city);
+    return `<div class="dm-atlas dm-day">
+      <div class="dm-stage">
+        ${cities.length>1 ? `<div class="dm-cities" role="group" aria-label="Город на карте">${cities.map(city=>
+          `<button type="button" data-switch-city="${city.id}" data-city="${city.id}" aria-pressed="${city===panel.city}">${escape(options.cityName?.(city) || city.name)}</button>`).join('')}</div>` : ''}
+        <div class="dm-city-slot">${cityPanel(panel,options)}</div>
       </div>
-      <p class="dm-caption">Номера показывают порядок остановок. Нажмите метку с плюсом, чтобы разделить близкие точки.
-        Сплошная линия — пешком, пунктир — участки местного транспорта. Подробные улицы есть в районах остановок.
-        Пути рассчитаны по данным <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
-        и <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener noreferrer">OSRM</a>. На месте следуйте указателям и открытым проходам.</p>
+      <div class="dm-backdrop" aria-hidden="true"></div>
+      <aside class="dm-sidebar" aria-label="Остановки дня">
+        <div class="dm-actions">
+          <button type="button" data-toggle-stops aria-controls="day-stops" aria-expanded="false">${icon('list')}Остановки <span>${points.length}</span></button>
+          <button type="button" data-close-list aria-label="Закрыть список">${icon('close')}</button>
+          <h3>${stopLabel(points.length)}</h3>
+          ${options.directions ? `<button type="button" data-action="day-directions">${icon('route')}Как добраться</button>` : ''}
+          <button type="button" data-action="map-info" aria-label="О карте" title="О карте">${icon('info')}</button>
+        </div>
+        <div class="dm-current">
+          <div class="dm-stepper">
+            <button type="button" data-visit="-1" aria-label="Предыдущая остановка" title="Предыдущая остановка">${icon('chevron')}</button>
+            <button type="button" data-visit="1" aria-label="Следующая остановка" title="Следующая остановка">${icon('chevron')}</button>
+          </div>
+          <div class="dm-selected" id="map-visit" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        ${stopList(model,options)}
+      </aside>
     </div>`;
   }
-  const roots = new WeakMap();
-  function mount(root,points,atlas,options = {}) {
-    if (!root) return;
-    const model = getModel(points,atlas);
-    for (const card of root.querySelectorAll('[data-map-city]')) {
-      const panel = model.panels.find(p=>p.city.id===card.dataset.mapCity);
-      window.StreetMap.mount(card,panel,panelWalks(panel,options));
-    }
-    if (roots.has(root)) {roots.set(root,{model,options});return;}
-    roots.set(root,{model,options});
-    root.addEventListener('click',event=>{
-      const button = event.target.closest('[data-dm-point],[data-map-stop]');
-      if (!button || !root.contains(button)) return;
-      const panelNode = button.closest('[data-map-city]');
-      const {model,options} = roots.get(root);
-      const panel = model.panels.find(panel=>panel.city.id===panelNode.dataset.mapCity);
-      const marker = panel.markers.find(marker=>marker.indices.includes(Number(button.dataset.dmPoint ?? button.dataset.mapStop)));
-      panelNode.querySelectorAll('[data-dm-point],[data-map-stop]').forEach(node=>{
-        const index = Number(node.dataset.dmPoint ?? node.dataset.mapStop);
-        node.setAttribute('aria-pressed',String(marker.indices.includes(index)));
-      });
-      const selected = panelNode.querySelector('.dm-selected');
-      selected.innerHTML = options.renderDetails?.(marker,panel) ?? markerDetails(marker);
-      options.onSelect?.(marker,panel.city.id,panelNode);
+
+  function swipeVisits(detail,step) {
+    let start;
+    detail.addEventListener('pointerdown',event=>{
+      if (event.pointerType!=='touch' || !event.isPrimary || event.target.closest('button,a,summary')) return;
+      start = {id:event.pointerId,x:event.clientX,y:event.clientY};
+      detail.setPointerCapture(event.pointerId);
     });
+    detail.addEventListener('pointerup',event=>{
+      if (event.pointerId!==start?.id) return;
+      const dx = event.clientX-start.x, dy = event.clientY-start.y;
+      if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.5) step(-Math.sign(dx));
+      start = null;
+    });
+    detail.addEventListener('lostpointercapture',()=>{ start=null; });
+  }
+
+  // A visit is a position in the day's list. A pin can represent several visits.
+  function mount(root,points,atlas,options = {}) {
+    const model = getModel(points,atlas);
+    const selection = options.selection || {};
+    let currentIndex;
+    const street = window.StreetMap;
+    let panel = panelFor(model,selection.index ?? options.currentPoint);
+    let card = root.querySelector('[data-map-city]');
+    if (!card) return;
+    const detail = root.querySelector('.dm-selected');
+    const list = root.querySelector('.map-index');
+    const rows = Array.from(root.querySelectorAll('[data-map-stop]'));
+    const controls = Array.from(root.querySelectorAll('[data-visit]'));
+    const cities = Array.from(root.querySelectorAll('[data-switch-city]'));
+    const pinAt = index=>Array.from(card.querySelectorAll('[data-dm-visits]'))
+      .find(pin=>pin.dataset.dmVisits.split(',').includes(String(index+1)));
+
+    function select(index,{initial=false,fromPin=false} = {}) {
+      const marker = panel.markers.find(marker=>marker.indices.includes(index));
+      if (!marker) return;
+      if (fromPin && marker.indices.includes(currentIndex)) index = currentIndex;
+      currentIndex = index;
+      if (!initial) selection.index = selection[panel.city.id] = index;
+      for (const pin of card.querySelectorAll('[data-dm-point]')) {
+        pin.setAttribute('aria-pressed',String(Number(pin.dataset.dmPoint)===marker.indices[0]));
+      }
+      detail.innerHTML = options.renderDetails?.(marker,panel,index) ?? markerDetails(marker);
+      detail.scrollTop = 0;
+      if (list) {
+        rows.forEach((row,i)=>row.setAttribute('aria-pressed',String(i===index)));
+        controls.forEach(button=>button.disabled = !points[index+Number(button.dataset.visit)]);
+        root.querySelector('.dm-sidebar').dataset.city = panel.city.id;
+        options.onSelect?.(root);
+        revealRow();
+      }
+    }
+    function revealRow() {
+      const row = rows[currentIndex];
+      if (!list.clientHeight) return;
+      const top = row.offsetTop, bottom = top + row.offsetHeight;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (bottom > list.scrollTop+list.clientHeight) list.scrollTop = bottom-list.clientHeight;
+    }
+    function attach() {
+      street.mount(card,panel,panelWalks(panel,options),select);
+      const start = initialStop(panel,options);
+      select(start.index,{initial:true});
+      if (selection.index==null && start.index===options.currentPoint) street.reveal(pinAt(start.index));
+    }
+    function visit(index,focus = false) {
+      const next = panelFor(model,index);
+      if (panel!==next) {
+        panel = next;
+        const slot = root.querySelector('.dm-city-slot');
+        slot.innerHTML = cityPanel(panel,options,index);
+        card = slot.firstElementChild;
+        cities.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.switchCity===panel.city.id)));
+        street.mount(card,panel,panelWalks(panel,options),select);
+      }
+      const pin = pinAt(index);
+      if (!pin) return;
+      street.reveal(pin);
+      select(index);
+      if (focus) pin.focus({preventScroll:true});
+    }
+    attach();
+    if (options.reference) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    function step(delta) {
+      const index = currentIndex + delta;
+      if (!points[index]) return;
+      visit(index);
+      if (!reduced.matches) detail.animate([
+        {transform:'translateX('+delta*18+'px)',opacity:.55}, {transform:'translateX(0)',opacity:1}
+      ],{duration:160,easing:'ease-out'});
+    }
+    swipeVisits(detail,step);
+    list.addEventListener('keydown',event=>{
+      if (!event.target.matches('[data-map-stop]')) return;
+      const index = Number(event.target.dataset.mapStop);
+      const keys = {ArrowDown:index+1,ArrowUp:index-1,Home:0,End:rows.length-1};
+      if (!Object.hasOwn(keys,event.key)) return;
+      event.preventDefault();
+      rows[keys[event.key]]?.focus();
+    });
+    root.addEventListener('click',event=>{
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.visit) step(Number(button.dataset.visit));
+      if (button.dataset.mapStop != null) {
+        const close = root.dataset.sheet==='stops';
+        if (close) options.closeList();
+        else button.focus({preventScroll:true});
+        visit(Number(button.dataset.mapStop),close);
+      }
+      if (button.dataset.switchCity && button.dataset.switchCity!==panel.city.id) {
+        const next = model.panels.find(p=>p.city.id===button.dataset.switchCity);
+        visit(initialStop(next,options).index);
+      }
+    });
+    return {visit, revealRow, legend:()=>legend(model)};
   }
   return {buildModel,getModel,project,classify,render,mount,markerDetails,stopLabel,decodePath,placeMarkers,svgPath,distanceLabel,streets:{}};
 }));
