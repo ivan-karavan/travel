@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      build_id: ${{ steps.app.outputs.build_id }}
     permissions:
       contents: read
       pages: read
@@ -36,6 +38,7 @@ jobs:
       - name: Install test browser
         run: npx playwright install --with-deps chromium
       - name: Build and test offline application
+        id: app
         run: npm run test:prod
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
@@ -51,6 +54,8 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     permissions:
       contents: read
       pages: write
@@ -62,3 +67,38 @@ jobs:
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  verify:
+    name: Verify published PWA
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install test browsers
+        run: npx playwright install --with-deps chromium webkit
+      - name: Check published build and offline navigation
+        env:
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
+          PAGES_BUILD_ID: ${{ needs.build.outputs.build_id }}
+        run: npm run test:live
+      - name: Save Playwright diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pages-diagnostics-${{ github.run_attempt }}
+          path: test-results/live/
+          retention-days: 7
+          if-no-files-found: ignore
