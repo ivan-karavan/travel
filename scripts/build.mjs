@@ -6,24 +6,46 @@ import plannerCore from '../assets/planner-core.js';
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const jsonForHtml = (value, indent) => JSON.stringify(value, null, indent).replace(/</g, '\\u003c');
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+function foodMapRow(place) {
+  const score = place.tabelog_score ? ' · TB ' + escape(place.tabelog_score) : '';
+  return `<tr><td>${escape(plannerCore.cityName(place.city))}</td><td><a href="${escape(place.google_maps_url)}" target="_blank" rel="noopener">${escape(place.name)}</a><br><span class="small">${escape(place.name_ja)}${score}</span></td><td>${escape(place.budget_jpy_text)}<br><span class="small">${escape(place.notes)}</span></td></tr>`;
+}
+
+function foodCsv(places) {
+  const header = '\uFEFFНазвание,Место,Город,Тип,Приоритет,Бюджет на человека / единица,Tabelog,Ограничения,Google Maps,Источник отзывов,Официальный сайт';
+  const cell = value => /[",\r\n]/.test(value) ? '"' + String(value).replaceAll('"','""') + '"' : value;
+  const rows = places.map(place => [
+    [place.name,place.name_ja].filter(Boolean).join(' / '), place.location_query, plannerCore.cityName(place.city),
+    place.category, place.priority, place.budget_jpy_text, place.tabelog_score, place.notes,
+    place.google_maps_url, place.tabelog_url, place.official_url
+  ].map(cell).join(','));
+  return [header,...rows,''].join('\n');
+}
 
 export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir, 'dist') } = {}) {
   const canonicalPath = resolve(rootDir, 'japan-2027.html');
-  let html = await readFile(canonicalPath, 'utf8');
-  let schedule;
+  const source = await readFile(canonicalPath, 'utf8');
+  let html = source;
+  let schedule, places;
   for (const [id, file] of [['places', 'japan-food-places.json'], ['walks', 'japan-daily-walks.json'], ['schedule', 'japan-day-schedule.json'], ['reference', 'japan-reference.json'], ['city-atlas', 'japan-city-atlas.json'], ['food-guide', 'japan-food-guide.json']]) {
     const data = JSON.parse(await readFile(resolve(rootDir, 'maps', file), 'utf8'));
     if (id === 'schedule') {
       schedule = data;
       for (const day of data.days) for (const variant of day.variants) plannerCore.summarizeTiming(variant);
     }
-    if (id === 'places' && data.count !== data.places.length) throw new Error('Food map count differs from actual places');
+    if (id === 'places') {
+      if (data.count !== data.places.length) throw new Error('Food map count differs from actual places');
+      places = data.places;
+    }
     const expression = new RegExp('(<script id="' + id + '-data" type="application/json">)[\\s\\S]*?(</script>)');
     if (!expression.test(html)) throw new Error('Missing embedded dataset: ' + id);
     const serialized = jsonForHtml(data, 2);
     html = html.replace(expression, (_match, start, end) => start + '\n' + serialized + '\n' + end);
   }
-  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  html = html.replace(/(<details id="food-map-points">[\s\S]*?<tbody>)[\s\S]*?(<\/tbody>)/,
+    (_, start, end) => start + places.map(foodMapRow).join('') + end);
   html = html.replace(/(<section[^>]*id="route"[^>]*>[\s\S]*?<table[^>]*>)([\s\S]*?)(<\/table>)/, (_match, start, table, end) => {
     table = table.replace(/<th data-timing-column>[\s\S]*?<\/th>/g, '').replace(/<td data-timing-date="[^"]+">[\s\S]*?<\/td>/g, '');
     table = table.replace(/(<thead>[\s\S]*?)(<\/tr>)/, '$1<th data-timing-column>Время программы</th>$2');
@@ -45,7 +67,13 @@ export async function build({ rootDir = projectRoot, outputDir = resolve(rootDir
     if (index !== schedule.days.length) throw new Error('Route schedule day count differs from the canonical plan');
     return start + table + end;
   });
-  if (html !== await readFile(canonicalPath, 'utf8')) await writeFile(canonicalPath, html);
+  if (html !== source) await writeFile(canonicalPath, html);
+  const csvPath = resolve(rootDir, 'maps/japan-food-places.csv');
+  const csv = foodCsv(places);
+  const savedCsv = await readFile(csvPath, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+  });
+  if (csv !== savedCsv) await writeFile(csvPath, csv);
   // Keep the editable plan readable. Only compact the copy sent to the browser.
   const productionHtml = html.replace(/(<script id="[^"]+" type="application\/json">)([\s\S]*?)<\/script>/g,
     (_, start, json) => start + jsonForHtml(JSON.parse(json)) + '</script>');

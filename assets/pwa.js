@@ -81,9 +81,16 @@
     });
   }
 
+  // WebKit can still report "activating" after the controller has served the
+  // new document. Only its reply about the exact build and files proves readiness.
+  function canCheck(worker) {
+    return worker?.state === 'activated'
+      || (worker?.state === 'activating' && worker === navigator.serviceWorker.controller);
+  }
+
   async function checkStatus(repair = false) {
     const worker = registration?.active;
-    if (!worker || worker.state !== 'activated') return;
+    if (!canCheck(worker)) return;
     const request = ++statusRequest;
     try {
       const result = await message(worker, { type: 'GET_OFFLINE_STATUS', repair, version:build });
@@ -117,7 +124,7 @@
     watched.add(worker);
     const changed = () => {
       if (worker.state === 'installed') announceUpdate();
-      if (worker.state === 'activated') checkStatus();
+      if (canCheck(worker)) checkStatus();
       if (worker.state === 'redundant' && installing) {
         if (registration.active) {
           notice.textContent = 'Не удалось скачать обновление. Сохранённый план остаётся доступен.';
@@ -164,7 +171,7 @@
     if (!failed || !navigator.onLine) return;
     failed = false;
     renderStatus();
-    if (registration?.active?.state === 'activated') checkStatus(true);
+    if (canCheck(registration?.active)) checkStatus(true);
     else registerWorker();
   });
 

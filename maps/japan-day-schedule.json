@@ -1,6 +1,6 @@
 {
   "timezone": "Asia/Tokyo",
-  "timing_note": "Время местное. Переходы и ожидание входят в расписание. Для поездов и автобусов указано примерное время отправления.",
+  "timing_note": "Время местное, с учётом переходов и ожидания. Отправления поездов и автобусов указаны примерно.",
   "days": [
     {
       "date": "2027-05-08",
@@ -9,7 +9,7 @@
           "id": "base",
           "label": "Москва → Пекин",
           "summary": "Из Москвы в Пекин ночным рейсом. Местное время прилёта — 05:30 следующего дня.",
-          "free_time": "На стойке в Москве получить багажные бирки до HND. Пекинский аэропорт Дасин (PKX) и Шоуду (PEK) находятся в разных частях города.",
+          "free_time": "На стойке в Москве получить багажные бирки до HND. Дасин (PKX) и Шоуду (PEK) — в разных частях Пекина.",
           "blocks": [
             {
               "at": "12:45",
@@ -25,13 +25,13 @@
                 90
               ],
               "optional": false,
-              "note": "Аэроэкспресс до Шереметьево. Заложен запас на ожидание и переход к терминалу.",
+              "note": "Аэроэкспресс. Есть запас на ожидание и путь к терминалу.",
               "point": 0,
               "sources": [
                 "https://aeroexpress.ru/en/aero/route/sheremetyevo"
               ],
               "zone": "Москва",
-              "detail": "В аэропорту две остановки. Для северного комплекса нужны терминалы B и C, для южного — D, E и F. Выбрать остановку по терминалу в билете."
+              "detail": "Выбрать одну из двух остановок по терминалу в билете. B и C — северный комплекс, D, E и F — южный."
             },
             {
               "at": "14:15",
@@ -108,8 +108,8 @@
         {
           "id": "base",
           "label": "Пекин → Токио",
-          "summary": "Пересадка в Дасине и прилёт в Токио. Вечером заселиться и поужинать рядом с гостиницей.",
-          "free_time": "Если рейс задержится, у станции Киёсуми-Сиракава есть магазины готовой еды.",
+          "summary": "Пересадка в Дасине, прилёт в Токио. Вечером заселиться и поужинать рядом с отелем.",
+          "free_time": "При задержке рейса за готовой едой зайти в магазины у станции Киёсуми-Сиракава.",
           "blocks": [
             {
               "at": "05:30",
@@ -120,7 +120,7 @@
                 350
               ],
               "optional": false,
-              "note": "Идти по указателям International Transfer. При сквозной регистрации за багажом выходить не нужно.",
+              "note": "Следовать указателям International Transfer. При сквозной регистрации багаж забирать не нужно.",
               "point": 0,
               "sources": [],
               "zone": "Пекин"
@@ -148,7 +148,7 @@
                 90
               ],
               "optional": false,
-              "note": "Пройти паспортный контроль, забрать багаж и пройти таможню. Взять по карте Welcome Suica на человека.",
+              "note": "Пройти паспортный контроль, забрать багаж и пройти таможню. Взять каждому по карте Welcome Suica.",
               "point": 1,
               "sources": [],
               "zone": "Токио"
@@ -167,7 +167,7 @@
                 75
               ],
               "optional": false,
-              "note": "Keikyu и линия Asakusa до Даймона. Пересесть на Oedo до Киёсуми-Сиракава, выход B1.",
+              "note": "Keikyu и Asakusa до Даймона. Пересесть на Oedo до Киёсуми-Сиракава, выход B1.",
               "point": 2,
               "sources": [
                 "https://www.choice-hotels.jp/hotel/kiyosumishirakawa/access/"
@@ -258,8 +258,8 @@
         {
           "id": "base",
           "label": "Сад Киёсуми и Асакуса",
-          "summary": "Прогуляться по саду Киёсуми и Асакусе, пообедать у реки.",
-          "free_time": "Вместо магазинов посуды можно перейти Сумиду по пешеходному мосту к торговому центру Solamachi. От станции Осиагэ домой идёт прямая линия Hanzomon.",
+          "summary": "Сад Киёсуми, прогулка по Асакусе и обед у реки.",
+          "free_time": "Вместо магазинов посуды можно перейти Сумиду по пешеходному мосту к ТЦ Solamachi. От Осиагэ домой без пересадок по Hanzomon.",
           "blocks": [
             {
               "at": "09:00",
@@ -294,7 +294,7 @@
                 40
               ],
               "optional": false,
-              "note": "По Oedo до Курамаэ. Перейти по улице на линию Asakusa и проехать одну остановку.",
+              "note": "Oedo до Курамаэ. По улице перейти на линию Asakusa и проехать одну остановку.",
               "point": 2,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -331,7 +331,7 @@
                 45
               ],
               "optional": false,
-              "note": "У ворот Каминаримон — соба и суши. За раменом зайти в Yoroiya, за темпурой — в Akimitsu по пути к Каппабаси.",
+              "note": "Соба и суши у ворот Каминаримон, рамен в Yoroiya, темпура в Akimitsu по пути к Каппабаси.",
               "point": 5,
               "sources": [],
               "place_ids": [
@@ -359,7 +359,7 @@
               "sights": [
                 "kappabashi"
               ],
-              "detail": "Если пропустить Каппабаси, можно сразу идти к метро и вернуться примерно на час раньше."
+              "detail": "Без Каппабаси можно сразу идти к метро и вернуться примерно на час раньше."
             },
             {
               "at": "13:45",
@@ -374,7 +374,7 @@
                 45
               ],
               "optional": false,
-              "note": "В Курамаэ перейти на линию Oedo.",
+              "note": "В Курамаэ пересесть на Oedo.",
               "point": 7,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -507,7 +507,7 @@
           "id": "base",
           "label": "Tokyo Disneyland",
           "summary": "Парк работает с 09:00 до 21:00. Время аттракционов выбрать в приложении.",
-          "free_time": "Время аттракционов определят доступные слоты в приложении. Если останетесь до закрытия, к гостинице вернётесь примерно к 22:00.",
+          "free_time": "Если остаться до закрытия, вернуться в отель получится примерно в 22:00.",
           "blocks": [
             {
               "at": "06:35",
@@ -525,6 +525,9 @@
               "optional": false,
               "note": "Oedo до Цукисимы → Yurakucho до Син-Кибы → JR Keiyo до Майхамы.",
               "point": 2,
+              "related_points": [
+                0
+              ],
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
               ],
@@ -584,7 +587,7 @@
                 45
               ],
               "optional": false,
-              "note": "Выбрать время выдачи в Disney Mobile Order. В Westernland есть карри и рисовые сэндвичи, у Splash Mountain — омурайсу.",
+              "note": "В Disney Mobile Order выбрать время выдачи. Карри и рисовые сэндвичи — в Westernland, омурайсу — у Splash Mountain.",
               "point": 3,
               "sources": [
                 "https://www.tokyodisneyresort.jp/en/tdl/daily/calendar.html"
@@ -594,7 +597,7 @@
                 "woodchuck",
                 "disney_grandma_sara"
               ],
-              "detail": "Для ужина выбрать отдельное время выдачи."
+              "detail": "Для ужина выбрать другое время выдачи."
             },
             {
               "at": "11:45",
@@ -622,7 +625,7 @@
                 60
               ],
               "optional": true,
-              "note": "Посмотреть время и маршрут в приложении. Парад зависит от погоды.",
+              "note": "Время и маршрут — в приложении. Парад зависит от погоды.",
               "point": 4,
               "sources": [
                 "https://www.tokyodisneyresort.jp/en/tdl/daily/calendar.html"
@@ -644,6 +647,9 @@
               "optional": false,
               "note": "Через Син-Кибу и Цукисиму. После позднего шоу можно уехать позже.",
               "point": 5,
+              "related_points": [
+                7
+              ],
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
@@ -748,8 +754,8 @@
         {
           "id": "base",
           "label": "Синдзюку-гёэн",
-          "summary": "Сад Синдзюку-гёэн и оранжерея. По желанию подняться на смотровую мэрии и пообедать после полуденного пика.",
-          "free_time": "Без смотровой можно задержаться в саду или выбрать обед в Takashimaya сразу после прогулки.",
+          "summary": "Сад Синдзюку-гёэн и оранжерея. По желанию — смотровая мэрии и обед после полуденного пика.",
+          "free_time": "Без смотровой можно задержаться в саду или сразу пообедать в Takashimaya.",
           "blocks": [
             {
               "at": "09:30",
@@ -765,7 +771,7 @@
                 45
               ],
               "optional": false,
-              "note": "Hanzomon до Отэмати → Marunouchi до Shinjuku-gyoemmae. Идти к воротам Shinjuku Gate.",
+              "note": "Hanzomon до Отэмати → Marunouchi до Shinjuku-gyoemmae. Идти к Shinjuku Gate.",
               "point": 1,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -807,7 +813,7 @@
                 40
               ],
               "optional": true,
-              "note": "Выйти через Shinjuku Gate и обойти вокзал с юга.",
+              "note": "От Shinjuku Gate обойти вокзал с юга.",
               "point": 5,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Gyoen+Shinjuku+Gate+Tokyo&destination=Fuunji+Shinjuku+2-14-3+Yoyogi+Tokyo+Japan&travelmode=walking&waypoints=Tokyo+Metropolitan+Government+Building+South+Observatory+Tokyo&dir_action=navigate",
@@ -824,7 +830,7 @@
                 65
               ],
               "optional": true,
-              "note": "На очередь и осмотр есть 45 минут. Если ждать дольше, идти на обед.",
+              "note": "На очередь и осмотр 45 минут. Если ждать дольше, идти на обед.",
               "point": 5,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Shinjuku+Gyoen+Shinjuku+Gate+Tokyo&destination=Fuunji+Shinjuku+2-14-3+Yoyogi+Tokyo+Japan&travelmode=walking&waypoints=Tokyo+Metropolitan+Government+Building+South+Observatory+Tokyo&dir_action=navigate",
@@ -846,7 +852,7 @@
                 55
               ],
               "optional": false,
-              "note": "В Fuunji подают цукэмэн до 15:00. В Takashimaya на 13-м этаже — темпура, на 14-м — тонкацу.",
+              "note": "Цукэмэн в Fuunji до 15:00. В Takashimaya на 13-м этаже — темпура, на 14-м — тонкацу.",
               "point": 6,
               "sources": [
                 "https://www.fu-unji.com/"
@@ -856,7 +862,7 @@
                 "tsunahachi_shinjuku_takashimaya",
                 "katsukura_shinjuku"
               ],
-              "detail": "Fuunji ближе к мэрии. Часть очереди стоит внутри. Takashimaya находится у южного выхода с вокзала."
+              "detail": "Fuunji ближе к мэрии, часть очереди внутри. Takashimaya у южного выхода с вокзала."
             },
             {
               "at": "14:40",
@@ -871,7 +877,7 @@
                 50
               ],
               "optional": false,
-              "note": "На станции Синдзюку сесть на линию Oedo в сторону Даймона.",
+              "note": "На станции Синдзюку сесть на Oedo в сторону Даймона.",
               "point": 7,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -999,7 +1005,7 @@
           "id": "base",
           "label": "Мэйдзи-дзингу, Харадзюку и Сибуя",
           "summary": "От святилища Мэйдзи через переулки Ура-Харадзюку и магазины Омотэсандо по Cat Street к Сибуе.",
-          "free_time": "Можно пропустить парк Ёёги. Выйти из PARCO с запасом до времени входа на Shibuya Sky.",
+          "free_time": "Парк Ёёги можно пропустить. Из PARCO выйти с запасом до входа на Shibuya Sky.",
           "blocks": [
             {
               "at": "08:30",
@@ -1015,7 +1021,7 @@
                 45
               ],
               "optional": false,
-              "note": "По Hanzomon до Омотэсандо, затем одна остановка по Chiyoda до Meiji-jingumae.",
+              "note": "Hanzomon до Омотэсандо → одна остановка по Chiyoda до Meiji-jingumae.",
               "point": 1,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -1049,7 +1055,7 @@
                 45
               ],
               "optional": true,
-              "note": "У южного входа в святилище свернуть к лужайкам парка.",
+              "note": "У южного входа в святилище свернуть к лужайкам.",
               "point": 3,
               "sources": [
                 "https://www.gotokyo.org/en/spot/21/index.html"
@@ -1093,7 +1099,7 @@
                 "harajuku_sakura_tei",
                 "maisen_aoyama_honten"
               ],
-              "detail": "Главный ресторан Maisen занимает здание бывшей купальни."
+              "detail": "Главный ресторан Maisen — в бывшей купальне."
             },
             {
               "at": "13:00",
@@ -1104,7 +1110,7 @@
                 60
               ],
               "optional": false,
-              "note": "От Omotesando Hills выйти на Cat Street и идти на юг к станции Сибуя.",
+              "note": "От Omotesando Hills по Cat Street на юг к станции Сибуя.",
               "point": 7,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Omotesando+Hills+Tokyo&destination=Hachiko+Memorial+Statue+Shibuya+Tokyo&travelmode=walking&waypoints=Cat+Street+Jingumae+5-chome+Shibuya+Tokyo%7CShibuya+Scramble+Crossing+Tokyo&dir_action=navigate",
@@ -1212,7 +1218,7 @@
                 40
               ],
               "optional": false,
-              "note": "По Hanzomon от Сибуи до Киёсуми-Сиракава. Без смотровой можно уехать в 16:15.",
+              "note": "Hanzomon от Сибуи до Киёсуми-Сиракава. Без смотровой можно уехать в 16:15.",
               "point": 13,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -1414,7 +1420,7 @@
         {
           "id": "tokyo",
           "label": "Токио · Янака и Уэно",
-          "summary": "От старых улиц Янаки к парку Уэно и рынку Амэёко. Акихабара — для тех, кому интересны электроника и игры.",
+          "summary": "От старых улиц Янаки к парку Уэно и рынку Амэёко. За электроникой и играми — в Акихабару.",
           "free_time": "В дождь заменить Янаку Токийским национальным музеем. На фестиваль Сандзя-мацури в Асакусе ехать вместо Акихабары.",
           "blocks": [
             {
@@ -1431,7 +1437,7 @@
                 45
               ],
               "optional": false,
-              "note": "По Oedo до Ueno-okachimachi. Перейти на станцию Okachimachi и сесть на JR до Ниппори.",
+              "note": "Oedo до Ueno-okachimachi. Перейти на Okachimachi и сесть на JR до Ниппори.",
               "point": 1,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -1446,7 +1452,7 @@
                 75
               ],
               "optional": false,
-              "note": "От Ниппори зайти в Тэнно-дзи. После 10:00 пройти по Янака-гиндза и через кладбище выйти к Уэно.",
+              "note": "От Ниппори зайти в Тэнно-дзи. После 10:00 по Янака-гиндза и через кладбище к Уэно.",
               "point": 2,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Tennoji+Temple+Taito+Yanaka+Tokyo&destination=Ueno+Park+Tokyo+Japan&travelmode=walking&waypoints=Yanaka+Ginza+Tokyo+Japan%7CYanaka+Cemetery+Tokyo+Japan&dir_action=navigate",
@@ -1480,7 +1486,7 @@
                 "shinobazu",
                 "museum"
               ],
-              "detail": "В дождь прогулку можно заменить Национальным музеем. На вход нужен билет."
+              "detail": "В дождь вместо прогулки можно пойти в Национальный музей. Нужен билет."
             },
             {
               "at": "12:15",
@@ -1545,6 +1551,10 @@
               "optional": true,
               "note": "Пешком около 20 минут. Выбрать магазины электроники и игр или пройти к Канда-мёдзин.",
               "point": 12,
+              "related_points": [
+                11,
+                14
+              ],
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Ueno+Park+Tokyo+Japan&destination=Akihabara+Electric+Town+Tokyo+Japan&travelmode=walking&waypoints=Tonkatsu+Yamabe+Okachimachi+6-2-6+Ueno+Tokyo+Japan%7CAmeyoko+Shopping+Street+Tokyo+Japan&dir_action=navigate",
                 "https://www.gotokyo.org/en/story/walks-and-tours/best-of-tokyo/index.html",
@@ -1570,8 +1580,11 @@
                 40
               ],
               "optional": false,
-              "note": "От Ивамототё по линии Shinjuku до Мориситы, затем одна остановка по Oedo. Из Уэно-Окатимати — сразу по Oedo.",
+              "note": "От Ивамототё по Shinjuku до Мориситы → одна остановка по Oedo. Из Уэно-Окатимати сразу по Oedo.",
               "point": 16,
+              "related_points": [
+                15
+              ],
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
               ]
@@ -1787,7 +1800,7 @@
         {
           "id": "nikko_yumoto",
           "label": "Никко · Юмото и озеро Юноко",
-          "summary": "От Юмото пройти по берегу озера Юноко. Если спуск открыт, дойти до водопада Юдаки.",
+          "summary": "От Юмото вдоль озера Юноко. Если спуск открыт, дойти до водопада Юдаки.",
           "free_time": "На пересадку с автобуса на экспресс оставить 45–60 минут. При пробках выехать от озера раньше.",
           "blocks": [
             {
@@ -1853,13 +1866,13 @@
                 90
               ],
               "optional": false,
-              "note": "На площади у вокзала сесть на автобус до Yumoto Onsen. Обед купить до посадки.",
+              "note": "Автобус до Yumoto Onsen от привокзальной площади. Обед купить до посадки.",
               "point": 3,
               "sources": [
                 "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en",
                 "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/"
               ],
-              "detail": "За бэнто зайти в ACCESS на станции или в FamilyMart рядом. Если пересадка короткая, купить еду ещё в Токио."
+              "detail": "Бэнто есть в ACCESS на станции и в FamilyMart рядом. При короткой пересадке купить еду в Токио."
             },
             {
               "at": "11:30",
@@ -1898,7 +1911,7 @@
                 "familymart_nikko_matsubara",
                 "nikko_yumoto_rest_house"
               ],
-              "detail": "На случай закрытия кафе взять бэнто в ACCESS или FamilyMart до посадки в автобус. При короткой пересадке купить еду ещё в Токио."
+              "detail": "Если кафе закрыто, пригодится бэнто. До автобуса купить его в ACCESS или FamilyMart, при короткой пересадке — ещё в Токио."
             },
             {
               "at": "13:10",
@@ -1937,8 +1950,11 @@
                 90
               ],
               "optional": false,
-              "note": "Выехать из Юмото или от водопада так, чтобы к 16:00 быть на вокзале.",
+              "note": "Из Юмото или от водопада вернуться на вокзал к 16:00.",
               "point": 7,
+              "related_points": [
+                6
+              ],
               "sources": [
                 "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
                 "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en"
@@ -1962,7 +1978,7 @@
                 120
               ],
               "optional": false,
-              "note": "До вокзала Tobu Asakusa. Точное время указано в билете.",
+              "note": "До Tobu Asakusa. Точное время в билете.",
               "point": 7,
               "sources": [
                 "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en",
@@ -2127,7 +2143,7 @@
         {
           "id": "nikko_chuzenji",
           "label": "Никко · Тюдзэндзи и Кэгон",
-          "summary": "Посмотреть водопад Кэгон и прогуляться от красных ворот до причала Тюдзэндзи.",
+          "summary": "Водопад Кэгон и прогулка от красных ворот до причала Тюдзэндзи.",
           "free_time": "В туман пропустить платный спуск к подножию водопада. Оставить час на пересадку с автобуса на экспресс.",
           "blocks": [
             {
@@ -2193,7 +2209,7 @@
                 60
               ],
               "optional": false,
-              "note": "На площади у вокзала сесть на автобус до Chuzenji Onsen. При пробках сократить прогулку.",
+              "note": "Автобус до Chuzenji Onsen от привокзальной площади. При пробках сократить прогулку.",
               "point": 3,
               "sources": [
                 "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en",
@@ -2228,7 +2244,7 @@
                 40
               ],
               "optional": true,
-              "note": "При хорошей видимости спуститься на лифте к подножию водопада. Ориентир — ¥600.",
+              "note": "При хорошей видимости спуститься на лифте к подножию водопада. Около ¥600.",
               "point": 5,
               "sources": [
                 "https://www.kegon.jp/info/"
@@ -2263,7 +2279,7 @@
                 95
               ],
               "optional": false,
-              "note": "Пройти от больших тории вдоль озера до пристани. Вернуться к автостанции Тюдзэндзи-онсэн.",
+              "note": "От больших тории вдоль озера к пристани. Вернуться к автостанции Тюдзэндзи-онсэн.",
               "point": 7,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Chuzenji+Onsen+Bus+Terminal+%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB%2C+Chugushi%2C+Nikko&destination=Chuzenjiko+Cruise+Terminal+%E8%88%B9%E3%81%AE%E9%A7%85%E4%B8%AD%E7%A6%85%E5%AF%BA%2C+Chugushi%2C+Nikko&travelmode=walking&waypoints=%E8%8F%AF%E5%8E%B3%E6%BB%9D%E7%84%A1%E6%96%99%E8%A6%B3%E7%80%91%E5%8F%B0%2C+Chugushi%2C+Nikko%2C+Tochigi%7C%E4%B8%AD%E7%A6%85%E5%AF%BA%E6%B9%96+%E5%A4%A7%E9%B3%A5%E5%B1%85%2C+Chugushi%2C+Nikko&dir_action=navigate",
@@ -2289,7 +2305,7 @@
                 60
               ],
               "optional": false,
-              "note": "Доехать до вокзала хотя бы за час до экспресса.",
+              "note": "Быть на вокзале хотя бы за час до экспресса.",
               "point": 9,
               "sources": [
                 "https://faq.japan-travel.jnto.go.jp/national-parks/parks/nikko/how-to-get-there/",
@@ -2311,7 +2327,7 @@
                 120
               ],
               "optional": false,
-              "note": "Если автобус пришёл вовремя, поужинать рядом с вокзалом. Время отправления указано в билете.",
+              "note": "Если автобус пришёл вовремя, поужинать у вокзала. Время отправления в билете.",
               "point": 9,
               "sources": [
                 "https://www.tobu.co.jp/en/access/nikko/bus_nikko.html?version=en",
@@ -2482,7 +2498,7 @@
           "id": "base",
           "label": "Гиндза и Маруноути",
           "summary": "Отправить большие чемоданы в Киото. Утром пройти по рынку Цукидзи, затем в магазины Гиндзы и к вокзалу Токио.",
-          "free_time": "Если важны Восточные сады, поставить их до магазинов. В дождь оставить Гиндзу и торговый центр KITTE.",
+          "free_time": "Если интересны Восточные сады, зайти до магазинов. В дождь оставить Гиндзу и ТЦ KITTE.",
           "blocks": [
             {
               "at": "08:45",
@@ -2518,7 +2534,7 @@
                 25
               ],
               "optional": false,
-              "note": "По линии Oedo без пересадок до Tsukijishijo.",
+              "note": "Oedo до Tsukijishijo без пересадок.",
               "point": 1,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -2573,7 +2589,7 @@
                 105
               ],
               "optional": false,
-              "note": "От центрального перекрёстка идти в MUJI за одеждой и органайзерами, в Loft — за канцелярией и косметикой.",
+              "note": "От центрального перекрёстка в MUJI за одеждой и органайзерами, в Loft за канцелярией и косметикой.",
               "point": 3,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Toritoh+Bunten+4-8-6+Tsukiji+Chuo+Tokyo+Japan&destination=KITTE+Garden+Tokyo+Station&travelmode=walking&waypoints=Ginza+4+Chome+Crossing+Tokyo+Japan%7C%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81+%E9%8A%80%E5%BA%A7%2C+3-3-5+Ginza+Chuo+Tokyo+Japan%7CTokyo+Station+Marunouchi+Square+Tokyo+Japan&dir_action=navigate",
@@ -2642,7 +2658,7 @@
                 "otemon",
                 "east"
               ],
-              "detail": "Если хочется пройти по Восточным садам, лучше зайти туда до магазинов. Вход со стороны ворот Отэмон."
+              "detail": "Восточные сады удобнее посетить до магазинов. Вход у ворот Отэмон."
             },
             {
               "at": "15:15",
@@ -2658,8 +2674,11 @@
                 35
               ],
               "optional": false,
-              "note": "До Киёсуми-Сиракава по Hanzomon без пересадок.",
+              "note": "Hanzomon до Киёсуми-Сиракава без пересадок.",
               "point": 12,
+              "related_points": [
+                10
+              ],
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
               ],
@@ -2668,7 +2687,7 @@
                 "kitte_en",
                 "kitte_fukumi"
               ],
-              "detail": "Для перекуса у вокзала спуститься на B1 в KITTE. В Dekitateya есть рыбные наборы, в En — рис с бульоном, в Fukumi — рамен."
+              "detail": "На B1 в KITTE у вокзала — рыбные наборы в Dekitateya, рис с бульоном в En и рамен в Fukumi."
             },
             {
               "at": "16:00",
@@ -2850,7 +2869,7 @@
           "id": "base",
           "label": "Токио → Хаконэ",
           "summary": "Поезд из Синдзюку прямо в Хаконэ-Юмото. Приехать в верхний корпус к 14:00–15:00, чтобы успеть на ужин.",
-          "free_time": "Если опаздываете, пропустить обед у станции и взять такси прямо до Hakonenomori Okada. Для ужина заселиться до 17:00.",
+          "free_time": "Для ужина заселиться до 17:00. При опоздании пропустить обед у станции и взять такси до Hakonenomori Okada.",
           "blocks": [
             {
               "at": "09:30",
@@ -2866,7 +2885,7 @@
                 80
               ],
               "optional": false,
-              "note": "По Oedo до Shinjuku. На переход к платформам Odakyu оставить 25–30 минут.",
+              "note": "Oedo до Shinjuku. На переход к платформам Odakyu оставить 25–30 минут.",
               "point": 1,
               "sources": [
                 "https://www.tokyometro.jp/en/subwaymap/index.html"
@@ -2886,7 +2905,7 @@
                 90
               ],
               "optional": false,
-              "note": "Выбрать прямой экспресс до Hakone-Yumoto. К базовому тарифу купить место в поезде.",
+              "note": "Выбрать прямой экспресс до Hakone-Yumoto. К базовому тарифу докупить место.",
               "point": 2,
               "sources": [
                 "https://www.odakyu.jp/romancecar/booking/"
@@ -2901,7 +2920,7 @@
                 50
               ],
               "optional": false,
-              "note": "На торговой улице выбрать собу с ямсом, рамен или удон. К 13:20 вернуться на остановку автобуса A.",
+              "note": "На торговой улице — соба с ямсом, рамен или удон. К 13:20 вернуться на остановку автобуса A.",
               "point": 2,
               "sources": [],
               "place_ids": [
@@ -2956,7 +2975,7 @@
                 60
               ],
               "optional": false,
-              "note": "Сеанс на двоих длится 45 минут. Общие купальни раздельные.",
+              "note": "Сеанс на двоих 45 минут. Общие купальни раздельные.",
               "point": 3,
               "sources": [
                 "https://www.hakonenomori-okada.jp/facilities/",
@@ -2980,7 +2999,7 @@
                 90
               ],
               "optional": false,
-              "note": "Ужин входит в полупансион. Время согласовать при заезде.",
+              "note": "Входит в полупансион. Время согласовать при заезде.",
               "point": 3,
               "sources": [
                 "https://www.hakonenomori-okada.jp/facilities/"
@@ -3041,7 +3060,7 @@
           "id": "base",
           "label": "Хаконэ · день отдыха",
           "summary": "День у горячих источников. Между обедом и купальней можно сходить к водопаду.",
-          "free_time": "В дождь остаться в комплексе Yunosato. Для совместного купания нужен отдельный сеанс по записи.",
+          "free_time": "В дождь остаться в Yunosato. Для купания вдвоём забронировать отдельный сеанс.",
           "blocks": [
             {
               "at": "08:00",
@@ -3065,7 +3084,7 @@
                 60
               ],
               "optional": false,
-              "note": "Yamabiko открывается в 12:00. Собу ручной работы готовят в Akatsukitei у реки.",
+              "note": "Yamabiko открывается в 12:00. Соба ручной работы — в Akatsukitei у реки.",
               "point": 0,
               "sources": [
                 "https://www.hakonenomori-okada.jp/",
@@ -3088,7 +3107,7 @@
                 90
               ],
               "optional": true,
-              "note": "Спуститься к саду у гостиницы Tenseien. Обратная дорога идёт в гору.",
+              "note": "Спуститься к саду у гостиницы Tenseien. Обратно идти в гору.",
               "point": 1,
               "sources": [
                 "https://hakone-japan.com/plan-your-trip/accommodations/hotels/hakone-yumoto-onsen-tenseien/"
@@ -3106,7 +3125,7 @@
                 60
               ],
               "optional": false,
-              "note": "Выделить 45 минут на купание и 15 минут на переход и переодевание.",
+              "note": "На купание 45 минут, на переход и переодевание — 15 минут.",
               "point": 2,
               "sources": [
                 "https://www.hakonenomori-okada.jp/facilities/",
@@ -3184,7 +3203,7 @@
         {
           "id": "museum",
           "label": "Хаконэ · музей скульптур и онсен",
-          "summary": "Музей скульптуры под открытым небом до обеда. Вернуться к горячим источникам к середине дня.",
+          "summary": "До обеда — музей скульптуры под открытым небом. К середине дня вернуться к источникам.",
           "free_time": "В сильный дождь выбрать день у источников. К 13:20 вернуться на станцию Тёкоку-но-мори.",
           "sources": [
             "https://www.hakone-oam.or.jp/en/info/",
@@ -3223,7 +3242,7 @@
                 40
               ],
               "optional": false,
-              "note": "На трансфере до Hotel Okada, затем автобусом до станции. Если расписание не подходит, взять такси.",
+              "note": "Трансфер до Hotel Okada → автобус до станции. Если расписание не подходит, взять такси.",
               "point": 1,
               "sources": [
                 "https://www.hakonenomori-okada.jp/facilities/",
@@ -3279,7 +3298,7 @@
                 50
               ],
               "optional": false,
-              "note": "У выхода есть ресторан и шведский стол. Кафе у павильона Пикассо находится внутри парка. Выехать в 13:20.",
+              "note": "У выхода — ресторан и шведский стол, в парке у павильона Пикассо — кафе. Выехать в 13:20.",
               "point": 3,
               "sources": [
                 "https://www.hakone-oam.or.jp/en/info/"
@@ -3304,8 +3323,11 @@
                 90
               ],
               "optional": false,
-              "note": "Горный поезд до Хаконэ-Юмото, затем автобус A и подвоз в верхний корпус.",
+              "note": "Горный поезд до Хаконэ-Юмото → автобус A → подвоз до верхнего корпуса.",
               "point": 6,
+              "related_points": [
+                5
+              ],
               "sources": [
                 "https://www.hakone-oam.or.jp/en/info/",
                 "https://www.hakonenomori-okada.jp/facilities/",
@@ -3323,7 +3345,7 @@
                 60
               ],
               "optional": false,
-              "note": "Семейная ванна на двоих по записи. Для общих купален запись не нужна.",
+              "note": "Семейная ванна на двоих по записи. Общие купальни без записи.",
               "point": 6,
               "sources": [
                 "https://www.hakonenomori-okada.jp/facilities/",
@@ -3433,7 +3455,7 @@
         {
           "id": "base",
           "label": "Хаконэ → Киото",
-          "summary": "Из Хаконэ через Одавару в Киото. После заселения пройти по торговой улице Сандзё-кай и поужинать у реки Камо.",
+          "summary": "Из Хаконэ через Одавару в Киото. После заселения — торговая улица Сандзё-кай и ужин у реки Камо.",
           "free_time": "Если заселились после 16:00, пропустить Сандзё-кай. От отеля идти к мосту Сидзё, затем по Понтотё к Сандзё и на ужин.",
           "blocks": [
             {
@@ -3463,8 +3485,11 @@
                 80
               ],
               "optional": false,
-              "note": "Автобусом A до Хаконэ-Юмото, затем местным поездом до Одавары.",
+              "note": "Автобус A до Хаконэ-Юмото → местный поезд до Одавары.",
               "point": 2,
+              "related_points": [
+                1
+              ],
               "sources": [
                 "https://global.jr-central.co.jp/en/info/timetable/",
                 "https://www.hotel-okada.co.jp/en/"
@@ -3506,7 +3531,7 @@
                 "https://global.jr-central.co.jp/en/info/timetable/",
                 "https://www.hotel-okada.co.jp/en/"
               ],
-              "detail": "Nozomi пропускает Одавару. Выбрать поезд с остановкой на этой станции."
+              "detail": "Выбрать поезд с остановкой в Одаваре. Nozomi проходит мимо."
             },
             {
               "at": "14:15",
@@ -3561,7 +3586,7 @@
                 30
               ],
               "optional": false,
-              "note": "По Karasuma до Karasuma Oike. Пересесть на Tozai до Nijo, идти на юг к Сэмбон и Сандзё.",
+              "note": "Karasuma до Karasuma Oike → Tozai до Nijo. Идти на юг к Сэмбон и Сандзё.",
               "point": 5,
               "sources": [
                 "https://sanjokai.kyoto.jp/?page_id=977",
@@ -3577,7 +3602,7 @@
                 55
               ],
               "optional": false,
-              "note": "От Сэмбон идти под крытой аркадой к Хорикаве мимо лавок чая, тофу и солений. У выхода повернуть налево к метро.",
+              "note": "От Сэмбон по крытой аркаде к Хорикаве мимо лавок чая, тофу и солений. У выхода налево к метро.",
               "point": 6,
               "sources": [
                 "https://sanjokai.kyoto.jp/?page_id=977",
@@ -3602,7 +3627,7 @@
                 25
               ],
               "optional": false,
-              "note": "От Нидзёдзё-маэ по Tozai до Сандзё-Кэйхан. Перейти мост на западный берег Камо.",
+              "note": "От Нидзёдзё-маэ по Tozai до Сандзё-Кэйхан. По мосту на западный берег Камо.",
               "point": 9,
               "sources": [
                 "https://kyoto.travel/en/getting-around/comfortable-access-to-nijo-jo-castle/"
@@ -3617,7 +3642,7 @@
                 65
               ],
               "optional": false,
-              "note": "За мостом — гёдза в Ohsho, дальше по Сандзё — тонкацу в Katsukura. У Понтотё есть суши в Sushitetsu.",
+              "note": "За мостом — гёдза в Ohsho, дальше по Сандзё — тонкацу в Katsukura. У Понтотё — суши в Sushitetsu.",
               "point": 11,
               "sources": [],
               "place_ids": [
@@ -3635,7 +3660,7 @@
                 35
               ],
               "optional": false,
-              "note": "От Сандзё идти на юг по переулку с фонариками или по набережной до моста Сидзё.",
+              "note": "От Сандзё на юг по переулку с фонариками или набережной до моста Сидзё.",
               "point": 12,
               "sources": [
                 "https://kyoto.travel/en/getting-around/"
@@ -3655,7 +3680,7 @@
                 30
               ],
               "optional": false,
-              "note": "Купить завтрак на ранний выход. Sizuya на станции открыта до 21:00, Starbucks у отеля до 22:30, FamilyMart круглосуточно.",
+              "note": "Купить завтрак на ранний выход. Sizuya на станции до 21:00, Starbucks у отеля до 22:30, FamilyMart круглосуточно.",
               "point": 14,
               "sources": [
                 "https://www.sizuya.co.jp/shop/shijokarasuma.html"
@@ -3839,7 +3864,7 @@
         {
           "id": "base",
           "label": "Фусими-Инари и Хигасияма",
-          "summary": "Утром пройти под красными воротами Фусими-Инари. Затем подняться к храму Киёмидзу-дэра и спуститься по старым улицам до Гиона.",
+          "summary": "Утром пройти под красными воротами Фусими-Инари, подняться к храму Киёмидзу-дэра и по старым улицам спуститься к Гиону.",
           "free_time": "В дождь пропустить подъём. После обеда можно свернуть к реке Камо и вернуться раньше.",
           "blocks": [
             {
@@ -3856,8 +3881,11 @@
                 40
               ],
               "optional": false,
-              "note": "От Сидзё на метро до вокзала Киото. Дальше местным поездом JR Nara до Инари. Скорые проходят мимо.",
+              "note": "Метро от Сидзё до вокзала Киото, затем местным поездом JR Nara до Инари. Скорые проходят мимо.",
               "point": 2,
+              "related_points": [
+                1
+              ],
               "sources": [
                 "https://kyoto.travel/en/getting-around/",
                 "https://inari.jp/en/"
@@ -4002,7 +4030,7 @@
                 60
               ],
               "optional": false,
-              "note": "В Gonbe — удон и рис с курицей и яйцом, в Okaru — удон с карри. Для перекуса у Сидзё подойдёт лепёшка Issen Yoshoku.",
+              "note": "В Gonbe — удон и рис с курицей и яйцом, в Okaru — удон с карри. У Сидзё перекусить лепёшкой Issen Yoshoku.",
               "point": 13,
               "sources": [],
               "place_ids": [
@@ -4343,7 +4371,7 @@
         {
           "id": "base",
           "label": "Северная Арасияма",
-          "summary": "От каменных фигур Отаги через Сага-Ториимото к бамбуковой лестнице Адасино и моховому саду Гио-дзи. После обеда выйти к реке.",
+          "summary": "От каменных фигур Отаги через Сага-Ториимото к бамбуковой лестнице Адасино и моховому саду Гио-дзи. После обеда — к реке.",
           "free_time": "В сильный дождь вместо северных храмов выбрать сад Тэнрю-дзи и обед у главной улицы. К мосту идти по ровной дороге.",
           "blocks": [
             {
@@ -4362,6 +4390,9 @@
               "optional": false,
               "note": "От Сидзё на метро до вокзала Киото, затем по JR Sagano до Saga-Arashiyama.",
               "point": 2,
+              "related_points": [
+                1
+              ],
               "sources": [
                 "https://www.daiwaroynet.jp/kyoto-shijo/access/"
               ],
@@ -4386,12 +4417,12 @@
                 20
               ],
               "optional": false,
-              "note": "Показать водителю «Otagi Nenbutsuji». Ориентир — ¥1 500 за машину.",
+              "note": "Показать водителю «Otagi Nenbutsuji». Около ¥1 500 за машину.",
               "point": 3,
               "sources": [
                 "https://www.otagiji.com/visit-en"
               ],
-              "detail": "Время на ожидание уже входит в расписание."
+              "detail": "Время ожидания учтено."
             },
             {
               "at": "09:00",
@@ -4402,7 +4433,7 @@
                 45
               ],
               "optional": false,
-              "note": "Осмотреть около 1 200 каменных фигур учеников Будды. Вход ¥1 000.",
+              "note": "Около 1 200 каменных фигур учеников Будды. Вход ¥1 000.",
               "point": 3,
               "sources": [
                 "https://www.otagiji.com/visit-en"
@@ -4410,7 +4441,7 @@
               "sights": [
                 "otagi"
               ],
-              "detail": "Храм открыт с 09:00 до 16:00, кроме среды и субботы."
+              "detail": "Храм открыт 09:00–16:00, кроме среды и субботы."
             },
             {
               "at": "09:45",
@@ -4464,7 +4495,7 @@
                 50
               ],
               "optional": false,
-              "note": "Свернуть с Сага-Ториимото к саду под клёнами. До него 20 минут пешком, на осмотр полчаса. Вход ¥500.",
+              "note": "С улицы Сага-Ториимото свернуть к саду под клёнами. Пешком 20 минут, на осмотр полчаса. Вход ¥500.",
               "point": 7,
               "sources": [
                 "https://www.giouji.or.jp/access/"
@@ -4521,7 +4552,7 @@
                 60
               ],
               "optional": false,
-              "note": "По набережной дойти до моста. Перейти на южный берег к станции Hankyu Arashiyama.",
+              "note": "По набережной до моста. Перейти на южный берег к станции Hankyu Arashiyama.",
               "point": 10,
               "sources": [],
               "sights": [
@@ -4542,7 +4573,7 @@
                 45
               ],
               "optional": false,
-              "note": "На поезде Hankyu через Кацуру до Карасумы. От станции дойти до отеля.",
+              "note": "Поезд Hankyu через Кацуру до Карасумы. От станции пешком до отеля.",
               "point": 13,
               "sources": [
                 "https://www.hankyu.co.jp/global/kyoto/en/",
@@ -4705,7 +4736,7 @@
         {
           "id": "base",
           "label": "Нара",
-          "summary": "Одним днём из Киото в Нару. Пройти через парк с оленями к Большому Будде, затем по лесной дороге к святилищу Касуга.",
+          "summary": "Из Киото в Нару на день. Через парк с оленями к Большому Будде, затем по лесной дороге к святилищу Касуга.",
           "free_time": "Если устали, после Касуги идти прямо к станции. При дожде сократить парк в пользу старого квартала Нарамати.",
           "blocks": [
             {
@@ -4724,6 +4755,9 @@
               "optional": false,
               "note": "От Сидзё на метро до вокзала Киото. Дальше обычным Kintetsu Express до Кинтэцу-Нара.",
               "point": 2,
+              "related_points": [
+                1
+              ],
               "sources": [
                 "https://eki.kintetsu.co.jp/english/T5?d=1&dw=0&slCode=360-0",
                 "https://kyoto.travel/en/getting-around/"
@@ -4733,7 +4767,7 @@
                 "shijo_muro",
                 "karasuma_coffee"
               ],
-              "detail": "Завтрак купить вечером или по дороге. От Кинтэцу-Нара до парка ближе, чем от станции JR."
+              "detail": "Купить завтрак вечером или по дороге. Кинтэцу-Нара ближе к парку, чем станция JR."
             },
             {
               "at": "09:30",
@@ -4790,7 +4824,7 @@
                 60
               ],
               "optional": false,
-              "note": "Во дворе у Тодай-дзи есть суши в листьях хурмы, соба и рамен с говядиной. С 11:30 — блюда на горячей плите.",
+              "note": "Во дворе у Тодай-дзи — суши в листьях хурмы, соба и рамен с говядиной. С 11:30 — блюда на горячей плите.",
               "point": 6,
               "sources": [
                 "https://www.izasa.co.jp/shop/todaiji-new/"
@@ -4801,7 +4835,7 @@
                 "yamato_ramen",
                 "nagomi"
               ],
-              "detail": "Суши навынос продают на первом этаже Izasa."
+              "detail": "Суши навынос на первом этаже Izasa."
             },
             {
               "at": "12:20",
@@ -4812,7 +4846,7 @@
                 35
               ],
               "optional": false,
-              "note": "Через парк дойти до аллеи каменных фонарей.",
+              "note": "Через парк к аллее каменных фонарей.",
               "point": 7,
               "sources": [],
               "sights": [
@@ -4828,7 +4862,7 @@
                 45
               ],
               "optional": false,
-              "note": "Посмотреть красные галереи и бронзовые фонари. Во внутреннюю часть вход за отдельную плату.",
+              "note": "Красные галереи и бронзовые фонари. Во внутреннюю часть вход за отдельную плату.",
               "point": 8,
               "sources": [
                 "https://www.visitnara.jp/venues/S01487/",
@@ -4847,8 +4881,11 @@
                 90
               ],
               "optional": true,
-              "note": "От беседки Укимидо пройти к дому Косино-иэ. Мимо Ганго-дзи выйти к лавке моти Nakatanidou и пруду Сарусава.",
+              "note": "От беседки Укимидо к дому Косино-иэ. Мимо Ганго-дзи выйти к лавке моти Nakatanidou и пруду Сарусава.",
               "point": 10,
+              "related_points": [
+                12
+              ],
               "sources": [
                 "https://visitnara.jp/venues/A01113/",
                 "https://www.visitnara.jp/venues/S01099/",
@@ -4875,7 +4912,7 @@
                 20
               ],
               "optional": false,
-              "note": "Пройти через торговые улицы к вокзалу.",
+              "note": "По торговым улицам к вокзалу.",
               "point": 14,
               "sources": [],
               "sights": [
@@ -4896,8 +4933,11 @@
                 90
               ],
               "optional": false,
-              "note": "На поезде Kintetsu до Киото и на метро до Сидзё. Вечером упаковать вещи.",
+              "note": "Kintetsu до Киото → метро до Сидзё. Вечером упаковать вещи.",
               "point": 16,
+              "related_points": [
+                15
+              ],
               "sources": [
                 "https://eki.kintetsu.co.jp/english/T5?d=1&dw=0&slCode=360-0",
                 "https://kyoto.travel/en/getting-around/"
@@ -5110,8 +5150,8 @@
         {
           "id": "base",
           "label": "Осака и вечер в KIX",
-          "summary": "Оставить чемоданы на Намбе. От святилища Ясака пройти через Ура-Намбу к Синсайбаси, каналу и Ходзэндзи. После раннего ужина ехать в KIX.",
-          "free_time": "Если приехали поздно, выбрать короткую прогулку. Перед поездом в аэропорт забрать вещи на станции Nankai Namba.",
+          "summary": "Оставить чемоданы на Намбе. От святилища Ясака через Ура-Намбу к Синсайбаси, каналу и Ходзэндзи. После раннего ужина — в KIX.",
+          "free_time": "При позднем приезде выбрать короткую прогулку. Перед поездом в аэропорт забрать вещи на Nankai Namba.",
           "blocks": [
             {
               "at": "08:15",
@@ -5127,8 +5167,11 @@
                 90
               ],
               "optional": false,
-              "note": "От Карасумы на поезде Hankyu до Osaka-Umeda, затем по Midosuji до Намбы.",
+              "note": "Hankyu от Карасумы до Osaka-Umeda → метро Midosuji до Намбы.",
               "point": 2,
+              "related_points": [
+                0
+              ],
               "sources": [
                 "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
               ],
@@ -5148,7 +5191,7 @@
                 25
               ],
               "optional": false,
-              "note": "Стойка n・e・s・t на Nankai Namba работает с 09:00 до 21:00. Хранение — ¥800 за чемодан.",
+              "note": "Стойка n・e・s・t на Nankai Namba открыта 09:00–21:00. Хранение ¥800 за чемодан.",
               "point": 3,
               "sources": [
                 "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
@@ -5202,7 +5245,7 @@
                 60
               ],
               "optional": false,
-              "note": "Кицунэ-удон в Namba Udon у вокзала — ¥460, в Imai у канала — ¥930. За кусикацу зайти в Daruma у Ходзэндзи.",
+              "note": "Кицунэ-удон в Namba Udon у вокзала за ¥460, в Imai у канала за ¥930. Кусикацу в Daruma у Ходзэндзи.",
               "point": 6,
               "sources": [
                 "https://www.d-imai.com/shops/honten/"
@@ -5281,7 +5324,7 @@
                 85
               ],
               "optional": false,
-              "note": "В Fukutaro и Ajinoya — окономияки, в Daruma — шпажки. Если ждать дольше 15 минут, идти в Namba Udon. В 17:55 выйти за вещами.",
+              "note": "Окономияки в Fukutaro и Ajinoya, шпажки в Daruma. Если ждать дольше 15 минут, идти в Namba Udon. В 17:55 выйти за вещами.",
               "point": 11,
               "sources": [
                 "https://2951.jp/access.html"
@@ -5302,7 +5345,7 @@
                 35
               ],
               "optional": false,
-              "note": "Вернуться к стойке хранения на Nankai Namba. Отсюда же отправляется поезд в аэропорт.",
+              "note": "Забрать вещи на стойке хранения Nankai Namba. Отсюда же поезд в аэропорт.",
               "point": 12,
               "sources": [
                 "https://www.google.com/maps/dir/?api=1&origin=Fukutaro+Honten+2-3-17+Sennichimae+Osaka+Japan&destination=Nankai+Namba+Station+Osaka&travelmode=walking&dir_action=navigate",
@@ -5323,7 +5366,7 @@
                 70
               ],
               "optional": false,
-              "note": "Сесть на Airport Express до Kansai-Airport. В пути около 50 минут.",
+              "note": "Airport Express до Kansai-Airport. В пути около 50 минут.",
               "point": 13,
               "sources": [
                 "https://www.nankai.co.jp/en_railway/access-timetable"
@@ -5342,7 +5385,7 @@
                 35
               ],
               "optional": false,
-              "note": "По переходу на втором этаже выйти к Aeroplaza. Купить завтрак и подготовить покупки к таможне.",
+              "note": "По переходу на втором этаже к Aeroplaza. Купить завтрак и подготовить покупки к таможне.",
               "point": 14,
               "sources": [
                 "https://www.nikkokix.com/en/access/index.html",
@@ -5531,8 +5574,8 @@
         {
           "id": "short",
           "label": "Осака · короткий вариант",
-          "summary": "Поужинать у Намбы, пройти к Ходзэндзи и мосту Эбису. Ночёвка у аэропорта Кансай.",
-          "free_time": "Если до отправления в аэропорт осталось меньше часа, пропустить прогулку и поужинать в аэропорту.",
+          "summary": "Ужин у Намбы, прогулка к Ходзэндзи и мосту Эбису. Ночёвка у аэропорта Кансай.",
+          "free_time": "Если до выезда меньше часа, пропустить прогулку и поужинать в аэропорту.",
           "blocks": [
             {
               "at": "14:00",
@@ -5548,8 +5591,11 @@
                 90
               ],
               "optional": false,
-              "note": "Поезд Hankyu от Карасумы до Osaka-Umeda, затем метро Midosuji до Намбы.",
+              "note": "Hankyu от Карасумы до Osaka-Umeda → метро Midosuji до Намбы.",
               "point": 2,
+              "related_points": [
+                0
+              ],
               "sources": [
                 "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
               ]
@@ -5563,7 +5609,7 @@
                 25
               ],
               "optional": false,
-              "note": "Стойка n・e・s・t работает с 09:00 до 21:00. Хранение — ¥800 за чемодан.",
+              "note": "Стойка n・e・s・t открыта 09:00–21:00. Хранение ¥800 за чемодан.",
               "point": 3,
               "sources": [
                 "https://osaka-info.jp/en/handsfreetravel-osaka/sightseeing-from-namba-station/"
@@ -5578,7 +5624,7 @@
                 85
               ],
               "optional": false,
-              "note": "Выбрать окономияки, кусикацу или удон рядом со станцией. Закончить к 17:25. Если задержались, сразу забрать вещи.",
+              "note": "Окономияки, кусикацу или удон у станции. Закончить к 17:25. Если задержались, сразу забрать вещи.",
               "point": 4,
               "sources": [
                 "https://2951.jp/access.html"
@@ -5660,7 +5706,7 @@
                 35
               ],
               "optional": false,
-              "note": "По переходу на втором этаже выйти к Aeroplaza. Купить завтрак и подготовить покупки к таможне.",
+              "note": "По переходу на втором этаже к Aeroplaza. Купить завтрак и подготовить покупки к таможне.",
               "point": 9,
               "sources": [
                 "https://www.nikkokix.com/en/access/index.html",
@@ -5788,7 +5834,7 @@
         {
           "id": "base",
           "label": "Кансай → Москва",
-          "summary": "Пройти таможню в Кансай и вылететь в Москву через Шанхай. Время местное для каждого аэропорта.",
+          "summary": "Таможня в Кансае и вылет через Шанхай в Москву. Время местное для каждого аэропорта.",
           "free_time": "Если не успеваете подтвердить вывоз покупок, приоритет у рейса. Для пересадки в Пудуне нужен сквозной багаж.",
           "blocks": [
             {
@@ -5800,8 +5846,11 @@
                 15
               ],
               "optional": false,
-              "note": "По переходу от Hotel Nikko дойти до T1. Найти стойку регистрации по табло.",
+              "note": "По переходу от Hotel Nikko к T1. Найти стойку регистрации по табло.",
               "point": 1,
+              "related_points": [
+                0
+              ],
               "sources": [
                 "https://www.nikkokix.com/en/access/index.html"
               ],

@@ -25,8 +25,7 @@
   const weekdayFormat = new Intl.DateTimeFormat('ru-RU', {timeZone:'UTC', weekday:'short'});
   const dateLabel = date => dateFormat.format(new Date(date + 'T12:00:00Z'));
   const weekday = date => weekdayFormat.format(new Date(date + 'T12:00:00Z'));
-  const cityNames = { Disneyland: 'Disneyland', Tokyo: 'Токио', Hakone: 'Хаконэ', Kyoto: 'Киото', Osaka: 'Осака', Nara: 'Нара', Nikko: 'Никко', Moscow: 'Москва', Disney: 'Disneyland' };
-  const cityName = city => cityNames[city] || city;
+  const cityName = core.cityName;
   const icon = name => '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (window.PlannerIcons[name] || window.PlannerIcons.pin) + '</svg>';
   const duration = range => core.formatDuration(range.map(n => Math.round(n / 5) * 5));
   const placesById = new Map(places.map(place => [place.id, place]));
@@ -34,7 +33,12 @@
     if (places[0]?.indexText) return;
     for (const place of places) {
       const dishes = foodGuide.dishes.filter(dish => dish.place_ids.includes(place.id));
-      place.searchText = [cityName(place.city), ...dishes.flatMap(dish =>
+      const slots = mealsByPlace.get(place.id) || [];
+      place.dates = slots.map(({day}) => day.date);
+      const names = relatedTerms([place.name, place.address, ...slots.map(({block}) => block.title)].join(' '));
+      place.searchText = [cityName(place.city), ...names.flatMap(term => [term.name,...term.aliases]),
+        ...slots.flatMap(({day,block}) => [dateLabel(day.date), block.title, block.at]),
+        ...dishes.flatMap(dish =>
         [dish.name, dish.name.replace(/э/g, 'е'), dish.ja, dish.romaji, dish.id, ...(dish.aliases || [])])].join(' ');
       place.indexText = core.placeText(place);
     }
@@ -51,7 +55,7 @@
   for (const dish of foodGuide.dishes) {
     const term = terms.find(item => item.name.toLowerCase() === dish.name.toLowerCase());
     if (term) term.aliases = [...new Set([...term.aliases, dish.ja, dish.romaji])];
-    else terms.push({name:dish.name,aliases:[dish.ja,dish.romaji],meaning:dish.summary});
+    else terms.push({name:dish.name,aliases:[dish.ja,dish.romaji],meaning:dish.summary,group:'Еда и магазины'});
   }
   const normalize = value => value.toLowerCase().replace(/ё/g, 'е');
   const termAliases = new Map(terms.flatMap(term => [term.name,...term.aliases].map(alias=>[normalize(alias),term])));
@@ -69,11 +73,43 @@
       return `<div class="definition"><dt>${esc(term.name)} <small>${esc(subtitle)}</small></dt><dd>${esc(term.meaning)}</dd></div>`;
     }).join('');
   }
+  let termIndex;
+  const pendingGroups = new WeakMap();
   function dictionary(query) {
+    const list = $('#term-list');
     const value = core.normalizeSearch(query);
-    const matches = terms.filter(term => [term.name,...term.aliases,term.meaning].some(x => core.normalizeSearch(x).includes(value)));
-    if (value) matches.sort((a,b) => Number(normalize(b.name).startsWith(value)) - Number(normalize(a.name).startsWith(value)));
-    $('#term-list').innerHTML = definitions(matches) || '<p>По этому запросу ничего нет.</p>';
+    if (value) {
+      termIndex ??= terms.map(term => ({
+        term, name:core.normalizeSearch(term.name),
+        text:core.normalizeSearch([term.name, ...term.aliases, term.meaning].join(' '))
+      }));
+      const words = value.split(' ');
+      const matches = termIndex.filter(item => words.every(word => item.text.includes(word)));
+      const rank = item => item.name === value ? 0 : item.name.startsWith(value) ? 1 : 2;
+      matches.sort((a,b) => rank(a) - rank(b));
+      list.innerHTML = matches.length
+        ? `<dl>${definitions(matches.map(item => item.term))}</dl>`
+        : '<p>Попробуйте другое название или часть слова.</p>';
+      return;
+    }
+
+    const day = days.find(item => item.date === selectedDate);
+    const plan = planFor(day);
+    const onRoute = relatedTerms([plan.label, ...plan.map_points.map(point => point.name),
+      ...plan.blocks.flatMap(block => [block.title, block.note, block.detail])].join(' '));
+    const groups = new Map();
+    if (onRoute.length) groups.set('В программе · ' + dateLabel(day.date), onRoute);
+    for (const term of terms) {
+      if (!groups.has(term.group)) groups.set(term.group, []);
+      groups.get(term.group).push(term);
+    }
+    list.replaceChildren();
+    for (const [label, items] of groups) {
+      const group = document.createElement('details');
+      group.innerHTML = `<summary>${esc(label)}<small>${items.length}</small>${icon('chevron')}</summary>`;
+      pendingGroups.set(group, items);
+      list.append(group);
+    }
   }
   function termButton(block) {
     const items = relatedTerms([block.title,block.note,block.detail].join(' '));
@@ -125,9 +161,18 @@
   let activeView = 'overview';
   let selectedDate = core.initialDay(days);
   const variantChoices = new Map();
+  const variantKey = date => 'japan-2027-variant:' + date;
+  for (const day of days) {
+    if (day.variants.length < 2) continue;
+    try {
+      const saved = storage?.getItem(variantKey(day.date));
+      const plan = day.variants.find(item => item.id === saved);
+      if (plan) variantChoices.set(day.date, plan);
+    } catch { /* The in-memory choice still works with blocked storage. */ }
+  }
   let nextParent;
   let itineraryCity = 'all';
-  let variantId = '';
+  let variantId = variantChoices.get(selectedDate)?.id || '';
   let activeGuide = null;
   let taskFilter = 'remaining';
   let placeFilters = { city: 'all', category: 'all', query: '', sort: 'default' };
@@ -159,7 +204,12 @@
   function moveContents(from, into) { while (from.firstChild) into.append(from.firstChild); }
   let photoGroup = 0;
   const visits = new Map();
+  const mealsByPlace = new Map();
   for (const day of days) for (const variant of day.variants) for (const block of variant.blocks) {
+    for (const id of block.place_ids || []) {
+      if (!mealsByPlace.has(id)) mealsByPlace.set(id, []);
+      mealsByPlace.get(id).push({ day, variant, block });
+    }
     for (const id of block.sights || []) {
       if (!visits.has(id)) visits.set(id, {
         hash:['itinerary','all',day.date,variant.id,block.at].join('/'),
@@ -310,10 +360,10 @@
       <ol class="trip-stages">${trip.lodgings.map((h, i) => `<li data-city="${h.city.toLowerCase()}"><a href="#lodging/${i}"><strong>${cityName(h.city)}</strong><span>${h.nights} ${h.nights === 1 ? 'ночь' : h.nights < 5 ? 'ночи' : 'ночей'}</span></a></li>`).join('')}</ol>
       <div class="menu-list">
         ${menuRow('Подготовка', `${p.done} из ${p.total}<span class="progress-track"><span style="width:${p.percent}%"></span></span>`, 'tasks', 'checklist')}
-        ${menuRow('Жильё', 'Отели, адреса и оплата', 'lodging', 'bed')}
-        ${menuRow('Бюджет', money(core.calculateBudget(trip.budget_rub).total) + ' на двоих', 'estimate', 'wallet')}
-        ${menuRow('Брони и решения', 'Статус отелей, билеты и купальни', 'bookings', 'info')}
-        ${menuRow('Офлайн и настройки', 'Сохранение плана, установка и тема', 'settings', 'download')}
+        ${menuRow('Жильё', 'Адреса, оплата и отмена', 'lodging', 'bed')}
+        ${menuRow('Бюджет', '≈ ' + money(core.calculateBudget(trip.budget_rub).total) + ' на двоих', 'estimate', 'wallet')}
+        ${menuRow('Брони и решения', 'Отели, билеты и купальни', 'bookings', 'info')}
+        ${menuRow('Офлайн и настройки', 'Установка, копия плана и тема', 'settings', 'download')}
       </div>`;
   }
   function renderBookings() {
@@ -328,7 +378,7 @@
     }
     main.innerHTML = `<div class="menu-list booking-list">
       <h2>Проживание</h2>
-      <p>В плане — выбранные отели. Подтверждения и сроки оплаты смотрите в ваучерах и билетах.</p>
+      <p>Подтверждения и сроки оплаты смотрите в ваучерах и билетах.</p>
       ${trip.lodgings.map((hotel, i) => menuRow(esc(hotel.preferred),
         dateLabel(hotel.checkin) + ' · ' + (hotel.status === 'planned' ? 'Бронь не подтверждена' : 'Условия в ваучере'), 'lodging/' + i, 'bed')).join('')}
       <h2>Билеты и запись</h2>
@@ -357,6 +407,15 @@
     </a>`;
   }
 
+  function cueLabel({ kind, block }) {
+    const labels = { now:'Сейчас по плану', next:'Дальше по плану', arrival:'После перелёта', tomorrow:'Завтра' };
+    return [labels[kind], block.at, block.zone, block.optional && 'по желанию'].filter(Boolean).join(' · ');
+  }
+
+  function stepHash({ day, variant, block }) {
+    return ['itinerary', 'all', day.date, variant.id, block.at].join('/');
+  }
+
   function updateDayStatus(refresh = false) {
     if (activeView !== 'itinerary') return;
     const day = days.find(item => item.date === selectedDate);
@@ -368,15 +427,18 @@
     if (!todayLink.hidden) todayLink.href = '#itinerary/all/' + today + '/' + planFor(currentDay).id;
     const status = $('#day-status');
     if (!status) return;
-    const block = currentDay === day && core.currentStep(day.date, selectedVariant(day), now);
-    const active = block && document.getElementById('step-' + block.at);
+    const cue = currentDay === day ? core.scheduleCue(days, planFor, now) : null;
+    const active = cue?.kind === 'now' && document.getElementById('step-' + cue.block.at);
     const prev = $('.program-block[aria-current=step]', main);
     if (prev && prev !== active) prev.removeAttribute('aria-current');
-    if (active) {
-      if (active === prev) return;
-      active.setAttribute('aria-current', 'step');
-      status.innerHTML = `<button type="button" class="step-now" data-action="jump-current">
-        ${icon('clock')}<span><small>Сейчас по плану · ${block.at}</small>${esc(block.title)}</span>${icon('chevron')}</button>`;
+    if (cue) {
+      if (active) active.setAttribute('aria-current', 'step');
+      const key = cue.kind + '/' + stepHash(cue);
+      if (status.firstElementChild?.dataset.cue === key) return;
+      const content = `${icon('clock')}<span><small>${esc(cueLabel(cue))}</small>${esc(cue.block.title)}</span>${icon('chevron')}`;
+      status.innerHTML = cue.day === day
+        ? `<button type="button" class="step-now" data-cue="${key}" data-program-at="${cue.block.at}">${content}</button>`
+        : `<a class="step-now" data-cue="${key}" href="#${stepHash(cue)}">${content}</a>`;
     } else if (today < days[0].date && day === days[0]) {
       if (refresh || !$('.prep-link', status)) status.innerHTML = preparationLink();
     } else {
@@ -401,25 +463,25 @@
   function renderSettings() {
     main.innerHTML = `<section class="settings-section">
       <h2>План на устройстве</h2><p id="settings-offline-status" role="status">${esc(offlineStatus())}</p>
-      <p class="view-footnote">Без сети доступны программа, карты прогулок, фотографии достопримечательностей, адреса и гид. Для Google Maps и бронирования нужен интернет.</p>
+      <p class="view-footnote">Без сети доступны маршрут, карты прогулок, фото достопримечательностей, адреса и гид. Для Google Maps и бронирования нужен интернет.</p>
       ${button('Установка и офлайн', 'data-action="offline-help"', 'download')}
     </section>
-    <section class="settings-section"><h2>Внешний вид и установка</h2><div id="settings-controls"></div></section>
+    <section class="settings-section"><h2>Тема и установка</h2><div id="settings-controls"></div></section>
     <div class="menu-list">${menuRow('Перенести чеклист', 'Скачать или загрузить отметки', 'tasks/transfer', 'checklist')}</div>`;
     $('#settings-controls').append(settingsTools);
   }
   const topics = [
     ['Разговорник','reference/phrases','people'],
     ['Названия и слова','reference/terms','book'],
+    ['Помощь и контакты','guide/money-insurance','help'],
     ['Районы Токио','reference/tokyo','pin'],
-    ['Еда Японии','reference/food','bowl'],
     ['Транспорт и аэропорты','guide/transport','train'],
     ['Достопримечательности','guide/activities','mountain'],
     ['Киото без толпы','guide/kyoto-crowds','pin'],
+    ['Еда Японии','reference/food','bowl'],
     ['Где поесть','guide/food','bowl'],
     ['Покупки и tax-free','guide/shopping','bag'],
-    ['Документы, деньги и связь','guide/preparation','wallet'],
-    ['Помощь и контакты','guide/money-insurance','help']
+    ['Документы, деньги и связь','guide/preparation','wallet']
   ];
   let guideIndex;
   function indexGuide() {
@@ -466,7 +528,7 @@
         <div class="step-actions">${termButton(block)}</div>
       </li>`;
     }).join('')}
-    <li class="program-end"><time>${variant.finish}</time><span>${esc(last)}</span></li></ol>`;
+    <li id="step-finish" class="program-end"><time>${variant.finish}</time><span>${esc(last)}</span></li></ol>`;
   }
   function timeNotes(variant) {
     const references = [...new Set([...variant.sources, ...variant.blocks.flatMap(block => block.sources)])];
@@ -477,6 +539,20 @@
     </details>`;
   }
   function mapCard(marker, variant, group = 'map') {
+    const { indices, point } = marker;
+    const steps = core.stepsAtMarker(variant, marker);
+    const arrival = variant.arrival && indices.includes(variant.map_points.length - 1);
+    const times = arrival
+      ? `<button type="button" data-program-at="finish">${variant.finish} · ${esc(variant.arrival)}${icon('chevron')}</button>`
+      : steps.map(block =>
+        `<button type="button" data-program-at="${block.at}" aria-label="В программе · ${block.at} · ${esc(block.title)}">
+          ${block.at}${icon('chevron')}</button>`).join('');
+    const links = times ? `<div class="map-times">В программе ${times}</div>` : '';
+    const details = group === 'full' && !point.sight ? null : mapDetails(marker, variant, group, steps);
+    return (details ?? window.DayMap.markerDetails(marker)) + links;
+  }
+
+  function mapDetails(marker, variant, group, steps) {
     const point = marker.point;
     const place = core.matchPlace(point, places);
     const url = place?.google_maps_url || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(point.query);
@@ -495,7 +571,7 @@
         const {from,to,mode} = transfer.directions;
         const href = core.directionsUrl(variant.map_points[to].query, variant.map_points[from]?.query, mode);
         return `<div class="map-card-heading"><strong>${esc(point.name)}</strong></div>
-          <p class="map-card-note">${transfer.at} · ${esc(transfer.note)}</p>
+          <p class="map-card-note">${steps.includes(transfer) ? '' : transfer.at + ' · '}${esc(transfer.note)}</p>
           <a class="dm-google-link" href="${esc(href)}" data-external-map target="_blank" rel="noopener noreferrer">Переезд в Google Maps ↗</a>`;
       }
       const match = relatedTerms(point.name).sort((a,b)=>b.name.length-a.name.length)[0];
@@ -521,12 +597,28 @@
     const key = selectedDate + '/' + variantId;
     if (!mapSelections.has(key)) mapSelections.set(key, {});
     return {compact:true, idPrefix:'itinerary-', ...pathOptions(variant),
+      currentPoint:core.currentStep(selectedDate, variant)?.point,
       selection:mapSelections.get(key), renderDetails:marker=>mapCard(marker, variant),
-      onSelect(marker, city) { mapSelections.get(key)[city] = marker.indices[0]; }};
+      onSelect(marker, city, card) {
+        mapSelections.get(key)[city] = marker.indices[0];
+        if (!matchMedia('(max-width:800px)').matches) return;
+        const pin = $('.dm-pin[aria-pressed=true]:not([hidden])', card);
+        const detail = $('.dm-selected', card);
+        detail.scrollIntoView({block:'nearest',behavior:'instant'});
+        if (!pin) return;
+        // Pan the map first. At its edge, scroll the page to keep the pin visible.
+        const top = $('.topbar').getBoundingClientRect().bottom + 24;
+        window.StreetMap.keepBelow(pin, top);
+        const offset = pin.getBoundingClientRect().top - top;
+        if (offset < 0) window.scrollBy({top:offset,behavior:'instant'});
+      }};
   }
   function renderItinerary() {
     const filtered = days.filter(day => itineraryCity === 'all' || day.city === itineraryCity.toLowerCase() || (itineraryCity === 'Osaka' && day.city === 'kix'));
-    if (!filtered.some(day => day.date === selectedDate)) { selectedDate = filtered[0].date; variantId = ''; }
+    if (!filtered.some(day => day.date === selectedDate)) {
+      selectedDate = filtered[0].date;
+      variantId = variantChoices.get(selectedDate)?.id || '';
+    }
     const day = days.find(day => day.date === selectedDate), variant = selectedVariant(day);
     variantId = variant.id;
     if (day.variants.length > 1) variantChoices.set(day.date, variant);
@@ -614,7 +706,7 @@
     window.StreetMap.reveal(pin);
     pin.click();
     pin.focus({preventScroll:true});
-    $('.dm-selected',pin.closest('.dm-city-card')).scrollIntoView({block:'nearest'});
+    if (!matchMedia('(max-width:800px)').matches) $('.dm-selected',pin.closest('.dm-city-card')).scrollIntoView({block:'nearest'});
   }
   function restoreMapJump() {
     const saved = history.state?.tabiMap;
@@ -627,8 +719,28 @@
     if (!saved) {
       mapJump = null;
       switchItineraryMode('program');
-      focus($('[data-stop]',step));
+      const control = $('[data-stop]',step);
+      focus(control || step);
+      if (!control) step.scrollIntoView({block:'center', behavior:'instant'});
     }
+  }
+  function goToProgramStep(at) {
+    const step = document.getElementById('step-' + at);
+    if (!step) return;
+    if (dialog.open) {
+      dialog.addEventListener('close', () => goToProgramStep(at), {once:true});
+      dismiss(dialog);
+      return;
+    }
+    if (history.state?.tabiMap) {
+      // Reuse the pending return to the program, targeting the newly selected stop.
+      mapJump = {...history.state.tabiMap, step:step.id};
+      history.back();
+      return;
+    }
+    switchItineraryMode('program');
+    focus(step);
+    step.scrollIntoView({block:'center', behavior:'instant'});
   }
   function switchItineraryMode(mode) {
     if (mode === itineraryMode) return;
@@ -655,12 +767,12 @@
         <button type="button" class="place-title" data-place="${place.id}">${esc(place.name)}</button>
         ${place.tabelog_url ? `<a class="rating" href="${esc(place.tabelog_url)}" target="_blank" rel="noopener noreferrer">${rating}</a>` : ''}
       </div>
+      <p class="place-list-price">${esc(place.budget_jpy_text || 'Цена не указана')}</p>${bookingTag(foodBookings[place.id])}
+      <p class="place-conditions">${esc(place.notes)}</p>
       <div class="place-meta">
         <span>${showCity ? `<span class="city-tag">${esc(label)}</span> · ` : ''}${esc(place.category)}</span>
         <button type="button" data-place-map="${place.id}" aria-label="Адрес и карта · ${esc(place.name)}">Адрес и карта</button>
       </div>
-      <p class="place-list-price">${esc(place.budget_jpy_text || 'Цена не указана')}</p>${bookingTag(foodBookings[place.id])}
-      <p class="place-conditions">${esc(place.notes)}</p>
     </article>`;
   }
 
@@ -704,7 +816,7 @@
     const scope = [placeFilters.city === 'all' ? 'Все города' : cityName(placeFilters.city), placeFilters.category === 'all' ? '' : placeFilters.category, placeFilters.sort === 'rating' ? 'по Tabelog' : placeFilters.sort === 'name' ? 'по названию' : ''].filter(Boolean).join(' · ');
     if (placeFilters.city !== 'all') document.body.dataset.city = placeFilters.city === 'Disneyland' ? 'tokyo' : placeFilters.city.toLowerCase();
     else delete document.body.dataset.city;
-    $('#place-results-count').textContent = scope + ' · ' + filtered.length + ' из ' + places.length;
+    $('#place-results-count').textContent = scope + ' · ' + filtered.length + (filtered.length === places.length ? '' : ' из ' + places.length);
     $('[data-action="clear-place-filters"]').hidden = placeFilters.city === 'all' && placeFilters.category === 'all'
       && !placeFilters.query && placeFilters.sort === 'default';
     const grid = $('#places-grid');
@@ -747,14 +859,16 @@
     const field = (name, label, value, min = 0) =>
       `<label>${label}<input type="number" inputmode="decimal" step="any" min="${min}" required name="${name}" value="${value}"></label>`;
     openDialog('Расчёт поездки', `<form class="budget-scenario">
-      ${field('rate', 'Курс за ¥100, ₽', Math.round(trip.budget_conversion_rub_per_jpy * 10000) / 100, 0.01)}
-      ${field('air', 'Перелёт за двоих, ₽', rub.flights)}
-      ${field('stay', 'Жильё со сборами и купальнями, ¥', yen.housing)}
-      ${field('food', 'Еда на двоих, ¥', yen.food)}
-      ${field('shopping', 'Покупки, ₽', rub.shopping)}
-      <label><input name="nikko" type="checkbox" ${includeNikko ? 'checked' : ''}> Включить Никко (+¥${numberFormat.format(yen.optional_nikko)})</label>
+      <div class="budget-fields">
+        ${field('rate', 'Курс за ¥100, ₽', Math.round(trip.budget_conversion_rub_per_jpy * 10000) / 100, 0.01)}
+        ${field('air', 'Перелёт за двоих, ₽', rub.flights)}
+        ${field('stay', 'Жильё со сборами и купальнями, ¥', yen.housing)}
+        ${field('food', 'Еда на двоих, ¥', yen.food)}
+        ${field('shopping', 'Покупки, ₽', rub.shopping)}
+        <label><input name="nikko" type="checkbox" ${includeNikko ? 'checked' : ''}> Включить Никко (+¥${numberFormat.format(yen.optional_nikko)})</label>
+      </div>
       <output aria-live="polite"></output>
-      <p>При закрытии окна вернутся суммы из основной сметы.</p>
+      <p>Расчёт сбросится при закрытии.</p>
     </form>`);
     const form = $('.budget-scenario', dialog);
     const result = $('output', form);
@@ -766,9 +880,9 @@
       const total = base + fields.shopping.valueAsNumber;
       if (!Number.isSafeInteger(Math.round(total))) { result.textContent = 'Сумма слишком велика для расчёта.'; return; }
       const change = Math.round(total) - trip.budget_total_rub;
-      result.textContent = 'Итого ' + money(Math.round(total)) + '. ' + (change === 0
-        ? 'Совпадает с основной сметой.'
-        : (change > 0 ? 'Дороже' : 'Дешевле') + ' основной сметы на ' + money(Math.abs(change)) + '.');
+      result.textContent = 'Итого ' + money(Math.round(total)) + (change === 0
+        ? ' · по смете'
+        : ' · на ' + money(Math.abs(change)) + (change > 0 ? ' выше сметы' : ' ниже сметы'));
     }
     form.addEventListener('submit', event => event.preventDefault());
     form.addEventListener('input', calculate);
@@ -793,7 +907,7 @@
   function renderReference(section, word) {
     if (!section) { renderReferenceHub(); return; }
     if (section === 'terms') {
-      main.innerHTML = `<div class="field-search">${icon('search')}<input id="term-query" type="search" placeholder="Например, Синдзюку или Fuunji" aria-label="Найти название"></div><dl class="term-list" id="term-list"></dl>`;
+      main.innerHTML = `<div class="field-search">${icon('search')}<input id="term-query" type="search" placeholder="Название или значение" aria-label="Найти название" aria-controls="term-list"></div><div class="term-list" id="term-list"></div>`;
       $('#term-query').value = word || '';
       dictionary(word || '');
       return;
@@ -831,7 +945,7 @@
         <ol>${prepRows.map(row => `<li><strong>${row[0]}</strong><p>${row[1]}</p></li>`).join('')}</ol>
       </details>
       <details class="checklist-transfer"><summary id="checklist-transfer">Перенести чеклист</summary>
-        <p>Отметки хранятся на этом устройстве. Скачайте файл JSON и откройте его в приложении на другом устройстве.</p>
+        <p>Отметки хранятся на устройстве. Для переноса скачайте JSON и загрузите его на другом устройстве.</p>
         <div>${button('Скачать чеклист', 'data-action="export-checklist"', 'download')}
           ${button('Загрузить чеклист', 'data-action="import-checklist"', 'upload')}</div>
       </details>
@@ -924,10 +1038,27 @@
     }
   }
 
+  function showDetails(group) {
+    if (!group.open) return;
+    const items = pendingGroups.get(group);
+    if (items) {
+      group.insertAdjacentHTML('beforeend', `<dl>${definitions(items)}</dl>`);
+      pendingGroups.delete(group);
+    }
+    if (!activeGuide) return;
+    for (const slot of $$('template[data-guide-table]', group)) {
+      if (slot.closest('details') !== group) continue;
+      adaptTables(slot.content);
+      slot.replaceWith(slot.content);
+    }
+  }
+  main.addEventListener('toggle', event => showDetails(event.target), true);
+
   function restoreGuide() {
     if (!activeGuide) return;
     // Chapters and standalone topics reuse the same nodes, but have separate snapshots.
     for (const detail of $$('details[open]', main)) detail.open = false;
+    for (const slot of $$('template[data-guide-table]', main)) slot.replaceWith(slot.content);
     activeGuide.slot.replaceWith(activeGuide.content);
     activeGuide = null;
   }
@@ -939,8 +1070,17 @@
       panel.setAttribute('aria-labelledby', 'current-section');
       panel.removeAttribute('tabindex');
     }
-    adaptTables(content);
     $$('a[href^="http"]', content).forEach(link => { link.target = '_blank'; link.rel = 'noopener noreferrer'; });
+    // Keep the search index complete, but only build and mount cards for visible topics.
+    for (const wrapper of $$('.table-wrap, .reference-group', content)) {
+      const owner = wrapper.closest('details');
+      if (!owner || owner === content || owner.open) continue;
+      const slot = document.createElement('template');
+      slot.dataset.guideTable = '';
+      wrapper.replaceWith(slot);
+      slot.content.append(wrapper);
+    }
+    adaptTables(content);
     const slot = document.createComment('guide-slot');
     content.before(slot);
     main.innerHTML = '<div class="guide-content"></div>';
@@ -967,7 +1107,10 @@
   function snapshotView() {
     if (!renderedKey) return;
     viewSnapshots.set(renderedKey, {
-      scroll: window.scrollY, details: viewDetails().map(node => node.open),
+      scroll: window.scrollY,
+      // Unlike rebuilt screens, a chapter keeps its actual nodes. Its card count
+      // changes as topics open, so an array index cannot identify an open row.
+      details: activeGuide ? $$('details[open]', main) : viewDetails().map(node => node.open),
       foodCategory: $('[data-fg-guide]', main)?.dataset.fgCategory,
       phraseGroup: $('.tg-phrase-switch', main)?.dataset.group,
       queries: $$('input[type="search"][id]:not(#place-query)', main).map(node => [node.id, node.value])
@@ -980,7 +1123,12 @@
   function restoreSnapshot(keepScroll = false) {
     const snapshot = viewSnapshots.get(renderedKey);
     if (snapshot) {
-      viewDetails().forEach((node, index) => { node.open = !!snapshot.details[index]; });
+      const details = activeGuide ? snapshot.details : viewDetails();
+      details.forEach((node, index) => {
+        node.open = activeGuide ? true : !!snapshot.details[index];
+        // A native toggle event would arrive after scroll restoration.
+        if (node.open) showDetails(node);
+      });
       if (snapshot.foodCategory) $('[data-fg-filter="' + snapshot.foodCategory + '"]', main)?.click();
       if (snapshot.phraseGroup) $('[data-tg-group="' + snapshot.phraseGroup + '"]', main)?.click();
       for (const [id, value] of snapshot.queries) {
@@ -1089,7 +1237,7 @@
     else if(options.focus)focus(main);
   }
 
-  let tipAnchor, slide = 0;
+  let tipAnchor, movePhoto;
   function positionTip() {
     if (!tip.open || !tipAnchor?.isConnected) return;
     const anchor = tipAnchor.getBoundingClientRect();
@@ -1099,23 +1247,19 @@
     const maxTop = window.innerHeight - height - gap;
     const beside = anchor.right + gap <= maxLeft;
     const left = beside ? anchor.right + gap : anchor.right - width;
-    const top = beside ? anchor.top - 8 : anchor.bottom <= maxTop ? anchor.bottom
+    // Keep the frame still when a longer photo caption wraps to another line.
+    const galleryTop = parseFloat(tip.style.top) || (window.innerHeight - height) / 2;
+    const top = $('.slide-position', tip) ? galleryTop
+      : beside ? anchor.top - 8 : anchor.bottom <= maxTop ? anchor.bottom
       : anchor.top - height >= gap ? anchor.top - height : (window.innerHeight - height) / 2;
     tip.style.left = Math.max(gap, Math.min(left, maxLeft)) + 'px';
     tip.style.top = Math.max(gap, Math.min(top, maxTop)) + 'px';
   }
-  function renderSlide(next) {
-    const ids = tipAnchor.dataset.photos.split(' ');
-    slide = (next + ids.length) % ids.length;
-    const sight = reference.sights[ids[slide]];
+  function renderPhotoCaption(sight) {
     $('#route-tip-title').textContent = sight.name;
-    const image = $('.sight-preview img', tip);
-    image.alt = sight.name;
-    image.src = 'assets/sights/' + ids[slide] + '.webp';
     $('.sight-caption', tip).textContent = sight.caption;
     $('.sight-credit', tip).innerHTML = `Фото · <a href="${esc(sight.source)}" target="_blank" rel="noopener noreferrer">${esc(sight.author)}</a> ·
       <a href="${esc(sight.license_url)}" target="_blank" rel="noopener noreferrer">${esc(sight.license)}</a>`;
-    if (ids.length > 1) $('.slide-position', tip).textContent = (slide+1) + ' из ' + ids.length;
     tip.scrollTop = 0;
   }
   function showTip(trigger, remember = true) {
@@ -1123,19 +1267,22 @@
     const glossary = items.length ? `<dl class="term-list">${definitions(items)}</dl>` : '';
     const explanation = trigger.dataset.explanation ? `<p class="tip-explanation">${esc(trigger.dataset.explanation)}</p>` : '';
     tipAnchor = trigger;
+    movePhoto = null;
+    tip.style.top = '';
     if (trigger.dataset.notice) {
       $('#route-tip-title').textContent = trigger.textContent.trim();
       $('#route-tip-body').textContent = trigger.dataset.notice;
     } else if (trigger.dataset.photos) {
-      const multiple = trigger.dataset.photos.includes(' ');
-      $('#route-tip-body').innerHTML = `<div class="sight-preview">
-          <img alt="">
+      const ids = trigger.dataset.photos.split(' ');
+      const multiple = ids.length > 1;
+      $('#route-tip-body').innerHTML = `<div class="sight-preview" ${multiple ? 'role="group" aria-label="Фотографии"' : ''}>
+        <div class="sight-track"><img alt="" draggable="false"></div>
           ${multiple ? `<button type="button" data-shift="-1" aria-label="Предыдущее фото">${icon('chevron')}</button>
             <button type="button" data-shift="1" aria-label="Следующее фото">${icon('chevron')}</button>
             <span class="slide-position" aria-live="polite"></span>` : ''}
         </div><p class="sight-caption" aria-live="polite"></p>${explanation}<small class="sight-credit"></small>
         ${glossary ? `<details class="tip-terms"><summary>Названия и слова</summary>${glossary}</details>` : ''}`;
-      renderSlide(Number(trigger.dataset.slide || 0));
+      movePhoto = window.TravelGuide.mountGallery($('.sight-preview', tip), ids, Number(trigger.dataset.slide || 0), renderPhotoCaption);
     } else {
       $('#route-tip-title').textContent = trigger.closest('.program-block').querySelector('.step-body strong').textContent;
       $('#route-tip-body').innerHTML = explanation + glossary;
@@ -1165,24 +1312,14 @@
     });
   }
   tip.addEventListener('keydown', event => {
-    if (!tipAnchor?.dataset.photos || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    if (!movePhoto || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    renderSlide(slide + (event.key === 'ArrowRight' ? 1 : -1));
+    movePhoto(event.key === 'ArrowRight' ? 1 : -1);
   });
-  let swipe;
-  tip.addEventListener('touchstart', event => {
-    swipe = event.touches.length === 1 && event.target.closest('.sight-preview') ? event.touches[0] : null;
-  },{passive:true});
-  tip.addEventListener('touchend', event => {
-    if (!swipe || !tip.open) return;
-    const dx = event.changedTouches[0].clientX - swipe.clientX;
-    const dy = event.changedTouches[0].clientY - swipe.clientY;
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy)*1.5)) renderSlide(slide + (dx<0 ? 1 : -1));
-    swipe = null;
-  },{passive:true});
   tip.addEventListener('close', () => {
     if (tip.open) return;
     tipAnchor = null;
+    movePhoto = null;
     $('#route-tip-body').replaceChildren();
   });
   function restoreLayers() {
@@ -1193,6 +1330,7 @@
       if (saved.kind==='day') showDayMap(saved.directions);
       if (saved.kind==='hotel' && trip.lodgings[saved.index]) showHotel(saved.index,saved.map);
       if (saved.kind==='place') showPlace(saved.id,saved.map);
+      if (saved.kind==='phrase') showPhrase(saved.index);
       if (saved.kind==='walk') {
         const walk = walks.find(item=>item.id===saved.id);
         if (walk) showMap(walk.points,walk.google_maps_url,walk.title,saved.index);
@@ -1201,7 +1339,7 @@
     syncTip();
   }
   window.addEventListener('popstate', restoreLayers);
-  window.addEventListener('resize', positionTip);
+  window.addEventListener('resize', () => { tip.style.top = ''; positionTip(); });
   new ResizeObserver(positionTip).observe(tip);
 
   function openDialog(title, html, entry) {
@@ -1213,6 +1351,14 @@
       dialog.showModal();
     }
     heading.focus({preventScroll:true}); dialog.scrollTop = 0;
+  }
+  function showPhrase(index) {
+    const phrase = $$('.tg-phrase', main)[index];
+    if (!phrase) return;
+    openDialog($('.tg-meaning', phrase).textContent, `<div class="show-phrase">
+      <p lang="ja">${esc($('.tg-japanese', phrase).textContent)}</p>
+      <p>${esc($('.tg-pronunciation', phrase).textContent)}</p>
+    </div>`, {kind:'phrase',index});
   }
   function addressCard(value, japanese = false) {
     return `<div class="address-card">
@@ -1274,7 +1420,7 @@
       const fallback = $('.address-card', dialog) ? '' : currentMap.fullDay
         ? `<ol>${currentMap.points.map(item => `<li>${esc(item.name)}</li>`).join('')}</ol>`
         : `<p>${esc(point.query)}</p>`;
-      canvas.innerHTML = `<p class="offline-map-message" role="status">Сейчас нет интернета. Карту Google можно открыть, когда появится связь.</p>${fallback}`;
+      canvas.innerHTML = `<p class="offline-map-message" role="status">Сейчас нет интернета. Откройте Google Maps, когда появится связь.</p>${fallback}`;
       return;
     }
     if (currentMap.fullDay) {
@@ -1333,7 +1479,7 @@
     for (const tab of $$('[data-day-view]', dialog)) tab.setAttribute('aria-pressed', String(tab.dataset.dayView === view));
     if (city && !canvas.firstElementChild) {
       const options = {...pathOptions(variant),
-        renderDetails:marker=>marker.point.sight ? mapCard(marker,variant,'full') : undefined};
+        renderDetails:marker=>mapCard(marker,variant,'full')};
       canvas.innerHTML = window.DayMap.render(points, cityAtlas, options);
       window.DayMap.mount(canvas, points, cityAtlas, options);
     }
@@ -1377,9 +1523,9 @@
 
   function mealTimes(id) {
     const links = [];
-    for (const day of days) for (const variant of day.variants) for (const block of variant.blocks) {
-      if (!block.place_ids?.includes(id)) continue;
-      const hash = ['itinerary', 'all', day.date, variant.id, block.at, id].join('/');
+    for (const slot of mealsByPlace.get(id) || []) {
+      const {day, variant, block} = slot;
+      const hash = stepHash(slot) + '/' + id;
       const label = day.variants.length > 1 ? variant.label : block.title;
       links.push(`<a href="#${esc(hash)}"><span>${dateLabel(day.date)} · ${block.at}<small>${esc(label)}</small></span>${icon('chevron')}</a>`);
     }
@@ -1428,15 +1574,23 @@
     searchInput.focus();
   }
 
+  function scheduleResult(cue) {
+    return {hash:stepHash(cue), title:cue.block.title, label:cueLabel(cue), icon:'clock'};
+  }
+
   function quickLinks() {
+    const cue = core.scheduleCue(days, planFor);
     const day = days.find(item => item.date === selectedDate);
+    const plan = planFor(day);
     const hotel = day.stay;
     return [
+      ...(cue ? [scheduleResult(cue)] : []),
       ...(hotel ? [{ hash: 'lodging/' + trip.lodgings.indexOf(hotel), title: 'Адрес отеля', label: hotel.preferred, icon: 'bed' }] : []),
+      ...(plan.blocks.some(block => block.place_ids?.length)
+        ? [{hash:'places/day/' + day.date + '/' + plan.id, title:'Еда по пути', label:dateLabel(day.date) + ' · ' + plan.label, icon:'bowl'}] : []),
       { hash: 'reference/phrases', title: 'Разговорник', label: 'В кафе, в дороге, за помощью', icon: 'people' },
       { hash: 'guide/money-insurance', title: 'Помощь и контакты', label: 'Телефоны и страховка', icon: 'help' },
       { hash: 'guide/visa', title: 'Виза и документы', label: 'Подготовка', icon: 'book' },
-      { hash: 'day/' + trip.disneyland_date, title: dateLabel(trip.disneyland_date) + ' · Disneyland', label: 'Маршрут', icon: 'ticket' },
       { hash: 'guide/transport-intercity', title: 'Поезда между городами', label: 'Транспорт', icon: 'train' }
     ];
   }
@@ -1453,10 +1607,58 @@
     });
   }
 
+  function searchDate(token) {
+    if (token === 'сегодня' || token === 'завтра') {
+      const date = new Date(core.travelDate(days));
+      if (token === 'завтра') date.setUTCDate(date.getUTCDate() + 1);
+      return date.toISOString().slice(0,10);
+    }
+    if (token.startsWith('2027-')) return token;
+    return '2027-05-' + String(parseInt(token, 10)).padStart(2, '0');
+  }
+
+  function searchTrip(query) {
+    if (!query) return quickLinks();
+    const rate = trip.budget_conversion_rub_per_jpy;
+    const price = core.convertTripPrice(query, rate);
+    if (price) {
+      const {amount, converted, yen} = price;
+      const title = yen ? '¥' + numberFormat.format(amount) + ' ≈ ' + money(converted)
+        : money(amount) + ' ≈ ¥' + numberFormat.format(converted);
+      return [{hash:'estimate', icon:'wallet', title, label:'По курсу сметы · ¥100 ≈ ' + money(rate * 100)}];
+    }
+    // Extract the date before normalizing punctuation, so 10.05 cannot match 10:05.
+    const raw = query.toLowerCase();
+    const dated = raw.match(/(?:^|\s)(сегодня|завтра|2027-05-\d{2}|\d{1,2}(?:[./]0?5(?:[./]2027)?|\s+мая(?:\s+2027)?))(?=[\s,?!]|$)/u);
+    const date = dated ? searchDate(dated[1]) : selectedDate;
+    const day = days.find(item => item.date === date);
+    if (!day) return [];
+    const value = core.normalizeSearch(dated ? raw.replace(dated[0], ' ') : raw);
+    const plan = planFor(day);
+    if (dated && !value) {
+      return [plan, ...day.variants.filter(item => item !== plan)].map(variant => ({
+        hash:'itinerary/all/' + day.date + '/' + variant.id, icon:'calendar',
+        title:dateLabel(day.date) + ' · ' + (variant === day.variants[0] ? day.title : variant.label),
+        label:areas[variant.city || day.city] + ' · ' + variant.blocks[0].at
+      }));
+    }
+    if (['сейчас','что дальше','дальше'].includes(value)) {
+      const cue = core.scheduleCue(days, planFor);
+      return cue ? [scheduleResult(cue)] : [];
+    }
+    prepareSearch();
+    const matches = findResults(value, day, plan, !!dated);
+    if (['адрес','отель','адрес отеля'].includes(value) && day.stay) {
+      const hash = 'lodging/' + trip.lodgings.indexOf(day.stay);
+      const hotel = {hash, title:day.stay.preferred, label:'Адрес отеля · ' + dateLabel(day.date), icon:'bed'};
+      return [hotel, ...matches.filter(item => item.hash !== hash)];
+    }
+    return matches;
+  }
+
   function search(query, limit = 16) {
     const value = query.trim();
-    if (value) prepareSearch();
-    const results = value ? findResults(value) : quickLinks();
+    const results = searchTrip(value);
     const entries = results.slice(0, limit).map(result => {
       const content = icon(result.icon) + `<span><strong>${esc(result.title)}</strong><small>${esc(result.label)}</small></span>`;
       return result.place
@@ -1465,7 +1667,8 @@
     });
     const extra = results.length - limit;
     if (extra > 0) entries.push(button('Ещё ' + extra, 'data-action="more-results"'));
-    searchResults.innerHTML = entries.join('') || '<p class="empty-state">Попробуйте другое название, дату или часть фразы.</p>';
+    searchResults.innerHTML = entries.join('') || `<div class="empty-state"><p>Попробуйте часть названия или дату, например 10.05.</p>
+      ${button('Сбросить поиск', 'data-action="reset-search"')}</div>`;
     $('#search-count').textContent = value ? (results.length ? 'Найдено · ' + results.length : 'Ничего не найдено') : 'Быстрый доступ';
     if (limit === Infinity) $$('.search-result', searchResults)[16]?.focus();
     else searchResults.scrollTop = 0;
@@ -1506,16 +1709,12 @@
       if (/^#(itinerary|day)\//.test(target.hash)) itineraryMode = 'program';
     }
     if (target.hasAttribute('data-show-phrase')) {
-      const phrase = target.closest('.tg-phrase');
-      openDialog($('.tg-meaning', phrase).textContent, `<div class="show-phrase">
-        <p lang="ja">${esc($('.tg-japanese', phrase).textContent)}</p>
-        <p>${esc($('.tg-pronunciation', phrase).textContent)}</p>
-      </div>`);
+      showPhrase($$('.tg-phrase', main).indexOf(target.closest('.tg-phrase')));
     }
     if (target.dataset.searchPlace) { $('#search-dialog').close(); showPlace(target.dataset.searchPlace); }
     if (target.dataset.place) showPlace(target.dataset.place);
     if (target.hasAttribute('data-tip')) showTip(target);
-    if (target.dataset.shift) renderSlide(slide + Number(target.dataset.shift));
+    if (target.dataset.shift) movePhoto?.(Number(target.dataset.shift));
     if (target.dataset.stop !== undefined) showStepOnMap(target.closest('.program-block'));
     if (target.dataset.itineraryMode) {
       if (target.dataset.itineraryMode === 'program' && history.state?.tabiMap) history.back();
@@ -1536,14 +1735,11 @@
     const action = target.dataset.action;
 
     if (action === 'search') showSearch();
+    if (action === 'reset-search') { searchInput.value = ''; search(''); searchInput.focus(); }
     if (action === 'more-results') search(searchInput.value, Infinity);
     if (action === 'copy-address') copyAddress(target);
     if (action === 'load-map') loadMap();
-    if (action === 'jump-current') {
-      const current = $('.program-block[aria-current=step]', main);
-      focus(current);
-      current?.scrollIntoView({block:'center'});
-    }
+    if (target.dataset.programAt) goToProgramStep(target.dataset.programAt);
     if (action === 'budget-scenario' || action === 'budget-nikko') showBudgetScenario(action === 'budget-nikko');
     if (action === 'day-map') showDayMap();
     if (action === 'day-directions') showDayMap(true);
@@ -1620,7 +1816,11 @@
     if (target.dataset.task) changeTask(target.dataset.task, target.checked);
     if (target.id === 'itinerary-city') navigate('itinerary/' + target.value, 'itinerary-city');
 
-    if (target.id === 'day-variant') navigate('itinerary/' + itineraryCity + '/' + selectedDate + '/' + target.value, 'day-variant');
+    if (target.id === 'day-variant') {
+      // Following a link to another variant must not overwrite this preference.
+      try { storage?.setItem(variantKey(selectedDate), target.value); } catch { /* Session only. */ }
+      navigate('itinerary/' + itineraryCity + '/' + selectedDate + '/' + target.value, 'day-variant');
+    }
 
     if (target.id === 'place-city') { placeCityChosen = true; placeFilters.city = target.value; updatePlaces(); }
     if (target.id === 'place-category') { placeFilters.category = target.value; updatePlaces(); }
@@ -1647,7 +1847,7 @@
     }
   });
   document.addEventListener('keydown', event => {
-    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); showSearch(); }
+    if ((event.metaKey || event.ctrlKey) && (event.key.toLowerCase() === 'k' || event.code === 'KeyK')) { event.preventDefault(); showSearch(); }
 
   });
   $$('dialog').forEach(node => node.addEventListener('click', event => {

@@ -11,6 +11,31 @@ const IMAGE_HOSTS = new Set(['images.unsplash.com', 'www.hakonenomori-okada.jp',
 
 const assetRequest = file => new Request(new URL(file, BASE), { cache: 'reload', integrity: CORE_INTEGRITY[file] });
 
+async function reuseAsset(previous, cache, file) {
+  const url = new URL(file, BASE).href;
+  const response = await caches.match(url, { cacheName:previous });
+  if (!response?.ok) return false;
+  // Cache.put does not enforce request integrity. Check the actual bytes against
+  // the new build before copying a photo or an executable street layer.
+  const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
+  if ('sha256-' + btoa(String.fromCharCode(...new Uint8Array(digest))) !== CORE_INTEGRITY[file]) return false;
+  await cache.put(url, response);
+  return true;
+}
+
+async function installPlan(cache, previous) {
+  if (!previous) return cache.addAll(CORE_ASSETS.map(assetRequest));
+  const media = CORE_ASSETS.filter(file => file.startsWith('assets/sights/') || file.startsWith('maps/streets/'));
+  const pending = new Set(CORE_ASSETS);
+  // Limit the number of decoded files in memory on a phone.
+  for (let i = 0; i < media.length; i += 6) {
+    await Promise.all(media.slice(i, i + 6).map(async file => {
+      if (await reuseAsset(previous, cache, file).catch(() => false)) pending.delete(file);
+    }));
+  }
+  await cache.addAll(Array.from(pending, assetRequest));
+}
+
 async function offlineReady(repair) {
   const cache = await caches.open(CORE_CACHE);
   const urls = new Set((await cache.keys()).map(request => request.url));
@@ -24,10 +49,12 @@ async function offlineReady(repair) {
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const existed = (await caches.keys()).includes(CORE_CACHE);
+    const names = await caches.keys();
+    const existed = names.includes(CORE_CACHE);
+    const previous = !existed && names.find(name => name.startsWith(`${PREFIX}core-`));
     try {
       const cache = await caches.open(CORE_CACHE);
-      await cache.addAll(CORE_ASSETS.map(assetRequest));
+      await installPlan(cache, previous);
     } catch (error) {
       if (!existed) await caches.delete(CORE_CACHE);
       throw error;

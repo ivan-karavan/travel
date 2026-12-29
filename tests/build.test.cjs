@@ -15,7 +15,6 @@ async function fixture() {
   await writeFile(join(rootDir, 'maps/japan-reference.json'), '{}');
   await writeFile(join(rootDir, 'maps/japan-city-atlas.json'), JSON.stringify({cities:[]}));
   await writeFile(join(rootDir, 'maps/japan-food-guide.json'), JSON.stringify({categories:[],dishes:[],sources:[]}));
-  await writeFile(join(rootDir, 'maps/japan-food-places.csv'), 'name\none\n');
   await writeFile(join(rootDir, 'assets/app.js'), 'window.applicationReady = true;');
   await writeFile(join(rootDir, 'icons/icon-192.png'), 'fixture icon');
   await writeFile(join(rootDir, 'icons/apple-touch-icon.png'), 'fixture apple icon');
@@ -40,6 +39,32 @@ test('build synchronizes map data, escapes HTML boundaries and ships every requi
     assert.equal(result.entry, join(rootDir, 'dist/index.html'));
     const source = await readFile(join(rootDir, 'japan-2027.html'), 'utf8');
     assert.deepEqual(JSON.parse(source.match(/<script id="places-data"[^>]*>([\s\S]*?)<\/script>/)[1]), places);
+  } finally { await rm(rootDir, { recursive: true, force: true }); }
+});
+
+test('one place edit reaches the offline table and My Maps CSV with the right quoting', async () => {
+  const { build } = await import('../scripts/build.mjs');
+  const { rootDir, places } = await fixture();
+  try {
+    const file = join(rootDir, 'japan-2027.html');
+    const table = '<details id="food-map-points"><table><tbody>stale</tbody></table></details>';
+    await writeFile(file, (await readFile(file, 'utf8')) + table);
+    Object.assign(places.places[0], {
+      name:'Yama & Soba', name_ja:'山そば', city:'Hakone', location_query:'山そば, 湯本',
+      google_maps_url:'https://example.org/?q=A&x=1', notes:'До 17:00, зал "B"', budget_jpy_text:'¥1,100 за порцию'
+    });
+    await writeFile(join(rootDir, 'maps/japan-food-places.json'), JSON.stringify(places));
+    await build({rootDir});
+    const source = await readFile(file,'utf8');
+    assert.ok(source.includes('Yama &amp; Soba</a>'));
+    assert.ok(source.includes('До 17:00, зал &quot;B&quot;'));
+    assert.ok(!source.includes('stale'));
+    const csv = await readFile(join(rootDir, 'dist/maps/japan-food-places.csv'), 'utf8');
+    assert.match(csv,/^\uFEFFНазвание,Место,Город,/);
+    assert.ok(csv.includes('Yama & Soba / 山そば,"山そば, 湯本",Хаконэ,,,"¥1,100 за порцию",,"До 17:00, зал ""B"""'));
+    await build({rootDir});
+    assert.equal(await readFile(file, 'utf8'), source);
+    assert.equal(await readFile(join(rootDir, 'maps/japan-food-places.csv'), 'utf8'), csv);
   } finally { await rm(rootDir, { recursive: true, force: true }); }
 });
 

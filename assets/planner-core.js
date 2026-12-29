@@ -5,6 +5,8 @@
   'use strict';
   const CHECKLIST_KEY = 'japan-2027-checklist-v1';
   const LEGACY_KEY = 'japan-2027-planner-v1';
+  const cityNames = { Disneyland:'Disneyland', Tokyo:'Токио', Hakone:'Хаконэ', Kyoto:'Киото', Osaka:'Осака', Nara:'Нара', Nikko:'Никко', Moscow:'Москва', Disney:'Disneyland' };
+  const cityName = city => cityNames[city] || city;
   const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   // Strip Latin accents only. Removing combining marks globally changes Japanese kana.
   const normalizeSearch = value => String(value ?? '').normalize('NFKD').replace(/([a-z])\p{M}+/giu, '$1')
@@ -27,6 +29,18 @@
   function calculateBudget(base) {
     const categories = { ...base };
     return { categories, total: Object.values(categories).reduce((sum, amount) => sum + amount, 0) };
+  }
+
+  // An explicit currency keeps dates, times and telephone numbers out of the calculator.
+  function convertTripPrice(query, rubPerYen) {
+    const text = query.normalize('NFKC').trim().toLowerCase();
+    const match = text.match(/^(?:(¥|₽)\s*)?(\d+(?:[ ,]\d{3})*(?:[.,]\d{1,2})?)\s*(¥|₽|jpy|rub|[ий]ен(?:а|ы|у)?|руб(?:\.|ля|лей|ль)?)?$/u);
+    if (!match || !!match[1] === !!match[3] || !(rubPerYen > 0)) return;
+    const amount = Number(match[2].replace(/[ ,](?=\d{3}(?:[ ,.]|$))/g,'').replace(',','.'));
+    const yen = /^(¥|jpy|[ий]ен)/.test(match[1] || match[3]);
+    const converted = yen ? Math.round(amount * rubPerYen * 100) / 100 : Math.round(amount / rubPerYen);
+    if (!Number.isSafeInteger(Math.round(amount)) || !Number.isSafeInteger(Math.round(converted))) return;
+    return { amount, converted, yen };
   }
 
   function sanitizeChecklist(input, ids) {
@@ -116,11 +130,43 @@
   // Local offsets of the May 2027 itinerary. Durations include the whole flight
   // even when arrival is on another day or in a different time zone.
   const zoneOffsets = { Москва: '+03:00', Пекин: '+08:00', Шанхай: '+08:00', Токио: '+09:00', Осака: '+09:00' };
+  const startsAt = (date, block) => Date.parse(date + 'T' + block.at + (zoneOffsets[block.zone] || '+09:00'));
   function currentStep(date, variant, now = new Date()) {
     return variant.blocks.find(block => {
-      const start = Date.parse(date + 'T' + block.at + (zoneOffsets[block.zone] || '+09:00'));
+      const start = startsAt(date, block);
       return start <= now && now < start + block.minutes[1] * 60000;
     });
+  }
+
+  function scheduleCue(days, planFor, now = new Date()) {
+    const today = travelDate(days, now);
+    const index = days.findIndex(day => day.date === today);
+    if (index < 0) return;
+    const day = days[index];
+    const variant = planFor(day);
+    const current = currentStep(day.date, variant, now);
+    if (current) return { kind: 'now', day, variant, block: current };
+    const next = variant.blocks.find(block => startsAt(day.date, block) > now);
+    if (next) {
+      // The date changes in Beijing while the flight from Moscow is still in the air.
+      const prior = days[index - 1];
+      const flight = prior && currentStep(prior.date, planFor(prior), now)?.kind === 'flight';
+      return { kind: flight ? 'arrival' : 'next', day, variant, block: next };
+    }
+    const tomorrow = days[index + 1];
+    if (!tomorrow) return;
+    const plan = planFor(tomorrow);
+    return { kind: 'tomorrow', day: tomorrow, variant: plan, block: plan.blocks[0] };
+  }
+
+  function stepsAtMarker(variant, {indices, point}) {
+    const steps = variant.blocks.filter(block => indices.includes(block.point)
+      || block.related_points?.some(index => indices.includes(index))
+      || (point.sight && block.sights?.includes(point.sight)));
+    if (steps.length) return steps;
+    // A station may only be the endpoint of a transfer, without a separate visit.
+    return variant.blocks.filter(({directions}) => directions
+      && (indices.includes(directions.from) || indices.includes(directions.to)));
   }
 
   function summarizeTiming(variant) {
@@ -220,5 +266,5 @@
     return matches.length === 1 ? matches[0] : undefined;
   }
 
-  return { initialDay, travelDate, currentStep, CHECKLIST_KEY, normalizeSearch, placeText, filterPlaces, calculateBudget, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, directionsUrl, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels, matchPlace };
+  return { initialDay, travelDate, currentStep, scheduleCue, stepsAtMarker, CHECKLIST_KEY, cityName, normalizeSearch, placeText, filterPlaces, calculateBudget, convertTripPrice, sanitizeChecklist, parseChecklistImport, createChecklistStore, summarizeTiming, formatDuration, directionsUrl, mapEmbedUrl, routeEmbedUrl, projectRoute, layoutRouteLabels, matchPlace };
 }));

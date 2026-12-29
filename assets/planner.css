@@ -6,7 +6,7 @@ button,input,select { font:inherit; }
 button { cursor:pointer; }
 a { color:var(--blue); text-underline-offset:3px; }
 a:hover { color:var(--text-204f40,#204f40); }
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid #d88a5c; outline-offset:3px; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 button:disabled { cursor:default; opacity:.6; }
 [hidden] { display:none !important; }
 .icon { width:20px; height:20px; flex-shrink:0; vertical-align:middle; }
@@ -81,9 +81,9 @@ select { appearance:none; width:100%; min-width:0; min-height:44px; padding:10px
 .walk-caution { padding:12px; background:var(--surface-faf3e6,#faf3e6); border-radius:6px; color:var(--text-81673e,#81673e); }
 .walk-actions { display:flex; align-items:center; flex-wrap:wrap; gap:13px; }
 .places-toolbar { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.field-search { grid-column:1/-1; display:flex; align-items:center; gap:9px; padding:10px 12px; border:1px solid #d5e0ca; border-radius:7px; background:var(--surface-white,white); color:var(--text-829873,#829873); }
-.field-search input { width:100%; min-width:0; background:transparent; border:0; outline:none; font-size:16px; color:var(--text-3e6036,#3e6036); }
-.field-search:focus-within { outline:2px solid #a2b88b; outline-offset:2px; }
+.field-search { grid-column:1/-1; display:flex; align-items:center; gap:9px; padding:0 12px; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--muted); }
+.field-search input { width:100%; min-width:0; min-height:44px; background:transparent; border:0; outline:none; font-size:16px; color:var(--ink); }
+.field-search:focus-within { outline:2px solid var(--accent); outline-offset:1px; }
 .results-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:15px 0; }
 .results-toolbar>span { font-size:14px; color:var(--text-708462,#708462); }
 .results-toolbar select { max-width:200px; width:auto; font-size:14px; }

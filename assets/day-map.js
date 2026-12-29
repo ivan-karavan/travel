@@ -155,7 +155,8 @@
     const transit = transitLayer(panel,options.transit);
     const alternate = options.alternateTransit && walks.some(walk=>walk.alternate)
       ? transitLayer(panel,options.alternateTransit) : null;
-    const saved = options.selection?.[panel.city.id];
+    const saved = options.selection?.[panel.city.id]
+      ?? panel.stops.find(stop => stop.index === options.currentPoint)?.index;
     const openWalk = options.compact && saved == null && walks.length && (panel.viewport.north-panel.viewport.south > .052 || panel.markers.length > 11);
     const index = openWalk ? walks[0].stops[0] : saved;
     const selected = panel.markers.find(marker=>marker.indices.includes(index)) || panel.markers.find(marker=>marker.type==='hotel') || panel.markers.find(marker=>!['station','airport','food'].includes(marker.type)) || panel.markers[0];
@@ -271,11 +272,8 @@
       });
       const selected = panelNode.querySelector('.dm-selected');
       selected.innerHTML = options.renderDetails?.(marker,panel) ?? markerDetails(marker);
-      if (options.compact && matchMedia('(max-width:800px)').matches) {
-        selected.scrollIntoView({block:'nearest'});
-      }
-      options.onSelect?.(marker,panel.city.id);
+      options.onSelect?.(marker,panel.city.id,panelNode);
     });
   }
-  return {buildModel,getModel,project,classify,render,mount,stopLabel,decodePath,placeMarkers,svgPath,distanceLabel,streets:{}};
+  return {buildModel,getModel,project,classify,render,mount,markerDetails,stopLabel,decodePath,placeMarkers,svgPath,distanceLabel,streets:{}};
 }));

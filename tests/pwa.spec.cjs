@@ -77,6 +77,30 @@ test('explicit update keeps checklist and foreign application caches', async ({ 
   await expect(page.getByRole('heading', { name: /^Маршрут — новая версия / })).toBeVisible();
 });
 
+test('an update reuses verified maps and photos but reloads missing or corrupt files', async ({ page, context, site }) => {
+  await ready(page, site);
+  const photo = 'assets/sights/kiyosumi.webp', street = 'maps/streets/tokyo.js';
+  await page.evaluate(async ({photo, street}) => {
+    const key = (await caches.keys()).find(name => name.startsWith('travel-app:/travel/:core-'));
+    const cache = await caches.open(key);
+    if (!await cache.delete(new URL(photo, location.href))) throw new Error('test photo missing');
+    await cache.put(new URL(street, location.href), new Response('stale map'));
+  }, {photo, street});
+  site.requests.length = 0;
+  await changeVersion(page, site, 'updated');
+  await expect(page.getByRole('button', { name:'Обновить приложение' })).toBeVisible();
+  const media = site.requests.filter(file => /^(assets\/sights|maps\/streets)\//.test(file));
+  expect(media.sort()).toEqual([photo, street]);
+  await page.getByRole('button', { name:'Обновить приложение' }).click();
+  await expect(page.getByRole('heading', { name:/новая версия/ })).toBeVisible();
+  await context.setOffline(true);
+  await page.goto(site.url + 'japan-2027.html#day/2027-05-10');
+  await expect(page.locator('#pwa-status')).toHaveText('Без интернета · план доступен');
+  await expect.poll(() => page.locator('.sight-photo img').first().evaluate(img => img.naturalWidth)).toBeGreaterThan(300);
+  await page.locator('[data-itinerary-mode=map]').click();
+  await expect(page.locator('[data-streets] path').first()).toBeAttached();
+});
+
 test('failed update leaves the last complete offline plan usable', async ({ page, context, site }) => {
   await ready(page, site); await changeVersion(page, site, 'broken');
   await expect(page.locator('#pwa-notice')).toContainText('обновление');
@@ -170,6 +194,34 @@ test('installation help works on a phone and explains the first launch from its 
   await ready(page, site); await nav(page,'settings'); await page.getByRole('button', { name: 'Добавить на главный экран', exact: true }).click();
   await expect(page.getByRole('dialog')).toContainText('Safari'); await expect(page.getByRole('dialog')).toContainText('иконки');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('a responsive controller still reporting activating must verify the whole offline copy', async ({page,site,context}) => {
+  await ready(page,site);
+  // WebKit can leave the page's state property at "activating" across an
+  // update reload. Keep the actual service worker, messages and cache intact.
+  await page.addInitScript(() => {
+    const state = Object.getOwnPropertyDescriptor(ServiceWorker.prototype, 'state').get;
+    Object.defineProperty(ServiceWorker.prototype, 'state', {get() {
+      const actual = state.call(this);
+      return this === navigator.serviceWorker.controller && actual === 'activated' ? 'activating' : actual;
+    }});
+  });
+  await page.reload();
+  expect(await page.evaluate(() => navigator.serviceWorker.controller.state)).toBe('activating');
+  await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');
+  await page.evaluate(async () => {
+    const key = (await caches.keys()).find(name => name.startsWith('travel-app:/travel/:core-'));
+    const cache = await caches.open(key);
+    if (!await cache.delete(new URL('maps/streets/nara.js',location.href))) throw new Error('test map missing');
+  });
+  await page.reload();
+  await expect(page.locator('#pwa-status')).toContainText('Не удалось сохранить');
+  await page.locator('#pwa-retry').click();
+  await expect(page.locator('#pwa-status')).toHaveText('План сохранён офлайн');
+  await context.setOffline(true);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect(page.locator('#pwa-status')).toHaveText('Без интернета · план доступен');
 });
 
 test('a failed first download can be retried from the app without a reload', async ({ page, site, context }) => {

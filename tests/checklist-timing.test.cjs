@@ -110,6 +110,25 @@ test('every itinerary step links to a stop and fits its local time window', () =
   assert.equal(main(23)[0].at,'06:00');
 });
 
+test('every offline marker points to the right program or the scheduled arrival', () => {
+  const {days} = require('../maps/japan-day-schedule.json');
+  const atlas = require('../maps/japan-city-atlas.json');
+  const {getModel} = require('../assets/day-map.js');
+  for (const day of days) for (const plan of day.variants) {
+    for (const block of plan.blocks) for (const point of block.related_points || []) {
+      assert.ok(plan.map_points[point],day.date + ' ' + block.title);
+      assert.notEqual(point,block.point);
+    }
+    const markers = getModel(plan.map_points,atlas).panels.flatMap(panel => panel.markers);
+    for (const marker of markers) {
+      if (plan.arrival && marker.indices.includes(plan.map_points.length - 1)) continue;
+      const visits = core.stepsAtMarker(plan, marker);
+      assert.ok(visits.length,day.date + ' ' + plan.id + ' ' + marker.point.name);
+      assert.equal(new Set(visits.map(v => v.at)).size,visits.length);
+    }
+  }
+});
+
 test('blocked storage keeps pending marks in memory and reports the failure', () => {
   const disk = storage();
   disk.setItem = () => { throw new Error('quota'); };
@@ -236,6 +255,25 @@ test('the current step uses the departure zone, skips free intervals and stops a
   assert.equal(current(23, '2027-05-23T03:00Z'), 'Шанхай · пересадка в Пудуне');
   assert.equal(current(23, '2027-05-23T15:09Z'), 'Шанхай → Москва');
   assert.equal(current(23, '2027-05-23T15:10Z'), undefined);
+});
+
+test('the next action respects gaps, overnight flights, the chosen variant and the end of the trip', () => {
+  const { days } = require('../maps/japan-day-schedule.json');
+  const cue = (instant, choice) => {
+    const item = core.scheduleCue(days, day => day.variants.find(v => v.id === choice) || day.variants[0], new Date(instant));
+    return item && [item.kind, item.day.date.slice(-2), item.variant.id, item.block.at];
+  };
+  assert.equal(cue('2027-05-07T17:00Z'), undefined);
+  assert.deepEqual(cue('2027-05-08T07:00Z'), ['next','08','base','12:45']);
+  assert.deepEqual(cue('2027-05-08T14:16Z'), ['now','08','base','17:15']);
+  assert.deepEqual(cue('2027-05-08T16:30Z'), ['arrival','09','base','05:30']);
+  assert.deepEqual(cue('2027-05-08T21:30Z'), ['now','09','base','05:30']);
+  assert.deepEqual(cue('2027-05-13T10:00Z', 'nikko_yumoto'), ['tomorrow','14','nikko_yumoto','06:30']);
+  assert.deepEqual(cue('2027-05-17T01:30Z'), ['next','17','base','12:00']);
+  assert.deepEqual(cue('2027-05-17T01:30Z','museum'), ['now','17','museum','10:30']);
+  assert.deepEqual(cue('2027-05-23T15:09Z'), ['now','23','base','13:15']);
+  assert.equal(cue('2027-05-23T15:10Z'), undefined);
+  assert.equal(cue('2027-05-24T00:00Z'), undefined);
 });
 
 test('an unrelated checklist cannot silently clear local marks', () => {

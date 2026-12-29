@@ -2,6 +2,17 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const core=require('../assets/planner-core.js');
 const places=require('../maps/japan-food-places.json').places;
+test('only explicit travel prices use the estimate rate, with Russian and Japanese formatting',()=>{
+  for(const price of ['¥1500','1 500 иен','￥１，５００','1500 JPY','1\u202f500 йен']){
+    assert.deepEqual(core.convertTripPrice(price,.55),{amount:1500,converted:825,yen:true});
+  }
+  assert.deepEqual(core.convertTripPrice('825 ₽',.55),{amount:825,converted:1500,yen:false});
+  assert.equal(core.convertTripPrice('1 200,50 руб.',.5).converted,2401);
+  assert.equal(core.convertTripPrice('¥1,000,000',.6).converted,600000);
+  for(const value of ['19.05','12:00','119','100 рублей за двоих','-1 ₽','¥100 ₽','¥1,000,1,1','1e9 ₽','1'.repeat(500)+' ₽']){
+    assert.equal(core.convertTripPrice(value,.55),undefined,value);
+  }
+});
 test('a meal pin opens the intended branch among the nearby options',()=>{
   const {days}=require('../maps/japan-day-schedule.json');
   for(const day of days)for(const variant of day.variants)for(const block of variant.blocks){

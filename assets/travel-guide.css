@@ -239,15 +239,15 @@
 .place-dialog .show-phrase p:last-child { color:var(--muted); font-size:18px; }
 
 .tg-phrase-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
   margin-bottom: 13px;
 }
 
 .tg-phrase-toggle {
   min-height: 44px;
-  padding: 7px 12px;
+  padding: 7px 4px;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--ink);
@@ -277,12 +277,9 @@
 .tg-phrase {
   display: grid;
   min-width: 0;
-  gap: 2px;
   align-content: start;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--paper);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .tg-meaning {
@@ -305,12 +302,13 @@
   line-height: 1.42;
 }
 
+.tg-readings { display:flex; flex-wrap:wrap; gap:0 12px; }
 .tg-romaji {
   color: var(--muted);
 }
 
-.tg-usage {
-  margin: 4px 0 0;
+.app-main .tg-usage {
+  margin: 5px 0 0;
   color: var(--muted);
 }
 
@@ -329,9 +327,8 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 399px) {
   .tg-phrase-switch {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

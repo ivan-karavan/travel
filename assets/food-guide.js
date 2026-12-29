@@ -37,14 +37,17 @@
   };
   function illustration(id,label='',decorative=false){
     if(!Object.hasOwn(drawings,id))throw new Error('Unknown dish illustration: '+id);
-    return `<svg class="fg-art" viewBox="0 0 280 170" ${decorative?'aria-hidden="true"':`role="img" aria-label="${esc(label)} — иллюстрация"`}><title>${esc(label)}</title><ellipse cx="140" cy="145" rx="106" ry="9" fill="#53492f" opacity=".09"/>${drawings[id]()}</svg>`;
+    return `<svg class="fg-art" viewBox="0 0 280 170" ${decorative?'aria-hidden="true"':`role="img" aria-label="${esc(label)} — иллюстрация"`}>
+      <title>${esc(label)}</title><g id="dish-art-${esc(id)}"><ellipse cx="140" cy="145" rx="106" ry="9" fill="#53492f" opacity=".09"/>${drawings[id]()}</g>
+    </svg>`;
   }
+  const dishText = dish => normalize([dish.id,...(dish.aliases||[]),dish.name,dish.ja,dish.romaji,dish.summary,...dish.ingredients,dish.eat,dish.notice].join(' '));
+  const matches = (text,words) => words.every(word=>text.includes(word));
   function filterDishes(dishes,filters={}){
-    const query=normalize(filters.query);
-    return dishes.filter(dish=>(!filters.category||filters.category==='all'||dish.category===filters.category)&&(!query||normalize([dish.id,...(dish.aliases||[]),dish.name,dish.ja,dish.romaji,dish.summary,...dish.ingredients,dish.eat,dish.notice].join(' ')).includes(query)));
+    const words=normalize(filters.query).split(/\s+/);
+    return dishes.filter(dish=>(!filters.category||filters.category==='all'||dish.category===filters.category)&&matches(dishText(dish),words));
   }
   const cityNames={Tokyo:'Токио',Hakone:'Хаконэ',Kyoto:'Киото',Nara:'Нара',Osaka:'Осака',Nikko:'Никко',Disneyland:'Disneyland'};
-  const categoryPictures={all:'kaiseki',noodles:'ramen',rice:'sushi',griddle:'takoyaki',sets:'teishoku',sweets:'mochi'};
   const sourceLinks=urls=>urls.map(url=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./,''))}</a>`).join(' · ');
   function placeButton(place){return `<button type="button" class="fg-place" data-place="${esc(place.id)}"><span>${esc(cityNames[place.city]||place.city)}</span>${esc(place.name)} ↗</button>`;}
   function render(data,places){
@@ -52,20 +55,36 @@
     if(!places)places=JSON.parse(document.getElementById('places-data').textContent).places;
     const byId=new Map(places.map(place=>[place.id,place]));
     return `<section class="fg-guide" data-fg-guide data-fg-category="all">
-      <div class="fg-categories" role="group" aria-label="Категории блюд">${[{id:'all',label:'Все блюда'},...data.categories].map(category=>`<button type="button" class="fg-category" data-fg-filter="${esc(category.id)}" aria-label="${esc(category.label)}" aria-pressed="${category.id==='all'}">${illustration(categoryPictures[category.id],category.label,true)}<span>${esc(category.label)}</span></button>`).join('')}</div>
-      <label class="fg-search"><span class="sr-only">Найти блюдо</span><input id="fg-query" type="search" placeholder="Блюдо, японское название или состав" aria-label="Найти блюдо"></label><p class="fg-result-count" role="status">Показано ${data.dishes.length} из ${data.dishes.length}</p>
+      <div class="fg-categories" role="group" aria-label="Категории блюд">${[{id:'all',label:'Все блюда'},...data.categories].map(category=>
+        `<button type="button" class="fg-category" data-fg-filter="${esc(category.id)}" aria-pressed="${category.id==='all'}">${esc(category.label)}</button>`).join('')}</div>
+      <label class="fg-search"><span class="sr-only">Найти блюдо</span><input id="fg-query" type="search" placeholder="Блюдо или ингредиент"></label>
+      <p class="fg-result-count sr-only" role="status">Показано ${data.dishes.length} из ${data.dishes.length}</p>
       <div class="fg-grid" role="list">${data.dishes.map(dish=>{
-        const search=normalize([dish.id,...(dish.aliases||[]),dish.name,dish.ja,dish.romaji,dish.summary,...dish.ingredients,dish.eat,dish.notice].join(' '));
+        const search=dishText(dish);
         const linked=dish.place_ids.map(id=>byId.get(id)).filter(Boolean);
-        return `<article class="fg-card" role="listitem" data-fg-dish="${esc(dish.id)}" data-fg-kind="${esc(dish.category)}" data-fg-search="${esc(search)}"><div class="fg-card-body"><div class="dish-thumb" aria-hidden="true">${illustration(dish.id,dish.name,true)}</div><h3>${esc(dish.name)}</h3><p class="fg-japanese"><span lang="ja">${esc(dish.ja)}</span><span>${esc(dish.romaji)}</span></p><p class="fg-summary">${esc(dish.summary)}</p><details class="fg-full"><summary>Состав и места</summary><figure class="fg-figure">${illustration(dish.id,dish.name)}</figure><ul class="fg-ingredients" aria-label="Типичный состав">${dish.ingredients.map(ingredient=>`<li>${esc(ingredient)}</li>`).join('')}</ul><details class="fg-dish-detail"><summary>Как едят и что учесть</summary><p>${esc(dish.eat)}</p>${dish.notice?`<p>${esc(dish.notice)}</p>`:''}<div class="fg-sources">${sourceLinks(dish.sources||[])}</div></details>${linked.length?`<div class="fg-places"><span class="fg-places-label">Где попробовать</span>${linked.slice(0,2).map(placeButton).join('')}${linked.length>2?`<details class="fg-more-places"><summary>Ещё ${linked.length-2}</summary>${linked.slice(2).map(placeButton).join('')}</details>`:''}</div>`:''}</details></div></article>`;
+        return `<article class="fg-card" role="listitem" data-fg-dish="${esc(dish.id)}" data-fg-kind="${esc(dish.category)}" data-fg-search="${esc(search)}">
+          <div class="fg-card-body">
+            <div class="dish-thumb" aria-hidden="true">${illustration(dish.id,dish.name,true)}</div>
+            <h3>${esc(dish.name)}</h3>
+            <p class="fg-japanese"><span lang="ja">${esc(dish.ja)}</span><span>${esc(dish.romaji)}</span></p>
+            <p class="fg-summary">${esc(dish.summary)}</p>
+            <details class="fg-full"><summary>Состав и места</summary>
+              <figure class="fg-figure"><svg class="fg-art" viewBox="0 0 280 170" role="img" aria-label="${esc(dish.name)} — иллюстрация"><use href="#dish-art-${esc(dish.id)}"/></svg></figure>
+              <ul class="fg-ingredients" aria-label="Типичный состав">${dish.ingredients.map(ingredient=>`<li>${esc(ingredient)}</li>`).join('')}</ul>
+              <details class="fg-dish-detail"><summary>Как едят и что учесть</summary><p>${esc(dish.eat)}</p>${dish.notice?`<p>${esc(dish.notice)}</p>`:''}<div class="fg-sources">${sourceLinks(dish.sources||[])}</div></details>
+              ${linked.length?`<div class="fg-places"><span class="fg-places-label">Где попробовать</span>${linked.slice(0,2).map(placeButton).join('')}${linked.length>2?`<details class="fg-more-places"><summary>Ещё ${linked.length-2}</summary>${linked.slice(2).map(placeButton).join('')}</details>`:''}</div>`:''}
+            </details>
+          </div></article>`;
       }).join('')}</div><div class="fg-empty" hidden><p>Таких блюд не нашлось.</p><button type="button" class="button" data-fg-reset>Сбросить поиск</button></div><p class="fg-note">На иллюстрациях — типичная подача. Состав и размер порций зависят от заведения.</p><details class="fg-reference-sources"><summary>Источники о японской кухне</summary><ul>${(data.sources||[]).map(source=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a></li>`).join('')}</ul></details></section>`;
   }
   let mounted=false;
   function update(root){
-    const category=root.dataset.fgCategory||'all',query=normalize(root.querySelector('#fg-query').value);
+    const category=root.dataset.fgCategory||'all',words=normalize(root.querySelector('#fg-query').value).split(/\s+/);
     let visible=0;const cards=Array.from(root.querySelectorAll('[data-fg-dish]'));
-    for(const card of cards){card.hidden=!(category==='all'||card.dataset.fgKind===category)||!!query&&!card.dataset.fgSearch.includes(query);if(!card.hidden)visible++;}
-    root.querySelector('.fg-result-count').textContent=`Показано ${visible} из ${cards.length}`;
+    for(const card of cards){card.hidden=!(category==='all'||card.dataset.fgKind===category)||!matches(card.dataset.fgSearch,words);if(!card.hidden)visible++;}
+    const count=root.querySelector('.fg-result-count');
+    count.textContent=`Показано ${visible} из ${cards.length}`;
+    count.classList.toggle('sr-only', visible===cards.length);
     root.querySelector('.fg-empty').hidden=visible>0;
     root.querySelectorAll('[data-fg-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fgFilter===category)));
   }

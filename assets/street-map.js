@@ -243,6 +243,11 @@
       active = button;
       if (marker) center(marker.anchor,Math.max(view.zoom*(button.dataset.cluster ? 2 : 1),span/650));
     }
+    function keepBelow(button, top) {
+      const shift = top - button.getBoundingClientRect().top;
+      if (shift <= 0 || view.zoom === 1 || !canvas.clientHeight) return;
+      move(view.zoom, view.x, view.y - shift * height / canvas.clientHeight / view.zoom, view.mode);
+    }
     function fitWalk(i, select = true) {
       const walk = walks[i];
       const pin = pins.find(p=>p.marker.indices.includes(walk.stops[0]));
@@ -276,7 +281,7 @@
         if (controller?.panel === panel) controller.updateWalk(useAlternate);
       }
     }
-    controllers.set(card,{reveal,panel,updateWalk});
+    controllers.set(card,{reveal,keepBelow,panel,updateWalk});
     const locateButton = card.querySelector('[data-locate]');
     const note = card.querySelector('.dm-location-note');
     function clearLocation() {
@@ -404,5 +409,9 @@
     },true);
   }
 
-  window.StreetMap = {mount, reveal:button=>controllers.get(button.closest('[data-map-city]'))?.reveal(button)};
+  window.StreetMap = {
+    mount,
+    reveal:button=>controllers.get(button.closest('[data-map-city]'))?.reveal(button),
+    keepBelow:(button,top)=>controllers.get(button.closest('[data-map-city]'))?.keepBelow(button,top)
+  };
 })();

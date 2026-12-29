@@ -11,6 +11,7 @@ async function startPwaServer(root) {
   const workerSource = await readFile(resolve(root, 'sw.js'), 'utf8');
   const core = JSON.parse(workerSource.match(/const CORE_ASSETS = (\[[\s\S]*?\]);/)[1]);
   const workers = new Map();
+  const requests = [];
   async function content(file, mode, expected = false) {
     let data = await readFile(resolve(root, file));
     const variant = mode === 'rollback' ? 'base' : mode;
@@ -35,6 +36,7 @@ async function startPwaServer(root) {
     const url = new URL(request.url, 'http://localhost');
     if (!url.pathname.startsWith('/travel/')) { response.writeHead(404).end(); return; }
     const file = decodeURIComponent(url.pathname.slice('/travel/'.length)) || 'index.html';
+    requests.push(file);
     const path = resolve(root, file);
     if (!path.startsWith(resolve(root) + sep)) { response.writeHead(403).end(); return; }
     if (file === 'slow-image.png') { slowImageRequested = true; return; }
@@ -48,6 +50,7 @@ async function startPwaServer(root) {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   return {
     url: 'http://127.0.0.1:' + server.address().port + '/travel/',
+    requests,
     setVariant(value) { variant = value; },
     get slowImageRequested() { return slowImageRequested; },
     async close() { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); }

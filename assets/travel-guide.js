@@ -74,6 +74,75 @@
     }).join('')}</div>`;
   }
 
+  // Only the centre photo is announced. Its neighbours fill the edges during a drag.
+  function mountGallery(preview, ids, initial, onChange) {
+    const track = preview.querySelector('.sight-track');
+    const image = track.querySelector('img');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const shift = percent => `translate3d(${percent}%, 0, 0)`;
+    let index = initial;
+    let motion, drag;
+
+    function select(delta) {
+      index = (index + delta + ids.length) % ids.length;
+      // CSS resolves relative variables against the stylesheet, unlike img.src.
+      const url = offset => new URL('assets/sights/' + ids[(index + offset + ids.length) % ids.length] + '.webp', document.baseURI).href;
+      const sight = getReference().sights[ids[index]];
+      image.alt = sight.name;
+      image.src = url(0);
+      if (ids.length > 1) {
+        track.style.setProperty('--prev-photo', `url("${url(-1)}")`);
+        track.style.setProperty('--next-photo', `url("${url(1)}")`);
+        preview.querySelector('.slide-position').textContent = (index + 1) + ' из ' + ids.length;
+      }
+      onChange(sight);
+    }
+
+    function move(delta, offset = 0) {
+      if (ids.length < 2) return;
+      drag = null;
+      motion?.cancel();
+      if (delta) select(delta);
+      track.style.transform = '';
+      // Rebase on the new centre without moving the pixels under the finger.
+      const start = delta * 100 + offset;
+      if (!start || reduced.matches || !track.animate) return;
+      motion = track.animate([{ transform:shift(start) }, { transform:shift(0) }], {
+        duration:delta ? 240 : 170, easing:'cubic-bezier(.2,.7,.25,1)'
+      });
+    }
+
+    select(0);
+    if (ids.length === 1) return move;
+    preview.addEventListener('pointerdown', event => {
+      if (drag) move(0, drag.offset);
+      if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+      motion?.cancel();
+      drag = { id:event.pointerId, x:event.clientX, y:event.clientY, width:track.clientWidth, offset:0 };
+      preview.setPointerCapture(event.pointerId);
+    });
+    preview.addEventListener('pointermove', event => {
+      if (event.pointerId !== drag?.id) return;
+      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+      if (!drag.horizontal) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+        if (Math.abs(dy) >= Math.abs(dx)) { drag = null; return; }
+        drag.horizontal = true;
+      }
+      drag.offset = Math.max(-100, Math.min(100, 100 * dx / drag.width));
+      if (!reduced.matches) track.style.transform = shift(drag.offset);
+    });
+    preview.addEventListener('pointerup', event => {
+      if (event.pointerId !== drag?.id) return;
+      const offset = drag.offset;
+      move(Math.abs(offset) >= 16 ? -Math.sign(offset) : 0, offset);
+    });
+    preview.addEventListener('lostpointercapture', event => {
+      if (event.pointerId === drag?.id) move(0, drag.offset);
+    });
+    return move;
+  }
+
   function pointDetail(point) {
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(point.query)}`;
     return `<div class="tg-detail-title">${icon(point.type)}<h3>${escapeHtml(point.name)}</h3></div>
@@ -141,8 +210,8 @@
             <span class="tg-japanese" lang="ja">${escapeHtml(phrase.ja)}</span>
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
           </button>
-          <span class="tg-romaji" lang="ja-Latn">${escapeHtml(phrase.romaji)}</span>
-          <span class="tg-pronunciation">${escapeHtml(phrase.ru)}</span>
+          <div class="tg-readings"><span class="tg-pronunciation">${escapeHtml(phrase.ru)}</span>
+            <span class="tg-romaji" lang="ja-Latn">${escapeHtml(phrase.romaji)}</span></div>
           <p class="tg-usage">${escapeHtml(phrase.use)}</p>
         </li>`).join("")}
       </ul>`).join("")}
@@ -223,5 +292,5 @@
     });
   }
 
-  window.TravelGuide = {render, mount, photos, getReference, mapCategories:categories, sectionLabel:section=>tabs[resolveSection(section)]};
+  window.TravelGuide = {render, mount, photos, mountGallery, getReference, mapCategories:categories, sectionLabel:section=>tabs[resolveSection(section)]};
 })();

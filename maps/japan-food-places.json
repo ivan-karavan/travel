@@ -28,11 +28,11 @@
       "location_query": "すしざんまい 浅草雷門店, Asakusa 1-3-6, Taito-ku, Tokyo, Japan",
       "category": "ресторан",
       "priority": "основной кандидат",
-      "budget_jpy_text": "от ¥217 за нигири; сет ¥3,828 на человека",
+      "budget_jpy_text": "от ¥217 за нигири, сет ¥3,828 на человека",
       "tabelog_score": "3.10",
       "tabelog_url": "https://tabelog.com/tokyo/A1311/A131102/13130042/",
       "official_url": "https://www.kiyomura.co.jp/store/detail/33",
-      "notes": "В будни с 11:00, в выходные с 10:00. Последний заказ еды в 21:30.",
+      "notes": "Будни с 11:00, выходные с 10:00. Последний заказ еды в 21:30.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%99%E3%81%97%E3%81%96%E3%82%93%E3%81%BE%E3%81%84+%E6%B5%85%E8%8D%89%E9%9B%B7%E9%96%80%E5%BA%97%2C+Asakusa+1-3-6%2C+Taito-ku%2C+Tokyo%2C+Japan"
     },
     {
@@ -64,7 +64,7 @@
       "tabelog_score": "3.48",
       "tabelog_url": "https://tabelog.com/tokyo/A1311/A131102/13223128/",
       "official_url": "https://misojyu.jp/1282/",
-      "notes": "Утренний сет подают до 10:00. Ресторан открыт с 08:00 до 16:00.",
+      "notes": "Утренний сет подают до 10:00. Ресторан открыт 08:00–16:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%9F%E3%82%BD%E3%82%B8%E3%83%A5%E3%82%A6+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97%2C+Asakusa+1-7-5%2C+Taito-ku%2C+Tokyo%2C+Japan"
     },
     {
@@ -96,7 +96,7 @@
       "tabelog_score": "3.45",
       "tabelog_url": "https://tabelog.com/tokyo/A1311/A131102/13244823/",
       "official_url": "https://akimitsu.tokyo/asakusa/shopinfo-asakusa/",
-      "notes": "Вечером лучше заказать до 20:00. В расписаниях указано разное время последнего заказа — 20:00 или 21:00.",
+      "notes": "Вечером лучше заказать до 20:00. В расписаниях последний заказ указан на 20:00 или 21:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E9%BA%A9%E7%BE%85+%E7%A7%8B%E5%85%89+%E6%B5%85%E8%8D%89%E6%9C%AC%E5%BA%97%2C+Asakusa+2-15-1%2C+Taito-ku%2C+Tokyo%2C+Japan"
     },
     {
@@ -112,7 +112,7 @@
       "tabelog_score": "3.76",
       "tabelog_url": "https://tabelog.com/tokyo/A1304/A130401/13044091/",
       "official_url": "https://www.fu-unji.com/",
-      "notes": "В обед можно прождать около 40 минут, по отзыву гостя. Бульон иногда заканчивается раньше закрытия.",
+      "notes": "По отзыву гостя, в обед можно ждать около 40 минут. Бульон иногда заканчивается до закрытия.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%A2%A8%E9%9B%B2%E5%85%90+%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97%2C+Yoyogi+2-14-3%2C+Hokuto+Daiichi+Bldg.%2C+Shibuya-ku%2C+Tokyo%2C+Japan"
     },
     {
@@ -140,11 +140,11 @@
       "location_query": "魚草, Ueno 6-10-7, Ameyoko Plaza, Taito-ku, Tokyo, Japan",
       "category": "перекус",
       "priority": "основной кандидат",
-      "budget_jpy_text": "¥1,000 за сашими; саке и намэро по ¥500 за порцию",
+      "budget_jpy_text": "Сашими ¥1,000, саке и намэро по ¥500 за порцию",
       "tabelog_score": "3.55",
       "tabelog_url": "https://tabelog.com/tokyo/A1311/A131101/13164551/",
       "official_url": null,
-      "notes": "Открыто с полудня. Едят стоя, за каждый заказ платят наличными.",
+      "notes": "С полудня. Едят стоя, за каждый заказ платят наличными.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%AD%9A%E8%8D%89%2C+Ueno+6-10-7%2C+Ameyoko+Plaza%2C+Taito-ku%2C+Tokyo%2C+Japan"
     },
     {
@@ -160,7 +160,7 @@
       "tabelog_score": "3.54",
       "tabelog_url": "https://tabelog.com/tokyo/A1313/A131301/13037973/",
       "official_url": "https://toritoh.com/contents/category/branch/",
-      "notes": "Завтрак или ранний обед с 08:30 до 13:30. Закрыто по воскресеньям, в праздники и выходные рынка.",
+      "notes": "Завтрак или ранний обед 08:30–13:30. Закрыто по воскресеньям, в праздники и выходные рынка.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E3%82%81%E3%81%97+%E9%B3%A5%E8%97%A4%E5%88%86%E5%BA%97%2C+Tsukiji+4-8-6%2C+Chuo-ku%2C+Tokyo%2C+Japan"
     },
     {
@@ -172,7 +172,7 @@
       "location_query": "根室花まる KITTE丸の内店, Marunouchi 2-7-2, KITTE 5F, Chiyoda-ku, Tokyo, Japan",
       "category": "ресторан",
       "priority": "по желанию",
-      "budget_jpy_text": "¥2,000–2,999 по карточке; вечерний чек ¥5,000–5,999 на человека",
+      "budget_jpy_text": "По карточке ¥2,000–2,999. Вечером ¥5,000–5,999 на человека",
       "tabelog_score": "3.54",
       "tabelog_url": "https://tabelog.com/tokyo/A1302/A130201/13153777/",
       "official_url": "https://www.sushi-hanamaru.com/store/details/s11.html?p=a",
@@ -188,7 +188,7 @@
       "location_query": "フグレン ASAKUSA, Asakusa 2-6-15, Taito-ku, Tokyo, Japan",
       "category": "завтрак",
       "priority": "альтернатива",
-      "budget_jpy_text": "около ¥1,350 за кофе с круассаном; ¥1,910 за вафлю с кофе",
+      "budget_jpy_text": "Кофе с круассаном около ¥1,350, вафля с кофе ¥1,910",
       "tabelog_score": "3.47",
       "tabelog_url": "https://tabelog.com/tokyo/A1311/A131102/13226426/",
       "official_url": "https://fuglencoffee.jp/pages/fuglen-asakusa",
@@ -284,11 +284,11 @@
       "location_query": "開花屋 by the sea, Maruyamacho 23-7, 1F, Shibuya-ku, Tokyo, Japan",
       "category": "ресторан",
       "priority": "дорогая опция",
-      "budget_jpy_text": "¥6,380 за курс на человека; напитки отдельно",
+      "budget_jpy_text": "Курс ¥6,380 на человека, напитки отдельно",
       "tabelog_score": "3.39",
       "tabelog_url": "https://tabelog.com/tokyo/A1303/A130301/13003345/",
       "official_url": "https://kaikaya.com/booking.html",
-      "notes": "Рыбное меню. По понедельникам 17:00–22:30, кухня до 21:30. При заказе отдельных блюд сбор ¥440. В выходные вечером нужна бронь.",
+      "notes": "Рыбное меню. Пн 17:00–22:30, кухня до 21:30. Сбор ¥440 за заказ отдельных блюд. В выходные вечером нужна бронь.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%96%8B%E8%8A%B1%E5%B1%8B+by+the+sea%2C+Maruyamacho+23-7%2C+1F%2C+Shibuya-ku%2C+Tokyo%2C+Japan"
     },
     {
@@ -304,7 +304,7 @@
       "tabelog_score": "3.49",
       "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26025764/",
       "official_url": null,
-      "notes": "Завтрак 07:00–14:30. Живая очередь, иногда приходится долго ждать.",
+      "notes": "Завтрак 07:00–14:30. Живая очередь, иногда долгая.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E8%8F%9C%E5%91%B3%E3%81%AE%E3%82%80%E3%82%89+%E7%83%8F%E4%B8%B8%E6%9C%AC%E5%BA%97%2C+Hashibenkeicho+224%2C+Nakagyo-ku%2C+Kyoto%2C+Japan"
     },
     {
@@ -332,11 +332,11 @@
       "location_query": "祇園 権兵衛, Gionmachi Kitagawa 254, Higashiyama-ku, Kyoto, Japan",
       "category": "ресторан",
       "priority": "основной кандидат",
-      "budget_jpy_text": "¥1,400–1,600 на человека; включение налога не уточнено",
+      "budget_jpy_text": "¥1,400–1,600 на человека. Включён ли налог, неясно",
       "tabelog_score": "3.48",
       "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001337/",
       "official_url": null,
-      "notes": "В среду открыто 11:30–15:00 и 17:00–20:00. Четверг выходной.",
+      "notes": "Ср 11:30–15:00 и 17:00–20:00. Чт выходной.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E7%A5%87%E5%9C%92+%E6%A8%A9%E5%85%B5%E8%A1%9B%2C+Gionmachi+Kitagawa+254%2C+Higashiyama-ku%2C+Kyoto%2C+Japan"
     },
     {
@@ -348,11 +348,11 @@
       "location_query": "嵯峨とうふ稲 北店, Saga Tenryuji Kitatsukurimichicho 46-2, Ukyo-ku, Kyoto, Japan",
       "category": "ресторан",
       "priority": "основной кандидат",
-      "budget_jpy_text": "ценовой ориентир: около ¥2,500 на человека по отзыву августа 2026; налог не указан",
+      "budget_jpy_text": "Около ¥2,500 на человека по отзыву августа 2026. Налог не указан",
       "tabelog_score": "3.45",
       "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26019268/",
       "official_url": "https://www.kyo-ine.com/access/",
-      "notes": "Северный филиал на подходе к Тэнрю-дзи. С 11:00. Если очередь, пройти к главному филиалу или реке.",
+      "notes": "Северный филиал по пути к Тэнрю-дзи. С 11:00. При очереди идти к главному филиалу или реке.",
       "google_place_id": "ChIJ__87Q_-pAWARyRrG6t5ZSEs",
       "google_place_id_source": "https://www.google.com/maps/place/Saga-Tofu+Ine+North+Branch/",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%E7%A8%B2+%E5%8C%97%E5%BA%97%2C+Saga+Tenryuji+Kitatsukurimichicho+46-2%2C+Ukyo-ku%2C+Kyoto%2C+Japan&query_place_id=ChIJ__87Q_-pAWARyRrG6t5ZSEs"
@@ -366,7 +366,7 @@
       "location_query": "三木鶏卵 錦 本店, Higashiuoyacho 182, Nakagyo-ku, Kyoto, Japan",
       "category": "перекус",
       "priority": "по желанию",
-      "budget_jpy_text": "¥690 за небольшую даси-маки на двоих (цена онлайн, не у прилавка)",
+      "budget_jpy_text": "¥690 за небольшую даси-маки на двоих. Цена онлайн, у прилавка может отличаться",
       "tabelog_score": "3.48",
       "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26004870/",
       "official_url": null,
@@ -398,7 +398,7 @@
       "location_query": "すしてつ 先斗町店, Ishiyacho 133-1, 1F, Nakagyo-ku, Kyoto, Japan",
       "category": "ресторан",
       "priority": "дорогая опция",
-      "budget_jpy_text": "от ¥308 за нигири; ужин ¥4,000–4,999 на человека по отзывам",
+      "budget_jpy_text": "Нигири от ¥308. Ужин ¥4,000–4,999 на человека по отзывам",
       "tabelog_score": "3.47",
       "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26002981/",
       "official_url": "https://sushitetsu.owst.jp/foods",
@@ -414,11 +414,11 @@
       "location_query": "松粂, Odawaracho 220, Shimogyo-ku, Kyoto, Japan",
       "category": "ресторан",
       "priority": "основной кандидат",
-      "budget_jpy_text": "¥1,600 за обеденный мини-кайсэки; вечерний курс ¥5,500",
+      "budget_jpy_text": "Мини-кайсэки на обед ¥1,600, вечерний курс ¥5,500",
       "tabelog_score": "3.47",
       "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26006380/",
       "official_url": null,
-      "notes": "Обед можно забронировать. На ужин нужна бронь накануне. Вторник выходной.",
+      "notes": "Обед можно забронировать. На ужин нужна бронь накануне. Вт выходной.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E7%B2%82%2C+Odawaracho+220%2C+Shimogyo-ku%2C+Kyoto%2C+Japan"
     },
     {
@@ -434,7 +434,7 @@
       "tabelog_score": "3.32",
       "tabelog_url": "https://tabelog.com/nara/A2901/A290101/29000753/",
       "official_url": null,
-      "notes": "Понедельник выходной. С 14:30 до 17:00 подают только ассорти суши.",
+      "notes": "Пн выходной. С 14:30 до 17:00 только ассорти суши.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%9F%BF%E3%81%AE%E8%91%89%E3%81%9A%E3%81%97+%E5%B9%B3%E5%AE%97+%E5%A5%88%E8%89%AF%E5%BA%97+%E6%9C%AC%E9%A4%A8%2C+Imamikadocho+30-1%2C+Nara%2C+Japan"
     },
     {
@@ -450,7 +450,7 @@
       "tabelog_score": "3.28",
       "tabelog_url": "https://tabelog.com/nara/A2901/A290101/29001038/",
       "official_url": "https://www.izasa.co.jp/shop/todaiji-new/",
-      "notes": "У Тодай-дзи. Открыто 11:00–17:00, выходные объявляют отдельно.",
+      "notes": "У Тодай-дзи. 11:00–17:00, выходные объявляют отдельно.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E9%A3%9F%E4%BA%8B%E5%87%A6+%E3%82%90%E3%81%96%E3%81%95%E8%8C%B6%E5%B1%8B+%E5%A4%A2%E9%A2%A8%E3%81%B2%E3%82%8D%E3%81%B0%E5%BA%97%2C+Kasuganocho+16%2C+2F%2C+Nara%2C+Japan"
     },
     {
@@ -462,7 +462,7 @@
       "location_query": "志津香 公園店, Noboriojicho 59-11, Nara, Japan",
       "category": "ресторан",
       "priority": "по желанию",
-      "budget_jpy_text": "¥1,710 за камамэси по отзыву; ценовой ориентир дневного чека ¥2,000–2,999 по Tabelog",
+      "budget_jpy_text": "Камамэси ¥1,710 по отзыву. Днём около ¥2,000–2,999 по Tabelog",
       "tabelog_score": "3.48",
       "tabelog_url": "https://tabelog.com/nara/A2901/A290101/29000714/",
       "official_url": "https://kamameshi-shizuka.jp/free/kouen",
@@ -482,7 +482,7 @@
       "tabelog_score": "3.72",
       "tabelog_url": "https://tabelog.com/nara/A2901/A290101/29000222/",
       "official_url": "https://nakatanidou.jp/shop/",
-      "notes": "С 10:00 до распродажи, самое позднее до 19:00. Выходные объявляют отдельно.",
+      "notes": "С 10:00 до распродажи, максимум до 19:00. Выходные объявляют отдельно.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%B0%B7%E5%A0%82%2C+Hashimotocho+29%2C+Nara%2C+Japan"
     },
     {
@@ -498,7 +498,7 @@
       "tabelog_score": "3.58",
       "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001289/",
       "official_url": "https://www.d-imai.com/shops/honten/",
-      "notes": "Открыто 11:30–21:30. Среда и четвёртый вторник месяца обычно выходные.",
+      "notes": "11:30–21:30. Обычно закрыто по средам и в четвёртый вторник месяца.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%81%93%E9%A0%93%E5%A0%80+%E4%BB%8A%E4%BA%95+%E6%9C%AC%E5%BA%97%2C+1-7-22+Dotonbori%2C+Chuo-ku%2C+Osaka%2C+Japan"
     },
     {
@@ -510,7 +510,7 @@
       "location_query": "たこ焼道楽 わなか 千日前 本店, 11-19 Namba Sennichimae, Chuo-ku, Osaka, Japan",
       "category": "перекус",
       "priority": "основной кандидат",
-      "budget_jpy_text": "¥700 за коробку из 8 штук; около ¥350 на человека при делении на двоих",
+      "budget_jpy_text": "¥700 за 8 штук в коробке, на двоих около ¥350 с человека",
       "tabelog_score": "3.49",
       "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27002320/",
       "official_url": "https://takoyaki-wanaka.com/",
@@ -526,7 +526,7 @@
       "location_query": "福太郎 本店, 2-3-17 Sennichimae, Chuo-ku, Osaka, Japan",
       "category": "ресторан",
       "priority": "основной кандидат",
-      "budget_jpy_text": "¥1,080–1,580 за блюдо; два блюда ¥2,660 на двоих",
+      "budget_jpy_text": "Блюдо ¥1,080–1,580, два блюда на двоих ¥2,660",
       "tabelog_score": "3.70",
       "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27002665/",
       "official_url": "https://2951.jp/access.html",
@@ -542,11 +542,11 @@
       "location_query": "味乃家 本店, 1-7-16 Namba, Chuo-ku, Osaka, Japan",
       "category": "ресторан",
       "priority": "альтернатива",
-      "budget_jpy_text": "¥1,100–1,780 за блюдо; FastPass дополнительно ¥660 на человека",
+      "budget_jpy_text": "Блюдо ¥1,100–1,780, FastPass ещё ¥660 с человека",
       "tabelog_score": "3.58",
       "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001439/",
       "official_url": "https://ajinoya-okonomiyaki.com/top/company/main-shop/",
-      "notes": "Вместо Fukutaro. Понедельник выходной. С FastPass тоже можно ждать столик.",
+      "notes": "Вместо Fukutaro. Пн выходной. Даже с FastPass возможна очередь.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E4%B9%83%E5%AE%B6+%E6%9C%AC%E5%BA%97%2C+1-7-16+Namba%2C+Chuo-ku%2C+Osaka%2C+Japan"
     },
     {
@@ -610,7 +610,7 @@
       "tabelog_score": "3.49",
       "tabelog_url": "https://tabelog.com/kanagawa/A1410/A141001/14002450/",
       "official_url": "https://hatsuhana.co.jp/menu/",
-      "notes": "10:00–19:00, без брони. Среда выходной, в праздники возможен перенос.",
+      "notes": "10:00–19:00, без брони. Ср выходной, в праздники возможен перенос.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%AF%E3%81%A4%E8%8A%B1+%E6%9C%AC%E5%BA%97%2C+635+Yumoto%2C+Hakone%2C+Kanagawa%2C+Japan"
     },
     {
@@ -642,7 +642,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://store.family.co.jp/points/24621",
-      "notes": "Круглосуточно. Купить обед у станции Tobu-Nikko, если хватает времени между поездом и автобусом.",
+      "notes": "Круглосуточно. Если есть время между поездом и автобусом, купить обед у Tobu-Nikko.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E6%97%A5%E5%85%89%E6%9D%BE%E5%8E%9F%E5%BA%97%2C+267-1+Matsubaramachi%2C+Nikko%2C+Tochigi%2C+Japan"
     },
     {
@@ -706,7 +706,7 @@
       "tabelog_score": null,
       "tabelog_url": "https://tabelog.com/tokyo/A1313/A131303/13033281/dtlmenu/",
       "official_url": null,
-      "notes": "От выхода B2 около двух минут. Вс до 20:00, пн выходной. Взять фукагава-мэси с грибами или рис с бульоном за ¥1 690.",
+      "notes": "Около двух минут от выхода B2. Вс до 20:00, пн выходной. Фукагава-мэси с грибами или рис с бульоном за ¥1 690.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E6%B7%B1%E5%B7%9D+%E9%87%9C%E5%8C%A0%2C+Shirakawa+2-1-13%2C+Koto-ku%2C+Tokyo"
     },
     {
@@ -722,7 +722,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://shop.dennys.jp/map/2413/",
-      "notes": "Семейный ресторан с рисом, котлетами и пастой. От выхода A3 идти на запад около пяти минут. Вечером работает до 23:00.",
+      "notes": "Семейный ресторан с рисом, котлетами и пастой. От выхода A3 на запад около пяти минут. До 23:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%87%E3%83%8B%E3%83%BC%E3%82%BA+%E6%B8%85%E6%BE%84%E5%BA%97%2C+Kiyosumi+2-6-9%2C+Koto-ku%2C+Tokyo"
     },
     {
@@ -738,7 +738,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.ababakafudado.co.jp/afd/shop/kiyosumi/",
-      "notes": "Супермаркет у выхода B1 до 22:00. Взять бэнто в номер, если остались готовые наборы.",
+      "notes": "Супермаркет у выхода B1 до 22:00. Взять бэнто в номер, если наборы ещё есть.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E8%B5%A4%E6%9C%AD%E5%A0%82+%E6%B8%85%E6%BE%84%E5%BA%97%2C+Shirakawa+1-7-13%2C+Koto-ku%2C+Tokyo"
     },
     {
@@ -754,7 +754,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.katsukura.jp/shops/shinjuku-takashimaya/",
-      "notes": "14-й этаж Takashimaya, над Tsunahachi. С 11:00, кухня до 21:00. После ремонта открытие планируется в марте 2027.",
+      "notes": "14-й этаж Takashimaya над Tsunahachi. С 11:00, кухня до 21:00. Открытие после ремонта намечено на март 2027.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E4%BB%A3%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%8B%E3%81%A4%E3%81%8F%E3%82%89+%E6%96%B0%E5%AE%BF%E9%AB%99%E5%B3%B6%E5%B1%8B%E5%BA%97%2C+Sendagaya+5-24-2%2C+Shibuya-ku%2C+Tokyo%2C+14F"
     },
     {
@@ -786,7 +786,7 @@
       "tabelog_score": null,
       "tabelog_url": "https://tabelog.com/tokyo/A1311/A131101/13162760/",
       "official_url": null,
-      "notes": "Филиал у Амэёко. Обед 11:00–15:00. Сравнить очередь с филиалом Окатимати.",
+      "notes": "Филиал у Амэёко. Обед 11:00–15:00. Сравнить очередь с Окатимати.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E5%B1%B1%E5%AE%B6+%E4%B8%8A%E9%87%8E%E5%BA%97%2C+Ueno+4-5-1%2C+Taito-ku%2C+Tokyo"
     },
     {
@@ -802,7 +802,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://toritoh.com/contents/category/tori-soba-stand/",
-      "notes": "Куриный бульон. Общий зал на третьем этаже рынка. В дни работы рынка с 07:00 до 14:00.",
+      "notes": "Куриный бульон. Общий зал на третьем этаже рынка. В дни работы рынка 07:00–14:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%B3%A5%E8%97%A4+%E3%81%A8%E3%82%8A%E3%81%9D%E3%81%B0%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89%2C+Tsukiji+Uogashi+Odawarabashi+3F%2C+Tsukiji+6-26-1%2C+Chuo-ku%2C+Tokyo"
     },
     {
@@ -818,7 +818,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.tsukiji.or.jp/shoplist/cat-uogashi/cat-uo12/3209/",
-      "notes": "В одном зале с Tori Soba Stand, 07:30–18:00 в дни работы рынка. Есть гречневая лапша и рис с темпурой.",
+      "notes": "В зале с Tori Soba Stand. В дни работы рынка 07:30–18:00. Гречневая лапша и рис с темпурой.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E7%AF%89%E5%9C%B0%E8%97%AA%E3%81%9D%E3%81%B0%2C+Tsukiji+Uogashi+Odawarabashi+3F%2C+Tsukiji+6-26-1%2C+Chuo-ku%2C+Tokyo"
     },
     {
@@ -850,7 +850,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.nikko-kankou.org/product/1655",
-      "notes": "Внутри станции с 08:00. Купить коробку с обедом до посадки в автобус, если есть время.",
+      "notes": "Внутри станции с 08:00. Если есть время, купить бэнто до посадки в автобус.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%A7%85%E3%83%8A%E3%82%AB%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97+ACCESS+%E6%9D%B1%E6%AD%A6%E6%97%A5%E5%85%89%E9%A7%85%2C+Tobu-Nikko+Station%2C+Nikko%2C+Tochigi"
     },
     {
@@ -898,7 +898,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.yamasoba.com/info.html",
-      "notes": "Две минуты от станции. Фирменное блюдо — лапша с тёртым ямсом. Вс 11:00–18:00, пн до 17:00.",
+      "notes": "Две минуты от станции. Фирменная лапша с тёртым ямсом. Вс 11:00–18:00, пн до 17:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%B1%B1%E3%81%9D%E3%81%B0%2C+Yumoto+704%2C+Hakone%2C+Kanagawa"
     },
     {
@@ -914,7 +914,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.hakone.or.jp/466?gana=member",
-      "notes": "Лапша ручной работы рядом с Yama Soba. Обед 11:00–15:00, выходной во вторник.",
+      "notes": "Лапша ручной работы рядом с Yama Soba. Обед 11:00–15:00. Вт выходной.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%8F%E3%82%A4%E3%82%AB%E3%83%A9%E4%B8%AD%E8%8F%AF+%E6%97%A5%E6%B8%85%E4%BA%AD%2C+Yumoto+703%2C+Hakone%2C+Kanagawa"
     },
     {
@@ -930,7 +930,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.hotel-okada.co.jp/news/9/?faq_widget_open=true",
-      "notes": "На торговой улице у станции. С 10:30 до 18:00 или пока не закончится лапша. Вторник выходной.",
+      "notes": "Торговая улица у станции. 10:30–18:00 или пока есть лапша. Вт выходной.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%8F%E8%86%B3%2C+Yumoto+699%2C+Hakone%2C+Kanagawa"
     },
     {
@@ -978,7 +978,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.hakone-oam.or.jp/en/restaurantsandshops/?item=10826274",
-      "notes": "В Green Gallery рядом с павильоном Пикассо, 09:00–17:00. Нужен билет в музей.",
+      "notes": "Green Gallery у павильона Пикассо, 09:00–17:00. Нужен билет в музей.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%BD%AB%E5%88%BB%E3%81%AE%E6%A3%AE%E7%BE%8E%E8%A1%93%E9%A4%A8%E3%82%AB%E3%83%95%E3%82%A7%2C+Hakone+Open-Air+Museum%2C+Ninotaira+1121%2C+Hakone%2C+Kanagawa"
     },
     {
@@ -994,7 +994,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.sizuya.co.jp/shop/shijokarasuma.html",
-      "notes": "Пекарня на станции Сидзё. 07:30–21:00. Перед выездом в 07:00 купить булочку Carnet накануне.",
+      "notes": "Пекарня на станции Сидзё, 07:30–21:00. К выезду в 07:00 купить булочку Carnet накануне.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%BF%97%E6%B4%A5%E5%B1%8B+%E5%9B%9B%E6%9D%A1%E7%83%8F%E4%B8%B8%E5%BA%97%2C+Shijo+Subway+Station%2C+Shimogyo-ku%2C+Kyoto"
     },
     {
@@ -1026,7 +1026,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://store.starbucks.co.jp/detail-283/",
-      "notes": "В здании Karasuma Kyoto Hotel рядом с метро. 07:00–22:30. На выезд 19 мая купить еду накануне.",
+      "notes": "В Karasuma Kyoto Hotel у метро, 07:00–22:30. К выезду 19 мая купить еду накануне.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF%E3%82%B9+%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC+%E3%81%8B%E3%82%89%E3%81%99%E3%81%BE%E4%BA%AC%E9%83%BD%E3%83%9B%E3%83%86%E3%83%AB%E5%BA%97%2C+Nijo+Hanjikicho+652%2C+Shimogyo-ku%2C+Kyoto"
     },
     {
@@ -1042,7 +1042,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://map.ohsho.co.jp//b/ohsho/info/1006/",
-      "notes": "У западного конца моста Сандзё, на Киямати. Во вторник 11:00–22:30, кухня до 22:00.",
+      "notes": "Киямати, у западного конца моста Сандзё. Вт 11:00–22:30, кухня до 22:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E9%A4%83%E5%AD%90%E3%81%AE%E7%8E%8B%E5%B0%86+%E4%B8%89%E6%9D%A1%E5%BA%97%2C+Ishiyacho+118-1%2C+Nakagyo-ku%2C+Kyoto"
     },
     {
@@ -1058,7 +1058,7 @@
       "tabelog_score": null,
       "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001282/",
       "official_url": null,
-      "notes": "Удон в густом карри. В среду обед 11:00–15:00. От станции Гион-Сидзё около трёх минут.",
+      "notes": "Удон в густом карри. В среду обед 11:00–15:00. От Гион-Сидзё около трёх минут.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92+%E3%81%8A%E3%81%8B%E3%82%8B%2C+Yasaka+Shinchitominagacho+132%2C+Higashiyama-ku%2C+Kyoto"
     },
     {
@@ -1074,7 +1074,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://issen-yosyoku.co.jp/location/",
-      "notes": "На Сидзё в Гионе. В будни с 11:00. Горячая лепёшка с начинкой и соусом для лёгкого обеда.",
+      "notes": "На Сидзё в Гионе. Будни с 11:00. На лёгкий обед — горячая лепёшка с начинкой и соусом.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A3%B9%E9%8C%A2%E6%B4%8B%E9%A3%9F%2C+Gionmachi+Kitagawa+238%2C+Higashiyama-ku%2C+Kyoto"
     },
     {
@@ -1106,7 +1106,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.yoshimura-gr.com/arashiyama/shop/",
-      "notes": "У северного конца моста Тогэцу-кё. В будни 11:00–16:00. Соба и рис с темпурой. Если очередь длинная, вернуться к лавкам у Тэнрю-дзи.",
+      "notes": "У северного конца моста Тогэцу-кё. Будни 11:00–16:00. Соба и рис с темпурой. При долгой очереди вернуться к лавкам у Тэнрю-дзи.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%B5%90%E5%B1%B1%E3%82%88%E3%81%97%E3%82%80%E3%82%89%2C+Saga+Tenryuji+Susukinobabacho+3%2C+Ukyo-ku%2C+Kyoto"
     },
     {
@@ -1122,7 +1122,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.yume-kaze.com/shop/",
-      "notes": "В комплексе Yumekaze Hiroba у Тодай-дзи. 11:00–18:00, кухня до 17:30.",
+      "notes": "Yumekaze Hiroba у Тодай-дзи. 11:00–18:00, кухня до 17:30.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%9D%E3%81%B0+%E3%82%8F%E3%82%89%E3%81%B9+%E5%96%9C%E5%BA%B5%2C+Yumekaze+Hiroba%2C+Kasuganocho+16%2C+Nara"
     },
     {
@@ -1138,7 +1138,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.yume-kaze.com/shop/",
-      "notes": "В комплексе Yumekaze Hiroba у Тодай-дзи. С 10:00, также есть жареный рис и гёдза.",
+      "notes": "Yumekaze Hiroba у Тодай-дзи. С 10:00. Есть также жареный рис и гёдза.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E5%92%8C%E7%89%9B%E3%82%89%E3%83%BC%E3%82%81%E3%82%93+%E5%9F%8E%2C+Yumekaze+Hiroba%2C+Kasuganocho+16%2C+Nara"
     },
     {
@@ -1154,7 +1154,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.yume-kaze.com/shop/",
-      "notes": "В комплексе Yumekaze Hiroba у Тодай-дзи. В будни с 11:30, выходные нерегулярные.",
+      "notes": "Yumekaze Hiroba у Тодай-дзи. Будни с 11:30, выходные нерегулярные.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E5%89%B5%E4%BD%9C%E9%89%84%E6%9D%BF%E6%96%99%E7%90%86+%E5%92%8C%2C+Yumekaze+Hiroba%2C+Kasuganocho+16%2C+Nara"
     },
     {
@@ -1170,7 +1170,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.oranda1941.com/nanbaudon",
-      "notes": "От площади перед Takashimaya свернуть на Нанкай-дори. Слева в начале улицы подают удон и собу.",
+      "notes": "От площади у Takashimaya свернуть на Нанкай-дори. Удон и соба слева в начале улицы.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%82%93%E3%81%B0%E3%81%86%E3%81%A9%E3%82%93%2C+Namba+3-2-14%2C+Chuo-ku%2C+Osaka"
     },
     {
@@ -1186,7 +1186,7 @@
       "tabelog_score": null,
       "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27051667/",
       "official_url": null,
-      "notes": "У канала до поворота к Ходзэндзи. По субботам с 09:00.",
+      "notes": "У канала до поворота к Ходзэндзи. Сб с 09:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%A3%E3%81%A1%E3%81%A1%E6%9C%AC%E8%88%97+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97%2C+Soemoncho+7-19%2C+Chuo-ku%2C+Osaka"
     },
     {
@@ -1202,7 +1202,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.navita.co.jp/s/21022344/",
-      "notes": "В здании Nakaza Kuidaore на первом этаже. 11:00–21:00.",
+      "notes": "Первый этаж Nakaza Kuidaore. 11:00–21:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%81%9F%E3%81%93%E7%84%BC+%E5%8D%81%E5%85%AB%E7%95%AA+%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97%2C+Dotonbori+1-7-21%2C+Chuo-ku%2C+Osaka"
     },
     {
@@ -1234,7 +1234,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://www.kansai-airport.or.jp/shop-and-dine/shop/s100/all/all",
-      "notes": "На втором этаже Aeroplaza, у перехода к терминалу. Работает круглосуточно.",
+      "notes": "Второй этаж Aeroplaza у перехода к терминалу. Круглосуточно.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E9%96%A2%E7%A9%BA%E3%82%A8%E3%82%A2%E3%83%AD%E3%83%97%E3%83%A9%E3%82%B62%E9%9A%8E%E5%BA%97%2C+Aeroplaza+2F%2C+Kansai+International+Airport%2C+Osaka"
     },
     {
@@ -1266,7 +1266,7 @@
       "tabelog_score": null,
       "tabelog_url": null,
       "official_url": "https://marunouchi.jp-kitte.jp/shop/floor/floor-b1f.jsp",
-      "notes": "В зоне лапшичных на B1, павильон 02. По субботам 11:00–21:00.",
+      "notes": "Зона лапшичных на B1, павильон 02. Сб 11:00–21:00.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0+%E7%A6%8F%E5%91%B3%2C+KITTE+B1%2C+Marunouchi+2-7-2%2C+Tokyo"
     },
     {
@@ -1282,7 +1282,7 @@
       "tabelog_score": null,
       "tabelog_url": "https://tabelog.com/kanagawa/A1410/A141001/14008090/",
       "official_url": "https://www.hakonenavi.jp/spot/1188",
-      "notes": "У реки в Юмото-тяя, в старом японском доме. В понедельник с 11:00. Лапша ручной работы. В среду закрыто.",
+      "notes": "Старый японский дом у реки в Юмото-тяя. Лапша ручной работы. Пн с 11:00, ср выходной.",
       "google_maps_url": "https://www.google.com/maps/search/?api=1&query=%E7%AE%B1%E6%A0%B9%E6%9A%81%E5%BA%B5%E6%9C%AC%E5%BA%97+%E6%9A%81%E4%BA%AD%2C+Yumotochaya+182-7%2C+Hakone%2C+Kanagawa"
     }
   ]
