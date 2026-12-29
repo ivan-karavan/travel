@@ -10,16 +10,19 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': 
 
 function foodMapRow(place) {
   const score = place.tabelog_score ? ' · TB ' + escape(place.tabelog_score) : '';
-  return `<tr><td>${escape(plannerCore.cityName(place.city))}</td><td><a href="${escape(place.google_maps_url)}" target="_blank" rel="noopener">${escape(place.name)}</a><br><span class="small">${escape(place.name_ja)}${score}</span></td><td>${escape(place.budget_jpy_text)}<br><span class="small">${escape(place.notes)}</span></td></tr>`;
+  const area = place.area ? `<br><span class="small">${escape(place.area)}</span>` : '';
+  const menu = place.specialty ? `${escape(place.specialty)} · <span lang="ja">${escape(place.menu_ja)}</span><br>` : '';
+  return `<tr><td>${escape(plannerCore.cityName(place.city))}${area}</td><td><a href="${escape(place.google_maps_url)}" target="_blank" rel="noopener">${escape(place.name)}</a><br><span class="small">${escape(place.name_ja)}${score}</span></td><td>${menu}${escape(place.budget_jpy_text)}<br><span class="small">${escape(place.notes)}</span></td></tr>`;
 }
 
 function foodCsv(places) {
-  const header = '\uFEFFНазвание,Место,Город,Тип,Приоритет,Бюджет на человека / единица,Tabelog,Ограничения,Google Maps,Источник отзывов,Официальный сайт';
+  const header = '\uFEFFНазвание,Место,Город,Тип,Приоритет,Бюджет на человека / единица,Tabelog,Ограничения,Google Maps,Источник отзывов,Официальный сайт,Район,Что попробовать,В меню,Источник о блюде';
   const cell = value => /[",\r\n]/.test(value) ? '"' + String(value).replaceAll('"','""') + '"' : value;
   const rows = places.map(place => [
     [place.name,place.name_ja].filter(Boolean).join(' / '), place.location_query, plannerCore.cityName(place.city),
     place.category, place.priority, place.budget_jpy_text, place.tabelog_score, place.notes,
-    place.google_maps_url, place.tabelog_url, place.official_url
+    place.google_maps_url, place.tabelog_url, place.official_url,
+    place.area, place.specialty, place.menu_ja, place.menu_source
   ].map(cell).join(','));
   return [header,...rows,''].join('\n');
 }

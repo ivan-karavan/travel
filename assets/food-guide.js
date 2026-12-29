@@ -14,6 +14,17 @@
   const nigiri=(x,y,color='#df8e66')=>`<ellipse cx="${x}" cy="${y+12}" rx="29" ry="16" fill="#fff9e9" stroke="#d6cbb6"/><path d="M${x-32} ${y+3}q5-17 26-13l37 4-2 17q-28-12-61 0Z" fill="${color}" stroke="#bc7159"/><path d="m${x-16} ${y-6} 12 12m6-11 12 13" stroke="#f7c49b" stroke-width="3"/>`;
   const riceBowl=(inside,body='#658e9a')=>bowl('#f4e8c8',body,inside);
   const drawings={
+    coffee:()=>'<ellipse cx="136" cy="127" rx="98" ry="25" fill="#d2c2a8"/><path d="M194 64q56-14 40 22-9 20-40 16" stroke="#99624a" stroke-width="14" fill="none"/><path d="M65 53q3 87 69 84t71-84" fill="#ba7454"/><ellipse cx="135" cy="53" rx="70" ry="25" fill="#fff5df"/><ellipse cx="135" cy="55" rx="61" ry="19" fill="#754933"/><path d="M134 67q-44-26-12-20l12 5q20-16 29-5t-29 20" fill="#efd5aa"/>',
+    egg:()=>plate+[0,1,2,3].map(i=>`<g transform="translate(${52+i*42} ${93-i*4}) rotate(-9)"><rect y="-27" width="48" height="52" rx="12" fill="#efb751" stroke="#c58543" stroke-width="3"/><path d="M6-4h35M8 8h32" stroke="#ffe597" stroke-width="6"/></g>`).join('')+greens(210,119),
+    onigiri:()=>plate+[67,145].map((x,i)=>`<g transform="translate(${x} ${i?9:-3})"><path d="M5 88l25-44q14-24 31 0l28 47q13 28-15 30H18Q-9 122 5 88" fill="#fffae9" stroke="#bcad96" stroke-width="3"/><rect x="26" y="79" width="40" height="44" rx="3" fill="#395047"/><path d="M25 67h5m21-9 3 6m14 14-4 3" stroke="#dbcdb4" stroke-width="5"/></g>`).join(''),
+    curry:()=>plate+'<ellipse cx="141" cy="98" rx="90" ry="28" fill="#a86735"/><path d="M52 93q36-73 100-23l-35 42q-43 9-65-19" fill="#fcf5dd"/><path d="m148 86 21-8 12 16-21 7m37-15 17 10-16 16-14-12" fill="#df9346"/>'+greens(103,64),
+    omurice:()=>plate+'<ellipse cx="141" cy="104" rx="90" ry="27" fill="#96513b"/><path d="M63 101q25-81 134-28l24 33q-115 30-158-5" fill="#edb64b"/><path d="m98 72 9 23 22-29 19 29 24-20" stroke="#c85a39" stroke-width="9" stroke-linecap="round" fill="none"/>'+greens(185,101),
+    rice:()=>riceBowl('<path d="M65 100Q75 45 136 58t76 37q-61 36-147 5" fill="#ead5a9"/>'+[90,128,168].map(x=>`<ellipse cx="${x}" cy="87" rx="18" ry="10" fill="#b1825d" stroke="#906547" stroke-width="3"/>`).join('')+greens(132,75)),
+    grill:()=>'<ellipse cx="140" cy="103" rx="119" ry="48" fill="#6a5a51"/><ellipse cx="140" cy="97" rx="110" ry="41" fill="#413c39"/><ellipse cx="123" cy="92" rx="71" ry="36" fill="#97573c"/><path d="m95 66-17 42m51-48-25 64m62-55-27 53m49-36-16 29" stroke="#693a30" stroke-width="7"/>'+greens(209,94),
+    bento:()=>'<rect x="33" y="32" width="214" height="111" rx="13" fill="#783b33"/><rect x="40" y="38" width="99" height="96" rx="7" fill="#fff6e2"/><circle cx="89" cy="86" r="13" fill="#c15543"/><path d="M148 39h90v43h-90Z" fill="#697356"/><path d="m159 59 65 3" stroke="#e4946c" stroke-width="25" stroke-linecap="round"/><rect x="149" y="91" width="47" height="42" rx="6" fill="#eaba4d"/>'+greens(215,110),
+    croquette:()=>plate+[95,172].map(x=>`<ellipse cx="${x}" cy="88" rx="49" ry="33" transform="rotate(-25 ${x} 88)" fill="#d49550" stroke="#9e613d" stroke-width="4"/><path d="M${x-25} 89l21-13 9 20 24-19" stroke="#f1bc72" stroke-width="5" fill="none"/>`).join('')+greens(205,113),
+    bread:()=>plate+'<path d="M64 101q10 40 78 35t74-35" fill="#c97d44"/><path d="M67 101h142" stroke="#e39378" stroke-width="18" stroke-linecap="round"/><path d="M58 93q5-53 77-54t85 54q-91 21-162 0" fill="#dda35e"/><path d="m103 48-23 27m66-30-28 35m62-27-22 26" stroke="#f5d399" stroke-width="8" stroke-linecap="round"/>',
+    gyoza:()=>plate+[53,94,135,176].map(x=>`<g transform="translate(${x} 66) rotate(12)"><path d="M3 42Q-3-18 65 0q1 48-62 42" fill="#e9c384" stroke="#ae7546" stroke-width="3"/><path d="m10 13 10 7m-1-16 10 9m5-13 5 8" stroke="#fff1d2" stroke-width="6"/></g>`).join(''),
     ramen:()=>bowl('#b98a53','#af6754',noodles('#f3d37e',3)+'<ellipse cx="99" cy="80" rx="21" ry="15" fill="#e2ac8c" stroke="#b5775a"/><path d="M87 80q15-12 24 0q-10 12-17 0" fill="none" stroke="#bc7d62" stroke-width="3"/>'+greens(143,76)+egg),
     tsukemen:()=>'<ellipse cx="105" cy="112" rx="87" ry="36" fill="#f0e5cf" stroke="#bcae91"/>'+noodles('#e4bf64',4,48,90)+'<path d="M185 103q5 40 39 40t37-40Z" fill="#9d5a48" stroke="#67483c" stroke-width="2"/><ellipse cx="223" cy="102" rx="39" ry="23" fill="#d5b68f" stroke="#67483c"/><ellipse cx="223" cy="102" rx="31" ry="17" fill="#76503d"/>'+greens(214,101),
     soba:()=>'<rect x="28" y="58" width="205" height="84" rx="10" fill="#a27a4d" stroke="#765c3f" stroke-width="3"/>'+[45,60,75,90,105,120,135,150,165,180,195,210].map(x=>`<path d="M${x} 65v69" stroke="#c9a771" stroke-width="3"/>`).join('')+noodles('#8f7a5a',4,72,78)+'<path d="M215 121q3 27 24 27t24-27Z" fill="#586e69"/><ellipse cx="239" cy="120" rx="26" ry="14" fill="#624834"/>'+greens(121,69),
@@ -35,6 +46,16 @@
     manju:()=>plate+'<path d="M60 106q-4-48 42-49t47 48q-45 31-89 1Z" fill="#cda779" stroke="#ac865a" stroke-width="2"/><path d="M157 111q-2-45 34-47t39 46q-35 26-73 1Z" fill="#e0c3a0" stroke="#b79972"/><path d="M169 110q-1-30 23-31t25 30q-23 18-48 1Z" fill="#725449"/><path d="m76 87 5 2m25-15 3 4m18 18 5-2" stroke="#b18b5d" stroke-width="3"/>',
     miso:()=>bowl('#a28b60','#875447','<g fill="#fff0d3" stroke="#dbccaa"><rect x="84" y="79" width="24" height="16" rx="2"/><rect x="140" y="99" width="26" height="17" rx="2"/><rect x="177" y="76" width="23" height="16" rx="2"/></g><g fill="#4e7951"><path d="m117 75 13 5-4 14-14-6Zm51 17 10 5-5 14-13-6Z"/></g>')
   };
+  // Reuse a decoded image instead of instantiating the SVG tree in every list row.
+  const thumbnails = new Map();
+  function thumbnail(id) {
+    if (!Object.hasOwn(drawings,id)) throw new Error('Unknown dish illustration: '+id);
+    if (!thumbnails.has(id)) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 14 280 152">${drawings[id]()}</svg>`;
+      thumbnails.set(id,'data:image/svg+xml,' + encodeURIComponent(svg));
+    }
+    return thumbnails.get(id);
+  }
   function illustration(id,label='',decorative=false){
     if(!Object.hasOwn(drawings,id))throw new Error('Unknown dish illustration: '+id);
     return `<svg class="fg-art" viewBox="0 0 280 170" ${decorative?'aria-hidden="true"':`role="img" aria-label="${esc(label)} — иллюстрация"`}>
@@ -99,5 +120,5 @@
     });
     document.addEventListener('input',event=>{if(event.target.id==='fg-query')update(event.target.closest('[data-fg-guide]'));});
   }
-  return {render,mount,illustration,filterDishes};
+  return {render,mount,illustration,thumbnail,filterDishes};
 }));

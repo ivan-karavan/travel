@@ -11,17 +11,27 @@
   // Strip Latin accents only. Removing combining marks globally changes Japanese kana.
   const normalizeSearch = value => String(value ?? '').normalize('NFKD').replace(/([a-z])\p{M}+/giu, '$1')
     .normalize('NFKC').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const placeText = place => normalizeSearch([place.name, place.name_ja, place.city, place.searchText,
+  const placeText = place => normalizeSearch([place.name, place.name_ja, place.city,
+    place.area, place.specialty, place.menu_ja, place.caption, place.searchText,
     place.address, place.category, place.notes, place.budget_jpy_text].join(' '));
 
   function filterPlaces(places, filters = {}) {
     const words = normalizeSearch(filters.query).split(' ').filter(Boolean);
+    const {area, dish, date} = filters;
+    const upperPrice = place => place.per_person_jpy?.at(-1) ?? Infinity;
+    const limit = Number(filters.budget) || Infinity;
     const result = places.filter(place =>
       (!filters.city || filters.city === 'all' || place.city === filters.city) &&
       (!filters.category || filters.category === 'all' || place.category === filters.category) &&
+      (!area || area === 'all' || place.area === area) &&
+      (!dish || dish === 'all' || place.dishes?.includes(dish)) &&
+      upperPrice(place) <= limit &&
+      (!date || date === 'all' || (date === 'planned' ? place.dates?.length
+        : date === 'extra' ? !place.dates?.length : place.dates?.includes(date))) &&
       (!words.length || words.every(word => (place.indexText ?? placeText(place)).includes(word)))
     );
     if (filters.sort === 'rating') result.sort((a, b) => (Number(b.tabelog_score) || 0) - (Number(a.tabelog_score) || 0));
+    if (filters.sort === 'price') result.sort((a, b) => upperPrice(a) - upperPrice(b));
     if (filters.sort === 'name') result.sort((a, b) => a.name.localeCompare(b.name));
     return result;
   }

@@ -51,16 +51,20 @@ test('one place edit reaches the offline table and My Maps CSV with the right qu
     await writeFile(file, (await readFile(file, 'utf8')) + table);
     Object.assign(places.places[0], {
       name:'Yama & Soba', name_ja:'山そば', city:'Hakone', location_query:'山そば, 湯本',
-      google_maps_url:'https://example.org/?q=A&x=1', notes:'До 17:00, зал "B"', budget_jpy_text:'¥1,100 за порцию'
+      google_maps_url:'https://example.org/?q=A&x=1', notes:'До 17:00, зал "B"', budget_jpy_text:'¥1,100 за порцию',
+      area:'Хаконэ-Юмото', specialty:'Соба, овощи & соус', menu_ja:'山菜そば'
     });
     await writeFile(join(rootDir, 'maps/japan-food-places.json'), JSON.stringify(places));
     await build({rootDir});
     const source = await readFile(file,'utf8');
     assert.ok(source.includes('Yama &amp; Soba</a>'));
     assert.ok(source.includes('До 17:00, зал &quot;B&quot;'));
+    const tableBody = source.match(/<tbody>([\s\S]+?)<\/tbody>/)[1];
+    assert.match(tableBody, /Хаконэ-Юмото.*Соба, овощи &amp; соус.*山菜そば/);
     assert.ok(!source.includes('stale'));
     const csv = await readFile(join(rootDir, 'dist/maps/japan-food-places.csv'), 'utf8');
     assert.match(csv,/^\uFEFFНазвание,Место,Город,/);
+    assert.ok(csv.includes('Хаконэ-Юмото,"Соба, овощи & соус",山菜そば'));
     assert.ok(csv.includes('Yama & Soba / 山そば,"山そば, 湯本",Хаконэ,,,"¥1,100 за порцию",,"До 17:00, зал ""B"""'));
     await build({rootDir});
     assert.equal(await readFile(file, 'utf8'), source);
