@@ -242,14 +242,14 @@
       }
     }
 
-    function move(zoom,x,y,mode='',manual=true) {
+    function move(zoom,x,y,mode='',{manual=true,remember=true}={}) {
       if (animation) cancelAnimationFrame(animation.frame);
       animation = null;
       zoom = clamp(zoom,minZoom,maxZoom);
       const w = width/zoom, h = height/zoom;
       // The centre can reach a stop on the very edge of the city projection.
       view = {zoom,mode,manual,w,h,x:clamp(x,-w/2,WIDTH-w/2),y:clamp(y,-h/2,HEIGHT-h/2)};
-      if (!locationPoint) cameras.set(panel,{...view,width,height});
+      if (remember && !locationPoint) cameras.set(panel,view);
       for (const control of controls) control.setAttribute('aria-pressed',String(control.dataset.mapFit===mode));
       walkShapes.forEach((g,i)=>g.classList.toggle('dm-other-walk',!!mode && mode!=='all' && String(i)!==mode));
       draw();
@@ -259,7 +259,7 @@
       const {left,right,top,bottom} = safeArea(mode);
       const x = point.x-(left+right)/(2*zoom), y = point.y-(top+bottom)/(2*zoom);
       if (!smooth || reduced.matches || !view || !day) {
-        move(zoom,x,y,mode,manual);
+        move(zoom,x,y,mode,{manual});
         return;
       }
       const from = view, start = performance.now();
@@ -267,7 +267,7 @@
       const tick = now=>{
         const t = 1 - (1-clamp((now-start)/180,0,1))**3;
         const scale = 1 / ((1-t)/from.zoom + t/zoom);
-        move(scale,from.x+(x-from.x)*t,from.y+(y-from.y)*t,mode,manual);
+        move(scale,from.x+(x-from.x)*t,from.y+(y-from.y)*t,mode,{manual});
         if (t<1 && card.isConnected) animation = {frame:requestAnimationFrame(tick),zoom};
       };
       animation = {frame:requestAnimationFrame(tick),zoom};
@@ -278,7 +278,7 @@
     function resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h || (width===w && height===h)) return;
-      const previous = view || cameras.get(panel);
+      const previous = locationPoint ? view : cameras.get(panel);
       width=w; height=h;
       compact = !!picker?.offsetWidth;
       overlay.setAttribute('viewBox','0 0 '+width+' '+height);
@@ -288,8 +288,9 @@
       if (previous?.manual) {
         const {x,y,w,h,zoom,mode} = previous;
         const z = Math.max(zoom,minZoom);
-        if (previous.width===width && previous.height===height) move(z,x,y,mode);
-        else move(z,x+w/2-width/(2*z),y+h/2-height/(2*z),mode);
+        // A temporary minimum zoom in a larger frame must not overwrite the
+        // traveler's camera. Identical dimensions give an exact zero offset.
+        move(z,x+(w-width/z)/2,y+(h-height/z)/2,mode,{remember:false});
       } else if (previous && walks[previous.mode]) fitWalk(Number(previous.mode),false);
       else if (!previous && card.querySelector('[data-open-walk]')) fitWalk(0,false);
       else overview();

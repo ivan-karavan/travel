@@ -218,6 +218,22 @@ test('one enlarged map keeps the same pin and camera through a photo, Back and a
   await expect(svg).toHaveAttribute('viewBox',camera);
 });
 
+test('a wider map does not replace the chosen zoom when leaving full screen', async ({page}) => {
+  await page.setViewportSize({width:1280,height:720});
+  const map = await open(page);
+  const svg = map.locator('.dm-map');
+  const box = await svg.boundingBox();
+  const overview = await svg.getAttribute('viewBox');
+  await page.mouse.move(box.x+box.width*.4,box.y+box.height*.4);
+  await page.mouse.wheel(0,-40);
+  await expect(svg).not.toHaveAttribute('viewBox',overview);
+  const camera = await svg.getAttribute('viewBox');
+  await map.getByRole('button',{name:'На весь экран'}).click();
+  await expect(svg).not.toHaveAttribute('viewBox',camera);
+  await map.getByRole('button',{name:'Свернуть карту'}).click();
+  await expect(svg).toHaveAttribute('viewBox',camera,{timeout:1500});
+});
+
 test('Back restores the exact program position even after switching pins, Forward restores the choice', async ({page}) => {
   await page.goto(site.url+'japan-2027.html#day/2027-05-19');
   const step = page.locator('[id="step-13:15"] [data-stop]');
