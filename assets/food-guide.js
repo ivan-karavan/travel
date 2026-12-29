@@ -62,7 +62,7 @@
       <title>${esc(label)}</title><g id="dish-art-${esc(id)}"><ellipse cx="140" cy="145" rx="106" ry="9" fill="#53492f" opacity=".09"/>${drawings[id]()}</g>
     </svg>`;
   }
-  const dishText = dish => normalize([dish.id,...(dish.aliases||[]),dish.name,dish.ja,dish.romaji,dish.summary,...dish.ingredients,dish.eat,dish.notice].join(' '));
+  const dishText = dish => normalize([dish.id,...(dish.aliases||[]),dish.name,dish.ja,dish.romaji,dish.gloss,dish.summary,...dish.ingredients,dish.eat,dish.notice].join(' '));
   const matches = (text,words) => words.every(word=>text.includes(word));
   function filterDishes(dishes,filters={}){
     const words=normalize(filters.query).split(/\s+/);
@@ -70,7 +70,7 @@
   }
   const cityNames={Tokyo:'Токио',Hakone:'Хаконэ',Kyoto:'Киото',Nara:'Нара',Osaka:'Осака',Nikko:'Никко',Disneyland:'Disneyland'};
   const sourceLinks=urls=>urls.map(url=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(new URL(url).hostname.replace(/^www\./,''))}</a>`).join(' · ');
-  function placeButton(place){return `<button type="button" class="fg-place" data-place="${esc(place.id)}"><span>${esc(cityNames[place.city]||place.city)}</span>${esc(place.name)} ↗</button>`;}
+  function placeButton(place){return `<button type="button" class="fg-place" data-place="${esc(place.id)}" aria-label="${esc(cityNames[place.city]||place.city)} · ${esc(place.name)}"><span>${esc(cityNames[place.city]||place.city)}</span>${esc(place.guide_name||place.name)} ↗</button>`;}
   function render(data,places){
     if(!data)data=JSON.parse(document.getElementById('food-guide-data').textContent);
     if(!places)places=JSON.parse(document.getElementById('places-data').textContent).places;
@@ -89,11 +89,11 @@
             <h3>${esc(dish.name)}</h3>
             <p class="fg-japanese"><span lang="ja">${esc(dish.ja)}</span><span>${esc(dish.romaji)}</span></p>
             <p class="fg-summary">${esc(dish.summary)}</p>
-            <details class="fg-full"><summary>Состав и места</summary>
+            <details class="fg-full"><summary>Подробнее</summary>
               <figure class="fg-figure"><svg class="fg-art" viewBox="0 0 280 170" role="img" aria-label="${esc(dish.name)} — иллюстрация"><use href="#dish-art-${esc(dish.id)}"/></svg></figure>
               <ul class="fg-ingredients" aria-label="Типичный состав">${dish.ingredients.map(ingredient=>`<li>${esc(ingredient)}</li>`).join('')}</ul>
-              <details class="fg-dish-detail"><summary>Как едят и что учесть</summary><p>${esc(dish.eat)}</p>${dish.notice?`<p>${esc(dish.notice)}</p>`:''}<div class="fg-sources">${sourceLinks(dish.sources||[])}</div></details>
-              ${linked.length?`<div class="fg-places"><span class="fg-places-label">Где попробовать</span>${linked.slice(0,2).map(placeButton).join('')}${linked.length>2?`<details class="fg-more-places"><summary>Ещё ${linked.length-2}</summary>${linked.slice(2).map(placeButton).join('')}</details>`:''}</div>`:''}
+              <div class="fg-dish-detail"><p>${esc(dish.eat)}</p>${dish.notice?`<p>${esc(dish.notice)}</p>`:''}<div class="fg-sources">${sourceLinks(dish.sources||[])}</div></div>
+              ${linked.length?`<div class="fg-places" role="group" aria-label="Где попробовать">${linked.map(placeButton).join('')}</div>`:''}
             </details>
           </div></article>`;
       }).join('')}</div><div class="fg-empty" hidden><p>Таких блюд не нашлось.</p><button type="button" class="button" data-fg-reset>Сбросить поиск</button></div><p class="fg-note">На иллюстрациях — типичная подача. Состав и размер порций зависят от заведения.</p><details class="fg-reference-sources"><summary>Источники о японской кухне</summary><ul>${(data.sources||[]).map(source=>`<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.name)}</a></li>`).join('')}</ul></details></section>`;

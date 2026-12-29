@@ -7,7 +7,7 @@ test('every dish has a distinct offline illustration and real route places',()=>
   assert.equal(data.dishes.length,20);
   for(const dish of data.dishes){
     assert.ok(data.categories.some(category=>category.id===dish.category),dish.id);
-    assert.ok(dish.ingredients.length>=3&&dish.eat&&dish.ja&&dish.romaji,dish.id);
+    assert.ok(dish.ingredients.length>=3&&dish.eat&&dish.ja&&dish.romaji&&dish.gloss,dish.id);
     assert.ok(dish.sources.length>0&&dish.place_ids.length>0,dish.id);
     for(const id of dish.place_ids)assert.ok(places.some(place=>place.id===id),id);
     const svg=guide.illustration(dish.id,dish.name);

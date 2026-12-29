@@ -53,8 +53,10 @@
     walks: walks.filter(walk => walk.date === day.date)
   }));
   const terms = reference.terms;
-  // Reuse the dish descriptions so the guide and the glossary share the same definitions.
+  const dishTerms = new Map();
+  // The glossary links to the full dish. Itinerary tips still work in place.
   for (const dish of foodGuide.dishes) {
+    dishTerms.set(dish.name.toLowerCase(), dish);
     const term = terms.find(item => item.name.toLowerCase() === dish.name.toLowerCase());
     if (term) term.aliases = [...new Set([...term.aliases, dish.ja, dish.romaji])];
     else terms.push({name:dish.name,aliases:[dish.ja,dish.romaji],meaning:dish.summary,group:'Еда и магазины'});
@@ -67,11 +69,16 @@
   function relatedTerms(text) {
     return [...new Set((normalize(text).match(termPattern) || []).map(alias => termAliases.get(alias)))];
   }
-  function definitions(items) {
+  function definitions(items, linkDishes = false) {
     return items.map(term => {
       const reading = /[a-z]/i.test(term.name) ? term.aliases.find(a => /[а-я]/i.test(a)) : term.aliases.find(a => /[a-z]/i.test(a));
       const original = term.aliases.find(a => /[一-龯ぁ-ヿ]/.test(a));
       const subtitle = [reading, original].filter(Boolean).join(' · ');
+      const dish = linkDishes && dishTerms.get(term.name.toLowerCase());
+      if (dish) {
+        return `<div class="definition dish-term"><dt>${esc(term.name)} <small>${esc(subtitle)}</small></dt>
+          <dd><a href="#reference/food/${esc(dish.id)}" aria-label="${esc(dish.gloss)} · ${esc(term.name)} · состав и места">${esc(dish.gloss)}${icon('chevron')}</a></dd></div>`;
+      }
       return `<div class="definition"><dt>${esc(term.name)} <small>${esc(subtitle)}</small></dt><dd>${esc(term.meaning)}</dd></div>`;
     }).join('');
   }
@@ -83,14 +90,14 @@
     if (value) {
       termIndex ??= terms.map(term => ({
         term, name:core.normalizeSearch(term.name),
-        text:core.normalizeSearch([term.name, ...term.aliases, term.meaning].join(' '))
+        text:core.normalizeSearch([term.name, ...term.aliases, term.meaning, dishTerms.get(term.name.toLowerCase())?.gloss].join(' '))
       }));
       const words = value.split(' ');
       const matches = termIndex.filter(item => words.every(word => item.text.includes(word)));
       const rank = item => item.name === value ? 0 : item.name.startsWith(value) ? 1 : 2;
       matches.sort((a,b) => rank(a) - rank(b));
       list.innerHTML = matches.length
-        ? `<dl>${definitions(matches.map(item => item.term))}</dl>`
+        ? `<dl>${definitions(matches.map(item => item.term), true)}</dl>`
         : '<p>Попробуйте другое название или часть слова.</p>';
       return;
     }
@@ -221,6 +228,51 @@
       });
     }
   }
+  function foodGuideRow(card, row, place, list, cities) {
+    card.classList.add('food-guide-row');
+    const name = esc(place.name);
+    const label = place.guide_name || place.name;
+    const id = esc(place.id);
+    if (row.dataset.foodPin) {
+      if (!cities.has(place.city)) {
+        const section = document.createElement('section');
+        section.innerHTML = `<h3>${esc(cityName(place.city))}</h3>`;
+        list.append(section);
+        cities.set(place.city, {section, districts:new Map()});
+      }
+      const {section, districts} = cities.get(place.city);
+      if (!districts.has(place.area)) {
+        const heading = document.createElement('h4');
+        heading.textContent = place.area;
+        const group = document.createElement('div');
+        group.className = 'reference-list';
+        group.setAttribute('role', 'list');
+        group.setAttribute('aria-label', cityName(place.city) + ' · ' + place.area);
+        section.append(heading, group);
+        districts.set(place.area, group);
+      }
+      card.innerHTML = `<button type="button" data-place="${id}" aria-label="Меню и адрес · ${name}" aria-haspopup="dialog">${icon('info')}</button>`;
+      const map = $('a', row);
+      map.setAttribute('aria-label', place.name);
+      map.textContent = label;
+      card.prepend(map);
+      districts.get(place.area).append(card);
+    } else {
+      card.classList.add('food-pick');
+      card.innerHTML = `<button type="button" data-place="${id}" aria-label="${name}" aria-haspopup="dialog">
+        ${esc(label)}${icon('chevron')}</button>`;
+      const score = $('a', row.cells[0]);
+      if (score) {
+        score.setAttribute('aria-label', score.textContent);
+        score.textContent = score.textContent.replace('Tabelog ', '★ ');
+        card.append(score);
+      }
+      const note = document.createElement('p');
+      moveContents(row.cells[1], note);
+      card.append(note);
+      list.append(card);
+    }
+  }
   function adaptTables(content) {
     $$('table', content).forEach(table => {
       const headings = table.tHead ? Array.from(table.tHead.rows[table.tHead.rows.length - 1].cells).map(cell => cell.textContent.trim()) : [];
@@ -232,6 +284,11 @@
         moveContents(table.caption, caption); list.append(caption);
       }
       const rows = Array.from(table.tBodies).flatMap(body => Array.from(body.rows));
+      const cities = new Map();
+      if (rows[0]?.dataset.foodPin) {
+        list.className = 'food-directory';
+        list.removeAttribute('role');
+      }
       const visitOf = row => visits.get(row.dataset.sights?.split(' ')[0]);
       if (rows[0]?.dataset.sights) {
         const order = row => visitOf(row)?.hash || 'z';
@@ -244,13 +301,27 @@
         card.className = 'reference-card' + (row.classList.contains('total') ? ' reference-total' : '');
         card.setAttribute('role', 'listitem');
         if (row.id) card.id = row.id;
+        const restaurant = placesById.get(row.dataset.foodPin || row.dataset.restaurant);
+        if (restaurant) return foodGuideRow(card, row, restaurant, list, cities);
         const title = document.createElement('div'); title.className = 'reference-card-heading';
         title.setAttribute('role', 'heading'); title.setAttribute('aria-level', '3');
         if (cells[0].id) title.id = cells[0].id;
         const originalName = $('.sight-original', cells[0]);
         originalName?.remove();
         moveContents(cells[0], title); card.append(title);
-        if (row.dataset.sights) card.insertAdjacentHTML('beforeend', sightPhotos(row.dataset.sights.split(' '), 'guide-' + photoGroup++));
+        if (row.dataset.sights) {
+          const [, when, rating, cost, note] = cells;
+          const visit = visitOf(row);
+          const date = visit ? link(visit.label + (visit.optional ? ' · по желанию' : ''), visit.hash, 'calendar') : when.innerHTML;
+          card.insertAdjacentHTML('beforeend', sightPhotos(row.dataset.sights.split(' '), 'guide-' + photoGroup++) +
+            `<div class="reference-value">${date}</div>
+            <details class="reference-more"><summary>${esc(originalName?.textContent || 'Цены и часы')}</summary>
+              <p>${cost.innerHTML}</p><p>${note.innerHTML}</p>
+              ${rating.textContent.trim() === '—' ? '' : `<p class="sight-rating" aria-label="Оценка из пяти">★ ${rating.innerHTML}</p>`}
+            </details>`);
+          list.append(card);
+          return;
+        }
         const details = document.createElement('dl');
         cells.slice(1).forEach((cell, index) => {
           const term = document.createElement('dt'); term.textContent = headings[index + 1] || 'Подробности';
@@ -262,20 +333,9 @@
           const more = document.createElement('details');
           more.className = 'reference-more';
           const summary = document.createElement('summary');
-          summary.textContent = row.dataset.sights ? 'Цены и подробности' : 'Подробнее';
+          summary.textContent = 'Подробнее';
           const primary = document.createElement('dl');
           primary.append(details.children[0], details.children[1]);
-          if (originalName) {
-            const name = document.createElement('dt'), value = document.createElement('dd');
-            name.textContent = 'Название на карте';
-            value.textContent = originalName.textContent;
-            details.prepend(name,value);
-          }
-          const visit = visitOf(row);
-          if (visit) {
-            const destination = primary.lastElementChild;
-            destination.innerHTML = link(visit.label + (visit.optional ? ' · по желанию' : ''), visit.hash, 'calendar');
-          }
           more.append(summary, details);
           card.append(primary, more);
         } else card.append(details);
@@ -498,6 +558,8 @@
           || (node === panel ? trip.navigation_tabs.find(tab => tab.id === key).label : $('summary', node).textContent.trim());
         let text = node.textContent;
         for (const child of $$('details[id]', node)) text = text.replace(child.textContent, ' ');
+        // Meal links can say just “соба” while their labels name the exact branch.
+        if (key === 'food-by-day') text += ' ' + $$('a[aria-label]', node).map(a => a.getAttribute('aria-label')).join(' ');
         return {key, label, text};
       });
     });
@@ -1204,7 +1266,7 @@
     if (!group.open) return;
     const items = pendingGroups.get(group);
     if (items) {
-      group.insertAdjacentHTML('beforeend', `<dl>${definitions(items)}</dl>`);
+      group.insertAdjacentHTML('beforeend', `<dl>${definitions(items, true)}</dl>`);
       pendingGroups.delete(group);
     }
     if (!activeGuide) return;
@@ -1275,6 +1337,7 @@
       // Unlike rebuilt screens, a chapter keeps its actual nodes. Its card count
       // changes as topics open, so an array index cannot identify an open row.
       details: activeGuide ? $$('details[open]', main) : viewDetails().map(node => node.open),
+      guideFocus: activeGuide && main.contains(document.activeElement) ? document.activeElement : null,
       foodCategory: $('[data-fg-guide]', main)?.dataset.fgCategory,
       phraseGroup: $('.tg-phrase-switch', main)?.dataset.group,
       queries: $$('input[type="search"][id]:not(#place-query)', main).map(node => [node.id, node.value])
@@ -1391,8 +1454,8 @@
     if (route) renderedKey = itineraryKey();
     if (activeView === 'reference' || meals || district) renderedKey = parts.join('/');
     if (activeView === 'guide') renderedKey = ['guide', guideKey, target].join('/');
-    if (searchTarget === location.hash) viewSnapshots.delete(renderedKey);
-    searchTarget = null;
+    if (referenceTarget === location.hash) viewSnapshots.delete(renderedKey);
+    referenceTarget = null;
     restoreSnapshot(options.keepScroll);
     if (route) {
       if (!savedRoute || savedRoute.hash!==location.hash) rememberRoute();
@@ -1414,7 +1477,11 @@
       }
       pendingFocus=null;
     }
-    else if(options.focus)focus(main);
+    else if (options.focus) {
+      const previous = activeGuide && viewSnapshots.get(renderedKey)?.guideFocus;
+      if (previous && main.contains(previous)) previous.focus({preventScroll:true});
+      else focus(main);
+    }
   }
 
   let tipAnchor, movePhoto;
@@ -1504,7 +1571,12 @@
   });
   function restoreLayers() {
     const saved = history.state?.tabiDialog;
-    if (!saved && dialog.open) dialog.close();
+    if (!saved && dialog.open) {
+      dialog.close();
+      // A dish opened from a restaurant may already be the current hash.
+      // Dismissing that dialog pops history without firing hashchange.
+      if (referenceTarget === location.hash) render({focus:true});
+    }
     restoreRoute();
     if (saved?.view===renderedKey && !dialog.open) {
       if (saved.kind==='directions') showDirections();
@@ -1685,7 +1757,7 @@
     if (point.kind === 'food') return core.matchPlace(point, places)?.id;
   }
   function mapPlaceLink(id, slots) {
-    if (activeView !== 'places') return '';
+    if (!['places', 'guide', 'reference'].includes(activeView)) return '';
     const slot = slots.find(s => renderedKey === 'places/day/' + s.day.date + '/' + s.variant.id)
       || slots.find(s => s.variant === planFor(s.day)) || slots[0];
     if (!slot || !slot.variant.map_points.some(p => mapPlaceId(p) === id)) return '';
@@ -1771,6 +1843,10 @@
     if (anchor.hasAttribute('data-external-map')) return false;
     let url; try { url = new URL(anchor.href); } catch { return false; }
     if (!/(^|\.)google\.com$/.test(url.hostname) || !url.pathname.startsWith('/maps')) return false;
+    if (anchor.closest('#food-map-points, #food-by-day')) {
+      const place = places.find(item => item.google_maps_url === anchor.href);
+      if (place) { showPlace(place.id, true); return true; }
+    }
     const walk = walks.find(item => item.google_maps_url === anchor.href);
     if (walk) { showMap(walk.points, walk.google_maps_url, walk.title); return true; }
     const query = url.searchParams.get('query') || url.searchParams.get('q');
@@ -1782,7 +1858,7 @@
   const searchInput = $('#global-query');
   const searchResults = $('#search-results');
   let findResults;
-  let searchTarget;
+  let referenceTarget;
 
   function showSearch() {
     if (tip.open || dialog.open || $('#pwa-dialog').open) return;
@@ -1926,7 +2002,6 @@
     if (target.hasAttribute('data-close-dialog')) dismiss(target.closest('dialog'));
     if (target.hasAttribute('data-search-link')) {
       searchDialog.close();
-      if (target.hash.startsWith('#reference/')) searchTarget = target.hash;
       if (/^#(itinerary|day)\//.test(target.hash)) itineraryMode = 'program';
     }
     if (target.hasAttribute('data-show-phrase')) {
@@ -1981,6 +2056,12 @@
       if (mapFromLink(target)) { event.preventDefault(); return; }
       if (!target.hash || target.origin !== location.origin || target.pathname !== location.pathname ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || target.target === '_blank') return;
+      // Following an explicit reference must reveal its target even if a
+      // previous visit left it filtered out. Back keeps the caller's filters.
+      if (target.id !== 'back-topic' && target.hash.startsWith('#reference/') &&
+          (target.hasAttribute('data-search-link') || target.hash.split('/').length > 2)) {
+        referenceTarget = target.hash;
+      }
       if (dialog.contains(target)) {
         // A link out of a card replaces its history entry. Back returns to the caller.
         if (history.state?.tabiDialog) {

@@ -19,6 +19,17 @@ test('every food stop has a district and searchable Russian and Japanese menu cu
   assert.deepEqual(filterPlaces(places, {query:'с говядиной', area:'Тодай-дзи'}).map(p=>p.id), ['yamato_ramen']);
 });
 
+test('short guide labels identify one branch and preserve the original map destination', () => {
+  const labels = new Set();
+  for (const place of places) {
+    const label = place.guide_name || place.name;
+    assert.ok(place.name.includes(label), place.id);
+    assert.ok(!labels.has(label), label);
+    labels.add(label);
+  }
+  assert.equal(new Set(places.map(place => place.google_maps_url)).size, places.length);
+});
+
 test('all food thumbnails reuse one self-contained image per dish, even outside the guide', () => {
   const keys = places.map(p => p.illustration || dishes.find(d => d.place_ids.includes(p.id)).id);
   const images = keys.map(key => foodGuide.thumbnail(key));

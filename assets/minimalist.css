@@ -475,7 +475,7 @@ a.booking-tag:hover { color:inherit; border-color:currentColor; }
 #term-list summary::-webkit-details-marker { display:none; }
 #term-list summary small { margin-left:auto; color:var(--muted); font-weight:400; font-variant-numeric:tabular-nums; }
 #term-list summary .icon { width:16px; color:var(--muted); }
-#term-list details[open] .icon { transform:rotate(90deg); }
+#term-list details[open]>summary .icon { transform:rotate(90deg); }
 #term-list details[open] summary,#term-list summary:hover { background:var(--soft); color:var(--accent); }
 #term-list .definition:last-child { border:0; }
 .app-main:has(#term-list) { max-width:760px; }
@@ -530,6 +530,9 @@ a.booking-tag:hover { color:inherit; border-color:currentColor; }
 .definition dt { font-weight:650; font-size:17px; }
 .definition small { display:inline-block; font-size:14px; font-weight:400; color:var(--muted); }
 .definition dd { margin:4px 0 0; font-size:15px; line-height:1.5; }
+.definition.dish-term { position:relative; }
+.dish-term a { display:flex; gap:8px; align-items:center; justify-content:space-between; color:var(--accent); }
+.dish-term a::after { content:''; position:absolute; inset:0; }
 .topic-list .menu-row { padding:8px 0; min-height:54px; gap:8px; }
 .topic-list .menu-row>.icon:first-child { width:32px; height:32px; padding:6px; background:transparent; }
 .stay-inline { align-items:center; padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:none; border-radius:0; color:var(--ink); text-decoration:none; margin:16px auto; }
@@ -717,6 +720,24 @@ input::placeholder { opacity:1; color:var(--muted); }
 .reference-more>summary::after { content:' +'; }
 .reference-more[open]>summary::after { content:' −'; }
 .guide-content .reference-more[open] { padding-bottom:12px; }
+.guide-content .reference-more p { margin:6px 0; }
+.guide-content .sight-rating { font-size:14px; color:var(--muted); }
+.guide-content :is(.guide-days,.guide-apps) { list-style:none; margin:0; padding:0; }
+.guide-content :is(.guide-days,.guide-apps) li { padding:12px 0; border-top:1px solid var(--line); }
+.guide-fares { display:grid; grid-template-columns:max-content auto; column-gap:20px; font-variant-numeric:tabular-nums; }
+.guide-fares dd { margin:0; }
+.guide-fares.menu-signs { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:8px 12px; font-size:15px; }
+.guide-apps strong { color:var(--ink); }
+.guide-days strong { display:block; margin-bottom:4px; color:var(--ink); }
+.guide-content .reference-card.food-guide-row { display:flex; gap:8px; align-items:center; padding:4px 12px; }
+.food-directory h4 { margin:20px 0 6px; font-size:15px; color:var(--ink); }
+.food-directory .food-guide-row>a,.food-pick>button { flex:1; min-width:0; }
+.food-guide-row button,.food-guide-row>a { display:flex; align-items:center; gap:8px; min-height:44px; overflow-wrap:anywhere; color:var(--accent); font-size:15px; line-height:1.45; }
+.food-guide-row button { min-width:44px; justify-content:center; padding:6px 0; background:none; border:0; text-align:left; font-weight:550; }
+.food-guide-row .icon { flex:none; }
+.guide-content .reference-card.food-pick { flex-wrap:wrap; row-gap:0; }
+.food-pick>button { justify-content:flex-start; }
+.food-pick>p { width:100%; margin:0 0 10px; }
 .guide-content h3 { margin:24px 0 8px; font-size:17px; }
 .guide-content .jump-links { display:flex; flex-wrap:wrap; gap:6px; font-size:0; }
 .guide-content .jump-links a { display:inline-flex; align-items:center; min-height:44px; padding:6px 10px; border-radius:8px; background:var(--soft); color:var(--accent); font-size:14px; line-height:1.4; margin:0; text-decoration:none; }

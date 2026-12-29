@@ -12,7 +12,7 @@ function foodMapRow(place) {
   const score = place.tabelog_score ? ' · TB ' + escape(place.tabelog_score) : '';
   const area = place.area ? `<br><span class="small">${escape(place.area)}</span>` : '';
   const menu = place.specialty ? `${escape(place.specialty)} · <span lang="ja">${escape(place.menu_ja)}</span><br>` : '';
-  return `<tr><td>${escape(plannerCore.cityName(place.city))}${area}</td><td><a href="${escape(place.google_maps_url)}" target="_blank" rel="noopener">${escape(place.name)}</a><br><span class="small">${escape(place.name_ja)}${score}</span></td><td>${menu}${escape(place.budget_jpy_text)}<br><span class="small">${escape(place.notes)}</span></td></tr>`;
+  return `<tr data-food-pin="${escape(place.id)}"><td>${escape(plannerCore.cityName(place.city))}${area}</td><td><a href="${escape(place.google_maps_url)}" target="_blank" rel="noopener">${escape(place.name)}</a><br><span class="small">${escape(place.name_ja)}${score}</span></td><td>${menu}${escape(place.budget_jpy_text)}<br><span class="small">${escape(place.notes)}</span></td></tr>`;
 }
 
 function foodCsv(places) {

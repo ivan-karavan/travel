@@ -193,6 +193,104 @@ test('a folded guide keeps its tables searchable and restores the exact card aft
   await expect(page.locator('#food-map-points .reference-card')).toHaveCount(80);
 });
 
+test('every dish in the glossary opens its guide, and Back restores the query offline', async ({page,site,context}) => {
+  const {dishes} = require('../maps/japan-food-guide.json');
+  await open(page,site,'#reference/terms');
+  await context.setOffline(true);
+  const group = page.locator('#term-list details').filter({hasText:'Еда и магазины'});
+  await group.locator('summary').click();
+  const links = group.locator('a[href^="#reference/food/"]');
+  await expect(links).toHaveCount(dishes.length);
+  const hashes = await links.evaluateAll(nodes => nodes.map(node => node.hash).sort());
+  expect(hashes).toEqual(dishes.map(dish => '#reference/food/' + dish.id).sort());
+
+  await page.locator('#term-query').fill('ラーメン');
+  await expect(page.locator('#term-list')).toContainText('Лапша в бульоне');
+  await page.locator('#term-list a[href="#reference/food/ramen"]').click();
+  await expect(page.locator('#dish-ramen .fg-ingredients')).toBeVisible();
+  await page.locator('#dish-ramen [data-place=yoroiya_asakusa]').click();
+  await expect(page.locator('#place-dialog-title')).toHaveText('Yoroiya Asakusa');
+  await page.goBack();
+  await expect(page.locator('#place-dialog')).toBeHidden();
+  await page.locator('#dish-ramen .fg-full > summary').click();
+  await page.getByRole('button',{name:'Сладости',exact:true}).click();
+  await page.locator('#back-topic').click();
+  await expect(page.locator('#term-query')).toHaveValue('ラーメン');
+  await page.locator('#term-list a[href="#reference/food/ramen"]').click();
+  await expect(page.locator('#dish-ramen .fg-ingredients')).toBeVisible();
+});
+
+test('guide directory, city picks and meal map links open the exact branch offline', async ({page,site,context}) => {
+  const {places} = require('../maps/japan-food-places.json');
+  await open(page,site,'#guide/food-map-points');
+  await context.setOffline(true);
+  const pins = page.locator('#food-map-points .reference-card');
+  await expect(pins).toHaveCount(places.length);
+  const destinations = await pins.evaluateAll(cards => Object.fromEntries(cards.map(card =>
+    [card.querySelector('button').dataset.place, card.querySelector('a').href])));
+  expect(destinations).toEqual(Object.fromEntries(places.map(place => [place.id, place.google_maps_url])));
+
+  const modal = page.locator('#place-dialog');
+  await page.locator('#food-map-points [data-place=saga_tofu_ine_kita_ten]').click();
+  await expect(modal).toContainText('46-2');
+  await page.goBack();
+  await page.locator('.global-search').click();
+  await page.locator('#global-query').fill('Saga Tofu Ine Honten');
+  await page.locator('#search-results a[href="#guide/food-by-day"]').click();
+  await page.locator('#food-by-day').getByRole('link',{name:/Ine Honten/}).click();
+  await expect(modal.locator('.modal-address')).toContainText('Tsukurimichicho 19');
+  await expect(modal.locator('.offline-map-message')).toBeVisible();
+  await expect(modal.getByRole('link',{name:'На карте дня'})).toHaveCount(0);
+  await page.goBack();
+  await expect(page.locator('#food-by-day')).toHaveAttribute('open','');
+  await page.goto(site.url + 'japan-2027.html#guide/food');
+  await page.locator('#food-kyoto > summary').click();
+  const pick = page.locator('#food-kyoto [data-place=saga_tofu_ine_kita_ten]');
+  await expect(pick.locator('..').getByRole('link',{name:/Tabelog/})).toHaveAttribute('href',
+    places.find(place => place.id === 'saga_tofu_ine_kita_ten').tabelog_url);
+  await pick.click();
+  await expect(modal).toContainText('46-2');
+  await modal.getByRole('link',{name:'На карте дня'}).click();
+  await expect(page.locator('#itinerary-map .dm-selected')).toContainText('Saga Tofu Ine Kita-ten');
+  await page.goBack();
+  await expect(pick).toBeInViewport();
+  await expect(pick).toBeFocused();
+});
+
+test('a restaurant link reveals the requested dish even when its URL has not changed', async ({page,site,context}) => {
+  await open(page,site,'#reference/terms');
+  await context.setOffline(true);
+  await page.locator('#term-query').fill('そば');
+  await page.locator('#term-list a[href="#reference/food/soba"]').click();
+  await page.getByRole('button',{name:'Жареные блюда'}).click();
+  await expect(page.locator('#dish-soba')).toBeHidden();
+  const tempura = page.locator('[data-fg-dish=tempura]');
+  await tempura.locator('.fg-full > summary').click();
+  await tempura.locator('[data-place=yamabiko_yunosato_okada]').click();
+  await page.locator('#place-dialog a[href="#reference/food/soba"]').click();
+  await expect(page.locator('#place-dialog')).toBeHidden();
+  await expect(page.locator('#dish-soba .fg-ingredients')).toBeVisible();
+  await expect(page.locator('#dish-soba')).toBeInViewport();
+  await page.goBack();
+  await expect(page.locator('#term-query')).toHaveValue('そば');
+});
+
+test('guide links open the named service, travel date and baggage rules', async ({page,site}) => {
+  await open(page,site,'#guide/disney');
+  const guide = page.locator('#workspace');
+  await expect(guide.getByRole('link',{name:/Tokyo Disneyland/})).toHaveAttribute('href',/monthly\/calendar\/202705\//);
+  await expect(guide.getByRole('link',{name:/Adult 1-Day Passport/})).toHaveAttribute('href',/ticket\/index\/202705\//);
+  await page.goto(site.url + 'japan-2027.html#guide/entry-japan');
+  await expect(guide.getByRole('link',{name:'Visit Japan Web'})).toHaveAttribute('href',/services\.digital\.go\.jp/);
+  await expect(guide.getByRole('link',{name:'Электронная декларация'})).toHaveAttribute('href',/customs\.go\.jp/);
+  await page.goto(site.url + 'japan-2027.html#guide/connectivity');
+  await expect(guide.getByRole('link',{name:/Розетки/})).toHaveAttribute('href',/plug-and-electricity/);
+  await guide.getByRole('link',{name:/China Eastern/}).click();
+  await expect(guide.locator('#shopping-import')).toContainText('Пауэрбанки');
+  await page.locator('#back-topic').click();
+  await expect(guide.locator('#connectivity')).toBeVisible();
+});
+
 test('a late definition stays at the same height after switching sections', async ({page,site}) => {
   await open(page,site,'#reference/terms');
   const kyoto = page.locator('#term-list details').filter({hasText:'Киото · центр'});

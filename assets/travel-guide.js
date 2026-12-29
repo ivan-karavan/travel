@@ -149,7 +149,7 @@
       <p class="tg-detail-location">${escapeHtml(point.where)}</p>
       ${point.sight ? photos([point.sight], 'tokyo-' + point.id) : ''}
       <p class="tg-detail-note">${escapeHtml(point.note)}</p>
-      <a class="tg-detail-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">Показать на карте</a>`;
+      <a class="tg-detail-link" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">На карте</a>`;
   }
 
   function districtIndex(regions, pointsById, selected) {
@@ -212,7 +212,7 @@
           </button>
           <div class="tg-readings"><span class="tg-pronunciation">${escapeHtml(phrase.ru)}</span>
             <span class="tg-romaji" lang="ja-Latn">${escapeHtml(phrase.romaji)}</span></div>
-          <p class="tg-usage">${escapeHtml(phrase.use)}</p>
+          ${phrase.use ? `<p class="tg-usage">${escapeHtml(phrase.use)}</p>` : ''}
         </li>`).join("")}
       </ul>`).join("")}
       <details class="guide-notes"><summary>Произношение</summary><p>${escapeHtml(phrases.intro)}</p></details>${sourceLinks(phrases.sources)}`;
